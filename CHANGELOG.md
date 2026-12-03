@@ -10,6 +10,14 @@
 
 ### Fixed
 
+### Removed
+
+### Updated
+
+## [0.21.0] - 2026-12-03
+
+### Fixed
+
 - JetBrains Kotlin bootstrap, Kotlin dev and Compose dev repositories URLs
 
 ### Removed
@@ -492,7 +500,9 @@
 
 - `allTests` task
 
-[Unreleased]: https://github.com/JavierSegoviaCordoba/hubdle/compare/p0.20.1...HEAD
+[Unreleased]: https://github.com/JavierSegoviaCordoba/hubdle/compare/p0.21.0...HEAD
+
+[0.21.0]: https://github.com/JavierSegoviaCordoba/hubdle/compare/p0.20.1...p0.21.0
 
 [0.20.1]: https://github.com/JavierSegoviaCordoba/hubdle/compare/p0.20.0...p0.20.1
 

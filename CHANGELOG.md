@@ -14,6 +14,8 @@
 
 ### Updated
 
+- dependencies
+
 ## [0.20.0] - 2026-09-13
 
 ### Added

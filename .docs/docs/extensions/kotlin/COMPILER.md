@@ -11,7 +11,13 @@ and the ones bundled in IntelliJ IDEA, and publishes one jar with the classes of
 - compilerLibrary
     - `isEnabled: Property<Boolean>` // false
     - `enabled(value: Boolean = true)`
-    - `cliVersions(min: String, max: String? = null)`
+    - `cliVersions(min: String, max: String? = null, betaAndRc: BetaAndRc = LATEST)`
+    - `testAgainst(vararg versions: String)`
+    - `useLatestDev(value: Boolean = true)` // false
+    - `useLatestBootstrap(value: Boolean = true)` // false
+    - `defaultTestVersion(value: String)` // the Kotlin Gradle Plugin version
+    - `companionLibrary(value: String)`
+    - `companionLibrary(project: ProjectDependency)`
     - `ideaVersionsEnabled(value: Boolean)` // true
     - `ideaVersions(min: String, max: Int? = null, includeRc: Boolean = true, includeEap: Boolean = true)` // 263
     - `pluginPackage(value: String)` // the project group
@@ -30,7 +36,13 @@ and the ones bundled in IntelliJ IDEA, and publishes one jar with the classes of
             - `enabled(value: Boolean = true)`
             - `compilerPlugin(value: String)`
             - `compilerPlugin(project: ProjectDependency)`
-            - `cliVersions(min: String, max: String? = null)`
+            - `cliVersions(min: String, max: String? = null, betaAndRc: BetaAndRc = LATEST)`
+            - `testAgainst(vararg versions: String)`
+            - `useLatestDev(value: Boolean = true)` // false
+            - `useLatestBootstrap(value: Boolean = true)` // false
+            - `defaultTestVersion(value: String)` // the Kotlin Gradle Plugin version
+            - `companionLibrary(value: String)`
+            - `companionLibrary(project: ProjectDependency)`
             - `pluginPackage(value: String)` // the project group
             - `devKit(action: Action<GradlePluginConfigExtension>)`
 
@@ -55,9 +67,18 @@ applied before the settings are evaluated. It adds the Kotlin `bootstrap`, `dev`
 
 ## Versions
 
-- `cliVersions(min, max)` adds every stable Kotlin version between `min` and `max`, and the Beta and
-  RC versions of the newest one, the release in preparation. Without it, the project only uses the
-  Kotlin Gradle Plugin version of the build.
+Each version is a Kotlin compiler that the project is compiled and tested against:
+
+- `cliVersions(min, max, betaAndRc)` adds a range: every stable Kotlin version between `min` and
+  `max`. `betaAndRc` adds Beta and RC versions too: `NONE`, `LATEST` (the default, the ones of the
+  newest version) or `ALL`.
+- `testAgainst("2.4.21")` adds single versions, for example a dev one.
+- `useLatestDev()` and `useLatestBootstrap()` add the latest Kotlin dev or bootstrap version, to
+  find breaking changes early.
+- `defaultTestVersion("2.4.21")` is the version of the `defaultTest` task.
+- `companionLibrary(":annotations")` is a library that the test data can use, and that the Gradle
+  plugin adds to the users' projects.
+- The DevKit always adds the Kotlin Gradle Plugin version of the build too.
 - `ideaVersions(min, max, includeRc, includeEap)` adds the Kotlin compilers bundled in the IntelliJ
   IDEA builds between `min` and `max`. The default is IntelliJ IDEA 2026.3 (`263`) and later, RC and
   EAP included. Compiling against the IDE compilers catches the internal compiler API breaks that
@@ -148,7 +169,7 @@ hubdle {
   `testFunctional { }`: the DevKit creates them, in the `functionalTest` source set.
 - `<version>FunctionalTest` runs the functional tests against a Kotlin version, for example
   `k2421FunctionalTest`, and `allVersionedFunctionalTests` runs all of them. `cliVersions(min, max)`
-  adds versions, and without it the DevKit only uses the Kotlin Gradle Plugin version of the build.
+  adds versions to the Kotlin Gradle Plugin version of the build (see [Versions](#versions)).
 - The DevKit publishes the compiler plugin and the Gradle plugin to a local repository before the
   functional tests run.
 - The JVM version defaults to Java 17, the version that the DevKit runtime needs.

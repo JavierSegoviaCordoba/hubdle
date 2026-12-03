@@ -24,6 +24,9 @@ internal class KotlinCompilerLibraryTest : GradleTestKitTest() {
             val sourceSets: List<String> =
                 output.lines().map(String::trim).filter { it.startsWith("SOURCE_SET ") }
 
+            // `gradle.properties` pins the Kotlin version to 2.5.0
+            val target = "k250"
+
             sourceSets.shouldContainAll(
                 sourceSet(
                     name = "commonMain",
@@ -110,23 +113,23 @@ internal class KotlinCompilerLibraryTest : GradleTestKitTest() {
                 ),
                 // The leaf `generateTests` source set gets the directory of its group
                 sourceSet(
-                    name = "k2421GenerateTests",
+                    name = "${target}GenerateTests",
                     kotlin =
                         listOf(
-                            "build/generated/sources/buildConfig/k2421GenerateTests",
+                            "build/generated/sources/buildConfig/${target}GenerateTests",
                             "js/generateTests/kotlin",
                         ),
                     resources = listOf("js/generateTests/resources"),
                 ),
                 // The DevKit leaf source sets are untouched, so the generated tests are kept
                 sourceSet(
-                    name = "k2421Main",
+                    name = "${target}Main",
                     kotlin = emptyList(),
                     resources = emptyList(),
                 ),
                 sourceSet(
-                    name = "k2421Test",
-                    kotlin = listOf("build/test-gen/k2421"),
+                    name = "${target}Test",
+                    kotlin = listOf("build/test-gen/$target"),
                     resources = emptyList(),
                 ),
                 // `entryPoint` keeps the generated `META-INF/services` files
@@ -158,7 +161,7 @@ internal class KotlinCompilerLibraryTest : GradleTestKitTest() {
 internal class KotlinCompilerLibraryIdeTest : GradleTestKitTest() {
 
     @Test
-    fun `DevKit compiler library compiles against the IDE compilers by default`() {
+    fun `DevKit compiler library compiles against the IDE compilers`() {
         gradleTestKitTest("kotlin/compiler/devkit/compiler-library-ide") {
             val output: String = gradlew("assemble", "--no-scan").output
             output.shouldContain("BUILD SUCCESSFUL")

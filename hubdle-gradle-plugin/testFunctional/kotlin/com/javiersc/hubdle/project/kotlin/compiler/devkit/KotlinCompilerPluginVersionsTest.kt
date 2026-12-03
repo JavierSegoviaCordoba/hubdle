@@ -28,6 +28,10 @@ internal class KotlinCompilerPluginVersionsTest : GradleTestKitTest() {
                 shouldContain(":k2421Test SKIPPED")
                 shouldNotContain(":k250Test SKIPPED")
             }
+
+            gradlew("generateTests", "--no-scan")
+                .output
+                .shouldContain("Task :generateTests SKIPPED")
         }
     }
 
@@ -58,6 +62,17 @@ internal class KotlinCompilerPluginVersionsTest : GradleTestKitTest() {
                 .output
                 .shouldContain("BUILD SUCCESSFUL")
             repository.publishedVersions().shouldBe(versions)
+            repository
+                .publishedClasses("KotlinVersionGroup")
+                .shouldBe(
+                    listOf(
+                        "2.4.0/com/kotlin/devkit/KotlinVersionGroup_pre2420DevKt.class",
+                        "2.4.10/com/kotlin/devkit/KotlinVersionGroup_pre2420DevKt.class",
+                        "2.4.20/com/kotlin/devkit/KotlinVersionGroup_post2420DevKt.class",
+                        "2.4.21/com/kotlin/devkit/KotlinVersionGroup_post2420DevKt.class",
+                        "2.5.0/com/kotlin/devkit/KotlinVersionGroup_post2420DevKt.class",
+                    )
+                )
         }
     }
 }
@@ -71,7 +86,18 @@ private fun String.targets(): List<String> =
         .sorted()
 
 /** The Kotlin versions inside the published multi-release jar. */
-private fun File.publishedVersions(): List<String> {
+private fun File.publishedVersions(): List<String> =
+    publishedEntries()
+        .map { it.substringBefore('/') }
+        .filter(String::isNotBlank)
+        .distinct()
+        .sorted()
+
+/** The classes of the published multi-release jar whose name starts with [prefix]. */
+private fun File.publishedClasses(prefix: String): List<String> =
+    publishedEntries().filter { it.substringAfterLast('/').startsWith(prefix) }.sorted()
+
+private fun File.publishedEntries(): List<String> {
     val jar: File =
         resolve("com/kotlin/devkit").walkTopDown().single {
             it.name.startsWith("sandbox-project-k") && it.name.endsWith("1.2.3.jar")
@@ -82,9 +108,8 @@ private fun File.publishedVersions(): List<String> {
             .toList()
             .map { it.name }
             .filter { it.startsWith(prefix) }
-            .map { it.removePrefix(prefix).substringBefore('/') }
-            .filter(String::isNotBlank)
-            .distinct()
-            .sorted()
+            .map {
+                it.removePrefix(prefix)
+            }
     }
 }

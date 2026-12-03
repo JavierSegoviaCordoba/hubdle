@@ -21,6 +21,7 @@ import org.gradle.api.provider.SetProperty
 import org.gradle.kotlin.dsl.register
 import org.jetbrains.kotlin.compiler.plugin.devkit.BetaAndRc
 import org.jetbrains.kotlin.compiler.plugin.devkit.DevKitCompilerConfigExtension
+import org.jetbrains.kotlin.compiler.plugin.devkit.DevKitHierarchyBuilder
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 
@@ -181,6 +182,39 @@ public abstract class HubdleKotlinCompilerDevKitExtension(project: Project) :
         pluginPackage.set(value)
     }
 
+    /**
+     * Generates and runs the compiler tests. The DevKit default is `true` for `compilerPlugin` and
+     * `false` for `compilerLibrary`.
+     */
+    public val generateTestsEnabled: Property<Boolean> = propertyOptional()
+
+    @HubdleDslMarker
+    public fun generateTests(value: Boolean = true) {
+        generateTestsEnabled.set(value)
+    }
+
+    /**
+     * The class with the `main` function that generates the tests, for example
+     * `com.example.GenerateTestsKt`. The DevKit default is `<pluginPackage>.GenerateTestsKt`.
+     */
+    public val generateTestsClass: Property<String> = propertyOptional()
+
+    @HubdleDslMarker
+    public fun generateTestsClass(value: String) {
+        generateTestsClass.set(value)
+    }
+
+    /**
+     * Groups the Kotlin versions in source sets, for code that differs between versions. For
+     * example, `splitDev(2, 5)` creates `pre25Dev/main/kotlin` and `post25Dev/main/kotlin`.
+     */
+    @HubdleDslMarker
+    public fun versionHierarchy(action: Action<DevKitHierarchyBuilder>) {
+        lazyConfigurable {
+            the<DevKitCompilerConfigExtension>().versionHierarchy { action.execute(this) }
+        }
+    }
+
     /** Configures the DevKit extension (`pluginDevKit { }`) directly. */
     @HubdleDslMarker
     public fun devKit(action: Action<DevKitCompilerConfigExtension>) {
@@ -217,6 +251,8 @@ public abstract class HubdleKotlinCompilerDevKitExtension(project: Project) :
         pluginPackage.orNull?.let { devKit.pluginPackage.set(it) }
 
         devKit.configureVersions(project, versions)
+        generateTestsEnabled.orNull?.let { devKit.generateTestsEnabled.set(it) }
+        generateTestsClass.orNull?.let { devKit.generateTestsClass.set(it) }
 
         if (ideaVersionsEnabled.get()) {
             devKit.ideaVersions(
@@ -244,7 +280,7 @@ private val CompilerOptIns: List<String> =
     listOf(
         "org.jetbrains.kotlin.diagnostics.InternalDiagnosticFactoryMethod",
         "org.jetbrains.kotlin.ir.ObsoleteDescriptorBasedAPI",
-        "org.jetbrains.kotlin.fir.PrivateForInline",
+        "org.jetbrains.kotlin.util.PrivateForInline",
         "org.jetbrains.kotlin.fir.resolve.dfa.DfaInternals",
         "org.jetbrains.kotlin.fir.resolve.transformers.AdapterForResolveProcessor",
         "org.jetbrains.kotlin.fir.symbols.SymbolInternals",

@@ -37,18 +37,15 @@ hubdle {
 //            linuxX64()
 //            macos()
 //            macosArm64()
-//            macosX64()
 //            mingw()
 //            mingwX64()
 //            native()
 //            tvos()
 //            tvosArm64()
 //            tvosSimulatorArm64()
-//            tvosX64()
 //            wasm()
 //            watchos()
 //            watchosArm64()
-//            watchosX64()
 //            watchosSimulatorArm64()
         }
     }

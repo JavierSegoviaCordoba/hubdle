@@ -48,19 +48,15 @@ hubdle {
                 }
                 macos {
                     macosArm64()
-                    macosX64()
                 }
                 tvos {
                     tvosArm64()
                     tvosSimulatorArm64()
-                    tvosX64()
                 }
                 watchos {
-                    watchosArm32()
                     watchosArm64()
                     watchosDeviceArm64()
                     watchosSimulatorArm64()
-                    watchosX64()
                 }
             }
             jvm()

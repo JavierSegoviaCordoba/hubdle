@@ -4,14 +4,12 @@ import org.gradle.api.artifacts.dsl.RepositoryHandler
 import org.gradle.api.artifacts.repositories.MavenArtifactRepository
 import org.gradle.kotlin.dsl.maven
 
-public const val JetBrainsComposeDevRepo: String =
-    "https://maven.pkg.jetbrains.space/public/p/compose/dev"
+public const val JetBrainsComposeDevRepo: String = "https://packages.jetbrains.team/maven/p/cmp/dev"
 
 public const val JetBrainsKotlinBootstrapRepo: String =
-    "https://maven.pkg.jetbrains.space/kotlin/p/kotlin/bootstrap"
+    "https://packages.jetbrains.team/maven/p/kt/bootstrap"
 
-public const val JetBrainsKotlinDevRepo: String =
-    "https://maven.pkg.jetbrains.space/kotlin/p/kotlin/dev"
+public const val JetBrainsKotlinDevRepo: String = "https://packages.jetbrains.team/maven/p/kt/dev"
 
 public const val SonatypeSnapshotsRepo: String =
     "https://oss.sonatype.org/content/repositories/snapshots"

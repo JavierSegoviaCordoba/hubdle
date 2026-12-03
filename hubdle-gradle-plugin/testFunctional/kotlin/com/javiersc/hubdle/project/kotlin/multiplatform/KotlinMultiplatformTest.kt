@@ -230,18 +230,14 @@ internal class KotlinMultiplatformTest : GradleTestKitTest() {
                 // "sandbox-project-linuxarm64",
                 // "sandbox-project-linuxx64",
                 "sandbox-project-macosarm64",
-                "sandbox-project-macosx64",
                 // "sandbox-project-mingwx64",
                 "sandbox-project-tvosarm64",
                 "sandbox-project-tvossimulatorarm64",
-                "sandbox-project-tvosx64",
                 "sandbox-project-wasm-js",
                 "sandbox-project-wasm-wasi",
-                "sandbox-project-watchosarm32",
                 "sandbox-project-watchosarm64",
                 "sandbox-project-watchosdevicearm64",
                 "sandbox-project-watchossimulatorarm64",
-                "sandbox-project-watchosx64",
                 "sandbox-project",
             )
             .sorted()

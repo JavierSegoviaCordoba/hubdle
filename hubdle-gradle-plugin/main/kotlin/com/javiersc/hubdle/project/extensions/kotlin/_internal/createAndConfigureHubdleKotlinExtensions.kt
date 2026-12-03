@@ -53,18 +53,14 @@ import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.ios.H
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.linux.KotlinMultiplatformLinuxArm64Extension
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.linux.KotlinMultiplatformLinuxX64Extension
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.macos.HubdleKotlinMultiplatformMacOSArm64Extension
-import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.macos.HubdleKotlinMultiplatformMacOSX64Extension
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.mingw.HubdleKotlinMultiplatformMinGWX64Extension
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.tvos.HubdleKotlinMultiplatformTvOSArm64Extension
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.tvos.HubdleKotlinMultiplatformTvOSSimulatorArm64Extension
-import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.tvos.HubdleKotlinMultiplatformTvOSX64Extension
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.wasm.HubdleKotlinMultiplatformWAsmJsExtension
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.wasm.HubdleKotlinMultiplatformWAsmWAsiExtension
-import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.watchos.HubdleKotlinMultiplatformWatchOSArm32Extension
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.watchos.HubdleKotlinMultiplatformWatchOSArm64Extension
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.watchos.HubdleKotlinMultiplatformWatchOSDeviceArm64Extension
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.watchos.HubdleKotlinMultiplatformWatchOSSimulatorArm64Extension
-import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.watchos.HubdleKotlinMultiplatformWatchOSX64Extension
 
 internal fun HubdleState.createHubdleKotlinExtensions() {
     createExtension<HubdleKotlinExtension> {
@@ -131,19 +127,15 @@ private fun HubdleState.createKotlinMultiplatformAndroidExtensions() {
             }
             createExtension<HubdleKotlinMultiplatformMacOSExtension> {
                 createExtension<HubdleKotlinMultiplatformMacOSArm64Extension>()
-                createExtension<HubdleKotlinMultiplatformMacOSX64Extension>()
             }
             createExtension<HubdleKotlinMultiplatformTvOSExtension> {
                 createExtension<HubdleKotlinMultiplatformTvOSArm64Extension>()
                 createExtension<HubdleKotlinMultiplatformTvOSSimulatorArm64Extension>()
-                createExtension<HubdleKotlinMultiplatformTvOSX64Extension>()
             }
             createExtension<HubdleKotlinMultiplatformWatchOSExtension> {
-                createExtension<HubdleKotlinMultiplatformWatchOSArm32Extension>()
                 createExtension<HubdleKotlinMultiplatformWatchOSArm64Extension>()
                 createExtension<HubdleKotlinMultiplatformWatchOSDeviceArm64Extension>()
                 createExtension<HubdleKotlinMultiplatformWatchOSSimulatorArm64Extension>()
-                createExtension<HubdleKotlinMultiplatformWatchOSX64Extension>()
             }
         }
         createExtension<HubdleKotlinMultiplatformCommonExtension>()

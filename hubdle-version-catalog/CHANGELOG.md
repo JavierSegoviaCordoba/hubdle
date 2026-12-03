@@ -14,6 +14,10 @@
 
 ### Updated
 
+## [0.16.0] - 2026-12-03
+
+### Updated
+
 - `com.javiersc.hubdle:com.javiersc.hubdle.gradle.plugin -> 0.20.1`
 - `org.jetbrains.kotlin.plugin.serialization:org.jetbrains.kotlin.plugin.serialization.gradle.plugin -> 2.5.0`
 - `org.jetbrains.kotlin.plugin.power-assert:org.jetbrains.kotlin.plugin.power-assert.gradle.plugin -> 2.5.0`
@@ -3028,7 +3032,9 @@
 - `com.jakewharton.retrofit:retrofit2-kotlinx-serialization-converter -> 1.0.0`
 - `io.kotest.extensions:kotest-assertions-konform -> 1.0.2`
 
-[Unreleased]: https://github.com/JavierSegoviaCordoba/hubdle/compare/c0.15.1...HEAD
+[Unreleased]: https://github.com/JavierSegoviaCordoba/hubdle/compare/c0.16.0...HEAD
+
+[0.16.0]: https://github.com/JavierSegoviaCordoba/hubdle/compare/c0.15.1...c0.16.0
 
 [0.15.1]: https://github.com/JavierSegoviaCordoba/hubdle/compare/c0.15.0...c0.15.1
 

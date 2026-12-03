@@ -14,6 +14,10 @@
 
 ### Updated
 
+## [0.15.1] - 2026-12-03
+
+### Updated
+
 - `gradle -> 9.9.3`
 - `org.jetbrains.compose:org.jetbrains.compose.gradle.plugin -> 1.13.0`
 - `dev.detekt:dev.detekt.gradle.plugin -> 2.0.0-alpha.7`
@@ -3001,7 +3005,9 @@
 - `com.jakewharton.retrofit:retrofit2-kotlinx-serialization-converter -> 1.0.0`
 - `io.kotest.extensions:kotest-assertions-konform -> 1.0.2`
 
-[Unreleased]: https://github.com/JavierSegoviaCordoba/hubdle/compare/c0.15.0...HEAD
+[Unreleased]: https://github.com/JavierSegoviaCordoba/hubdle/compare/c0.15.1...HEAD
+
+[0.15.1]: https://github.com/JavierSegoviaCordoba/hubdle/compare/c0.15.0...c0.15.1
 
 [0.15.0]: https://github.com/JavierSegoviaCordoba/hubdle/compare/c0.14.1...c0.15.0
 

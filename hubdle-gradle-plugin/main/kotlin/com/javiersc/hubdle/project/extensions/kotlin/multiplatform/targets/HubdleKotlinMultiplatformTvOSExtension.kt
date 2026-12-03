@@ -7,7 +7,6 @@ import com.javiersc.hubdle.project.extensions.apis.enableAndExecute
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.hubdleKotlinMultiplatform
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.tvos.HubdleKotlinMultiplatformTvOSArm64Extension
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.tvos.HubdleKotlinMultiplatformTvOSSimulatorArm64Extension
-import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.tvos.HubdleKotlinMultiplatformTvOSX64Extension
 import com.javiersc.hubdle.project.extensions.kotlin.shared.HubdleKotlinMinimalSourceSetConfigurableExtension
 import javax.inject.Inject
 import org.gradle.api.Action
@@ -53,20 +52,11 @@ public open class HubdleKotlinMultiplatformTvOSExtension @Inject constructor(pro
         tvosSimulatorArm64.enableAndExecute(action)
     }
 
-    public val tvosX64: HubdleKotlinMultiplatformTvOSX64Extension
-        get() = getHubdleExtension()
-
-    @HubdleDslMarker
-    public fun tvosX64(action: Action<HubdleKotlinMultiplatformTvOSX64Extension> = Action {}) {
-        tvosX64.enableAndExecute(action)
-    }
-
     override fun Project.defaultConfiguration() {
         lazyConfigurable {
             if (allEnabled.get()) {
                 tvosArm64()
                 tvosSimulatorArm64()
-                tvosX64()
             }
         }
     }

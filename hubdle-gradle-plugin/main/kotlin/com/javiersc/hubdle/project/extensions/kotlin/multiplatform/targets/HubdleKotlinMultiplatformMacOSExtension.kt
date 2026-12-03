@@ -6,7 +6,6 @@ import com.javiersc.hubdle.project.extensions.apis.HubdleEnableableExtension
 import com.javiersc.hubdle.project.extensions.apis.enableAndExecute
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.hubdleKotlinMultiplatform
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.macos.HubdleKotlinMultiplatformMacOSArm64Extension
-import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.macos.HubdleKotlinMultiplatformMacOSX64Extension
 import com.javiersc.hubdle.project.extensions.kotlin.shared.HubdleKotlinMinimalSourceSetConfigurableExtension
 import javax.inject.Inject
 import org.gradle.api.Action
@@ -44,19 +43,10 @@ public open class HubdleKotlinMultiplatformMacOSExtension @Inject constructor(pr
         macosArm64.enableAndExecute(action)
     }
 
-    public val macosX64: HubdleKotlinMultiplatformMacOSX64Extension
-        get() = getHubdleExtension()
-
-    @HubdleDslMarker
-    public fun macosX64(action: Action<HubdleKotlinMultiplatformMacOSX64Extension> = Action {}) {
-        macosX64.enableAndExecute(action)
-    }
-
     override fun Project.defaultConfiguration() {
         lazyConfigurable {
             if (allEnabled.get()) {
                 macosArm64()
-                macosX64()
             }
         }
     }

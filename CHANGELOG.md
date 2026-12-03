@@ -10,9 +10,15 @@
 
 ### Fixed
 
+- JetBrains Kotlin bootstrap, Kotlin dev and Compose dev repositories URLs
+
 ### Removed
 
+- `macosX64`, `tvosX64`, `watchosArm32` and `watchosX64` targets
+
 ### Updated
+
+- dependencies
 
 ## [0.20.1] - 2026-12-03
 

@@ -5,11 +5,9 @@ import com.javiersc.hubdle.project.extensions._internal.getHubdleExtension
 import com.javiersc.hubdle.project.extensions.apis.HubdleEnableableExtension
 import com.javiersc.hubdle.project.extensions.apis.enableAndExecute
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.hubdleKotlinMultiplatform
-import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.watchos.HubdleKotlinMultiplatformWatchOSArm32Extension
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.watchos.HubdleKotlinMultiplatformWatchOSArm64Extension
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.watchos.HubdleKotlinMultiplatformWatchOSDeviceArm64Extension
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.watchos.HubdleKotlinMultiplatformWatchOSSimulatorArm64Extension
-import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.watchos.HubdleKotlinMultiplatformWatchOSX64Extension
 import com.javiersc.hubdle.project.extensions.kotlin.shared.HubdleKotlinMinimalSourceSetConfigurableExtension
 import javax.inject.Inject
 import org.gradle.api.Action
@@ -36,16 +34,6 @@ public open class HubdleKotlinMultiplatformWatchOSExtension @Inject constructor(
 
     override val requiredExtensions: Set<HubdleEnableableExtension>
         get() = setOf(hubdleKotlinMultiplatform)
-
-    public val watchosArm32: HubdleKotlinMultiplatformWatchOSArm32Extension
-        get() = getHubdleExtension()
-
-    @HubdleDslMarker
-    public fun watchosArm32(
-        action: Action<HubdleKotlinMultiplatformWatchOSArm32Extension> = Action {}
-    ) {
-        watchosArm32.enableAndExecute(action)
-    }
 
     public val watchosArm64: HubdleKotlinMultiplatformWatchOSArm64Extension
         get() = getHubdleExtension()
@@ -77,24 +65,12 @@ public open class HubdleKotlinMultiplatformWatchOSExtension @Inject constructor(
         watchosSimulatorArm64.enableAndExecute(action)
     }
 
-    public val watchosX64: HubdleKotlinMultiplatformWatchOSX64Extension
-        get() = getHubdleExtension()
-
-    @HubdleDslMarker
-    public fun watchosX64(
-        action: Action<HubdleKotlinMultiplatformWatchOSX64Extension> = Action {}
-    ) {
-        watchosX64.enableAndExecute(action)
-    }
-
     override fun Project.defaultConfiguration() {
         lazyConfigurable {
             if (allEnabled.get()) {
-                watchosArm32()
                 watchosArm64()
                 watchosDeviceArm64()
                 watchosSimulatorArm64()
-                watchosX64()
             }
         }
     }

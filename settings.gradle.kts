@@ -24,7 +24,7 @@ pluginManagement {
         }
         mavenCentral()
         gradlePluginPortal()
-        maven(url = "https://maven.pkg.jetbrains.space/kotlin/p/kotlin/bootstrap")
+        maven(url = "https://packages.jetbrains.team/maven/p/kt/bootstrap")
 
         if (itselfVersionFromProp != null) {
             mavenLocal()

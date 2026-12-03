@@ -66,14 +66,14 @@ hubdle {
                         displayName = "Hubdle project"
                         description = "Easy setup for each kind of project"
                         implementationClass = "com.javiersc.hubdle.project.HubdleProjectPlugin"
-                        tags.set(listOf("hubdle project"))
+                        tags.set(listOf("hubdle-project"))
                     }
                     create("hubdle settings") {
                         id = "com.javiersc.hubdle.settings"
                         displayName = "Hubdle settings"
                         description = "Easy settings setup"
                         implementationClass = "com.javiersc.hubdle.settings.HubdleSettingsPlugin"
-                        tags.set(listOf("hubdle settings"))
+                        tags.set(listOf("hubdle-settings"))
                     }
                 }
             }

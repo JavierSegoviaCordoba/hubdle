@@ -61,7 +61,7 @@ hubdle {
                                 "settings",
                                 "project",
                                 "declarative",
-                                "Gradle Declarative",
+                                "Gradle-Declarative",
                             )
                         )
                     }

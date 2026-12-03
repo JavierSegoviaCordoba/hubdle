@@ -4,7 +4,9 @@ import com.javiersc.hubdle.project.extensions.HubdleDslMarker
 import com.javiersc.hubdle.project.extensions._internal.ApplicablePlugin.Scope
 import com.javiersc.hubdle.project.extensions.apis.HubdleEnableableExtension
 import com.javiersc.hubdle.project.extensions.config.publishing.maven.configurableMavenPublishing
+import com.javiersc.hubdle.project.extensions.kotlin.compiler.devkit._internal.DevKitVersions
 import com.javiersc.hubdle.project.extensions.kotlin.compiler.devkit._internal.configurableDevKitSrcDirs
+import com.javiersc.hubdle.project.extensions.kotlin.compiler.devkit._internal.configureVersions
 import com.javiersc.hubdle.project.extensions.kotlin.compiler.devkit._internal.devKitTestDataDirs
 import com.javiersc.hubdle.project.extensions.kotlin.hubdleKotlin
 import com.javiersc.hubdle.project.extensions.kotlin.shared.HubdleKotlinMinimalSourceSetConfigurableExtension
@@ -13,8 +15,11 @@ import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.KotlinMultiplatform
 import org.gradle.api.Action
 import org.gradle.api.Project
+import org.gradle.api.artifacts.ProjectDependency
 import org.gradle.api.provider.Property
+import org.gradle.api.provider.SetProperty
 import org.gradle.kotlin.dsl.register
+import org.jetbrains.kotlin.compiler.plugin.devkit.BetaAndRc
 import org.jetbrains.kotlin.compiler.plugin.devkit.DevKitCompilerConfigExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
@@ -45,17 +50,92 @@ public abstract class HubdleKotlinCompilerDevKitExtension(project: Project) :
     /** The highest Kotlin CLI version to compile and test against, unbounded if absent. */
     public val cliMaxVersion: Property<String> = propertyOptional()
 
+    /** The Beta and RC versions of the CLI range. The default is [BetaAndRc.LATEST]. */
+    public val cliBetaAndRc: Property<BetaAndRc> = property { BetaAndRc.LATEST }
+
     /**
      * Adds every stable Kotlin version from [min] to [max] (unbounded if `null`), and the Beta and
-     * RC versions of the newest one, the release in preparation.
+     * RC versions that [betaAndRc] selects: [BetaAndRc.LATEST] adds the ones of the newest version,
+     * the release in preparation, [BetaAndRc.NONE] none, and [BetaAndRc.ALL] all of them.
      *
-     * Without it, the DevKit registers the Kotlin Gradle Plugin version of the build.
+     * The DevKit always adds the Kotlin Gradle Plugin version of the build too: it is the first
+     * version it registers, when it is applied.
      */
     @HubdleDslMarker
-    public fun cliVersions(min: String, max: String? = null) {
+    public fun cliVersions(
+        min: String,
+        max: String? = null,
+        betaAndRc: BetaAndRc = BetaAndRc.LATEST,
+    ) {
         cliMinVersion.set(min)
         cliMaxVersion.set(max)
+        cliBetaAndRc.set(betaAndRc)
     }
+
+    /** Other Kotlin versions to test against, for example `2.4.0-dev-1234`. */
+    public val testAgainst: SetProperty<String> = setProperty { emptySet() }
+
+    @HubdleDslMarker
+    public fun testAgainst(vararg versions: String) {
+        testAgainst.addAll(*versions)
+    }
+
+    /** Tests against the latest Kotlin dev version, to react early to breaking changes. */
+    public val useLatestDev: Property<Boolean> = property { false }
+
+    @HubdleDslMarker
+    public fun useLatestDev(value: Boolean = true) {
+        useLatestDev.set(value)
+    }
+
+    /** Tests against the latest Kotlin bootstrap version, to react early to breaking changes. */
+    public val useLatestBootstrap: Property<Boolean> = property { false }
+
+    @HubdleDslMarker
+    public fun useLatestBootstrap(value: Boolean = true) {
+        useLatestBootstrap.set(value)
+    }
+
+    /**
+     * The Kotlin version of the `defaultTest` task. The DevKit default is the Kotlin Gradle Plugin
+     * version of the build.
+     */
+    public val defaultTestVersion: Property<String> = propertyOptional()
+
+    @HubdleDslMarker
+    public fun defaultTestVersion(value: String) {
+        defaultTestVersion.set(value)
+    }
+
+    /**
+     * Libraries that the test data can use, and that the Gradle plugin adds to the users' projects:
+     * a project path (`:annotations`), the artifact of a project with the same group and version
+     * (`annotations`), or the coordinates (`com.example:annotations:1.0.0`).
+     */
+    public val companionLibraries: SetProperty<String> = setProperty { emptySet() }
+
+    @HubdleDslMarker
+    public fun companionLibrary(value: String) {
+        companionLibraries.add(value)
+    }
+
+    @HubdleDslMarker
+    public fun companionLibrary(project: ProjectDependency) {
+        companionLibraries.add(project.path)
+    }
+
+    private val versions: DevKitVersions
+        get() =
+            DevKitVersions(
+                cliMinVersion = cliMinVersion.orNull,
+                cliMaxVersion = cliMaxVersion.orNull,
+                cliBetaAndRc = cliBetaAndRc.get(),
+                testAgainst = testAgainst.get(),
+                useLatestDev = useLatestDev.get(),
+                useLatestBootstrap = useLatestBootstrap.get(),
+                defaultTestVersion = defaultTestVersion.orNull,
+                companionLibraries = companionLibraries.get(),
+            )
 
     /**
      * Compile and test against the Kotlin compilers bundled in the IDEs of the IDE range. Enabled
@@ -136,8 +216,7 @@ public abstract class HubdleKotlinCompilerDevKitExtension(project: Project) :
     internal open fun configureDevKit(devKit: DevKitCompilerConfigExtension) {
         pluginPackage.orNull?.let { devKit.pluginPackage.set(it) }
 
-        val cliMin: String? = cliMinVersion.orNull
-        if (cliMin != null) devKit.cliVersions(min = cliMin, max = cliMaxVersion.orNull)
+        devKit.configureVersions(project, versions)
 
         if (ideaVersionsEnabled.get()) {
             devKit.ideaVersions(

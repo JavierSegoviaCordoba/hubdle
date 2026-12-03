@@ -23,13 +23,11 @@ internal class KotlinCompilerPluginTest : GradleTestKitTest() {
         gradleTestKitTest("$basePath/compiler-plugin") {
             val boxDir: File = projectDir.resolve("common/test/data/box")
 
-            // The first run writes the missing dumps next to the test data, and fails
-            withArguments("allTests", "--no-scan").buildAndFail().output.apply {
-                shouldContain("Expected data file did not exist")
-                shouldNotContain("Unresolved reference")
-            }
-            boxDir.resolve("simple.fir.txt").shouldBeAFile()
-            boxDir.resolve("simple.ir.txt").shouldBeAFile()
+            // The dumps of the fixture are the expected ones, so the tests pass and change nothing
+            gradlew("allTests", "--no-scan").output.shouldContain("BUILD SUCCESSFUL")
+            boxDir
+                .fileNames()
+                .shouldContainExactlyInAnyOrder("simple.fir.txt", "simple.ir.txt", "simple.kt")
 
             // The test generator in `common/generateTests` found the test data in
             // `common/test/data`
@@ -43,9 +41,6 @@ internal class KotlinCompilerPluginTest : GradleTestKitTest() {
                 .toList()
                 .shouldNotBeEmpty()
 
-            // The second run uses the dumps of the first one
-            gradlew("allTests", "--no-scan").output.shouldContain("BUILD SUCCESSFUL")
-
             gradlew("deleteCompilerTextTestFiles", "--no-scan")
                 .output
                 .shouldContain("BUILD SUCCESSFUL")
@@ -57,20 +52,7 @@ internal class KotlinCompilerPluginTest : GradleTestKitTest() {
 
     @Test
     fun `deleteCompilerTextTestFiles deletes the dumps of every DevKit test source set`() {
-        gradleTestKitTest("$basePath/compiler-plugin") {
-            // Fake dumps, created here so the repository has no dump files
-            val commonDumps: File = projectDir.resolve("common/test/data/dumps")
-            val jsDumps: File = projectDir.resolve("js/test/data/dumps")
-            commonDumps.writeFiles(
-                "foo.kt",
-                "foo.fir.txt",
-                "foo.2420.fir.txt",
-                "foo.2420.fir.patch",
-                "TODO.fir.txt",
-                "disabled.fir.ir.txt",
-            )
-            jsDumps.writeFiles("bar.kt", "bar.fir.txt")
-
+        gradleTestKitTest("$basePath/delete-compiler-text-test-files") {
             gradlew("deleteCompilerTextTestFiles", "--no-scan")
                 .output
                 .shouldContain("BUILD SUCCESSFUL")
@@ -134,11 +116,6 @@ internal class KotlinCompilerPluginTest : GradleTestKitTest() {
             }
         }
     }
-}
-
-private fun File.writeFiles(vararg names: String) {
-    mkdirs()
-    for (name in names) resolve(name).writeText("DUMP")
 }
 
 private fun File.fileNames(): List<String> =

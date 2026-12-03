@@ -13,8 +13,11 @@ hubdle {
         }
     }
 
-    kotlin { //
-        compilerLibrary()
+    kotlin {
+        compilerLibrary {
+            // Only IntelliJ IDEA 2026.3, so a new IDE never changes the tests
+            ideaVersions(min = "263", max = 263)
+        }
     }
 }
 

@@ -20,6 +20,10 @@ hubdle {
     kotlin {
         compilerPlugin {
             ideaVersionsEnabled(false)
+            generateTestsClass("com.kotlin.devkit.TestsGeneratorKt")
+            versionHierarchy { //
+                splitDev(2, 4, 20)
+            }
             componentRegistrar("com.kotlin.devkit.DevKitPluginRegistrar")
             commandLineProcessor("com.kotlin.devkit.DevKitPluginCLP")
         }

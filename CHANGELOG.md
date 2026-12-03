@@ -10,6 +10,7 @@
   plugin with the Kotlin Compiler Plugin DevKit, with the functional tests in `testFunctional/kotlin`
 - Kotlin version options to the DevKit extensions: `cliVersions` (with `betaAndRc`),
   `testAgainst`, `useLatestDev`, `useLatestBootstrap`, `defaultTestVersion` and `companionLibrary`
+- `generateTests`, `generateTestsClass` and `versionHierarchy` to the DevKit extensions
 - `deleteCompilerTextTestFiles` task to `compilerLibrary` and `compilerPlugin`, which deletes the
   dumps, classified ones included, of every DevKit test data directory
 - `hubdle.kotlin.compiler.plugin.devkit` Gradle property to apply the Kotlin Compiler Plugin DevKit

@@ -21,6 +21,9 @@ and the ones bundled in IntelliJ IDEA, and publishes one jar with the classes of
     - `ideaVersionsEnabled(value: Boolean)` // true
     - `ideaVersions(min: String, max: Int? = null, includeRc: Boolean = true, includeEap: Boolean = true)` // 263
     - `pluginPackage(value: String)` // the project group
+    - `versionHierarchy(action: Action<DevKitHierarchyBuilder>)`
+    - `generateTests(value: Boolean = true)` // true in compilerPlugin, false in compilerLibrary
+    - `generateTestsClass(value: String)` // <pluginPackage>.GenerateTestsKt
     - `main(action: Action<KotlinSourceSet>)`
     - `test(action: Action<KotlinSourceSet>)`
     - `devKit(action: Action<DevKitCompilerConfigExtension>)`

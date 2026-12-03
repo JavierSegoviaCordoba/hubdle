@@ -14,6 +14,10 @@
 
 ### Updated
 
+## [0.20.1] - 2026-12-03
+
+### Updated
+
 - dependencies
 
 ## [0.20.0] - 2026-09-13
@@ -482,7 +486,9 @@
 
 - `allTests` task
 
-[Unreleased]: https://github.com/JavierSegoviaCordoba/hubdle/compare/p0.20.0...HEAD
+[Unreleased]: https://github.com/JavierSegoviaCordoba/hubdle/compare/p0.20.1...HEAD
+
+[0.20.1]: https://github.com/JavierSegoviaCordoba/hubdle/compare/p0.20.0...p0.20.1
 
 [0.20.0]: https://github.com/JavierSegoviaCordoba/hubdle/compare/p0.19.2...p0.20.0
 

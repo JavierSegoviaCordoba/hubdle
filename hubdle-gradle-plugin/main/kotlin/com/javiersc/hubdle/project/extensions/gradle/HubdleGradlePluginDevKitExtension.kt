@@ -112,11 +112,10 @@ public open class HubdleGradlePluginDevKitExtension @Inject constructor(project:
     private fun configureDevKit(devKit: GradlePluginConfigExtension) {
         devKit.configureOptions(project, this)
 
-        val compilerPlugin: String? = compilerPlugin.orNull
-        when {
-            compilerPlugin == null -> {}
-            compilerPlugin.startsWith(":") -> devKit.compilerPlugin(project.project(compilerPlugin))
-            else -> devKit.compilerPlugin(compilerPlugin)
+        compilerPlugin.orNull?.let { compilerPlugin ->
+            if (compilerPlugin.startsWith(":"))
+                devKit.compilerPlugin(project.project(compilerPlugin))
+            else devKit.compilerPlugin(compilerPlugin)
         }
     }
 

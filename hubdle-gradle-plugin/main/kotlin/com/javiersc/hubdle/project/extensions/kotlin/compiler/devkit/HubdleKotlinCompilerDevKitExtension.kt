@@ -13,6 +13,7 @@ import com.javiersc.hubdle.project.extensions.kotlin.shared.HubdleKotlinMinimalS
 import com.javiersc.hubdle.project.extensions.shared.PluginId
 import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.KotlinMultiplatform
+import com.vanniktech.maven.publish.SourcesJar
 import org.gradle.api.Action
 import org.gradle.api.Project
 import org.gradle.api.provider.Property
@@ -142,7 +143,12 @@ public abstract class HubdleKotlinCompilerDevKitExtension(project: Project) :
         configurableDevKitSrcDirs()
 
         configurableMavenPublishing {
-            it.configure(KotlinMultiplatform(javadocJar = JavadocJar.Empty(), sourcesJar = true))
+            it.configure(
+                KotlinMultiplatform(
+                    javadocJar = JavadocJar.Empty(),
+                    sourcesJar = SourcesJar.Sources(),
+                )
+            )
         }
 
         lazyConfigurable {

@@ -3,6 +3,8 @@ package com.javiersc.hubdle.project.config
 import com.javiersc.gradle.testkit.test.extensions.GradleTestKitTest
 import io.kotest.matchers.file.shouldBeADirectory
 import io.kotest.matchers.file.shouldBeAFile
+import io.kotest.matchers.string.shouldContain
+import io.kotest.matchers.string.shouldNotContain
 import kotlin.test.Test
 
 internal class AnalysisStateTest : GradleTestKitTest() {
@@ -19,6 +21,8 @@ internal class AnalysisStateTest : GradleTestKitTest() {
             detektDir.resolve("detekt.html").shouldBeAFile()
             detektDir.resolve("detekt.sarif").shouldBeAFile()
             detektDir.resolve("detekt.xml").shouldBeAFile()
+            detektDir.resolve("detekt.md").readText().shouldContain("ClassNaming")
+            detektDir.resolve("detekt.md").readText().shouldNotContain("PackageNaming")
         }
     }
 }

@@ -3,6 +3,7 @@ package com.javiersc.hubdle.project.extensions.kotlin.compiler.devkit
 import com.javiersc.kotlin.stdlib.notContain
 import java.io.File
 import javax.inject.Inject
+import kotlin.io.path.deleteExisting
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.model.ObjectFactory
@@ -39,7 +40,7 @@ public open class DeleteCompilerTextTestFiles @Inject constructor(objects: Objec
                 .flatMap { directory -> directory.dumps() }
                 .toList()
 
-        for (dump in dumps) dump.delete()
+        for (dump in dumps) dump.toPath().deleteExisting()
     }
 
     public companion object {

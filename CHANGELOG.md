@@ -18,6 +18,8 @@
 
 ### Changed
 
+- detekt `PackageNaming` allows `_` in package names, as in `_internal`
+
 ### Deprecated
 
 ### Fixed

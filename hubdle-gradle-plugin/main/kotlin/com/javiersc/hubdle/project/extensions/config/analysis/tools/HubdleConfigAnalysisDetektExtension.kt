@@ -74,6 +74,7 @@ public open class HubdleConfigAnalysisDetektExtension @Inject constructor(projec
             parallel.set(true)
             ignoreFailures.set(hubdleDetekt.ignoreFailures)
             buildUponDefaultConfig.set(true)
+            config.from(GenerateHubdleDetektConfigTask.register(project).flatMap { it.configFile })
             basePath.set(projectDir)
             source.from(kotlinDirs)
         }

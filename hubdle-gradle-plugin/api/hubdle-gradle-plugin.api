@@ -225,6 +225,19 @@ public class com/javiersc/hubdle/project/extensions/config/analysis/reports/Hubd
 	public fun isEnabled ()Lorg/gradle/api/provider/Property;
 }
 
+public abstract class com/javiersc/hubdle/project/extensions/config/analysis/tools/GenerateHubdleDetektConfigTask : org/gradle/api/DefaultTask {
+	public static final field Companion Lcom/javiersc/hubdle/project/extensions/config/analysis/tools/GenerateHubdleDetektConfigTask$Companion;
+	public static final field NAME Ljava/lang/String;
+	public fun <init> (Lorg/gradle/api/model/ObjectFactory;Lorg/gradle/api/file/ProjectLayout;)V
+	public final fun generate ()V
+	public final fun getConfig ()Lorg/gradle/api/provider/Property;
+	public final fun getConfigFile ()Lorg/gradle/api/file/RegularFileProperty;
+}
+
+public final class com/javiersc/hubdle/project/extensions/config/analysis/tools/GenerateHubdleDetektConfigTask$Companion {
+	public final fun register (Lorg/gradle/api/Project;)Lorg/gradle/api/tasks/TaskProvider;
+}
+
 public class com/javiersc/hubdle/project/extensions/config/analysis/tools/HubdleConfigAnalysisDetektExtension : com/javiersc/hubdle/project/extensions/apis/HubdleConfigurableExtension {
 	public fun <init> (Lorg/gradle/api/Project;)V
 	public final fun detekt (Lorg/gradle/api/Action;)V

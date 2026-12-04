@@ -4,6 +4,20 @@
 
 ### Added
 
+### Changed
+
+### Deprecated
+
+### Fixed
+
+### Removed
+
+### Updated
+
+## [0.22.0] - 2026-12-04
+
+### Added
+
 - `kotlin { compilerLibrary { } }` and `kotlin { compilerPlugin { } }`, built with the Kotlin
   Compiler Plugin DevKit, with the DevKit source sets mapped to Hubdle's layout
 - `gradle { plugin { compilerPluginDevKit { } } }`, to build the Gradle plugin of a Kotlin compiler
@@ -15,7 +29,6 @@
   dumps, classified ones included, of every DevKit test data directory
 - `hubdle.kotlin.compiler.plugin.devkit` Gradle property to apply the Kotlin Compiler Plugin DevKit
   settings plugin
-
 - `config { testing { sharedTestKitDir() } }`, enabled by default, so every test task shares the
   Gradle TestKit directory `<Gradle user home>/testkit`
 
@@ -23,16 +36,10 @@
 
 - detekt `PackageNaming` allows `_` in package names, as in `_internal`
 
-### Deprecated
-
-### Fixed
-
 ### Removed
 
 - Kotlin JVM `compiler` feature (`kotlin { jvm { features { compiler { } } } }`), replaced by
   `kotlin { compilerPlugin { } }` and `kotlin { compilerLibrary { } }`
-
-### Updated
 
 ## [0.21.0] - 2026-12-03
 
@@ -520,7 +527,9 @@
 
 - `allTests` task
 
-[Unreleased]: https://github.com/JavierSegoviaCordoba/hubdle/compare/p0.21.0...HEAD
+[Unreleased]: https://github.com/JavierSegoviaCordoba/hubdle/compare/p0.22.0...HEAD
+
+[0.22.0]: https://github.com/JavierSegoviaCordoba/hubdle/compare/p0.21.0...p0.22.0
 
 [0.21.0]: https://github.com/JavierSegoviaCordoba/hubdle/compare/p0.20.1...p0.21.0
 

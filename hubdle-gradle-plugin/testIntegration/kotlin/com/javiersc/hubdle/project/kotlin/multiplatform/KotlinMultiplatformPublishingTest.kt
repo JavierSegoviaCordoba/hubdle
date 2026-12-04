@@ -1,11 +1,9 @@
 package com.javiersc.hubdle.project.kotlin.multiplatform
 
 import com.javiersc.gradle.project.test.extensions.GradleProjectTest
-import com.javiersc.gradle.project.test.extensions.evaluate
 import hubdle
 import io.kotest.matchers.collections.shouldContainExactlyInAnyOrder
 import io.kotest.matchers.collections.shouldContainOnly
-import java.io.File
 import kotlin.test.Test
 import org.gradle.api.NamedDomainObjectCollection
 import org.gradle.api.Project
@@ -18,7 +16,7 @@ internal class KotlinMultiplatformPublishingTest : GradleProjectTest() {
 
     @Test
     fun `publish normal 1`() {
-        gradleProjectTest(name = "sandbox-project", gradleUserHomeDir = gradleUserHomeDir) {
+        gradleProjectTest(name = "sandbox-project") {
             version = "9.8.3-alpha.4"
 
             pluginManager.apply("com.javiersc.hubdle")
@@ -35,7 +33,7 @@ internal class KotlinMultiplatformPublishingTest : GradleProjectTest() {
                 }
             }
 
-            evaluate()
+            project.evaluate()
 
             val publications: NamedDomainObjectCollection<MavenPublication> = mavenPublications
 
@@ -55,7 +53,7 @@ internal class KotlinMultiplatformPublishingTest : GradleProjectTest() {
 
     @Test
     fun `publish normal 2`() {
-        gradleProjectTest(name = "sandbox-project", gradleUserHomeDir = gradleUserHomeDir) {
+        gradleProjectTest(name = "sandbox-project") {
             version = "7.3.4-beta.2"
 
             pluginManager.apply("com.javiersc.hubdle")
@@ -112,7 +110,7 @@ internal class KotlinMultiplatformPublishingTest : GradleProjectTest() {
                 }
             }
 
-            evaluate()
+            project.evaluate()
 
             val publications: NamedDomainObjectCollection<MavenPublication> = mavenPublications
 
@@ -151,7 +149,7 @@ internal class KotlinMultiplatformPublishingTest : GradleProjectTest() {
 
     @Test
     fun `publish snapshot 1`() {
-        gradleProjectTest(name = "sandbox-project", gradleUserHomeDir = gradleUserHomeDir) {
+        gradleProjectTest(name = "sandbox-project") {
             version = "3.6.7-SNAPSHOT"
 
             pluginManager.apply("com.javiersc.hubdle")
@@ -168,7 +166,7 @@ internal class KotlinMultiplatformPublishingTest : GradleProjectTest() {
                 }
             }
 
-            evaluate()
+            project.evaluate()
 
             val publications: NamedDomainObjectCollection<MavenPublication> = mavenPublications
 
@@ -185,8 +183,6 @@ internal class KotlinMultiplatformPublishingTest : GradleProjectTest() {
             versions.shouldContainOnly("3.6.7-SNAPSHOT")
         }
     }
-
-    private val gradleUserHomeDir: File = File("build/project-builder/gradle-user-home")
 
     private val Project.mavenPublications: NamedDomainObjectCollection<MavenPublication>
         get() = the<PublishingExtension>().publications.withType<MavenPublication>()

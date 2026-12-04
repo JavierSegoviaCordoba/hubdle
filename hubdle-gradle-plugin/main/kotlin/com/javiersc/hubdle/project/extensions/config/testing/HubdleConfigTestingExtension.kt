@@ -10,16 +10,19 @@ import com.javiersc.hubdle.project.extensions.config.hubdleConfig
 import com.javiersc.hubdle.project.extensions.kotlin.android.hubdleAndroidAny
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.hubdleKotlinMultiplatform
 import com.javiersc.hubdle.project.extensions.shared.PluginId
+import java.io.File
 import javax.inject.Inject
 import org.gradle.api.Action
 import org.gradle.api.Project
 import org.gradle.api.plugins.BasePlugin
 import org.gradle.api.provider.Property
+import org.gradle.api.tasks.Internal
 import org.gradle.api.tasks.TaskCollection
 import org.gradle.api.tasks.testing.Test
 import org.gradle.kotlin.dsl.apply
 import org.gradle.kotlin.dsl.develocity
 import org.gradle.kotlin.dsl.withType
+import org.gradle.process.CommandLineArgumentProvider
 
 @HubdleDslMarker
 public abstract class HubdleConfigTestingExtension @Inject constructor(project: Project) :
@@ -61,6 +64,13 @@ public abstract class HubdleConfigTestingExtension @Inject constructor(project: 
         showStandardStreams.set(enabled)
     }
 
+    public val sharedTestKitDir: Property<Boolean> = property { true }
+
+    @HubdleDslMarker
+    public fun sharedTestKitDir(enabled: Boolean = true) {
+        sharedTestKitDir.set(enabled)
+    }
+
     @HubdleDslMarker
     public fun test(action: Action<Test>) {
         lazyConfigurable {
@@ -74,10 +84,14 @@ public abstract class HubdleConfigTestingExtension @Inject constructor(project: 
         applicablePlugin(scope = Scope.CurrentProject, pluginId = PluginId.AdarshrTestLogger)
 
         lazyConfigurable {
+            val testKitDir: File = gradle.gradleUserHomeDir.resolve(TEST_KIT_DIR_NAME)
             val testTasks: TaskCollection<Test> = tasks.withType<Test>()
             testTasks.configureEach { task ->
                 task.testLogging.showStandardStreams = showStandardStreams.get()
                 task.maxParallelForks = maxParallelForks.get()
+                if (sharedTestKitDir.get()) {
+                    task.jvmArgumentProviders.add(TestKitDirArgumentProvider(testKitDir))
+                }
 
                 when (options.get()) {
                     Options.JUnit -> task.useJUnit()
@@ -94,6 +108,15 @@ public abstract class HubdleConfigTestingExtension @Inject constructor(project: 
         JUnitPlatform,
         TestNG,
     }
+}
+
+private const val TEST_KIT_DIR_NAME = "testkit"
+
+private class TestKitDirArgumentProvider(@get:Internal val testKitDir: File) :
+    CommandLineArgumentProvider {
+
+    override fun asArguments(): Iterable<String> =
+        listOf("-Dorg.gradle.testkit.dir=${testKitDir.absolutePath}")
 }
 
 private val HubdleConfigTestingExtension.hasAndroid: Property<Boolean>

@@ -1,4 +1,4 @@
-name: build-kotlin-tag-c
+name: build-kotlin
 
 on:
   push:
@@ -14,13 +14,11 @@ on:
       - '**.md'
 
 jobs:
-  build-version-catalog:
+  build:
     uses: JavierSegoviaCordoba/reusable-workflows/.github/workflows/build-kotlin.yaml@main
     with:
       allow-github-actor-bots: false
-      code-quality-check: false
-      deploy-docs: false
-      gradle-args-publish-snapshot: '-P semver.tagPrefix=c'
+      publish-snapshot-tag-prefixes: 'p c d'
       restore-kotlin-native-cache: false
       run_before_args: './gradlew assemble publishToMavenLocalTest'
       run-sonar-linux: false

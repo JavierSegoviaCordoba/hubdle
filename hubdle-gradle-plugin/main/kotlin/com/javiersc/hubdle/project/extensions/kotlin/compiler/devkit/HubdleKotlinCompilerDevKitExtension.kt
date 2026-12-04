@@ -4,9 +4,9 @@ import com.javiersc.hubdle.project.extensions.HubdleDslMarker
 import com.javiersc.hubdle.project.extensions._internal.ApplicablePlugin.Scope
 import com.javiersc.hubdle.project.extensions.apis.HubdleEnableableExtension
 import com.javiersc.hubdle.project.extensions.config.publishing.maven.configurableMavenPublishing
-import com.javiersc.hubdle.project.extensions.kotlin.compiler.devkit._internal.DevKitVersions
+import com.javiersc.hubdle.project.extensions.kotlin.compiler.devkit._internal.checkDevKitSettingsPlugin
 import com.javiersc.hubdle.project.extensions.kotlin.compiler.devkit._internal.configurableDevKitSrcDirs
-import com.javiersc.hubdle.project.extensions.kotlin.compiler.devkit._internal.configureVersions
+import com.javiersc.hubdle.project.extensions.kotlin.compiler.devkit._internal.configureOptions
 import com.javiersc.hubdle.project.extensions.kotlin.compiler.devkit._internal.devKitTestDataDirs
 import com.javiersc.hubdle.project.extensions.kotlin.hubdleKotlin
 import com.javiersc.hubdle.project.extensions.kotlin.shared.HubdleKotlinMinimalSourceSetConfigurableExtension
@@ -15,7 +15,6 @@ import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.KotlinMultiplatform
 import org.gradle.api.Action
 import org.gradle.api.Project
-import org.gradle.api.artifacts.ProjectDependency
 import org.gradle.api.provider.Property
 import org.gradle.api.provider.SetProperty
 import org.gradle.kotlin.dsl.register
@@ -34,7 +33,8 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
  * settings plugin, with the Gradle property `hubdle.kotlin.compiler.plugin.devkit=true`.
  */
 public abstract class HubdleKotlinCompilerDevKitExtension(project: Project) :
-    HubdleKotlinMinimalSourceSetConfigurableExtension(project) {
+    HubdleKotlinMinimalSourceSetConfigurableExtension(project),
+    HubdleKotlinCompilerDevKitOptions<DevKitCompilerConfigExtension> {
 
     override val isEnabled: Property<Boolean> = property { false }
 
@@ -45,141 +45,50 @@ public abstract class HubdleKotlinCompilerDevKitExtension(project: Project) :
 
     internal abstract val devKitPluginId: PluginId
 
-    /** The lowest Kotlin CLI version to compile and test against. */
-    public val cliMinVersion: Property<String> = propertyOptional()
+    override val cliMinVersion: Property<String> = propertyOptional()
 
-    /** The highest Kotlin CLI version to compile and test against, unbounded if absent. */
-    public val cliMaxVersion: Property<String> = propertyOptional()
+    override val cliMaxVersion: Property<String> = propertyOptional()
 
-    /** The Beta and RC versions of the CLI range. The default is [BetaAndRc.LATEST]. */
-    public val cliBetaAndRc: Property<BetaAndRc> = property { BetaAndRc.LATEST }
+    override val cliBetaAndRc: Property<BetaAndRc> = propertyOptional()
 
-    /**
-     * Adds every stable Kotlin version from [min] to [max] (unbounded if `null`), and the Beta and
-     * RC versions that [betaAndRc] selects: [BetaAndRc.LATEST] adds the ones of the newest version,
-     * the release in preparation, [BetaAndRc.NONE] none, and [BetaAndRc.ALL] all of them.
-     *
-     * The DevKit always adds the Kotlin Gradle Plugin version of the build too: it is the first
-     * version it registers, when it is applied.
-     */
-    @HubdleDslMarker
-    public fun cliVersions(
-        min: String,
-        max: String? = null,
-        betaAndRc: BetaAndRc = BetaAndRc.LATEST,
-    ) {
-        cliMinVersion.set(min)
-        cliMaxVersion.set(max)
-        cliBetaAndRc.set(betaAndRc)
-    }
+    override val testAgainst: SetProperty<String> = setProperty { emptySet() }
 
-    /** Other Kotlin versions to test against, for example `2.4.0-dev-1234`. */
-    public val testAgainst: SetProperty<String> = setProperty { emptySet() }
+    override val useLatestDev: Property<Boolean> = property { false }
 
-    @HubdleDslMarker
-    public fun testAgainst(vararg versions: String) {
-        testAgainst.addAll(*versions)
-    }
+    override val useLatestBootstrap: Property<Boolean> = property { false }
 
-    /** Tests against the latest Kotlin dev version, to react early to breaking changes. */
-    public val useLatestDev: Property<Boolean> = property { false }
+    override val defaultTestVersion: Property<String> = propertyOptional()
 
-    @HubdleDslMarker
-    public fun useLatestDev(value: Boolean = true) {
-        useLatestDev.set(value)
-    }
+    override val companionLibraries: SetProperty<String> = setProperty { emptySet() }
 
-    /** Tests against the latest Kotlin bootstrap version, to react early to breaking changes. */
-    public val useLatestBootstrap: Property<Boolean> = property { false }
-
-    @HubdleDslMarker
-    public fun useLatestBootstrap(value: Boolean = true) {
-        useLatestBootstrap.set(value)
-    }
-
-    /**
-     * The Kotlin version of the `defaultTest` task. The DevKit default is the Kotlin Gradle Plugin
-     * version of the build.
-     */
-    public val defaultTestVersion: Property<String> = propertyOptional()
-
-    @HubdleDslMarker
-    public fun defaultTestVersion(value: String) {
-        defaultTestVersion.set(value)
-    }
-
-    /**
-     * Libraries that the test data can use, and that the Gradle plugin adds to the users' projects:
-     * a project path (`:annotations`), the artifact of a project with the same group and version
-     * (`annotations`), or the coordinates (`com.example:annotations:1.0.0`).
-     */
-    public val companionLibraries: SetProperty<String> = setProperty { emptySet() }
-
-    @HubdleDslMarker
-    public fun companionLibrary(value: String) {
-        companionLibraries.add(value)
-    }
-
-    @HubdleDslMarker
-    public fun companionLibrary(project: ProjectDependency) {
-        companionLibraries.add(project.path)
-    }
-
-    private val versions: DevKitVersions
-        get() =
-            DevKitVersions(
-                cliMinVersion = cliMinVersion.orNull,
-                cliMaxVersion = cliMaxVersion.orNull,
-                cliBetaAndRc = cliBetaAndRc.get(),
-                testAgainst = testAgainst.get(),
-                useLatestDev = useLatestDev.get(),
-                useLatestBootstrap = useLatestBootstrap.get(),
-                defaultTestVersion = defaultTestVersion.orNull,
-                companionLibraries = companionLibraries.get(),
-            )
-
-    /**
-     * Compile and test against the Kotlin compilers bundled in the IDEs of the IDE range. Enabled
-     * by default: without an IDE range, an internal compiler API break only shows up inside the
-     * IDE.
-     */
-    public val ideaVersionsEnabled: Property<Boolean> = property { true }
-
-    @HubdleDslMarker
-    public fun ideaVersionsEnabled(value: Boolean) {
-        ideaVersionsEnabled.set(value)
-    }
+    override val pluginPackage: Property<String> = propertyOptional()
 
     /** The lowest IDE build, for example `263` for IntelliJ IDEA 2026.3. */
-    public val ideaMinVersion: Property<String> = property { DefaultIdeaMinVersion }
+    public val ideaMinVersion: Property<String> = propertyOptional()
 
     /** The highest IDE major build, for example `263`, unbounded if absent. */
     public val ideaMaxVersion: Property<Int> = propertyOptional()
 
-    public val ideaIncludeRc: Property<Boolean> = property { true }
+    public val ideaIncludeRc: Property<Boolean> = propertyOptional()
 
-    public val ideaIncludeEap: Property<Boolean> = property { true }
+    public val ideaIncludeEap: Property<Boolean> = propertyOptional()
 
-    /** Sets the IDE range. The default is IntelliJ IDEA 2026.3+, RC and EAP included. */
+    /**
+     * Compiles and tests against the Kotlin compilers bundled in the IDEs from [min] to [max], so
+     * an internal compiler API break that only shows up inside the IDE fails the build. Off by
+     * default, as in the DevKit.
+     */
     @HubdleDslMarker
     public fun ideaVersions(
         min: String,
         max: Int? = null,
-        includeRc: Boolean = true,
-        includeEap: Boolean = true,
+        includeRc: Boolean = false,
+        includeEap: Boolean = false,
     ) {
         ideaMinVersion.set(min)
         ideaMaxVersion.set(max)
         ideaIncludeRc.set(includeRc)
         ideaIncludeEap.set(includeEap)
-    }
-
-    /** The plugin ID and the package of the generated classes. The DevKit default is the group. */
-    public val pluginPackage: Property<String> = propertyOptional()
-
-    @HubdleDslMarker
-    public fun pluginPackage(value: String) {
-        pluginPackage.set(value)
     }
 
     /**
@@ -215,9 +124,8 @@ public abstract class HubdleKotlinCompilerDevKitExtension(project: Project) :
         }
     }
 
-    /** Configures the DevKit extension (`pluginDevKit { }`) directly. */
     @HubdleDslMarker
-    public fun devKit(action: Action<DevKitCompilerConfigExtension>) {
+    override fun devKit(action: Action<DevKitCompilerConfigExtension>) {
         lazyConfigurable { action.execute(the()) }
     }
 
@@ -227,6 +135,8 @@ public abstract class HubdleKotlinCompilerDevKitExtension(project: Project) :
     }
 
     override fun Project.defaultConfiguration() {
+        beforeConfigurable { checkDevKitSettingsPlugin() }
+
         applicablePlugin(scope = Scope.CurrentProject, pluginId = devKitPluginId)
 
         configurableDevKitSrcDirs()
@@ -248,19 +158,25 @@ public abstract class HubdleKotlinCompilerDevKitExtension(project: Project) :
     }
 
     internal open fun configureDevKit(devKit: DevKitCompilerConfigExtension) {
-        pluginPackage.orNull?.let { devKit.pluginPackage.set(it) }
-
-        devKit.configureVersions(project, versions)
+        devKit.configureOptions(project, this)
         generateTestsEnabled.orNull?.let { devKit.generateTestsEnabled.set(it) }
         generateTestsClass.orNull?.let { devKit.generateTestsClass.set(it) }
 
-        if (ideaVersionsEnabled.get()) {
+        val ideaMinVersion: String? = ideaMinVersion.orNull
+        if (ideaMinVersion != null) {
             devKit.ideaVersions(
-                min = ideaMinVersion.get(),
+                min = ideaMinVersion,
                 max = ideaMaxVersion.orNull,
-                includeRc = ideaIncludeRc.get(),
-                includeEap = ideaIncludeEap.get(),
+                includeRc = ideaIncludeRc.getOrElse(false),
+                includeEap = ideaIncludeEap.getOrElse(false),
             )
+        } else {
+            check(
+                !ideaMaxVersion.isPresent && !ideaIncludeRc.isPresent && !ideaIncludeEap.isPresent
+            ) {
+                "`ideaMaxVersion`, `ideaIncludeRc` and `ideaIncludeEap` need `ideaMinVersion`, " +
+                    "set them with `ideaVersions`"
+            }
         }
     }
 
@@ -273,8 +189,6 @@ public abstract class HubdleKotlinCompilerDevKitExtension(project: Project) :
         }
     }
 }
-
-private const val DefaultIdeaMinVersion = "263"
 
 private val CompilerOptIns: List<String> =
     listOf(

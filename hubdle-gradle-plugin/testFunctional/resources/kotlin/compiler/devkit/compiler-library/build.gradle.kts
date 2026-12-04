@@ -15,7 +15,9 @@ hubdle {
 
     kotlin {
         compilerLibrary { //
-            ideaVersionsEnabled(false)
+            if (providers.gradleProperty("withCliMaxVersionOnly").isPresent) {
+                cliMaxVersion.set("2.5.0")
+            }
         }
     }
 }

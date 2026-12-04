@@ -18,8 +18,7 @@ and the ones bundled in IntelliJ IDEA, and publishes one jar with the classes of
     - `defaultTestVersion(value: String)` // the Kotlin Gradle Plugin version
     - `companionLibrary(value: String)`
     - `companionLibrary(project: ProjectDependency)`
-    - `ideaVersionsEnabled(value: Boolean)` // true
-    - `ideaVersions(min: String, max: Int? = null, includeRc: Boolean = true, includeEap: Boolean = true)` // 263
+    - `ideaVersions(min: String, max: Int? = null, includeRc: Boolean = false, includeEap: Boolean = false)` // none
     - `pluginPackage(value: String)` // the project group
     - `versionHierarchy(action: Action<DevKitHierarchyBuilder>)`
     - `generateTests(value: Boolean = true)` // true in compilerPlugin, false in compilerLibrary
@@ -83,9 +82,13 @@ Each version is a Kotlin compiler that the project is compiled and tested agains
   plugin adds to the users' projects.
 - The DevKit always adds the Kotlin Gradle Plugin version of the build too.
 - `ideaVersions(min, max, includeRc, includeEap)` adds the Kotlin compilers bundled in the IntelliJ
-  IDEA builds between `min` and `max`. The default is IntelliJ IDEA 2026.3 (`263`) and later, RC and
-  EAP included. Compiling against the IDE compilers catches the internal compiler API breaks that
-  otherwise only show up inside the IDE. `ideaVersionsEnabled(false)` turns it off.
+  IDEA builds between `min` and `max`, for example `263` for IntelliJ IDEA 2026.3. Compiling against
+  the IDE compilers catches the internal compiler API breaks that otherwise only show up inside the
+  IDE. It is off by default, as in the DevKit, because it downloads the IDE compilers.
+- `cliMaxVersion`, `cliBetaAndRc` and the other `idea*` options need their minimum version, so set
+  them with `cliVersions` and `ideaVersions`.
+- The settings need `hubdle.kotlin.compiler.plugin.devkit=true` in `gradle.properties`, Hubdle
+  fails with a clear message otherwise.
 
 Each version is a Kotlin target named `k` + the version, for example `k2421` for `2.4.21` and
 `k250_ij263_18` for `2.5.0-ij263-18`.

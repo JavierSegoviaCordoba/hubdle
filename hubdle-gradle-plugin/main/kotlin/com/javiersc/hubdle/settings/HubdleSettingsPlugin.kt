@@ -11,6 +11,7 @@ import com.javiersc.gradle.properties.extensions.provider
 import com.javiersc.hubdle.project.extensions._internal.hubdleCatalog
 import com.javiersc.hubdle.project.extensions._internal.library
 import com.javiersc.hubdle.project.extensions.config.HubdleConfigExtension.ProjectConfig
+import com.javiersc.hubdle.project.extensions.kotlin.compiler.devkit._internal.DevKitProperty
 import com.javiersc.hubdle.project.extensions.shared.PluginId
 import com.javiersc.hubdle.project.extensions.shared.PluginId.JetbrainsDokka
 import com.javiersc.hubdle.project.extensions.shared.PluginId.JetbrainsKotlinxKover
@@ -156,8 +157,7 @@ private fun Settings.configureRepositories() {
  * repositories in `settingsEvaluated`.
  */
 private fun Settings.configureCompilerPluginDevKit() {
-    val isEnabled: Boolean =
-        getBooleanProperty("hubdle.kotlin.compiler.plugin.devkit").getOrElse(false)
+    val isEnabled: Boolean = getBooleanProperty(DevKitProperty).getOrElse(false)
     if (isEnabled) pluginManager.apply(PluginId.JetbrainsKotlinCompilerPluginDevKit.id)
 }
 

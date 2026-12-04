@@ -20,7 +20,6 @@ hubdle {
 
     kotlin {
         compilerPlugin {
-            ideaVersionsEnabled(false)
             cliVersions("2.4.20", "2.4.20", BetaAndRc.LATEST)
             testAgainst("2.4.10")
             defaultTestVersion("2.4.21")

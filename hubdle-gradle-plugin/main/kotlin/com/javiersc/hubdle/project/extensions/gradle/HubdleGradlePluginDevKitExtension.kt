@@ -6,8 +6,9 @@ import com.javiersc.hubdle.project.extensions._internal.TEST_FUNCTIONAL
 import com.javiersc.hubdle.project.extensions._internal.getHubdleExtension
 import com.javiersc.hubdle.project.extensions.apis.HubdleConfigurableExtension
 import com.javiersc.hubdle.project.extensions.apis.HubdleEnableableExtension
-import com.javiersc.hubdle.project.extensions.kotlin.compiler.devkit._internal.DevKitVersions
-import com.javiersc.hubdle.project.extensions.kotlin.compiler.devkit._internal.configureVersions
+import com.javiersc.hubdle.project.extensions.kotlin.compiler.devkit.HubdleKotlinCompilerDevKitOptions
+import com.javiersc.hubdle.project.extensions.kotlin.compiler.devkit._internal.checkDevKitSettingsPlugin
+import com.javiersc.hubdle.project.extensions.kotlin.compiler.devkit._internal.configureOptions
 import com.javiersc.hubdle.project.extensions.kotlin.jvm.hubdleKotlinJvm
 import com.javiersc.hubdle.project.extensions.shared.PluginId
 import java.io.File
@@ -36,7 +37,8 @@ import org.jetbrains.kotlin.compiler.plugin.devkit.GradlePluginConfigExtension
  */
 @HubdleDslMarker
 public open class HubdleGradlePluginDevKitExtension @Inject constructor(project: Project) :
-    HubdleConfigurableExtension(project) {
+    HubdleConfigurableExtension(project),
+    HubdleKotlinCompilerDevKitOptions<GradlePluginConfigExtension> {
 
     override val isEnabled: Property<Boolean> = property { false }
 
@@ -60,110 +62,26 @@ public open class HubdleGradlePluginDevKitExtension @Inject constructor(project:
         compilerPlugin.set(project.path)
     }
 
-    /** The lowest Kotlin CLI version to compile and test against. */
-    public val cliMinVersion: Property<String> = propertyOptional()
+    override val cliMinVersion: Property<String> = propertyOptional()
 
-    /** The highest Kotlin CLI version to compile and test against, unbounded if absent. */
-    public val cliMaxVersion: Property<String> = propertyOptional()
+    override val cliMaxVersion: Property<String> = propertyOptional()
 
-    /** The Beta and RC versions of the CLI range. The default is [BetaAndRc.LATEST]. */
-    public val cliBetaAndRc: Property<BetaAndRc> = property { BetaAndRc.LATEST }
+    override val cliBetaAndRc: Property<BetaAndRc> = propertyOptional()
 
-    /**
-     * Adds every stable Kotlin version from [min] to [max] (unbounded if `null`), and the Beta and
-     * RC versions that [betaAndRc] selects: [BetaAndRc.LATEST] adds the ones of the newest version,
-     * the release in preparation, [BetaAndRc.NONE] none, and [BetaAndRc.ALL] all of them.
-     *
-     * The DevKit always adds the Kotlin Gradle Plugin version of the build too: it is the first
-     * version it registers, when it is applied.
-     */
-    @HubdleDslMarker
-    public fun cliVersions(
-        min: String,
-        max: String? = null,
-        betaAndRc: BetaAndRc = BetaAndRc.LATEST,
-    ) {
-        cliMinVersion.set(min)
-        cliMaxVersion.set(max)
-        cliBetaAndRc.set(betaAndRc)
-    }
+    override val testAgainst: SetProperty<String> = setProperty { emptySet() }
 
-    /** Other Kotlin versions to test against, for example `2.4.0-dev-1234`. */
-    public val testAgainst: SetProperty<String> = setProperty { emptySet() }
+    override val useLatestDev: Property<Boolean> = property { false }
+
+    override val useLatestBootstrap: Property<Boolean> = property { false }
+
+    override val defaultTestVersion: Property<String> = propertyOptional()
+
+    override val companionLibraries: SetProperty<String> = setProperty { emptySet() }
+
+    override val pluginPackage: Property<String> = propertyOptional()
 
     @HubdleDslMarker
-    public fun testAgainst(vararg versions: String) {
-        testAgainst.addAll(*versions)
-    }
-
-    /** Tests against the latest Kotlin dev version, to react early to breaking changes. */
-    public val useLatestDev: Property<Boolean> = property { false }
-
-    @HubdleDslMarker
-    public fun useLatestDev(value: Boolean = true) {
-        useLatestDev.set(value)
-    }
-
-    /** Tests against the latest Kotlin bootstrap version, to react early to breaking changes. */
-    public val useLatestBootstrap: Property<Boolean> = property { false }
-
-    @HubdleDslMarker
-    public fun useLatestBootstrap(value: Boolean = true) {
-        useLatestBootstrap.set(value)
-    }
-
-    /**
-     * The Kotlin version of the `defaultFunctionalTest` task. The DevKit default is the Kotlin
-     * Gradle Plugin version of the build.
-     */
-    public val defaultTestVersion: Property<String> = propertyOptional()
-
-    @HubdleDslMarker
-    public fun defaultTestVersion(value: String) {
-        defaultTestVersion.set(value)
-    }
-
-    /**
-     * Libraries that the test data can use, and that the Gradle plugin adds to the users' projects:
-     * a project path (`:annotations`), the artifact of a project with the same group and version
-     * (`annotations`), or the coordinates (`com.example:annotations:1.0.0`).
-     */
-    public val companionLibraries: SetProperty<String> = setProperty { emptySet() }
-
-    @HubdleDslMarker
-    public fun companionLibrary(value: String) {
-        companionLibraries.add(value)
-    }
-
-    @HubdleDslMarker
-    public fun companionLibrary(project: ProjectDependency) {
-        companionLibraries.add(project.path)
-    }
-
-    private val versions: DevKitVersions
-        get() =
-            DevKitVersions(
-                cliMinVersion = cliMinVersion.orNull,
-                cliMaxVersion = cliMaxVersion.orNull,
-                cliBetaAndRc = cliBetaAndRc.get(),
-                testAgainst = testAgainst.get(),
-                useLatestDev = useLatestDev.get(),
-                useLatestBootstrap = useLatestBootstrap.get(),
-                defaultTestVersion = defaultTestVersion.orNull,
-                companionLibraries = companionLibraries.get(),
-            )
-
-    /** The plugin ID and the package of the generated `PluginInfo`. The default is the group. */
-    public val pluginPackage: Property<String> = propertyOptional()
-
-    @HubdleDslMarker
-    public fun pluginPackage(value: String) {
-        pluginPackage.set(value)
-    }
-
-    /** Configures the DevKit extension (`pluginDevKit { }`) directly. */
-    @HubdleDslMarker
-    public fun devKit(action: Action<GradlePluginConfigExtension>) {
+    override fun devKit(action: Action<GradlePluginConfigExtension>) {
         lazyConfigurable { action.execute(the()) }
     }
 
@@ -174,6 +92,7 @@ public open class HubdleGradlePluginDevKitExtension @Inject constructor(project:
         )
 
         beforeConfigurable {
+            checkDevKitSettingsPlugin()
             check(!hubdleKotlinJvm.isTestFunctionalEnabled.get()) {
                 """
                 |The Kotlin Compiler Plugin DevKit already creates the functional tests, in
@@ -191,9 +110,7 @@ public open class HubdleGradlePluginDevKitExtension @Inject constructor(project:
     }
 
     private fun configureDevKit(devKit: GradlePluginConfigExtension) {
-        pluginPackage.orNull?.let { devKit.pluginPackage.set(it) }
-
-        devKit.configureVersions(project, versions)
+        devKit.configureOptions(project, this)
 
         val compilerPlugin: String? = compilerPlugin.orNull
         when {
@@ -210,7 +127,9 @@ public open class HubdleGradlePluginDevKitExtension @Inject constructor(project:
      */
     private fun Project.remapFunctionalTestDirs() {
         val sourceSet: SourceSet =
-            the<SourceSetContainer>().findByName(DevKitFunctionalTest) ?: return
+            checkNotNull(the<SourceSetContainer>().findByName(DevKitFunctionalTest)) {
+                "The Kotlin Compiler Plugin DevKit has no `$DevKitFunctionalTest` source set"
+            }
         val kotlin: SourceDirectorySet? =
             (sourceSet as ExtensionAware).extensions.findByName("kotlin") as? SourceDirectorySet
         for (directories in listOfNotNull(sourceSet.java, kotlin, sourceSet.resources)) {

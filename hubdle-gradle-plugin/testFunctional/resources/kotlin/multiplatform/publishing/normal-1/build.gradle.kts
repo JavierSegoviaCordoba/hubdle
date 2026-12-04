@@ -17,8 +17,10 @@ hubdle {
 
     kotlin {
         multiplatform {
-            android()
             jvm()
+            linux {
+                linuxX64()
+            }
         }
     }
 }

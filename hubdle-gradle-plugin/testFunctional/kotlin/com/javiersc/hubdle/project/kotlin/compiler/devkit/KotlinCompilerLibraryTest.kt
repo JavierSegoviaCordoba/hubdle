@@ -156,6 +156,21 @@ internal class KotlinCompilerLibraryTest : GradleTestKitTest() {
                 .shouldNotBeEmpty()
         }
     }
+
+    @Test
+    fun `DevKit compiler library fails with an incomplete configuration`() {
+        gradleTestKitTest("$basePath/compiler-library") {
+            withArguments("help", "-Phubdle.kotlin.compiler.plugin.devkit=false", "--no-scan")
+                .buildAndFail()
+                .output
+                .shouldContain("The Kotlin Compiler Plugin DevKit needs its settings plugin")
+
+            withArguments("help", "-PwithCliMaxVersionOnly", "--no-scan")
+                .buildAndFail()
+                .output
+                .shouldContain("`cliMaxVersion` and `cliBetaAndRc` need `cliMinVersion`")
+        }
+    }
 }
 
 internal class KotlinCompilerLibraryIdeTest : GradleTestKitTest() {

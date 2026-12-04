@@ -16,7 +16,7 @@ import org.gradle.work.DisableCachingByDefault
  * It looks in the test data directories of every DevKit test source set, for example
  * `common/test/data`, and deletes the text dumps (`.txt`, for example `foo.fir.txt` or the
  * classified `foo.2420.fir.txt`) and the diff dumps (`.patch`). It keeps the files with `TODO` or
- * `DISABLED` in their path.
+ * `DISABLED` in their path inside the test data directory.
  */
 @DisableCachingByDefault(because = "It deletes files")
 public open class DeleteCompilerTextTestFiles @Inject constructor(objects: ObjectFactory) :
@@ -36,11 +36,7 @@ public open class DeleteCompilerTextTestFiles @Inject constructor(objects: Objec
             testDataDirectories.files
                 .asSequence()
                 .filter(File::isDirectory)
-                .flatMap(File::walkTopDown)
-                .filter(File::isFile)
-                .filter { it.extension in DumpExtensions }
-                .filter { it.path.notContain("TODO", ignoreCase = true) }
-                .filter { it.path.notContain("DISABLED", ignoreCase = true) }
+                .flatMap { directory -> directory.dumps() }
                 .toList()
 
         for (dump in dumps) dump.delete()
@@ -50,5 +46,15 @@ public open class DeleteCompilerTextTestFiles @Inject constructor(objects: Objec
         public const val NAME: String = "deleteCompilerTextTestFiles"
     }
 }
+
+private fun File.dumps(): Sequence<File> =
+    walkTopDown()
+        .filter(File::isFile)
+        .filter { it.extension in DumpExtensions }
+        .filter { dump ->
+            val path: String = dump.relativeTo(this).path
+            path.notContain("TODO", ignoreCase = true) &&
+                path.notContain("DISABLED", ignoreCase = true)
+        }
 
 private val DumpExtensions: Set<String> = setOf("txt", "patch")

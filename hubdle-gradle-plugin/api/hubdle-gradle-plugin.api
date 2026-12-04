@@ -833,33 +833,30 @@ public final class com/javiersc/hubdle/project/extensions/gradle/HubdleGradlePlu
 	public static fun withPlugins (Lcom/javiersc/hubdle/project/extensions/gradle/HubdleGradlePluginDelegateFeatureExtension;[Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
 }
 
-public class com/javiersc/hubdle/project/extensions/gradle/HubdleGradlePluginDevKitExtension : com/javiersc/hubdle/project/extensions/apis/HubdleConfigurableExtension {
+public class com/javiersc/hubdle/project/extensions/gradle/HubdleGradlePluginDevKitExtension : com/javiersc/hubdle/project/extensions/apis/HubdleConfigurableExtension, com/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitOptions {
 	public fun <init> (Lorg/gradle/api/Project;)V
-	public final fun cliVersions (Ljava/lang/String;Ljava/lang/String;Lorg/jetbrains/kotlin/compiler/plugin/devkit/BetaAndRc;)V
-	public static synthetic fun cliVersions$default (Lcom/javiersc/hubdle/project/extensions/gradle/HubdleGradlePluginDevKitExtension;Ljava/lang/String;Ljava/lang/String;Lorg/jetbrains/kotlin/compiler/plugin/devkit/BetaAndRc;ILjava/lang/Object;)V
-	public final fun companionLibrary (Ljava/lang/String;)V
-	public final fun companionLibrary (Lorg/gradle/api/artifacts/ProjectDependency;)V
+	public fun cliVersions (Ljava/lang/String;Ljava/lang/String;Lorg/jetbrains/kotlin/compiler/plugin/devkit/BetaAndRc;)V
+	public fun companionLibrary (Ljava/lang/String;)V
+	public fun companionLibrary (Lorg/gradle/api/artifacts/ProjectDependency;)V
 	public final fun compilerPlugin (Ljava/lang/String;)V
 	public final fun compilerPlugin (Lorg/gradle/api/artifacts/ProjectDependency;)V
-	public final fun defaultTestVersion (Ljava/lang/String;)V
-	public final fun devKit (Lorg/gradle/api/Action;)V
-	public final fun getCliBetaAndRc ()Lorg/gradle/api/provider/Property;
-	public final fun getCliMaxVersion ()Lorg/gradle/api/provider/Property;
-	public final fun getCliMinVersion ()Lorg/gradle/api/provider/Property;
-	public final fun getCompanionLibraries ()Lorg/gradle/api/provider/SetProperty;
+	public fun defaultTestVersion (Ljava/lang/String;)V
+	public fun devKit (Lorg/gradle/api/Action;)V
+	public fun getCliBetaAndRc ()Lorg/gradle/api/provider/Property;
+	public fun getCliMaxVersion ()Lorg/gradle/api/provider/Property;
+	public fun getCliMinVersion ()Lorg/gradle/api/provider/Property;
+	public fun getCompanionLibraries ()Lorg/gradle/api/provider/SetProperty;
 	public final fun getCompilerPlugin ()Lorg/gradle/api/provider/Property;
-	public final fun getDefaultTestVersion ()Lorg/gradle/api/provider/Property;
-	public final fun getPluginPackage ()Lorg/gradle/api/provider/Property;
-	public final fun getTestAgainst ()Lorg/gradle/api/provider/SetProperty;
-	public final fun getUseLatestBootstrap ()Lorg/gradle/api/provider/Property;
-	public final fun getUseLatestDev ()Lorg/gradle/api/provider/Property;
+	public fun getDefaultTestVersion ()Lorg/gradle/api/provider/Property;
+	public fun getPluginPackage ()Lorg/gradle/api/provider/Property;
+	public fun getTestAgainst ()Lorg/gradle/api/provider/SetProperty;
+	public fun getUseLatestBootstrap ()Lorg/gradle/api/provider/Property;
+	public fun getUseLatestDev ()Lorg/gradle/api/provider/Property;
 	public fun isEnabled ()Lorg/gradle/api/provider/Property;
-	public final fun pluginPackage (Ljava/lang/String;)V
-	public final fun testAgainst ([Ljava/lang/String;)V
-	public final fun useLatestBootstrap (Z)V
-	public static synthetic fun useLatestBootstrap$default (Lcom/javiersc/hubdle/project/extensions/gradle/HubdleGradlePluginDevKitExtension;ZILjava/lang/Object;)V
-	public final fun useLatestDev (Z)V
-	public static synthetic fun useLatestDev$default (Lcom/javiersc/hubdle/project/extensions/gradle/HubdleGradlePluginDevKitExtension;ZILjava/lang/Object;)V
+	public fun pluginPackage (Ljava/lang/String;)V
+	public fun testAgainst ([Ljava/lang/String;)V
+	public fun useLatestBootstrap (Z)V
+	public fun useLatestDev (Z)V
 }
 
 public class com/javiersc/hubdle/project/extensions/gradle/HubdleGradlePluginExtension : com/javiersc/hubdle/project/extensions/apis/HubdleConfigurableExtension, com/javiersc/hubdle/project/extensions/shared/HubdleGradleDependencies {
@@ -1205,45 +1202,78 @@ public class com/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/Delet
 public final class com/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/DeleteCompilerTextTestFiles$Companion {
 }
 
-public abstract class com/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitExtension : com/javiersc/hubdle/project/extensions/kotlin/shared/HubdleKotlinMinimalSourceSetConfigurableExtension {
+public abstract class com/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitExtension : com/javiersc/hubdle/project/extensions/kotlin/shared/HubdleKotlinMinimalSourceSetConfigurableExtension, com/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitOptions {
 	public fun <init> (Lorg/gradle/api/Project;)V
-	public final fun cliVersions (Ljava/lang/String;Ljava/lang/String;Lorg/jetbrains/kotlin/compiler/plugin/devkit/BetaAndRc;)V
-	public static synthetic fun cliVersions$default (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitExtension;Ljava/lang/String;Ljava/lang/String;Lorg/jetbrains/kotlin/compiler/plugin/devkit/BetaAndRc;ILjava/lang/Object;)V
-	public final fun companionLibrary (Ljava/lang/String;)V
-	public final fun companionLibrary (Lorg/gradle/api/artifacts/ProjectDependency;)V
-	public final fun defaultTestVersion (Ljava/lang/String;)V
-	public final fun devKit (Lorg/gradle/api/Action;)V
+	public fun cliVersions (Ljava/lang/String;Ljava/lang/String;Lorg/jetbrains/kotlin/compiler/plugin/devkit/BetaAndRc;)V
+	public fun companionLibrary (Ljava/lang/String;)V
+	public fun companionLibrary (Lorg/gradle/api/artifacts/ProjectDependency;)V
+	public fun defaultTestVersion (Ljava/lang/String;)V
+	public fun devKit (Lorg/gradle/api/Action;)V
 	public final fun generateTests (Z)V
 	public static synthetic fun generateTests$default (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitExtension;ZILjava/lang/Object;)V
 	public final fun generateTestsClass (Ljava/lang/String;)V
-	public final fun getCliBetaAndRc ()Lorg/gradle/api/provider/Property;
-	public final fun getCliMaxVersion ()Lorg/gradle/api/provider/Property;
-	public final fun getCliMinVersion ()Lorg/gradle/api/provider/Property;
-	public final fun getCompanionLibraries ()Lorg/gradle/api/provider/SetProperty;
-	public final fun getDefaultTestVersion ()Lorg/gradle/api/provider/Property;
+	public fun getCliBetaAndRc ()Lorg/gradle/api/provider/Property;
+	public fun getCliMaxVersion ()Lorg/gradle/api/provider/Property;
+	public fun getCliMinVersion ()Lorg/gradle/api/provider/Property;
+	public fun getCompanionLibraries ()Lorg/gradle/api/provider/SetProperty;
+	public fun getDefaultTestVersion ()Lorg/gradle/api/provider/Property;
 	public final fun getGenerateTestsClass ()Lorg/gradle/api/provider/Property;
 	public final fun getGenerateTestsEnabled ()Lorg/gradle/api/provider/Property;
 	public final fun getIdeaIncludeEap ()Lorg/gradle/api/provider/Property;
 	public final fun getIdeaIncludeRc ()Lorg/gradle/api/provider/Property;
 	public final fun getIdeaMaxVersion ()Lorg/gradle/api/provider/Property;
 	public final fun getIdeaMinVersion ()Lorg/gradle/api/provider/Property;
-	public final fun getIdeaVersionsEnabled ()Lorg/gradle/api/provider/Property;
-	public final fun getPluginPackage ()Lorg/gradle/api/provider/Property;
-	public final fun getTestAgainst ()Lorg/gradle/api/provider/SetProperty;
-	public final fun getUseLatestBootstrap ()Lorg/gradle/api/provider/Property;
-	public final fun getUseLatestDev ()Lorg/gradle/api/provider/Property;
+	public fun getPluginPackage ()Lorg/gradle/api/provider/Property;
+	public fun getTestAgainst ()Lorg/gradle/api/provider/SetProperty;
+	public fun getUseLatestBootstrap ()Lorg/gradle/api/provider/Property;
+	public fun getUseLatestDev ()Lorg/gradle/api/provider/Property;
 	public final fun ideaVersions (Ljava/lang/String;Ljava/lang/Integer;ZZ)V
 	public static synthetic fun ideaVersions$default (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitExtension;Ljava/lang/String;Ljava/lang/Integer;ZZILjava/lang/Object;)V
-	public final fun ideaVersionsEnabled (Z)V
 	public fun isEnabled ()Lorg/gradle/api/provider/Property;
 	public final fun kotlin (Lorg/gradle/api/Action;)V
-	public final fun pluginPackage (Ljava/lang/String;)V
-	public final fun testAgainst ([Ljava/lang/String;)V
-	public final fun useLatestBootstrap (Z)V
-	public static synthetic fun useLatestBootstrap$default (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitExtension;ZILjava/lang/Object;)V
-	public final fun useLatestDev (Z)V
-	public static synthetic fun useLatestDev$default (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitExtension;ZILjava/lang/Object;)V
+	public fun pluginPackage (Ljava/lang/String;)V
+	public fun testAgainst ([Ljava/lang/String;)V
+	public fun useLatestBootstrap (Z)V
+	public fun useLatestDev (Z)V
 	public final fun versionHierarchy (Lorg/gradle/api/Action;)V
+}
+
+public abstract interface class com/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitOptions {
+	public fun cliVersions (Ljava/lang/String;Ljava/lang/String;Lorg/jetbrains/kotlin/compiler/plugin/devkit/BetaAndRc;)V
+	public static synthetic fun cliVersions$default (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitOptions;Ljava/lang/String;Ljava/lang/String;Lorg/jetbrains/kotlin/compiler/plugin/devkit/BetaAndRc;ILjava/lang/Object;)V
+	public fun companionLibrary (Ljava/lang/String;)V
+	public fun companionLibrary (Lorg/gradle/api/artifacts/ProjectDependency;)V
+	public fun defaultTestVersion (Ljava/lang/String;)V
+	public abstract fun devKit (Lorg/gradle/api/Action;)V
+	public abstract fun getCliBetaAndRc ()Lorg/gradle/api/provider/Property;
+	public abstract fun getCliMaxVersion ()Lorg/gradle/api/provider/Property;
+	public abstract fun getCliMinVersion ()Lorg/gradle/api/provider/Property;
+	public abstract fun getCompanionLibraries ()Lorg/gradle/api/provider/SetProperty;
+	public abstract fun getDefaultTestVersion ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPluginPackage ()Lorg/gradle/api/provider/Property;
+	public abstract fun getTestAgainst ()Lorg/gradle/api/provider/SetProperty;
+	public abstract fun getUseLatestBootstrap ()Lorg/gradle/api/provider/Property;
+	public abstract fun getUseLatestDev ()Lorg/gradle/api/provider/Property;
+	public fun pluginPackage (Ljava/lang/String;)V
+	public fun testAgainst ([Ljava/lang/String;)V
+	public fun useLatestBootstrap (Z)V
+	public static synthetic fun useLatestBootstrap$default (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitOptions;ZILjava/lang/Object;)V
+	public fun useLatestDev (Z)V
+	public static synthetic fun useLatestDev$default (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitOptions;ZILjava/lang/Object;)V
+}
+
+public final class com/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitOptions$DefaultImpls {
+	public static fun cliVersions (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitOptions;Ljava/lang/String;Ljava/lang/String;Lorg/jetbrains/kotlin/compiler/plugin/devkit/BetaAndRc;)V
+	public static synthetic fun cliVersions$default (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitOptions;Ljava/lang/String;Ljava/lang/String;Lorg/jetbrains/kotlin/compiler/plugin/devkit/BetaAndRc;ILjava/lang/Object;)V
+	public static fun companionLibrary (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitOptions;Ljava/lang/String;)V
+	public static fun companionLibrary (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitOptions;Lorg/gradle/api/artifacts/ProjectDependency;)V
+	public static fun defaultTestVersion (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitOptions;Ljava/lang/String;)V
+	public static fun pluginPackage (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitOptions;Ljava/lang/String;)V
+	public static fun testAgainst (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitOptions;[Ljava/lang/String;)V
+	public static fun useLatestBootstrap (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitOptions;Z)V
+	public static synthetic fun useLatestBootstrap$default (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitOptions;ZILjava/lang/Object;)V
+	public static fun useLatestDev (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitOptions;Z)V
+	public static synthetic fun useLatestDev$default (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitOptions;ZILjava/lang/Object;)V
 }
 
 public class com/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerLibraryExtension : com/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitExtension {

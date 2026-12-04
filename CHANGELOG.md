@@ -16,6 +16,9 @@
 - `hubdle.kotlin.compiler.plugin.devkit` Gradle property to apply the Kotlin Compiler Plugin DevKit
   settings plugin
 
+- `config { testing { sharedTestKitDir() } }`, enabled by default, so every test task shares the
+  Gradle TestKit directory `<Gradle user home>/testkit`
+
 ### Changed
 
 - detekt `PackageNaming` allows `_` in package names, as in `_internal`

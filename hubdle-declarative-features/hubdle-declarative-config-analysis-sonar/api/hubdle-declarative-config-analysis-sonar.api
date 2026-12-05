@@ -11,27 +11,39 @@ public final class com/javiersc/hubdle/hubdle/declarative/config/analysis/sonar/
 	public static final field Version Ljava/lang/String;
 }
 
-public abstract interface class hubdle/declarative/config/analysis/sonar/HubdleConfigAnalysisSonarBuildModel : hubdle/platform/HubdleBuildModel, org/gradle/features/binding/BuildModel {
-	public abstract fun getEffectiveEnabled ()Lorg/gradle/api/provider/Property;
-}
-
-public abstract interface class hubdle/declarative/config/analysis/sonar/HubdleConfigAnalysisSonarDefinition : hubdle/platform/HubdleDefinition, org/gradle/features/binding/Definition {
-	public fun getFeatureName ()Ljava/lang/String;
-	public abstract fun getHostUrl ()Lorg/gradle/api/provider/Property;
-	public abstract fun getOrganization ()Lorg/gradle/api/provider/Property;
-	public abstract fun getProjectKey ()Lorg/gradle/api/provider/Property;
-	public abstract fun getProjectName ()Lorg/gradle/api/provider/Property;
-	public abstract fun getToken ()Lorg/gradle/api/provider/Property;
-}
-
-public final class hubdle/declarative/config/analysis/sonar/HubdleConfigAnalysisSonarDefinition$DefaultImpls {
-	public static fun getFeatureName (Lhubdle/declarative/config/analysis/sonar/HubdleConfigAnalysisSonarDefinition;)Ljava/lang/String;
-}
-
-public class hubdle/declarative/config/analysis/sonar/HubdleConfigAnalysisSonarFeature : org/gradle/api/Plugin, org/gradle/features/binding/ProjectFeatureBinding {
+public final class hubdle/declarative/config/analysis/sonar/HubdleConfigAnalysisSonarReaction : org/gradle/api/xdl/Reaction {
+	public static final field Companion Lhubdle/declarative/config/analysis/sonar/HubdleConfigAnalysisSonarReaction$Companion;
+	public static final field DEFAULT_HOST_URL Ljava/lang/String;
+	public static final field NAME Ljava/lang/String;
 	public fun <init> ()V
-	public synthetic fun apply (Ljava/lang/Object;)V
-	public fun apply (Lorg/gradle/api/Project;)V
-	public fun bind (Lorg/gradle/features/binding/ProjectFeatureBindingBuilder;)V
+	public fun on (Lhubdle/declarative/config/analysis/sonar/dsl/HubdleConfigAnalysisSonar;Lorg/gradle/api/Project;Lorg/gradle/api/xdl/ReactionScope;)V
+	public synthetic fun on (Ljava/lang/Object;Ljava/lang/Object;Lorg/gradle/api/xdl/ReactionScope;)V
+}
+
+public final class hubdle/declarative/config/analysis/sonar/HubdleConfigAnalysisSonarReaction$Companion {
+}
+
+public final class hubdle/declarative/config/analysis/sonar/IsHubdleConfigAnalysisSonarEnabledKt {
+	public static final fun isEffectivelyEnabled (Lhubdle/declarative/config/analysis/sonar/dsl/HubdleConfigAnalysisSonar;Lorg/gradle/api/xdl/ReactionScope;)Z
+	public static final fun isHubdleConfigAnalysisSonarEnabled (Lorg/gradle/api/xdl/ReactionScope;)Z
+}
+
+public abstract interface class hubdle/declarative/config/analysis/sonar/dsl/HubdleConfigAnalysisSonar : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/config/analysis/sonar/dsl/HubdleConfigAnalysisSonar;
+	public abstract fun hostUrl ()Lorg/gradle/api/provider/Provider;
+	public abstract fun organization ()Lorg/gradle/api/provider/Provider;
+	public abstract fun projectKey ()Lorg/gradle/api/provider/Provider;
+	public abstract fun projectName ()Lorg/gradle/api/provider/Provider;
+	public abstract fun token ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/config/analysis/sonar/dsl/HubdleConfigAnalysisSonar$Impl$ : hubdle/declarative/config/analysis/sonar/dsl/HubdleConfigAnalysisSonar {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun hostUrl ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun organization ()Lorg/gradle/api/provider/Provider;
+	public fun projectKey ()Lorg/gradle/api/provider/Provider;
+	public fun projectName ()Lorg/gradle/api/provider/Provider;
+	public fun token ()Lorg/gradle/api/provider/Provider;
 }
 

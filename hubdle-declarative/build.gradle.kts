@@ -2,12 +2,15 @@ import com.javiersc.gradle.extensions.version.catalogs.artifact
 import com.javiersc.gradle.properties.extensions.getStringProperty
 import com.javiersc.gradle.version.GradleVersion
 import com.javiersc.gradle.version.isSnapshot
+import com.javiersc.hubdle.logic.xdl
 import com.javiersc.kotlin.stdlib.isNotNullNorBlank
 
 val kotlinVersion: String? =
     getStringProperty("kotlinVersion").orNull.takeIf(String?::isNotNullNorBlank)
 val semverTagPrefix: String =
     getStringProperty("semver.tagPrefix").orNull.takeIf { it != "null" } ?: "d"
+
+xdl()
 
 hubdle {
     config {
@@ -54,7 +57,7 @@ hubdle {
                         id = "com.javiersc.hubdle.declarative"
                         displayName = "Hubdle Declarative"
                         description = "Conventions using Gradle Declarative"
-                        implementationClass = "hubdle.declarative.HubdleDeclarativePlugin"
+                        implementationClass = "xdl.generated.plugins.ComJavierscHubdleDeclarativePlugin"
                         tags.set(
                             listOf(
                                 "hubdle",
@@ -67,12 +70,6 @@ hubdle {
                     }
                 }
             }
-
-            // TODO: Fix when fixed
-            pluginUnderTestExternalDependencies(
-                hubdle.android.tools.build.gradle,
-                hubdle.jetbrains.kotlin.gradle.plugin.asProvider(),
-            )
         }
     }
 
@@ -84,6 +81,7 @@ hubdle {
             }
 
             main {
+                kotlin.srcDir(layout.buildDirectory.dir("generated/main/java"))
                 dependencies {
                     // TODO: REMOVE WHEN FIXED
                     implementation(hubdle.javiersc.gradle.extensions)
@@ -134,12 +132,12 @@ hubdle {
             }
 
             testFixtures()
-            testFunctional {
+            testFunctional()
+            testIntegration {
                 dependencies { //
                     implementation(testFixtures(projects.platform))
                 }
             }
-            testIntegration()
         }
     }
 }

@@ -11,22 +11,28 @@ public final class com/javiersc/hubdle/hubdle/declarative/config/documentation/r
 	public static final field Version Ljava/lang/String;
 }
 
-public abstract interface class hubdle/declarative/config/documentation/readme/HubdleConfigDocumentationReadmeBuildModel : hubdle/platform/HubdleBuildModel, org/gradle/features/binding/BuildModel {
-	public abstract fun getEffectiveEnabled ()Lorg/gradle/api/provider/Property;
-}
-
-public abstract interface class hubdle/declarative/config/documentation/readme/HubdleConfigDocumentationReadmeDefinition : hubdle/platform/HubdleDefinition, org/gradle/features/binding/Definition {
-	public fun getFeatureName ()Ljava/lang/String;
-}
-
-public final class hubdle/declarative/config/documentation/readme/HubdleConfigDocumentationReadmeDefinition$DefaultImpls {
-	public static fun getFeatureName (Lhubdle/declarative/config/documentation/readme/HubdleConfigDocumentationReadmeDefinition;)Ljava/lang/String;
-}
-
-public class hubdle/declarative/config/documentation/readme/HubdleConfigDocumentationReadmeFeature : org/gradle/api/Plugin, org/gradle/features/binding/ProjectFeatureBinding {
+public final class hubdle/declarative/config/documentation/readme/HubdleConfigDocumentationReadmeReaction : org/gradle/api/xdl/Reaction {
+	public static final field Companion Lhubdle/declarative/config/documentation/readme/HubdleConfigDocumentationReadmeReaction$Companion;
+	public static final field NAME Ljava/lang/String;
 	public fun <init> ()V
-	public synthetic fun apply (Ljava/lang/Object;)V
-	public fun apply (Lorg/gradle/api/Project;)V
-	public fun bind (Lorg/gradle/features/binding/ProjectFeatureBindingBuilder;)V
+	public fun on (Lhubdle/declarative/config/documentation/readme/dsl/HubdleConfigDocumentationReadme;Lorg/gradle/api/Project;Lorg/gradle/api/xdl/ReactionScope;)V
+	public synthetic fun on (Ljava/lang/Object;Ljava/lang/Object;Lorg/gradle/api/xdl/ReactionScope;)V
+}
+
+public final class hubdle/declarative/config/documentation/readme/HubdleConfigDocumentationReadmeReaction$Companion {
+}
+
+public final class hubdle/declarative/config/documentation/readme/IsHubdleConfigDocumentationReadmeEnabledKt {
+	public static final fun isEffectivelyEnabled (Lhubdle/declarative/config/documentation/readme/dsl/HubdleConfigDocumentationReadme;Lorg/gradle/api/xdl/ReactionScope;)Z
+	public static final fun isHubdleConfigDocumentationReadmeEnabled (Lorg/gradle/api/xdl/ReactionScope;)Z
+}
+
+public abstract interface class hubdle/declarative/config/documentation/readme/dsl/HubdleConfigDocumentationReadme : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/config/documentation/readme/dsl/HubdleConfigDocumentationReadme;
+}
+
+public final class hubdle/declarative/config/documentation/readme/dsl/HubdleConfigDocumentationReadme$Impl$ : hubdle/declarative/config/documentation/readme/dsl/HubdleConfigDocumentationReadme {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
 }
 

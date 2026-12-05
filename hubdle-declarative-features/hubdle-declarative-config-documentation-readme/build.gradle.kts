@@ -2,12 +2,15 @@ import com.javiersc.gradle.extensions.version.catalogs.artifact
 import com.javiersc.gradle.properties.extensions.getStringProperty
 import com.javiersc.gradle.version.GradleVersion
 import com.javiersc.gradle.version.isSnapshot
+import com.javiersc.hubdle.logic.xdl
 import com.javiersc.kotlin.stdlib.isNotNullNorBlank
 
 val kotlinVersion: String? =
     getStringProperty("kotlinVersion").orNull.takeIf(String?::isNotNullNorBlank)
 val semverTagPrefix: String =
     getStringProperty("semver.tagPrefix").orNull.takeIf { it != "null" } ?: "d"
+
+xdl()
 
 hubdle {
     config {
@@ -46,10 +49,8 @@ hubdle {
         }
     }
 
-    gradle {
-        plugin {
-            pluginUnderTestProjects(projects.hubdleDeclarative)
-        }
+    gradle { //
+        plugin()
     }
 
     kotlin {
@@ -60,6 +61,7 @@ hubdle {
             }
 
             main {
+                kotlin.srcDir(layout.buildDirectory.dir("generated/main/java"))
                 dependencies {
                     implementation(hubdle.javiersc.gradle.extensions)
                     implementation(hubdle.javiersc.gradle.test.extensions)
@@ -72,13 +74,12 @@ hubdle {
             }
 
             testFixtures()
-            testFunctional {
+            testFunctional()
+            testIntegration {
                 dependencies { //
-                    implementation(projects.hubdleDeclarative)
                     implementation(testFixtures(projects.platform))
                 }
             }
-            testIntegration()
         }
     }
 }

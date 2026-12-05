@@ -212,7 +212,13 @@ tasks {
 if (System.getenv("CI").toBoolean() && !System.getProperty("os.name").startsWith("Windows")) {
     val testKitProperties: File = gradle.gradleUserHomeDir.resolve("testkit/gradle.properties")
     testKitProperties.parentFile.mkdirs()
-    testKitProperties.writeText("kotlin.compiler.execution.strategy=in-process\n")
+    testKitProperties.writeText(
+        """
+        |kotlin.compiler.execution.strategy=in-process
+        |org.gradle.jvmargs=-Xmx1g -XX:MaxMetaspaceSize=1g
+        |"""
+            .trimMargin()
+    )
     tasks.withType<Test>().configureEach {
         val taskPath: String = path
         doFirst { printMemory("$taskPath start") }

@@ -1,4 +1,12 @@
 hubdle {
+    config {
+        publishing()
+
+        versioning { //
+            isEnabled.set(false)
+        }
+    }
+
     kotlin {
         compilerPlugin {
             componentRegistrar("com.kotlin.devkit.DevKitPluginRegistrar")

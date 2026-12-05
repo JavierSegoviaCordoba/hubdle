@@ -113,6 +113,7 @@ private const val TEST_KIT_DIR_NAME = "testkit"
 private const val BYTES_PER_GIB: Double = 1024.0 * 1024.0 * 1024.0
 private const val RESERVED_MEMORY_GIB: Double = 4.0
 private const val MEMORY_PER_FORK_GIB: Double = 2.5
+private const val MAX_DEFAULT_FORKS: Int = 4
 
 private val defaultMaxParallelForks: Int
     get() {
@@ -122,7 +123,7 @@ private val defaultMaxParallelForks: Int
             ManagementFactory.getOperatingSystemMXBean() as OperatingSystemMXBean
         val memoryGib: Double = operatingSystem.totalMemorySize / BYTES_PER_GIB
         val forksByMemory: Int = ((memoryGib - RESERVED_MEMORY_GIB) / MEMORY_PER_FORK_GIB).toInt()
-        return minOf(forksByProcessors, forksByMemory).coerceAtLeast(1)
+        return minOf(forksByProcessors, forksByMemory, MAX_DEFAULT_FORKS).coerceAtLeast(1)
     }
 
 private class TestKitDirArgumentProvider(@get:Internal val testKitDir: File) :

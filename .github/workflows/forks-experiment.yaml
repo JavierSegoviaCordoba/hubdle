@@ -1,0 +1,52 @@
+name: forks-experiment
+
+on:
+  push:
+    branches:
+      - ci-forks-experiment
+
+jobs:
+  build:
+    name: build (${{ matrix.os }}, ${{ matrix.forks }} forks, ${{ matrix.attempt }})
+
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ 'ubuntu-latest', 'windows-latest' ]
+        forks: [ 2, 3, 4 ]
+        attempt: [ 'a', 'b' ]
+
+    steps:
+      - name: Checkout
+        uses: JavierSegoviaCordoba/actions/git/checkout@main
+
+      - name: Cache JGit
+        uses: JavierSegoviaCordoba/actions/github/cache@main
+        with:
+          path: '~/.config/jgit/config'
+          key: '${{ runner.os }}-jgit'
+
+      - name: Kotlin native cache
+        uses: JavierSegoviaCordoba/actions/kotlin/cache/native@main
+
+      - name: Set up Java
+        uses: JavierSegoviaCordoba/actions/java/setup@main
+
+      - name: Set up Gradle
+        uses: JavierSegoviaCordoba/actions/gradle/setup@main
+        with:
+          cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+
+      - name: Set forks
+        shell: bash
+        run: echo "experiment.forks=${{ matrix.forks }}" >> gradle.properties
+
+      - name: Run before
+        shell: bash
+        run: ./gradlew assemble publishToMavenLocalTest -P org.jetbrains.dokka.experimental.gradle.pluginMode=V2Enabled
+
+      - name: Build
+        shell: bash
+        run: ./gradlew build -P org.jetbrains.dokka.experimental.gradle.pluginMode=V2Enabled

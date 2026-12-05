@@ -44,6 +44,9 @@ hubdle {
             }
         }
         testing {
+            val forks: Int = getStringProperty("experiment.forks").get().toInt()
+            println("FORKS $forks")
+            maxParallelForks(forks)
             test { //
                 systemProperties["KOTLIN_VERSION"] = kotlinVersion.orEmpty()
             }

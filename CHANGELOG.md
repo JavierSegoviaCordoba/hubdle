@@ -12,6 +12,8 @@
 
 ### Removed
 
+- `com.javiersc.kotlin:kotlin-reflect` from the `hubdle` catalog, the artifact doesn't exist
+
 ### Updated
 
 ## [0.22.0] - 2026-12-04

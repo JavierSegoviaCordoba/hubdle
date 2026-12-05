@@ -14,9 +14,30 @@ public const val JetBrainsKotlinDevRepo: String = "https://packages.jetbrains.te
 public const val SonatypeSnapshotsRepo: String =
     "https://oss.sonatype.org/content/repositories/snapshots"
 
+public const val GoogleMavenCentralRepo: String =
+    "https://maven-central.storage-download.googleapis.com/maven2"
+
+public const val GoogleMavenCentralEuRepo: String =
+    "https://maven-central-eu.storage-download.googleapis.com/maven2"
+
+public const val GoogleMavenCentralAsiaRepo: String =
+    "https://maven-central-asia.storage-download.googleapis.com/maven2"
+
 @HubdleSettingsDslMarker
 public fun RepositoryHandler.sonatypeSnapshot(action: MavenArtifactRepository.() -> Unit = {}) {
     maven(SonatypeSnapshotsRepo, action)
+}
+
+@HubdleSettingsDslMarker
+public fun RepositoryHandler.googleMavenCentral(
+    url: String = GoogleMavenCentralRepo,
+    action: MavenArtifactRepository.() -> Unit = {},
+) {
+    maven(url) {
+        name = "GoogleMavenCentral"
+        mavenContent { content -> content.releasesOnly() }
+        action(this)
+    }
 }
 
 @HubdleSettingsDslMarker

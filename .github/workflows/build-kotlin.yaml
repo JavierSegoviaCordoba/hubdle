@@ -18,7 +18,6 @@ jobs:
     uses: JavierSegoviaCordoba/reusable-workflows/.github/workflows/build-kotlin.yaml@main
     with:
       allow-github-actor-bots: false
-      gradle-args: '--max-workers=2'
       publish-snapshot-tag-prefixes: 'p c d'
       restore-kotlin-native-cache: true
       run_before_args: './gradlew assemble publishToMavenLocalTest'

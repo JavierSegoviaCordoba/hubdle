@@ -6,6 +6,8 @@
 
 ### Changed
 
+- The default `maxParallelForks` of the test tasks, based on the available processors and memory
+
 ### Deprecated
 
 ### Fixed

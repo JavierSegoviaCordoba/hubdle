@@ -132,7 +132,7 @@ internal class KotlinCompilerLibraryTest : GradleProjectTest() {
                 ),
                 sourceSet(
                     name = "entryPoint",
-                    kotlin = listOf("build/generated/sources/buildConfig/entryPoint"),
+                    kotlin = emptyList(),
                     resources = listOf("build/compiler-plugin-devkit/generated-resources"),
                 ),
             )

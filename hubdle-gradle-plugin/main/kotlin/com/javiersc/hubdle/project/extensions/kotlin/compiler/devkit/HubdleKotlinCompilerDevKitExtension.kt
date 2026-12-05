@@ -62,7 +62,9 @@ public abstract class HubdleKotlinCompilerDevKitExtension(project: Project) :
 
     override val companionLibraries: SetProperty<String> = setProperty { emptySet() }
 
-    override val pluginPackage: Property<String> = propertyOptional()
+    override val pluginId: Property<String> = propertyOptional()
+
+    override val generatedClassesPackage: Property<String> = propertyOptional()
 
     /** The lowest IDE build, for example `263` for IntelliJ IDEA 2026.3. */
     public val ideaMinVersion: Property<String> = propertyOptional()
@@ -105,7 +107,8 @@ public abstract class HubdleKotlinCompilerDevKitExtension(project: Project) :
 
     /**
      * The class with the `main` function that generates the tests, for example
-     * `com.example.GenerateTestsKt`. The DevKit default is `<pluginPackage>.GenerateTestsKt`.
+     * `com.example.GenerateTestsKt`. The DevKit default is
+     * `<generatedClassesPackage>.GenerateTestsKt`.
      */
     public val generateTestsClass: Property<String> = propertyOptional()
 

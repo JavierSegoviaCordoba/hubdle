@@ -78,7 +78,9 @@ public open class HubdleGradlePluginDevKitExtension @Inject constructor(project:
 
     override val companionLibraries: SetProperty<String> = setProperty { emptySet() }
 
-    override val pluginPackage: Property<String> = propertyOptional()
+    override val pluginId: Property<String> = propertyOptional()
+
+    override val generatedClassesPackage: Property<String> = propertyOptional()
 
     @HubdleDslMarker
     override fun devKit(action: Action<GradlePluginConfigExtension>) {

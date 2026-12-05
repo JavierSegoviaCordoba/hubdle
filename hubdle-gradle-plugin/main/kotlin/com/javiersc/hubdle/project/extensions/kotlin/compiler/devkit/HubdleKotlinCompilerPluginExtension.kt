@@ -37,10 +37,19 @@ public open class HubdleKotlinCompilerPluginExtension @Inject constructor(projec
         commandLineProcessor.set(value)
     }
 
+    /** The class loader ID of the plugin, `pluginId` by default. */
+    public val classLoaderId: Property<String> = propertyOptional()
+
+    @HubdleDslMarker
+    public fun classLoaderId(value: String) {
+        classLoaderId.set(value)
+    }
+
     override fun configureDevKit(devKit: DevKitCompilerConfigExtension) {
         super.configureDevKit(devKit)
         componentRegistrar.orNull?.let { devKit.componentRegistrar.set(it) }
         commandLineProcessor.orNull?.let { devKit.commandLineProcessor.set(it) }
+        classLoaderId.orNull?.let { id: String -> devKit.classLoaderId.set(id) }
     }
 }
 

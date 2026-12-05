@@ -4,9 +4,12 @@ import com.javiersc.gradle.project.test.extensions.GradleProjectTest
 import com.javiersc.hubdle.project.extensions.kotlin.compiler.devkit.DeleteCompilerTextTestFiles
 import hubdle
 import io.kotest.matchers.collections.shouldContainExactlyInAnyOrder
+import io.kotest.matchers.shouldBe
 import java.io.File
 import kotlin.test.Test
 import org.gradle.kotlin.dsl.named
+import org.gradle.kotlin.dsl.the
+import org.jetbrains.kotlin.compiler.plugin.devkit.DevKitCompilerConfigExtension
 
 internal class KotlinCompilerPluginTest : GradleProjectTest() {
 
@@ -55,6 +58,34 @@ internal class KotlinCompilerPluginTest : GradleProjectTest() {
                 .fileNames()
                 .shouldContainExactlyInAnyOrder("TODO.fir.txt", "disabled.fir.ir.txt", "foo.kt")
             jsDumpsDir.fileNames().shouldContainExactlyInAnyOrder("bar.kt")
+        }
+    }
+
+    @Test
+    fun `plugin ID, class loader ID and generated classes package are set in the DevKit`() {
+        gradleProjectTest(sandboxPath = SANDBOX_PATH, name = "sandbox-project") {
+            pluginManager.apply("com.javiersc.hubdle")
+            hubdle { hubdle ->
+                hubdle.config { config ->
+                    config.versioning { versioning -> versioning.isEnabled.set(false) }
+                }
+                hubdle.kotlin { kotlin ->
+                    kotlin.compilerPlugin { compilerPlugin ->
+                        compilerPlugin.pluginId("com.kotlin.devkit.plugin")
+                        compilerPlugin.classLoaderId("com.kotlin.devkit.loader")
+                        compilerPlugin.generatedClassesPackage("com.kotlin.devkit.generated")
+                        compilerPlugin.componentRegistrar("com.kotlin.devkit.DevKitPluginRegistrar")
+                        compilerPlugin.commandLineProcessor("com.kotlin.devkit.DevKitPluginCLP")
+                    }
+                }
+            }
+
+            project.evaluate()
+
+            val devKit: DevKitCompilerConfigExtension = the()
+            devKit.pluginId.get().shouldBe("com.kotlin.devkit.plugin")
+            devKit.classLoaderId.get().shouldBe("com.kotlin.devkit.loader")
+            devKit.generatedClassesPackage.get().shouldBe("com.kotlin.devkit.generated")
         }
     }
 }

@@ -19,10 +19,11 @@ and the ones bundled in IntelliJ IDEA, and publishes one jar with the classes of
     - `companionLibrary(value: String)`
     - `companionLibrary(project: ProjectDependency)`
     - `ideaVersions(min: String, max: Int? = null, includeRc: Boolean = false, includeEap: Boolean = false)` // none
-    - `pluginPackage(value: String)` // the project group
+    - `pluginId(value: String)` // the project group
+    - `generatedClassesPackage(value: String)` // pluginId
     - `versionHierarchy(action: Action<DevKitHierarchyBuilder>)`
     - `generateTests(value: Boolean = true)` // true in compilerPlugin, false in compilerLibrary
-    - `generateTestsClass(value: String)` // <pluginPackage>.GenerateTestsKt
+    - `generateTestsClass(value: String)` // <generatedClassesPackage>.GenerateTestsKt
     - `main(action: Action<KotlinSourceSet>)`
     - `test(action: Action<KotlinSourceSet>)`
     - `devKit(action: Action<DevKitCompilerConfigExtension>)`
@@ -31,6 +32,7 @@ and the ones bundled in IntelliJ IDEA, and publishes one jar with the classes of
     - everything in `compilerLibrary`
     - `componentRegistrar(value: String)`
     - `commandLineProcessor(value: String)`
+    - `classLoaderId(value: String)` // pluginId
 - gradle
     - plugin
         - compilerPluginDevKit
@@ -45,7 +47,8 @@ and the ones bundled in IntelliJ IDEA, and publishes one jar with the classes of
             - `defaultTestVersion(value: String)` // the Kotlin Gradle Plugin version
             - `companionLibrary(value: String)`
             - `companionLibrary(project: ProjectDependency)`
-            - `pluginPackage(value: String)` // the project group
+            - `pluginId(value: String)` // the project group
+            - `generatedClassesPackage(value: String)` // pluginId
             - `devKit(action: Action<GradlePluginConfigExtension>)`
 
 `compilerLibrary` is a library that compiler plugins use, for example shared compiler utilities.
@@ -123,7 +126,7 @@ common/
 ## Tests
 
 `compilerPlugin` generates the compiler tests from the test data with the test generator, the
-`<pluginPackage>.GenerateTestsKt` class in `common/generateTests/kotlin`:
+`<generatedClassesPackage>.GenerateTestsKt` class in `common/generateTests/kotlin`:
 
 ```kotlin
 fun main(): Unit = generateDevKitTestsWithJUnit5 {
@@ -169,7 +172,7 @@ hubdle {
 
 - `compilerPlugin` is the compiler plugin that this Gradle plugin applies: a project, the artifact
   of a project with the same group and version, or the coordinates (`com.example:example:1.0.0`).
-- The DevKit generates a `PluginInfo` object, in the `pluginPackage` package, with the plugin ID
+- The DevKit generates a `PluginInfo` object, in the `generatedClassesPackage` package, with the plugin ID
   and the compiler plugin artifact, `PluginInfo.PLUGIN_ID` and `PluginInfo.PLUGIN_ARTIFACT`.
 - The functional tests are in `testFunctional/kotlin`, as in any other Hubdle project. Don't use
   `testFunctional { }`: the DevKit creates them, in the `functionalTest` source set.
@@ -213,7 +216,7 @@ hubdle {
         compilerPlugin {
             cliVersions(min = "2.4.0")
             ideaVersions(min = "263")
-            pluginPackage("com.example")
+            pluginId("com.example")
 
             componentRegistrar("com.example.ExampleComponentRegistrar")
             commandLineProcessor("com.example.ExampleCommandLineProcessor")

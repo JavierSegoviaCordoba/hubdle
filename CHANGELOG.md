@@ -8,6 +8,8 @@
   based on the system time zone (`us`, `eu` or `asia`), disabled with the
   `hubdle.repositories.google.mavenCentral` boolean property and with the region overridden by the
   `hubdle.repositories.google.mavenCentral.region` property
+- `pluginId` and `generatedClassesPackage` to the DevKit extensions, and `classLoaderId` to
+  `compilerPlugin`
 
 ### Changed
 
@@ -17,6 +19,7 @@
 
 ### Removed
 
+- `pluginPackage` from the DevKit extensions, replaced by `pluginId`
 - `com.javiersc.kotlin:kotlin-reflect` from the `hubdle` catalog, the artifact doesn't exist
 
 ### Updated

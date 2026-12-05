@@ -9,30 +9,16 @@ internal class ReadmeTest : GradleTestKitTest() {
 
     @Test
     fun `readme badges`() {
-        val rootDir: File = resourceFile("config")
-        val readmeDir: File = resourceFile("config/documentation/readme")
-        val sandboxDirs: List<File> = readmeDir.listFiles().orEmpty().toList()
+        gradleTestKitTest(sandboxPath = "config/documentation/readme/snapshot-1") {
+            withArgumentsFromTXT()
+            build()
+            val expect: File = projectDir.resolve("README.expect.md")
+            val actual: File = projectDir.resolve("README.md")
 
-        for (sandbox in sandboxDirs) {
-            gradleTestKitTest(sandboxPath = sandbox.relativeTo(rootDir.parentFile).path) {
-                withArgumentsFromTXT()
-                build()
-                val expect: File = projectDir.resolve("README.expect.md")
-                val actual: File = projectDir.resolve("README.md")
+            val actualKotlinVersion: String =
+                actual.readLines().first().substringAfter("kotlin-").substringBefore("-blueviolet")
 
-                val actualKotlinVersion =
-                    actual
-                        .readLines()
-                        .first()
-                        .substringAfter("kotlin-")
-                        .substringBefore("-blueviolet")
-
-                expect.apply {
-                    val updatedText = readText().replace("{VERSION}", actualKotlinVersion)
-                    writeText(updatedText)
-                }
-                expect.readText().shouldBe(actual.readText())
-            }
+            expect.readText().replace("{VERSION}", actualKotlinVersion).shouldBe(actual.readText())
         }
     }
 }

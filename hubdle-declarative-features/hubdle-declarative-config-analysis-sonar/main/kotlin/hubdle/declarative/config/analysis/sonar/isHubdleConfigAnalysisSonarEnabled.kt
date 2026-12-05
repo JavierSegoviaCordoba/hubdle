@@ -6,7 +6,7 @@ import hubdle.platform.isFeatureEnabled
 import org.gradle.api.Project
 import org.gradle.api.xdl.ReactionScope
 
-public fun HubdleConfigAnalysisSonar.isEffectivelyEnabled(
+internal fun HubdleConfigAnalysisSonar.isEffectivelyEnabled(
     project: Project,
     scope: ReactionScope,
 ): Boolean =
@@ -15,8 +15,3 @@ public fun HubdleConfigAnalysisSonar.isEffectivelyEnabled(
         path = HubdleConfigAnalysisSonarReaction.PATH,
         parentEnabled = scope.isHubdleConfigAnalysisEnabled(project),
     )
-
-public fun ReactionScope.isHubdleConfigAnalysisSonarEnabled(project: Project): Boolean =
-    ancestor(HubdleConfigAnalysisSonar::class.java)
-        .map { feature: HubdleConfigAnalysisSonar -> feature.isEffectivelyEnabled(project, this) }
-        .orElse(false)

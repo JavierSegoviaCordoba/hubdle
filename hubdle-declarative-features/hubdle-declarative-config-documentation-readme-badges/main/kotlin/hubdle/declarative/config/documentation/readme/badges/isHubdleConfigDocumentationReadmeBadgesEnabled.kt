@@ -6,7 +6,7 @@ import hubdle.platform.isFeatureEnabled
 import org.gradle.api.Project
 import org.gradle.api.xdl.ReactionScope
 
-public fun HubdleConfigDocumentationReadmeBadges.isEffectivelyEnabled(
+internal fun HubdleConfigDocumentationReadmeBadges.isEffectivelyEnabled(
     project: Project,
     scope: ReactionScope,
 ): Boolean =
@@ -15,10 +15,3 @@ public fun HubdleConfigDocumentationReadmeBadges.isEffectivelyEnabled(
         path = HubdleConfigDocumentationReadmeBadgesReaction.PATH,
         parentEnabled = scope.isHubdleConfigDocumentationReadmeEnabled(project),
     )
-
-public fun ReactionScope.isHubdleConfigDocumentationReadmeBadgesEnabled(project: Project): Boolean =
-    ancestor(HubdleConfigDocumentationReadmeBadges::class.java)
-        .map { feature: HubdleConfigDocumentationReadmeBadges ->
-            feature.isEffectivelyEnabled(project, this)
-        }
-        .orElse(false)

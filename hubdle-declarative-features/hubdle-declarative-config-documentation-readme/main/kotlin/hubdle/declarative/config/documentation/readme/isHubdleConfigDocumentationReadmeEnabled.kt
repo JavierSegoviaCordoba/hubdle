@@ -6,7 +6,7 @@ import hubdle.platform.isFeatureEnabled
 import org.gradle.api.Project
 import org.gradle.api.xdl.ReactionScope
 
-public fun HubdleConfigDocumentationReadme.isEffectivelyEnabled(
+internal fun HubdleConfigDocumentationReadme.isEffectivelyEnabled(
     project: Project,
     scope: ReactionScope,
 ): Boolean =

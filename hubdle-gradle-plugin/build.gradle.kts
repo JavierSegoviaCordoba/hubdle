@@ -192,3 +192,15 @@ tasks {
         kotlin.srcDirs(hubdleCodegen)
     }
 }
+
+val experimentForks: String? = getStringProperty("experiment.forks").orNull
+val experimentFunctionalForks: String? = getStringProperty("experiment.functionalForks").orNull
+tasks.withType<Test>().configureEach {
+    val taskPath: String = path
+    val isFunctional: Boolean = name == "functionalTest"
+    doFirst {
+        val forks: String? = if (isFunctional) experimentFunctionalForks ?: experimentForks else experimentForks
+        if (forks != null) (this as Test).maxParallelForks = forks.toInt()
+        println("FORKS $taskPath ${(this as Test).maxParallelForks}")
+    }
+}

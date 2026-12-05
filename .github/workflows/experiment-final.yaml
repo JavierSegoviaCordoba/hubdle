@@ -1,0 +1,73 @@
+name: experiment-final
+
+on:
+  push:
+    branches:
+      - ci-experiment-final
+
+jobs:
+  build:
+    name: build (${{ matrix.config.os }}, ${{ matrix.config.variant }}, ${{ matrix.attempt }})
+
+    runs-on: ${{ matrix.config.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        attempt: [ 'a', 'b' ]
+        config:
+          - { os: 'macos-latest', variant: 'control', extra: '' }
+          - { os: 'macos-latest', variant: 'kotlin-1g', extra: 'kotlin.daemon.jvmargs=-Xmx1g' }
+          - { os: 'macos-latest', variant: 'kotlin-1g-forks-1', extra: 'kotlin.daemon.jvmargs=-Xmx1g|experiment.forks=1' }
+          - { os: 'macos-latest', variant: 'kotlin-1g-forks-2', extra: 'kotlin.daemon.jvmargs=-Xmx1g|experiment.forks=2' }
+          - { os: 'macos-latest', variant: 'kotlin-1g-functional-forks-1', extra: 'kotlin.daemon.jvmargs=-Xmx1g|experiment.functionalForks=1' }
+          - { os: 'ubuntu-latest', variant: 'control', extra: '' }
+          - { os: 'ubuntu-latest', variant: 'kotlin-1g-forks-2', extra: 'kotlin.daemon.jvmargs=-Xmx1g|experiment.forks=2' }
+          - { os: 'ubuntu-latest', variant: 'kotlin-1g-forks-3', extra: 'kotlin.daemon.jvmargs=-Xmx1g|experiment.forks=3' }
+          - { os: 'ubuntu-latest', variant: 'kotlin-1g-forks-4', extra: 'kotlin.daemon.jvmargs=-Xmx1g|experiment.forks=4' }
+          - { os: 'windows-latest', variant: 'control', extra: '' }
+          - { os: 'windows-latest', variant: 'kotlin-1g-forks-2', extra: 'kotlin.daemon.jvmargs=-Xmx1g|experiment.forks=2' }
+          - { os: 'windows-latest', variant: 'kotlin-1g-forks-3', extra: 'kotlin.daemon.jvmargs=-Xmx1g|experiment.forks=3' }
+          - { os: 'windows-latest', variant: 'kotlin-1g-forks-4', extra: 'kotlin.daemon.jvmargs=-Xmx1g|experiment.forks=4' }
+
+    steps:
+      - name: Checkout
+        uses: JavierSegoviaCordoba/actions/git/checkout@main
+
+      - name: Cache JGit
+        uses: JavierSegoviaCordoba/actions/github/cache@main
+        with:
+          path: '~/.config/jgit/config'
+          key: '${{ runner.os }}-jgit'
+
+      - name: Kotlin native cache
+        uses: JavierSegoviaCordoba/actions/kotlin/cache/native@main
+
+      - name: Set up Java
+        uses: JavierSegoviaCordoba/actions/java/setup@main
+
+      - name: Set up Gradle
+        uses: JavierSegoviaCordoba/actions/gradle/setup@main
+        with:
+          cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+
+      - name: Set up Python
+        if: runner.os == 'macOS'
+        uses: JavierSegoviaCordoba/actions/python/setup@main
+
+      - name: Set properties
+        shell: bash
+        env:
+          EXTRA: ${{ matrix.config.extra }}
+        run: |
+          if [ -n "$EXTRA" ]; then echo "$EXTRA" | tr '|' '\n' >> gradle.properties; fi
+          tail -4 gradle.properties
+          if [ "$RUNNER_OS" = "macOS" ]; then sysctl -n hw.ncpu hw.memsize; fi
+
+      - name: Run before
+        shell: bash
+        run: ./gradlew assemble publishToMavenLocalTest -P org.jetbrains.dokka.experimental.gradle.pluginMode=V2Enabled
+
+      - name: Build
+        shell: bash
+        run: ./gradlew build -P org.jetbrains.dokka.experimental.gradle.pluginMode=V2Enabled

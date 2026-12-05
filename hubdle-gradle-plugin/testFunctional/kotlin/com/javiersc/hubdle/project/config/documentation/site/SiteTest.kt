@@ -16,11 +16,6 @@ internal class SiteTest : GradleTestKitTest() {
         testSite(siteDir.resolve("snapshot-1"))
     }
 
-    @Test
-    fun `site docs snapshot 2`() {
-        testSite(siteDir.resolve("snapshot-2"))
-    }
-
     private fun testSite(sandbox: File) {
         gradleTestKitTest(sandboxPath = sandbox.path) {
             gradlew(

@@ -4,6 +4,20 @@
 
 ### Added
 
+### Changed
+
+### Deprecated
+
+### Fixed
+
+### Removed
+
+### Updated
+
+## [0.23.0] - 2026-12-05
+
+### Added
+
 - Google's Maven Central mirror before Maven Central in the settings repositories, with the region
   based on the system time zone (`us`, `eu` or `asia`), disabled with the
   `hubdle.repositories.google.mavenCentral` boolean property and with the region overridden by the
@@ -16,16 +30,10 @@
 - The default `maxParallelForks` of the test tasks, based on the available processors and memory,
   up to 4
 
-### Deprecated
-
-### Fixed
-
 ### Removed
 
 - `pluginPackage` from the DevKit extensions, replaced by `pluginId`
 - `com.javiersc.kotlin:kotlin-reflect` from the `hubdle` catalog, the artifact doesn't exist
-
-### Updated
 
 ## [0.22.0] - 2026-12-04
 
@@ -540,7 +548,9 @@
 
 - `allTests` task
 
-[Unreleased]: https://github.com/JavierSegoviaCordoba/hubdle/compare/p0.22.0...HEAD
+[Unreleased]: https://github.com/JavierSegoviaCordoba/hubdle/compare/p0.23.0...HEAD
+
+[0.23.0]: https://github.com/JavierSegoviaCordoba/hubdle/compare/p0.22.0...p0.23.0
 
 [0.22.0]: https://github.com/JavierSegoviaCordoba/hubdle/compare/p0.21.0...p0.22.0
 

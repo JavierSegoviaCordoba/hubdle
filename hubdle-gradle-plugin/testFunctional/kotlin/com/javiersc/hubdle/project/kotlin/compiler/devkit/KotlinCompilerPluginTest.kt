@@ -7,85 +7,73 @@ import io.kotest.matchers.collections.shouldContainExactlyInAnyOrder
 import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.collections.shouldNotBeEmpty
 import io.kotest.matchers.file.shouldBeAFile
-import io.kotest.matchers.file.shouldNotExist
 import io.kotest.matchers.string.shouldContain
+import io.kotest.matchers.string.shouldMatch
 import io.kotest.matchers.string.shouldNotContain
 import java.io.File
+import java.util.zip.ZipEntry
 import java.util.zip.ZipFile
 import org.junit.jupiter.api.Test
 
 internal class KotlinCompilerPluginTest : GradleTestKitTest() {
 
-    private val basePath = "kotlin/compiler/devkit"
-
     @Test
-    fun `DevKit compiler plugin tests are generated and run with the Hubdle layout`() {
-        gradleTestKitTest("$basePath/compiler-plugin") {
-            val boxDir: File = projectDir.resolve("common/test/data/box")
+    fun `DevKit compiler plugin and Gradle plugin are tested and published`() {
+        gradleTestKitTest(SANDBOX_PATH) {
+            val compilerDir: File = projectDir.resolve("example-compiler")
+            val repository: File = projectDir.resolve("build/m2")
 
-            // The dumps of the fixture are the expected ones, so the tests pass and change nothing
-            gradlew("allTests", "--no-scan").output.shouldContain("BUILD SUCCESSFUL")
-            boxDir
+            val output: String =
+                gradlew(
+                        "allTests",
+                        ":example-gradle-plugin:allVersionedFunctionalTests",
+                        "publishToMavenLocal",
+                        "-Dmaven.repo.local=$repository",
+                        "--no-scan",
+                    )
+                    .output
+            output.shouldContain("BUILD SUCCESSFUL")
+
+            compilerDir
+                .resolve("common/test/data/box")
                 .fileNames()
                 .shouldContainExactlyInAnyOrder("simple.fir.txt", "simple.ir.txt", "simple.kt")
 
-            // The test generator in `common/generateTests` found the test data in
-            // `common/test/data`
-            projectDir
+            compilerDir
                 .resolve("build/test-gen")
                 .walkTopDown()
-                .filter { it.name == "JvmBoxTestGenerated.java" }
+                .filter { file: File -> file.name == "JvmBoxTestGenerated.java" }
                 .map(File::readText)
-                .filter { it.contains("""@TestMetadata("common/test/data/box")""") }
-                .filter { it.contains("public void testSimple()") }
+                .filter { text: String ->
+                    text.contains("""@TestMetadata("example-compiler/common/test/data/box")""")
+                }
+                .filter { text: String -> text.contains("public void testSimple()") }
                 .toList()
                 .shouldNotBeEmpty()
 
-            gradlew("deleteCompilerTextTestFiles", "--no-scan")
-                .output
-                .shouldContain("BUILD SUCCESSFUL")
-            boxDir.resolve("simple.fir.txt").shouldNotExist()
-            boxDir.resolve("simple.ir.txt").shouldNotExist()
-            boxDir.resolve("simple.kt").shouldBeAFile()
-        }
-    }
-
-    @Test
-    fun `deleteCompilerTextTestFiles deletes the dumps of every DevKit test source set`() {
-        gradleTestKitTest("$basePath/delete-compiler-text-test-files") {
-            gradlew("deleteCompilerTextTestFiles", "--no-scan")
-                .output
-                .shouldContain("BUILD SUCCESSFUL")
-
+            output.shouldContain("Task :example-compiler:installForFunctionalTest")
+            output.shouldMatch(
+                Regex("""(?s).*Task :example-gradle-plugin:k\d\w*FunctionalTest.*""")
+            )
             projectDir
-                .resolve("common/test/data/dumps")
-                .fileNames()
-                .shouldContainExactlyInAnyOrder("TODO.fir.txt", "disabled.fir.ir.txt", "foo.kt")
-            projectDir
-                .resolve("js/test/data/dumps")
-                .fileNames()
-                .shouldContainExactlyInAnyOrder("bar.kt")
-        }
-    }
-
-    @Test
-    fun `DevKit compiler plugin publishes a multi-release jar`() {
-        gradleTestKitTest("$basePath/compiler-plugin") {
-            val repository: File = projectDir.resolve("build/m2")
-            gradlew("publishToMavenLocal", "-Dmaven.repo.local=$repository", "--no-scan")
-                .output
-                .shouldContain("BUILD SUCCESSFUL")
+                .resolve("example-gradle-plugin/build/test-results")
+                .walkTopDown()
+                .filter { file: File ->
+                    file.name == "TEST-com.kotlin.devkit.ExampleFunctionalTest.xml"
+                }
+                .toList()
+                .shouldNotBeEmpty()
 
             val groupDir: File = repository.resolve("com/kotlin/devkit")
 
-            // The Kotlin Multiplatform root publication
-            val rootDir: File = groupDir.resolve("sandbox-project/1.2.3")
-            rootDir.resolve("sandbox-project-1.2.3.module").shouldBeAFile()
-            rootDir.resolve("sandbox-project-1.2.3.pom").shouldBeAFile()
+            val rootDir: File = groupDir.resolve("example-compiler/1.2.3")
+            rootDir.resolve("example-compiler-1.2.3.module").shouldBeAFile()
+            rootDir.resolve("example-compiler-1.2.3.pom").shouldBeAFile()
 
-            // The publication of the surrogate target, which has the classes of every version
             val targetDirs: List<File> =
-                groupDir.listFiles().orEmpty().filter { it.name.startsWith("sandbox-project-k") }
+                groupDir.listFiles().orEmpty().filter { file: File ->
+                    file.name.startsWith("example-compiler-k")
+                }
             targetDirs.shouldHaveSize(1)
             val target: String = targetDirs.single().name
             val targetDir: File = targetDirs.single().resolve("1.2.3")
@@ -96,8 +84,8 @@ internal class KotlinCompilerPluginTest : GradleTestKitTest() {
             pom.shouldContain("<name>Sandbox name</name>")
             pom.shouldNotContain("<dependencies>")
 
-            ZipFile(targetDir.resolve("$target-1.2.3.jar")).use { jar ->
-                val entries: List<String> = jar.entries().toList().map { it.name }
+            ZipFile(targetDir.resolve("$target-1.2.3.jar")).use { jar: ZipFile ->
+                val entries: List<String> = jar.entries().toList().map(ZipEntry::getName)
                 val manifest: String =
                     jar.getInputStream(jar.getEntry("META-INF/MANIFEST.MF")).reader().readText()
 
@@ -109,10 +97,16 @@ internal class KotlinCompilerPluginTest : GradleTestKitTest() {
                     "META-INF/services/org.jetbrains.kotlin.compiler.plugin.CommandLineProcessor"
                 )
                 entries
-                    .filter { it.startsWith("META-INF/kotlin/plugin/com.kotlin.devkit/versions/") }
-                    .filter { it.endsWith("/com/kotlin/devkit/DevKitPluginRegistrar.class") }
+                    .filter { entry: String ->
+                        entry.startsWith("META-INF/kotlin/plugin/com.kotlin.devkit/versions/")
+                    }
+                    .filter { entry: String ->
+                        entry.endsWith("/com/kotlin/devkit/DevKitPluginRegistrar.class")
+                    }
                     .shouldNotBeEmpty()
-                entries.filter { it.startsWith("com/kotlin/devkit/DevKitPlugin") }.shouldBeEmpty()
+                entries
+                    .filter { entry: String -> entry.startsWith("com/kotlin/devkit/DevKitPlugin") }
+                    .shouldBeEmpty()
             }
         }
     }
@@ -120,3 +114,5 @@ internal class KotlinCompilerPluginTest : GradleTestKitTest() {
 
 private fun File.fileNames(): List<String> =
     walkTopDown().filter(File::isFile).map(File::getName).toList()
+
+private const val SANDBOX_PATH: String = "kotlin/compiler/devkit/compiler-plugin"

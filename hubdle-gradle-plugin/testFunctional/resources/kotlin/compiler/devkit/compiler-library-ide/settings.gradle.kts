@@ -9,3 +9,10 @@ dependencyResolutionManagement {
         mavenLocalTest()
     }
 }
+
+gradle.projectsLoaded {
+    val repositories = settings.dependencyResolutionManagement.repositories
+    for (repository in repositories.withType<MavenArtifactRepository>()) {
+        println("REPOSITORY ${repository.url}")
+    }
+}

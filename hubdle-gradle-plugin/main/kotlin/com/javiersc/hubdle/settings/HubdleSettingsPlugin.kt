@@ -1,5 +1,6 @@
 package com.javiersc.hubdle.settings
 
+import GoogleMavenCentralMirror
 import JetBrainsComposeDevRepo
 import JetBrainsKotlinBootstrapRepo
 import JetBrainsKotlinDevRepo
@@ -18,7 +19,9 @@ import com.javiersc.hubdle.project.extensions.shared.PluginId.JetbrainsKotlinxKo
 import com.javiersc.hubdle.settings.extensions.extractedBuildProjects
 import com.javiersc.hubdle.settings.extensions.extractedProjects
 import com.javiersc.hubdle.settings.tasks.GenerateHubdleCatalogTask
+import googleMavenCentral
 import java.io.File
+import java.time.ZoneId
 import javax.inject.Inject
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -130,6 +133,7 @@ private fun Settings.useHubdleOnAllProjects() {
 }
 
 private fun Settings.configureRepositories() {
+    val googleMavenCentralMirror: GoogleMavenCentralMirror? = googleMavenCentralMirror()
     dependencyResolutionManagement { management ->
         management.repositories { repository ->
             repository.google { google ->
@@ -138,6 +142,9 @@ private fun Settings.configureRepositories() {
                     content.includeGroupByRegex("com\\.android.*")
                     content.includeGroupByRegex("com\\.google.*")
                 }
+            }
+            if (googleMavenCentralMirror != null) {
+                repository.googleMavenCentral(googleMavenCentralMirror)
             }
             repository.mavenCentral()
             repository.gradlePluginPortal()
@@ -259,6 +266,35 @@ private fun Set<File>.getCatalogs(): Map<String, File> = mapNotNull { file ->
 
 private val File.isCatalog: Boolean
     get() = name.endsWith("libs.versions.toml")
+
+private fun Settings.googleMavenCentralMirror(): GoogleMavenCentralMirror? {
+    val isEnabled: Boolean =
+        getBooleanProperty("hubdle.repositories.google.mavenCentral").getOrElse(true)
+    if (!isEnabled) return null
+    val region: String =
+        getStringProperty("hubdle.repositories.google.mavenCentral.region")
+            .getOrElse(googleMavenCentralRegionByTimeZone())
+            .lowercase()
+    return when (region) {
+        "us" -> GoogleMavenCentralMirror.US
+        "eu" -> GoogleMavenCentralMirror.EU
+        "asia" -> GoogleMavenCentralMirror.Asia
+        else ->
+            GoogleMavenCentralMirror.Other(
+                "https://maven-central-$region.storage-download.googleapis.com/maven2"
+            )
+    }
+}
+
+private fun googleMavenCentralRegionByTimeZone(): String {
+    val zone: String = ZoneId.systemDefault().id
+    return when {
+        zone.startsWith("Europe/") || zone.startsWith("Africa/") -> "eu"
+        zone.startsWith("Asia/") || zone.startsWith("Australia/") || zone.startsWith("Indian/") ->
+            "asia"
+        else -> "us"
+    }
+}
 
 private fun Settings.addRepositoriesBasedOnProperties() {
     fun getPropOrFalse(prop: String): Boolean =

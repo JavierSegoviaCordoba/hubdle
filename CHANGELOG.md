@@ -4,6 +4,11 @@
 
 ### Added
 
+- Google's Maven Central mirror before Maven Central in the settings repositories, with the region
+  based on the system time zone (`us`, `eu` or `asia`), disabled with the
+  `hubdle.repositories.google.mavenCentral` boolean property and with the region overridden by the
+  `hubdle.repositories.google.mavenCentral.region` property
+
 ### Changed
 
 ### Deprecated

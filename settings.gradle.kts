@@ -22,6 +22,9 @@ pluginManagement {
                 includeGroupByRegex("com\\.google.*")
             }
         }
+        maven(url = "https://maven-central.storage-download.googleapis.com/maven2") {
+            mavenContent { releasesOnly() }
+        }
         mavenCentral()
         gradlePluginPortal()
         maven(url = "https://packages.jetbrains.team/maven/p/kt/bootstrap")

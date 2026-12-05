@@ -2,6 +2,45 @@ public final class ComposeExtension_accessorKt {
 	public static final fun getCompose (Lorg/jetbrains/kotlin/gradle/plugin/KotlinDependencyHandler;)Lorg/jetbrains/compose/ComposePlugin$Dependencies;
 }
 
+public abstract interface class GoogleMavenCentralMirror {
+	public abstract fun getUrl ()Ljava/lang/String;
+}
+
+public final class GoogleMavenCentralMirror$Asia : GoogleMavenCentralMirror {
+	public static final field INSTANCE LGoogleMavenCentralMirror$Asia;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class GoogleMavenCentralMirror$EU : GoogleMavenCentralMirror {
+	public static final field INSTANCE LGoogleMavenCentralMirror$EU;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class GoogleMavenCentralMirror$Other : GoogleMavenCentralMirror {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)LGoogleMavenCentralMirror$Other;
+	public static synthetic fun copy$default (LGoogleMavenCentralMirror$Other;Ljava/lang/String;ILjava/lang/Object;)LGoogleMavenCentralMirror$Other;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class GoogleMavenCentralMirror$US : GoogleMavenCentralMirror {
+	public static final field INSTANCE LGoogleMavenCentralMirror$US;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class HubdleProjectPlugin_accessorKt {
 	public static final fun hubdle (Lorg/gradle/api/Project;Lorg/gradle/api/Action;)V
 	public static synthetic fun hubdle$default (Lorg/gradle/api/Project;Lorg/gradle/api/Action;ILjava/lang/Object;)V
@@ -17,6 +56,8 @@ public final class Repositories_accessorKt {
 	public static final field JetBrainsKotlinBootstrapRepo Ljava/lang/String;
 	public static final field JetBrainsKotlinDevRepo Ljava/lang/String;
 	public static final field SonatypeSnapshotsRepo Ljava/lang/String;
+	public static final fun googleMavenCentral (Lorg/gradle/api/artifacts/dsl/RepositoryHandler;LGoogleMavenCentralMirror;Lkotlin/jvm/functions/Function1;)V
+	public static synthetic fun googleMavenCentral$default (Lorg/gradle/api/artifacts/dsl/RepositoryHandler;LGoogleMavenCentralMirror;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
 	public static final fun jetbrainsComposeDev (Lorg/gradle/api/artifacts/dsl/RepositoryHandler;Lkotlin/jvm/functions/Function1;)V
 	public static synthetic fun jetbrainsComposeDev$default (Lorg/gradle/api/artifacts/dsl/RepositoryHandler;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
 	public static final fun jetbrainsKotlinBootstrap (Lorg/gradle/api/artifacts/dsl/RepositoryHandler;Lkotlin/jvm/functions/Function1;)V

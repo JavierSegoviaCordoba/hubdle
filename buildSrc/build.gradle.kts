@@ -4,7 +4,10 @@ plugins { //
     `kotlin-dsl`
 }
 
-repositories { //
+repositories {
+    maven(url = "https://maven-central.storage-download.googleapis.com/maven2") {
+        mavenContent { releasesOnly() }
+    }
     mavenCentral()
 }
 

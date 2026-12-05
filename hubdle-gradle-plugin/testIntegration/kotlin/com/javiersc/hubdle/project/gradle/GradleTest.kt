@@ -1,0 +1,114 @@
+package com.javiersc.hubdle.project.gradle
+
+import com.javiersc.gradle.project.test.extensions.GradleProjectTest
+import hubdle
+import io.kotest.matchers.booleans.shouldBeTrue
+import io.kotest.matchers.collections.shouldContainExactlyInAnyOrder
+import io.kotest.matchers.collections.shouldContainOnly
+import io.kotest.matchers.shouldBe
+import kotlin.test.Test
+import org.gradle.api.NamedDomainObjectCollection
+import org.gradle.api.Project
+import org.gradle.api.publish.PublishingExtension
+import org.gradle.api.publish.maven.MavenPublication
+import org.gradle.kotlin.dsl.the
+import org.gradle.kotlin.dsl.withType
+import org.gradle.plugin.devel.GradlePluginDevelopmentExtension
+import org.gradle.plugin.devel.PluginDeclaration
+import org.gradle.plugin.devel.tasks.ValidatePlugins
+
+internal class GradleTest : GradleProjectTest() {
+
+    @Test
+    fun `gradle plugin 1`() {
+        gradleProjectTest(name = "sandbox") {
+            group = "random.gradle.test"
+            version = "9.8.3-alpha.4"
+
+            pluginManager.apply("com.javiersc.hubdle")
+            hubdle { hubdle ->
+                hubdle.config { config ->
+                    config.format { format -> format.isEnabled.set(false) }
+                    config.publishing()
+                    config.versioning { versioning -> versioning.isEnabled.set(false) }
+                }
+                hubdle.gradle { gradle ->
+                    gradle.plugin { plugin ->
+                        plugin.gradlePlugin { gradlePlugin ->
+                            gradlePlugin.plugins.create("sandbox") { sandbox ->
+                                sandbox.id = "com.javiersc.sandbox"
+                                sandbox.displayName = "Sandbox"
+                                sandbox.description = "Sandbox plugin"
+                                sandbox.implementationClass = "com.javiersc.sandbox.SandboxPlugin"
+                                sandbox.tags.set(listOf("sandbox"))
+                            }
+                        }
+                    }
+                }
+                hubdle.kotlin { kotlin -> kotlin.jvm() }
+            }
+
+            project.evaluate()
+
+            pluginManager.hasPlugin("org.gradle.java-gradle-plugin").shouldBeTrue()
+            pluginManager.hasPlugin("org.gradle.maven-publish").shouldBeTrue()
+
+            val sandboxPlugin: PluginDeclaration =
+                the<GradlePluginDevelopmentExtension>().plugins.getByName("sandbox")
+            sandboxPlugin.id.shouldBe("com.javiersc.sandbox")
+            sandboxPlugin.implementationClass.shouldBe("com.javiersc.sandbox.SandboxPlugin")
+
+            val stricterValidations: List<Boolean> =
+                tasks.withType<ValidatePlugins>().map { validatePlugins ->
+                    validatePlugins.enableStricterValidation.get()
+                }
+            stricterValidations.shouldContainOnly(true)
+
+            val publications: NamedDomainObjectCollection<MavenPublication> = mavenPublications
+            val coordinates: List<String> = publications.map { publication ->
+                "${publication.name}=${publication.groupId}:${publication.artifactId}"
+            }
+            coordinates.shouldContainExactlyInAnyOrder(
+                "pluginMaven=random.gradle.test:sandbox",
+                "sandboxPluginMarkerMaven=com.javiersc.sandbox:com.javiersc.sandbox.gradle.plugin",
+            )
+
+            val versions: List<String> = publications.map(MavenPublication::getVersion)
+            versions.shouldContainOnly("9.8.3-alpha.4")
+        }
+    }
+
+    @Test
+    fun `gradle version catalog 1`() {
+        gradleProjectTest(name = "sandbox") {
+            group = "random.gradle.test"
+            version = "9.8.3-alpha.4"
+
+            pluginManager.apply("com.javiersc.hubdle")
+            hubdle { hubdle ->
+                hubdle.config { config ->
+                    config.format { format -> format.isEnabled.set(false) }
+                    config.publishing()
+                    config.versioning { versioning -> versioning.isEnabled.set(false) }
+                }
+                hubdle.gradle { gradle -> gradle.versionCatalogs() }
+            }
+
+            project.evaluate()
+
+            pluginManager.hasPlugin("org.gradle.version-catalog").shouldBeTrue()
+
+            val publications: NamedDomainObjectCollection<MavenPublication> = mavenPublications
+            val coordinates: List<String> = publications.map { publication ->
+                "${publication.name}=${publication.groupId}:${publication.artifactId}"
+            }
+            coordinates.shouldContainExactlyInAnyOrder("maven=random.gradle.test:sandbox")
+
+            val versions: List<String> = publications.map(MavenPublication::getVersion)
+            versions.shouldContainOnly("9.8.3-alpha.4")
+        }
+    }
+
+    private val Project.mavenPublications: NamedDomainObjectCollection<MavenPublication>
+        get() = the<PublishingExtension>().publications.withType<MavenPublication>()
+}

@@ -1,7 +1,6 @@
 package com.javiersc.hubdle.project.gradle
 
 import com.javiersc.gradle.testkit.test.extensions.GradleTestKitTest
-import io.kotest.matchers.file.shouldExist
 import io.kotest.matchers.string.shouldContain
 import java.io.File
 import kotlin.test.AfterTest
@@ -36,32 +35,6 @@ internal class GradleTest : GradleTestKitTest() {
                 .output
                 .shouldContain("BUILD SUCCESSFUL")
                 .shouldContain("Publications: [pluginMaven, sandboxPluginMarkerMaven]")
-        }
-    }
-
-    @Test
-    fun `build and publish gradle version-catalog-1`() {
-        gradleTestKitTest("$basePath/version-catalog", name = projectName) {
-            val moduleDir: File = projectDir.resolve("sandbox")
-            val disabledCatalog: File = moduleDir.resolve("sandbox.libs.versions.toml.disabled")
-            val enabledCatalog: File = moduleDir.resolve("sandbox.libs.versions.toml")
-            disabledCatalog.renameTo(enabledCatalog)
-            withEnvironment(gpgMap)
-            gradlew("build").output.shouldContain("BUILD SUCCESSFUL")
-            gradlew("publishToMavenLocal")
-                .output
-                .shouldContain("BUILD SUCCESSFUL")
-                .shouldContain("Publications: [maven]")
-
-            val publishedFiles: List<File> =
-                listOf(
-                    mavenLocalPath.resolve("9.8.3-alpha.4"),
-                    mavenLocalPath.resolve("maven-metadata-local.xml"),
-                    mavenLocalPath.resolve("9.8.3-alpha.4/sandbox-9.8.3-alpha.4.module"),
-                    mavenLocalPath.resolve("9.8.3-alpha.4/sandbox-9.8.3-alpha.4.pom"),
-                    mavenLocalPath.resolve("9.8.3-alpha.4/sandbox-9.8.3-alpha.4.toml"),
-                )
-            publishedFiles.onEach(File::shouldExist)
         }
     }
 }

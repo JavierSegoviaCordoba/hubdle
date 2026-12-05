@@ -19,7 +19,7 @@ jobs:
     with:
       allow-github-actor-bots: false
       publish-snapshot-tag-prefixes: 'p c d'
-      restore-kotlin-native-cache: false
+      restore-kotlin-native-cache: true
       run_before_args: './gradlew assemble publishToMavenLocalTest'
       run-sonar-linux: false
     secrets: inherit

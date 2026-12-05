@@ -10,7 +10,9 @@ import com.javiersc.hubdle.project.extensions.config.hubdleConfig
 import com.javiersc.hubdle.project.extensions.kotlin.android.hubdleAndroidAny
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.hubdleKotlinMultiplatform
 import com.javiersc.hubdle.project.extensions.shared.PluginId
+import com.sun.management.OperatingSystemMXBean
 import java.io.File
+import java.lang.management.ManagementFactory
 import javax.inject.Inject
 import org.gradle.api.Action
 import org.gradle.api.Project
@@ -37,11 +39,7 @@ public abstract class HubdleConfigTestingExtension @Inject constructor(project: 
         if (hasAndroid.get()) Options.JUnit else Options.JUnitPlatform
     }
 
-    public val maxParallelForks: Property<Int> = property {
-        val isCI: Boolean = System.getenv("CI")?.toBoolean() ?: false
-        val factor: Int = if (isCI) 1 else 2
-        (Runtime.getRuntime().availableProcessors() / factor).takeIf { it > 0 } ?: 1
-    }
+    public val maxParallelForks: Property<Int> = property { defaultMaxParallelForks }
 
     @HubdleDslMarker
     public fun maxParallelForks(forks: Int) {
@@ -111,6 +109,21 @@ public abstract class HubdleConfigTestingExtension @Inject constructor(project: 
 }
 
 private const val TEST_KIT_DIR_NAME = "testkit"
+
+private const val BYTES_PER_GIB: Double = 1024.0 * 1024.0 * 1024.0
+private const val RESERVED_MEMORY_GIB: Double = 4.0
+private const val MEMORY_PER_FORK_GIB: Double = 2.5
+
+private val defaultMaxParallelForks: Int
+    get() {
+        val processors: Int = Runtime.getRuntime().availableProcessors()
+        val forksByProcessors: Int = (processors + 1) / 2
+        val operatingSystem: OperatingSystemMXBean =
+            ManagementFactory.getOperatingSystemMXBean() as OperatingSystemMXBean
+        val memoryGib: Double = operatingSystem.totalMemorySize / BYTES_PER_GIB
+        val forksByMemory: Int = ((memoryGib - RESERVED_MEMORY_GIB) / MEMORY_PER_FORK_GIB).toInt()
+        return minOf(forksByProcessors, forksByMemory).coerceAtLeast(1)
+    }
 
 private class TestKitDirArgumentProvider(@get:Internal val testKitDir: File) :
     CommandLineArgumentProvider {

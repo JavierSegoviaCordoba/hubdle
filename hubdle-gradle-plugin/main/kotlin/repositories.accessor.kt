@@ -14,14 +14,24 @@ public const val JetBrainsKotlinDevRepo: String = "https://packages.jetbrains.te
 public const val SonatypeSnapshotsRepo: String =
     "https://oss.sonatype.org/content/repositories/snapshots"
 
-public const val GoogleMavenCentralRepo: String =
-    "https://maven-central.storage-download.googleapis.com/maven2"
+public sealed interface GoogleMavenCentralMirror {
+    public val url: String
 
-public const val GoogleMavenCentralEuRepo: String =
-    "https://maven-central-eu.storage-download.googleapis.com/maven2"
+    public data object US : GoogleMavenCentralMirror {
+        override val url: String = "https://maven-central.storage-download.googleapis.com/maven2"
+    }
 
-public const val GoogleMavenCentralAsiaRepo: String =
-    "https://maven-central-asia.storage-download.googleapis.com/maven2"
+    public data object EU : GoogleMavenCentralMirror {
+        override val url: String = "https://maven-central-eu.storage-download.googleapis.com/maven2"
+    }
+
+    public data object Asia : GoogleMavenCentralMirror {
+        override val url: String =
+            "https://maven-central-asia.storage-download.googleapis.com/maven2"
+    }
+
+    public data class Other(override val url: String) : GoogleMavenCentralMirror
+}
 
 @HubdleSettingsDslMarker
 public fun RepositoryHandler.sonatypeSnapshot(action: MavenArtifactRepository.() -> Unit = {}) {
@@ -30,10 +40,10 @@ public fun RepositoryHandler.sonatypeSnapshot(action: MavenArtifactRepository.()
 
 @HubdleSettingsDslMarker
 public fun RepositoryHandler.googleMavenCentral(
-    url: String = GoogleMavenCentralRepo,
+    mirror: GoogleMavenCentralMirror = GoogleMavenCentralMirror.US,
     action: MavenArtifactRepository.() -> Unit = {},
 ) {
-    maven(url) {
+    maven(mirror.url) {
         name = "GoogleMavenCentral"
         mavenContent { content -> content.releasesOnly() }
         action(this)

@@ -1,6 +1,6 @@
 package com.javiersc.hubdle.settings
 
-import GoogleMavenCentralRepo
+import GoogleMavenCentralMirror
 import JetBrainsComposeDevRepo
 import JetBrainsKotlinBootstrapRepo
 import JetBrainsKotlinDevRepo
@@ -133,7 +133,7 @@ private fun Settings.useHubdleOnAllProjects() {
 }
 
 private fun Settings.configureRepositories() {
-    val googleMavenCentralUrl: String? = googleMavenCentralUrl()
+    val googleMavenCentralMirror: GoogleMavenCentralMirror? = googleMavenCentralMirror()
     dependencyResolutionManagement { management ->
         management.repositories { repository ->
             repository.google { google ->
@@ -143,7 +143,9 @@ private fun Settings.configureRepositories() {
                     content.includeGroupByRegex("com\\.google.*")
                 }
             }
-            if (googleMavenCentralUrl != null) repository.googleMavenCentral(googleMavenCentralUrl)
+            if (googleMavenCentralMirror != null) {
+                repository.googleMavenCentral(googleMavenCentralMirror)
+            }
             repository.mavenCentral()
             repository.gradlePluginPortal()
         }
@@ -265,7 +267,7 @@ private fun Set<File>.getCatalogs(): Map<String, File> = mapNotNull { file ->
 private val File.isCatalog: Boolean
     get() = name.endsWith("libs.versions.toml")
 
-private fun Settings.googleMavenCentralUrl(): String? {
+private fun Settings.googleMavenCentralMirror(): GoogleMavenCentralMirror? {
     val isEnabled: Boolean =
         getBooleanProperty("hubdle.repositories.google.mavenCentral").getOrElse(true)
     if (!isEnabled) return null
@@ -273,8 +275,15 @@ private fun Settings.googleMavenCentralUrl(): String? {
         getStringProperty("hubdle.repositories.google.mavenCentral.region")
             .getOrElse(googleMavenCentralRegionByTimeZone())
             .lowercase()
-    return if (region == "us") GoogleMavenCentralRepo
-    else "https://maven-central-$region.storage-download.googleapis.com/maven2"
+    return when (region) {
+        "us" -> GoogleMavenCentralMirror.US
+        "eu" -> GoogleMavenCentralMirror.EU
+        "asia" -> GoogleMavenCentralMirror.Asia
+        else ->
+            GoogleMavenCentralMirror.Other(
+                "https://maven-central-$region.storage-download.googleapis.com/maven2"
+            )
+    }
 }
 
 private fun googleMavenCentralRegionByTimeZone(): String {

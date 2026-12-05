@@ -1,18 +1,18 @@
 package hubdle.declarative.config.analysis.sonar
 
-import com.javiersc.gradle.testkit.test.extensions.GradleTestKitTest
 import hubdle.platform.HubdleProperties
 import hubdle.platform.LogFixture.lifecycle
+import hubdle.platform.XdlGradleTestKitTest
 import io.kotest.matchers.string.shouldContainInOrder
 import io.kotest.matchers.string.shouldNotContain
 import kotlin.test.Test
 
-class HubdleDeclarativeConfigAnalysisSonarTest : GradleTestKitTest() {
+class HubdleDeclarativeConfigAnalysisSonarTest : XdlGradleTestKitTest() {
 
     @Test
     fun `GIVEN a project WHEN hubdle config analysis sonar is enabled THEN sonar feature is applied`() {
-        gradleTestKitTest("hubdle-config-analysis-sonar/basic", debug = true) {
-            gradlew(
+        xdlGradleTestKitTest(sandboxPath = "hubdle-config-analysis-sonar/basic") {
+            xdlGradlew(
                     "buildEnvironment",
                     "-P",
                     "${HubdleProperties.Logging.Enabled}=true",
@@ -30,8 +30,8 @@ class HubdleDeclarativeConfigAnalysisSonarTest : GradleTestKitTest() {
 
     @Test
     fun `GIVEN a project WHEN hubdle disabled THEN sonar feature is not applied`() {
-        gradleTestKitTest("hubdle-config-analysis-sonar/hubdle-disabled") {
-            gradlew(
+        xdlGradleTestKitTest(sandboxPath = "hubdle-config-analysis-sonar/hubdle-disabled") {
+            xdlGradlew(
                     "buildEnvironment",
                     "-P",
                     "${HubdleProperties.Logging.Enabled}=true",

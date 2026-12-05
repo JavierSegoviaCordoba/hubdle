@@ -1,7 +1,10 @@
 import com.javiersc.hubdle.logic.getSemverTagPrefixOrElse
 import com.javiersc.hubdle.logic.kotlinVersion
 import com.javiersc.hubdle.logic.mapIfKotlinVersionIsProvided
+import com.javiersc.hubdle.logic.xdl
 import com.javiersc.kotlin.stdlib.isNotNullNorBlank
+
+xdl()
 
 hubdle {
     config {
@@ -28,8 +31,9 @@ hubdle {
             }
         }
         testing {
-            test { //
+            test {
                 systemProperties["KOTLIN_VERSION"] = kotlinVersion.orEmpty()
+                jvmArgs("--add-opens=java.base/java.lang=ALL-UNNAMED")
             }
         }
     }
@@ -37,20 +41,32 @@ hubdle {
     kotlin {
         jvm {
             features {
-                jvmVersion(JavaVersion.VERSION_11)
+                jvmVersion(JavaVersion.VERSION_17)
                 kotest.enabled(true)
             }
 
             main {
+                kotlin.srcDir(layout.buildDirectory.dir("generated/main/java"))
                 dependencies {
-                    implementation(gradleApi())
-                    implementation(gradleKotlinDsl())
+                    compileOnly(gradleApi())
+                    compileOnly(gradleKotlinDsl())
                 }
             }
 
-            testFixtures()
+            testFixtures {
+                dependencies {
+                    implementation(gradleApi())
+                    implementation(gradleTestKit())
+                    implementation(hubdle.javiersc.gradle.test.extensions)
+                }
+            }
             testFunctional()
-            testIntegration()
+            testIntegration {
+                dependencies {
+                    implementation(gradleApi())
+                    implementation(hubdle.javiersc.gradle.test.extensions)
+                }
+            }
         }
     }
 }

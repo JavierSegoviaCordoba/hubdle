@@ -1,0 +1,17 @@
+package hubdle.declarative.config.documentation.readme.badges.dsl
+
+import hubdle.platform.dsl
+import hubdle.declarative.config.documentation.readme.dsl
+
+extension HubdleConfigDocumentationReadmeBadges with HubdleFeature for HubdleConfigDocumentationReadme {
+  badges {
+    mainProjectName: String?
+    kotlin: Bool = true
+    mavenCentral: Bool = true
+    snapshots: Bool = true
+    build: Bool = true
+    coverage: Bool = true
+    quality: Bool = true
+    techDebt: Bool = true
+  }
+}

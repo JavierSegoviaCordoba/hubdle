@@ -11,23 +11,18 @@ public final class com/javiersc/hubdle/hubdle/declarative/config/HubdleDeclarati
 	public static final field Version Ljava/lang/String;
 }
 
-public abstract interface class hubdle/declarative/config/HubdleConfigBuildModel : hubdle/platform/HubdleBuildModel, org/gradle/features/binding/BuildModel {
-	public abstract fun getEffectiveEnabled ()Lorg/gradle/api/provider/Property;
+public final class hubdle/declarative/config/IsHubdleConfigEnabledKt {
+	public static final fun isHubdleConfigEnabled (Lorg/gradle/api/xdl/ReactionScope;Lorg/gradle/api/Project;)Z
 }
 
-public abstract interface class hubdle/declarative/config/HubdleConfigDefinition : hubdle/platform/HubdleDefinition, org/gradle/features/binding/Definition {
-	public fun getFeatureName ()Ljava/lang/String;
-	public abstract fun getGroup ()Lorg/gradle/api/provider/Property;
+public abstract interface class hubdle/declarative/config/dsl/HubdleConfig : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/config/dsl/HubdleConfig;
+	public abstract fun group ()Lorg/gradle/api/provider/Provider;
 }
 
-public final class hubdle/declarative/config/HubdleConfigDefinition$DefaultImpls {
-	public static fun getFeatureName (Lhubdle/declarative/config/HubdleConfigDefinition;)Ljava/lang/String;
-}
-
-public class hubdle/declarative/config/HubdleConfigFeature : org/gradle/api/Plugin, org/gradle/features/binding/ProjectFeatureBinding {
-	public fun <init> ()V
-	public synthetic fun apply (Ljava/lang/Object;)V
-	public fun apply (Lorg/gradle/api/Project;)V
-	public fun bind (Lorg/gradle/features/binding/ProjectFeatureBindingBuilder;)V
+public final class hubdle/declarative/config/dsl/HubdleConfig$Impl$ : hubdle/declarative/config/dsl/HubdleConfig {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun group ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
 }
 

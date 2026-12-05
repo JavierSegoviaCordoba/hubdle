@@ -11,33 +11,6 @@ public final class com/javiersc/hubdle/hubdle/declarative/config/documentation/r
 	public static final field Version Ljava/lang/String;
 }
 
-public abstract interface class hubdle/declarative/config/documentation/readme/badges/HubdleConfigDocumentationReadmeBadgesBuildModel : hubdle/platform/HubdleBuildModel, org/gradle/features/binding/BuildModel {
-	public abstract fun getEffectiveEnabled ()Lorg/gradle/api/provider/Property;
-}
-
-public abstract interface class hubdle/declarative/config/documentation/readme/badges/HubdleConfigDocumentationReadmeBadgesDefinition : hubdle/platform/HubdleDefinition, org/gradle/features/binding/Definition {
-	public abstract fun getBuild ()Lorg/gradle/api/provider/Property;
-	public abstract fun getCoverage ()Lorg/gradle/api/provider/Property;
-	public fun getFeatureName ()Ljava/lang/String;
-	public abstract fun getKotlin ()Lorg/gradle/api/provider/Property;
-	public abstract fun getMainProjectName ()Lorg/gradle/api/provider/Property;
-	public abstract fun getMavenCentral ()Lorg/gradle/api/provider/Property;
-	public abstract fun getQuality ()Lorg/gradle/api/provider/Property;
-	public abstract fun getSnapshots ()Lorg/gradle/api/provider/Property;
-	public abstract fun getTechDebt ()Lorg/gradle/api/provider/Property;
-}
-
-public final class hubdle/declarative/config/documentation/readme/badges/HubdleConfigDocumentationReadmeBadgesDefinition$DefaultImpls {
-	public static fun getFeatureName (Lhubdle/declarative/config/documentation/readme/badges/HubdleConfigDocumentationReadmeBadgesDefinition;)Ljava/lang/String;
-}
-
-public class hubdle/declarative/config/documentation/readme/badges/HubdleConfigDocumentationReadmeBadgesFeature : org/gradle/api/Plugin, org/gradle/features/binding/ProjectFeatureBinding {
-	public fun <init> ()V
-	public synthetic fun apply (Ljava/lang/Object;)V
-	public fun apply (Lorg/gradle/api/Project;)V
-	public fun bind (Lorg/gradle/features/binding/ProjectFeatureBindingBuilder;)V
-}
-
 public abstract class hubdle/declarative/config/documentation/readme/badges/WriteReadmeBadgesTask : org/gradle/api/DefaultTask {
 	public static final field Companion Lhubdle/declarative/config/documentation/readme/badges/WriteReadmeBadgesTask$Companion;
 	public static final field NAME Ljava/lang/String;
@@ -60,5 +33,30 @@ public abstract class hubdle/declarative/config/documentation/readme/badges/Writ
 }
 
 public final class hubdle/declarative/config/documentation/readme/badges/WriteReadmeBadgesTask$Companion {
+}
+
+public abstract interface class hubdle/declarative/config/documentation/readme/badges/dsl/HubdleConfigDocumentationReadmeBadges : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public abstract fun build ()Lorg/gradle/api/provider/Provider;
+	public abstract fun coverage ()Lorg/gradle/api/provider/Provider;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/config/documentation/readme/badges/dsl/HubdleConfigDocumentationReadmeBadges;
+	public abstract fun kotlin ()Lorg/gradle/api/provider/Provider;
+	public abstract fun mainProjectName ()Lorg/gradle/api/provider/Provider;
+	public abstract fun mavenCentral ()Lorg/gradle/api/provider/Provider;
+	public abstract fun quality ()Lorg/gradle/api/provider/Provider;
+	public abstract fun snapshots ()Lorg/gradle/api/provider/Provider;
+	public abstract fun techDebt ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/config/documentation/readme/badges/dsl/HubdleConfigDocumentationReadmeBadges$Impl$ : hubdle/declarative/config/documentation/readme/badges/dsl/HubdleConfigDocumentationReadmeBadges {
+	public fun build ()Lorg/gradle/api/provider/Provider;
+	public fun coverage ()Lorg/gradle/api/provider/Provider;
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun kotlin ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun mainProjectName ()Lorg/gradle/api/provider/Provider;
+	public fun mavenCentral ()Lorg/gradle/api/provider/Provider;
+	public fun quality ()Lorg/gradle/api/provider/Provider;
+	public fun snapshots ()Lorg/gradle/api/provider/Provider;
+	public fun techDebt ()Lorg/gradle/api/provider/Provider;
 }
 

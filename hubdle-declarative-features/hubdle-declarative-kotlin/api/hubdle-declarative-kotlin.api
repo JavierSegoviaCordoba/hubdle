@@ -11,22 +11,12 @@ public final class com/javiersc/hubdle/hubdle/declarative/kotlin/HubdleDeclarati
 	public static final field Version Ljava/lang/String;
 }
 
-public abstract interface class hubdle/declarative/kotlin/HubdleKotlinBuildModel : hubdle/platform/HubdleBuildModel, org/gradle/features/binding/BuildModel {
-	public abstract fun getEffectiveEnabled ()Lorg/gradle/api/provider/Property;
+public abstract interface class hubdle/declarative/kotlin/dsl/HubdleKotlin : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/dsl/HubdleKotlin;
 }
 
-public abstract interface class hubdle/declarative/kotlin/HubdleKotlinDefinition : hubdle/platform/HubdleDefinition, org/gradle/features/binding/Definition {
-	public fun getFeatureName ()Ljava/lang/String;
-}
-
-public final class hubdle/declarative/kotlin/HubdleKotlinDefinition$DefaultImpls {
-	public static fun getFeatureName (Lhubdle/declarative/kotlin/HubdleKotlinDefinition;)Ljava/lang/String;
-}
-
-public class hubdle/declarative/kotlin/HubdleKotlinFeature : org/gradle/api/Plugin, org/gradle/features/binding/ProjectFeatureBinding {
-	public fun <init> ()V
-	public synthetic fun apply (Ljava/lang/Object;)V
-	public fun apply (Lorg/gradle/api/Project;)V
-	public fun bind (Lorg/gradle/features/binding/ProjectFeatureBindingBuilder;)V
+public final class hubdle/declarative/kotlin/dsl/HubdleKotlin$Impl$ : hubdle/declarative/kotlin/dsl/HubdleKotlin {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
 }
 

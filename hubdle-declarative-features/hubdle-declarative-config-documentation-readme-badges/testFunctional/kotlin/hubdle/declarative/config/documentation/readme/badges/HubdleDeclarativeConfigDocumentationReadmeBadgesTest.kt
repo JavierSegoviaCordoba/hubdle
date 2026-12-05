@@ -1,9 +1,9 @@
 package hubdle.declarative.config.documentation.readme.badges
 
-import com.javiersc.gradle.testkit.test.extensions.GradleTestKitTest
 import com.javiersc.kotlin.stdlib.resource
 import hubdle.platform.HubdleProperties
 import hubdle.platform.LogFixture.lifecycle
+import hubdle.platform.XdlGradleTestKitTest
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContainInOrder
 import io.kotest.matchers.string.shouldNotContain
@@ -15,12 +15,12 @@ import kotlin.test.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.MethodSource
 
-class HubdleDeclarativeConfigDocumentationReadmeBadgesTest : GradleTestKitTest() {
+class HubdleDeclarativeConfigDocumentationReadmeBadgesTest : XdlGradleTestKitTest() {
 
     @Test
     fun `GIVEN a project WHEN hubdle config documentation readme badges is enabled THEN badges feature is applied`() {
-        gradleTestKitTest("hubdle-config-documentation-readme-badges/basic") {
-            gradlew("build", "-P", "${HubdleProperties.Logging.Enabled}=true", "--no-scan")
+        xdlGradleTestKitTest(sandboxPath = "hubdle-config-documentation-readme-badges/basic") {
+            xdlGradlew("build", "-P", "${HubdleProperties.Logging.Enabled}=true", "--no-scan")
                 .output
                 .shouldContainInOrder(
                     lifecycle("hubdle") { "Feature 'hubdle' enabled on ':'" },
@@ -34,8 +34,10 @@ class HubdleDeclarativeConfigDocumentationReadmeBadgesTest : GradleTestKitTest()
 
     @Test
     fun `GIVEN a project WHEN hubdle disabled THEN badges feature is not applied`() {
-        gradleTestKitTest("hubdle-config-documentation-readme-badges/hubdle-disabled") {
-            gradlew("build", "-P", "${HubdleProperties.Logging.Enabled}=true", "--no-scan")
+        xdlGradleTestKitTest(
+            sandboxPath = "hubdle-config-documentation-readme-badges/hubdle-disabled"
+        ) {
+            xdlGradlew("build", "-P", "${HubdleProperties.Logging.Enabled}=true", "--no-scan")
                 .output
                 .shouldNotContain(lifecycle("hubdle") { "Feature 'hubdle' enabled on ':'" })
                 .shouldNotContain(lifecycle("config") { "Feature 'config' enabled on ':'" })
@@ -53,9 +55,8 @@ class HubdleDeclarativeConfigDocumentationReadmeBadgesTest : GradleTestKitTest()
         snapshot: String
     ) {
         val sandboxPath = "hubdle-config-documentation-readme-badges/snapshots/$snapshot"
-        gradleTestKitTest(sandboxPath = sandboxPath, debug = true) {
-            withArgumentsFromTXT()
-            build()
+        xdlGradleTestKitTest(sandboxPath = sandboxPath) {
+            xdlGradlewArgumentsFromTXT()
 
             val expect: File = projectDir.resolve("README.expect.md")
             val actual: File = projectDir.resolve("README.md")

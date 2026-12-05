@@ -1,18 +1,18 @@
 package hubdle.declarative.config
 
-import com.javiersc.gradle.testkit.test.extensions.GradleTestKitTest
 import hubdle.platform.HubdleProperties
 import hubdle.platform.LogFixture.lifecycle
+import hubdle.platform.XdlGradleTestKitTest
 import io.kotest.matchers.string.shouldContainInOrder
 import io.kotest.matchers.string.shouldNotContain
 import kotlin.test.Test
 
-class HubdleDeclarativeConfigTest : GradleTestKitTest() {
+class HubdleDeclarativeConfigTest : XdlGradleTestKitTest() {
 
     @Test
     fun `GIVEN a project WHEN hubdle config is enabled THEN config feature is applied`() {
-        gradleTestKitTest("hubdle-config/basic") {
-            gradlew("build", "-P", "${HubdleProperties.Logging.Enabled}=true", "--no-scan")
+        xdlGradleTestKitTest(sandboxPath = "hubdle-config/basic") {
+            xdlGradlew("build", "-P", "${HubdleProperties.Logging.Enabled}=true", "--no-scan")
                 .output
                 .shouldContainInOrder(
                     lifecycle("hubdle") { "Feature 'hubdle' enabled on ':'" },
@@ -28,8 +28,8 @@ class HubdleDeclarativeConfigTest : GradleTestKitTest() {
 
     @Test
     fun `GIVEN a project WHEN hubdle config is enabled and hubdle disabled THEN config feature is not applied`() {
-        gradleTestKitTest("hubdle-config/hubdle-disabled") {
-            gradlew("build", "-P", "${HubdleProperties.Logging.Enabled}=true", "--no-scan")
+        xdlGradleTestKitTest(sandboxPath = "hubdle-config/hubdle-disabled") {
+            xdlGradlew("build", "-P", "${HubdleProperties.Logging.Enabled}=true", "--no-scan")
                 .output
                 .shouldNotContain(lifecycle("hubdle") { "Feature 'hubdle' enabled on ':'" })
                 .shouldNotContain(lifecycle("config") { "Feature 'config' enabled on ':'" })

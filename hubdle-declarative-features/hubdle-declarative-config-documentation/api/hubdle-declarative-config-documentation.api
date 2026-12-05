@@ -11,22 +11,16 @@ public final class com/javiersc/hubdle/hubdle/declarative/config/documentation/H
 	public static final field Version Ljava/lang/String;
 }
 
-public abstract interface class hubdle/declarative/config/documentation/HubdleConfigDocumentationBuildModel : hubdle/platform/HubdleBuildModel, org/gradle/features/binding/BuildModel {
-	public abstract fun getEffectiveEnabled ()Lorg/gradle/api/provider/Property;
+public final class hubdle/declarative/config/documentation/IsHubdleConfigDocumentationEnabledKt {
+	public static final fun isHubdleConfigDocumentationEnabled (Lorg/gradle/api/xdl/ReactionScope;Lorg/gradle/api/Project;)Z
 }
 
-public abstract interface class hubdle/declarative/config/documentation/HubdleConfigDocumentationDefinition : hubdle/platform/HubdleDefinition, org/gradle/features/binding/Definition {
-	public fun getFeatureName ()Ljava/lang/String;
+public abstract interface class hubdle/declarative/config/documentation/dsl/HubdleConfigDocumentation : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/config/documentation/dsl/HubdleConfigDocumentation;
 }
 
-public final class hubdle/declarative/config/documentation/HubdleConfigDocumentationDefinition$DefaultImpls {
-	public static fun getFeatureName (Lhubdle/declarative/config/documentation/HubdleConfigDocumentationDefinition;)Ljava/lang/String;
-}
-
-public class hubdle/declarative/config/documentation/HubdleConfigDocumentationFeature : org/gradle/api/Plugin, org/gradle/features/binding/ProjectFeatureBinding {
-	public fun <init> ()V
-	public synthetic fun apply (Ljava/lang/Object;)V
-	public fun apply (Lorg/gradle/api/Project;)V
-	public fun bind (Lorg/gradle/features/binding/ProjectFeatureBindingBuilder;)V
+public final class hubdle/declarative/config/documentation/dsl/HubdleConfigDocumentation$Impl$ : hubdle/declarative/config/documentation/dsl/HubdleConfigDocumentation {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
 }
 

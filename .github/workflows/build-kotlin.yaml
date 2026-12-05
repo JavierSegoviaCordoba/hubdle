@@ -20,6 +20,7 @@ jobs:
       allow-github-actor-bots: false
       publish-snapshot-tag-prefixes: 'p c d'
       restore-kotlin-native-cache: false
-      run_before_args: './gradlew assemble publishToMavenLocalTest'
+      gradle-args: '-P kotlin.compiler.execution.strategy=in-process'
+      run_before_args: './gradlew assemble publishToMavenLocalTest -P kotlin.compiler.execution.strategy=in-process'
       run-sonar-linux: false
     secrets: inherit

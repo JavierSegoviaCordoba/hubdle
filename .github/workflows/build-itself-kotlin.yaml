@@ -22,5 +22,6 @@ jobs:
       tag-prefix: 'p'
       gradle-args-build: '--exclude-task functionalTest'
       restore-kotlin-native-cache: false
-      run_before_args: './gradlew assemble publishToMavenLocalTest'
+      gradle-args: '-P kotlin.compiler.execution.strategy=in-process'
+      run_before_args: './gradlew assemble publishToMavenLocalTest -P kotlin.compiler.execution.strategy=in-process'
     secrets: inherit

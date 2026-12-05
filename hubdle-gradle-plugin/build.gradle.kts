@@ -10,6 +10,8 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 
 val kotlinVersion: String? =
     getStringProperty("kotlinVersion").orNull.takeIf(String?::isNotNullNorBlank)
+val isMacOsCI: Boolean =
+    System.getProperty("os.name").startsWith("Mac") && System.getenv("CI").toBoolean()
 val semverTagPrefix: String =
     getStringProperty("semver.tagPrefix").orNull.takeIf { it != "null" } ?: "p"
 
@@ -44,6 +46,7 @@ hubdle {
             }
         }
         testing {
+            if (isMacOsCI) maxParallelForks(2)
             test { //
                 systemProperties["KOTLIN_VERSION"] = kotlinVersion.orEmpty()
             }
@@ -191,4 +194,20 @@ tasks {
     the<KotlinProjectExtension>().sourceSets.named("main").configure {
         kotlin.srcDirs(hubdleCodegen)
     }
+}
+
+if (isMacOsCI) {
+    tasks.withType<Test>().configureEach {
+        val taskPath: String = path
+        doFirst { printMemory("$taskPath start") }
+        doLast { printMemory("$taskPath end") }
+    }
+}
+
+fun printMemory(label: String) {
+    val command: List<String> =
+        listOf("sh", "-c", "sysctl -n hw.ncpu hw.memsize vm.swapusage; vm_stat; memory_pressure -Q")
+    val output: String = ProcessBuilder(command).redirectErrorStream(true).start().inputStream.bufferedReader().readText()
+    println("MEMORY $label")
+    println(output)
 }

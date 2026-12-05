@@ -132,7 +132,11 @@ hubdle {
             }
 
             testFixtures()
-            testFunctional()
+            testFunctional {
+                dependencies { //
+                    implementation(testFixtures(projects.platform))
+                }
+            }
             testIntegration {
                 dependencies { //
                     implementation(testFixtures(projects.platform))

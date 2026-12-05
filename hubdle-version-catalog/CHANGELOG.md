@@ -14,6 +14,8 @@
 
 ### Updated
 
+- `com.javiersc.gradle:gradle-test-extensions -> 1.0.0-alpha.35`
+- `com.javiersc.gradle:gradle-extensions -> 1.0.0-alpha.35`
 - `com.javiersc.hubdle:com.javiersc.hubdle.gradle.plugin -> 0.22.0`
 
 ## [0.16.0] - 2026-12-03

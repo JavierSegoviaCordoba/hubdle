@@ -10,7 +10,10 @@ internal fun DevKitPropertiesDsl<*>.configureOptions(
     project: Project,
     options: HubdleKotlinCompilerDevKitOptions<*>,
 ) {
-    options.pluginPackage.orNull?.let { pluginPackage.set(it) }
+    options.pluginId.orNull?.let { id: String -> pluginId.set(id) }
+    options.generatedClassesPackage.orNull?.let { packageName: String ->
+        generatedClassesPackage.set(packageName)
+    }
 
     val cliMinVersion: String? = options.cliMinVersion.orNull
     if (cliMinVersion != null) {

@@ -91,12 +91,23 @@ public interface HubdleKotlinCompilerDevKitOptions<T : DevKitPropertiesDsl<*>> {
         companionLibraries.add(project.path)
     }
 
-    /** The plugin ID and the package of the generated classes. The DevKit default is the group. */
-    public val pluginPackage: Property<String>
+    /**
+     * The plugin ID. The DevKit default is the group, and it is the default of
+     * `generatedClassesPackage` and the class loader ID.
+     */
+    public val pluginId: Property<String>
 
     @HubdleDslMarker
-    public fun pluginPackage(value: String) {
-        pluginPackage.set(value)
+    public fun pluginId(value: String) {
+        pluginId.set(value)
+    }
+
+    /** The package of the generated classes, `pluginId` by default. */
+    public val generatedClassesPackage: Property<String>
+
+    @HubdleDslMarker
+    public fun generatedClassesPackage(value: String) {
+        generatedClassesPackage.set(value)
     }
 
     /** Configures the DevKit extension (`pluginDevKit { }`) directly. */

@@ -2,11 +2,11 @@ package hubdle.declarative
 
 import com.javiersc.gradle.project.test.extensions.GradleProjectTest
 import hubdle.platform.dsl.Hubdle
+import hubdle.platform.featureNode
 import hubdle.platform.reactionScope
 import hubdle.platform.tasks.lifecycle.FixChecksTask
 import hubdle.platform.tasks.lifecycle.GenerateTask
 import hubdle.platform.tasks.lifecycle.TestsTask
-import hubdle.platform.xdlNode
 import io.kotest.matchers.booleans.shouldBeFalse
 import io.kotest.matchers.booleans.shouldBeTrue
 import io.kotest.matchers.collections.shouldContainAll
@@ -19,7 +19,7 @@ internal class HubdleReactionTest : GradleProjectTest() {
     @Test
     fun `hubdle applies the base plugin and registers the lifecycle tasks`() {
         gradleProjectTest(name = "sandbox-project") {
-            val hubdle: Hubdle = Hubdle.from(xdlNode(), providers)
+            val hubdle: Hubdle = Hubdle.from(featureNode(), providers)
 
             HubdleReaction().on(hubdle, this, reactionScope())
 
@@ -31,7 +31,7 @@ internal class HubdleReactionTest : GradleProjectTest() {
     @Test
     fun `hubdle check depends on tests and assemble depends on generate`() {
         gradleProjectTest(name = "sandbox-project") {
-            val hubdle: Hubdle = Hubdle.from(xdlNode(), providers)
+            val hubdle: Hubdle = Hubdle.from(featureNode(), providers)
 
             HubdleReaction().on(hubdle, this, reactionScope())
 
@@ -43,7 +43,7 @@ internal class HubdleReactionTest : GradleProjectTest() {
     @Test
     fun `hubdle does nothing when it is disabled`() {
         gradleProjectTest(name = "sandbox-project") {
-            val hubdle: Hubdle = Hubdle.from(xdlNode("enabled" to false), providers)
+            val hubdle: Hubdle = Hubdle.from(featureNode("enabled" to false), providers)
 
             HubdleReaction().on(hubdle, this, reactionScope())
 

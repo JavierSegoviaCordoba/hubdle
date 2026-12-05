@@ -87,6 +87,34 @@ internal class HubdleDeclarativeTest : GradleTestKitTest() {
     }
 
     @Test
+    fun `GIVEN a project WHEN features are enabled from properties THEN only those features are applied`() {
+        hubdleDeclarativeTest(sandboxPath = "enabled-sources") {
+            val output: String =
+                xdlGradlew(
+                        "tasks",
+                        "--all",
+                        "-P",
+                        "${HubdleProperties.Logging.Enabled}=true",
+                        "-P",
+                        "HUBDLE_CONFIG_DOCUMENTATION_ENABLED=false",
+                        "--no-scan",
+                    )
+                    .output
+            output.shouldContain(
+                lifecycle(HubdleConfigAnalysisReaction.NAME) { "Feature 'analysis' enabled on ':'" }
+            )
+            output.shouldContain(
+                lifecycle(HubdleKotlinReaction.NAME) { "Feature 'kotlin' enabled on ':'" }
+            )
+            output.shouldNotContain(
+                lifecycle(HubdleConfigDocumentationReaction.NAME) {
+                    "Feature 'documentation' enabled on ':'"
+                }
+            )
+        }
+    }
+
+    @Test
     fun `GIVEN a project WHEN hubdle is disabled THEN no feature is applied`() {
         hubdleDeclarativeTest(sandboxPath = "hubdle-disabled") {
             val output: String =

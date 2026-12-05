@@ -31,8 +31,9 @@ hubdle {
             }
         }
         testing {
-            test { //
+            test {
                 systemProperties["KOTLIN_VERSION"] = kotlinVersion.orEmpty()
+                jvmArgs("--add-opens=java.base/java.lang=ALL-UNNAMED")
             }
         }
     }
@@ -40,7 +41,7 @@ hubdle {
     kotlin {
         jvm {
             features {
-                jvmVersion(JavaVersion.VERSION_11)
+                jvmVersion(JavaVersion.VERSION_17)
                 kotest.enabled(true)
             }
 
@@ -58,7 +59,12 @@ hubdle {
                 }
             }
             testFunctional()
-            testIntegration()
+            testIntegration {
+                dependencies {
+                    implementation(gradleApi())
+                    implementation(hubdle.javiersc.gradle.test.extensions)
+                }
+            }
         }
     }
 }

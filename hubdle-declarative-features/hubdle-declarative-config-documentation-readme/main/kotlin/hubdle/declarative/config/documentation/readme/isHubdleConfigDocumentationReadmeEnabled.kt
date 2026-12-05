@@ -2,14 +2,23 @@ package hubdle.declarative.config.documentation.readme
 
 import hubdle.declarative.config.documentation.isHubdleConfigDocumentationEnabled
 import hubdle.declarative.config.documentation.readme.dsl.HubdleConfigDocumentationReadme
-import hubdle.platform.isEnabled
+import hubdle.platform.isFeatureEnabled
+import org.gradle.api.Project
 import org.gradle.api.xdl.ReactionScope
 
-public fun HubdleConfigDocumentationReadme?.isEffectivelyEnabled(scope: ReactionScope): Boolean =
-    isEnabled(parentEnabled = scope.isHubdleConfigDocumentationEnabled, default = true)
+public fun HubdleConfigDocumentationReadme.isEffectivelyEnabled(
+    project: Project,
+    scope: ReactionScope,
+): Boolean =
+    project.isFeatureEnabled(
+        feature = this,
+        path = HubdleConfigDocumentationReadmeReaction.PATH,
+        parentEnabled = scope.isHubdleConfigDocumentationEnabled(project),
+    )
 
-public val ReactionScope.isHubdleConfigDocumentationReadmeEnabled: Boolean
-    get() =
-        ancestor(HubdleConfigDocumentationReadme::class.java)
-            .orElse(null)
-            .isEffectivelyEnabled(this)
+public fun ReactionScope.isHubdleConfigDocumentationReadmeEnabled(project: Project): Boolean =
+    ancestor(HubdleConfigDocumentationReadme::class.java)
+        .map { feature: HubdleConfigDocumentationReadme ->
+            feature.isEffectivelyEnabled(project, this)
+        }
+        .orElse(false)

@@ -14,6 +14,7 @@ public final class com/javiersc/hubdle/hubdle/declarative/config/documentation/r
 public final class hubdle/declarative/config/documentation/readme/badges/HubdleConfigDocumentationReadmeBadgesReaction : org/gradle/api/xdl/Reaction {
 	public static final field Companion Lhubdle/declarative/config/documentation/readme/badges/HubdleConfigDocumentationReadmeBadgesReaction$Companion;
 	public static final field NAME Ljava/lang/String;
+	public static final field PATH Ljava/lang/String;
 	public fun <init> ()V
 	public fun on (Lhubdle/declarative/config/documentation/readme/badges/dsl/HubdleConfigDocumentationReadmeBadges;Lorg/gradle/api/Project;Lorg/gradle/api/xdl/ReactionScope;)V
 	public synthetic fun on (Ljava/lang/Object;Ljava/lang/Object;Lorg/gradle/api/xdl/ReactionScope;)V
@@ -23,8 +24,8 @@ public final class hubdle/declarative/config/documentation/readme/badges/HubdleC
 }
 
 public final class hubdle/declarative/config/documentation/readme/badges/IsHubdleConfigDocumentationReadmeBadgesEnabledKt {
-	public static final fun isEffectivelyEnabled (Lhubdle/declarative/config/documentation/readme/badges/dsl/HubdleConfigDocumentationReadmeBadges;Lorg/gradle/api/xdl/ReactionScope;)Z
-	public static final fun isHubdleConfigDocumentationReadmeBadgesEnabled (Lorg/gradle/api/xdl/ReactionScope;)Z
+	public static final fun isEffectivelyEnabled (Lhubdle/declarative/config/documentation/readme/badges/dsl/HubdleConfigDocumentationReadmeBadges;Lorg/gradle/api/Project;Lorg/gradle/api/xdl/ReactionScope;)Z
+	public static final fun isHubdleConfigDocumentationReadmeBadgesEnabled (Lorg/gradle/api/xdl/ReactionScope;Lorg/gradle/api/Project;)Z
 }
 
 public abstract class hubdle/declarative/config/documentation/readme/badges/WriteReadmeBadgesTask : org/gradle/api/DefaultTask {

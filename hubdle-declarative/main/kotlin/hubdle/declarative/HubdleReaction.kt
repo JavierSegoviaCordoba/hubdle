@@ -1,7 +1,7 @@
 package hubdle.declarative
 
 import hubdle.platform.dsl.Hubdle
-import hubdle.platform.isHubdleEnabled
+import hubdle.platform.isEffectivelyEnabled
 import hubdle.platform.logLifecycle
 import hubdle.platform.tasks.kotlin.prepareKotlinIdeaImport
 import hubdle.platform.tasks.lifecycle.FixChecksTask
@@ -16,7 +16,7 @@ import org.gradle.kotlin.dsl.apply
 public class HubdleReaction : Reaction<Hubdle, Project> {
 
     override fun on(data: Hubdle, project: Project, scope: ReactionScope) {
-        if (data.isHubdleEnabled) {
+        if (data.isEffectivelyEnabled(project)) {
             project.logLifecycle(data, NAME) { "Feature '$NAME' enabled on '${project.path}'" }
             project.pluginManager.apply(BasePlugin::class)
             project.registerHubdleLifecycleTasks(data)

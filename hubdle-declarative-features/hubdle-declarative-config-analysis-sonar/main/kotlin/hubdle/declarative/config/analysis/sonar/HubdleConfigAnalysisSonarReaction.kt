@@ -1,5 +1,6 @@
 package hubdle.declarative.config.analysis.sonar
 
+import hubdle.declarative.config.analysis.HubdleConfigAnalysisReaction
 import hubdle.declarative.config.analysis.sonar.dsl.HubdleConfigAnalysisSonar
 import hubdle.platform.PluginIds
 import hubdle.platform.applyPlugin
@@ -14,7 +15,7 @@ import org.sonarqube.gradle.SonarProperties
 public class HubdleConfigAnalysisSonarReaction : Reaction<HubdleConfigAnalysisSonar, Project> {
 
     override fun on(data: HubdleConfigAnalysisSonar, project: Project, scope: ReactionScope) {
-        if (data.isEffectivelyEnabled(scope)) {
+        if (data.isEffectivelyEnabled(project, scope)) {
             project.logLifecycle(data, NAME) { "Feature '$NAME' enabled on '${project.path}'" }
             project.configureSonar(data)
         }
@@ -27,11 +28,11 @@ public class HubdleConfigAnalysisSonarReaction : Reaction<HubdleConfigAnalysisSo
             isSkipProject = false
             properties { properties: SonarProperties ->
                 fun prop(key: String, value: Any) = properties.property("sonar.$key", value)
-                prop("host.url", data.hostUrl().orNull ?: DEFAULT_HOST_URL)
-                prop("token", data.token().orNull.orEmpty())
-                prop("organization", data.organization().orNull.orEmpty())
-                prop("projectKey", data.projectKey().orNull.orEmpty())
-                prop("projectName", data.projectName().orNull.orEmpty())
+                prop("host.url", data.hostUrl().get())
+                prop("token", data.token().get())
+                prop("organization", data.organization().get())
+                prop("projectKey", data.projectKey().get())
+                prop("projectName", data.projectName().get())
                 for ((key: String, value: Any?) in properties.properties) {
                     if (key != "token" && key != "projectKey") {
                         logLifecycle(data, NAME) { "Sonar property '$key' set to '$value'" }
@@ -43,6 +44,6 @@ public class HubdleConfigAnalysisSonarReaction : Reaction<HubdleConfigAnalysisSo
 
     public companion object {
         public const val NAME: String = "sonar"
-        public const val DEFAULT_HOST_URL: String = "https://sonarcloud.io"
+        public const val PATH: String = "${HubdleConfigAnalysisReaction.PATH}.$NAME"
     }
 }

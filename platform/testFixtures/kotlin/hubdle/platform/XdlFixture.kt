@@ -7,6 +7,15 @@ import org.gradle.api.xdl.ReactionScope
 
 fun xdlNode(vararg fields: Pair<String, Any?>): ConfigurationNode = XdlNode(mapOf(*fields))
 
+fun featureNode(vararg fields: Pair<String, Any?>): ConfigurationNode =
+    xdlNode("enabled" to true, "loggingEnabled" to false, *fields)
+
+fun xdlBranch(name: String, vararg fields: Pair<String, Any?>): Any =
+    XdlBranch(name, mapOf(*fields))
+
+fun xdlBranchNode(name: String, vararg fields: Pair<String, Any?>): ConfigurationNode =
+    XdlNode(xdlBranch(name, *fields))
+
 fun reactionScope(vararg ancestors: Any): ReactionScope = XdlReactionScope(ancestors.toList())
 
 private class XdlNode(private val value: Any?) : ConfigurationNode {
@@ -15,7 +24,7 @@ private class XdlNode(private val value: Any?) : ConfigurationNode {
         findField(name).orElseThrow { NoSuchElementException("No field '$name'") }
 
     override fun findField(name: String): Optional<ConfigurationNode> {
-        val fields: Map<*, *> = value as Map<*, *>
+        val fields: Map<*, *> = if (value is XdlBranch) value.fields else value as Map<*, *>
         return if (fields.containsKey(name)) Optional.of(XdlNode(fields[name]))
         else Optional.empty()
     }
@@ -39,8 +48,16 @@ private class XdlNode(private val value: Any?) : ConfigurationNode {
             keyMapper.map(XdlNode(key)) to valueMapper.map(XdlNode(item))
         }
 
-    override fun resolvedBranch(): String = value as String
+    override fun resolvedBranch(): String =
+        when (value) {
+            is XdlBranch -> value.name
+            is Boolean -> "Bool"
+            is String -> "String"
+            else -> error("No branch for '$value'")
+        }
 }
+
+private class XdlBranch(val name: String, val fields: Map<String, Any?>)
 
 private class XdlReactionScope(private val ancestors: List<Any>) : ReactionScope {
 

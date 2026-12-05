@@ -2,11 +2,21 @@ package hubdle.declarative.config.analysis
 
 import hubdle.declarative.config.analysis.dsl.HubdleConfigAnalysis
 import hubdle.declarative.config.isHubdleConfigEnabled
-import hubdle.platform.isEnabled
+import hubdle.platform.isFeatureEnabled
+import org.gradle.api.Project
 import org.gradle.api.xdl.ReactionScope
 
-public fun HubdleConfigAnalysis?.isEffectivelyEnabled(scope: ReactionScope): Boolean =
-    isEnabled(parentEnabled = scope.isHubdleConfigEnabled, default = false)
+public fun HubdleConfigAnalysis.isEffectivelyEnabled(
+    project: Project,
+    scope: ReactionScope,
+): Boolean =
+    project.isFeatureEnabled(
+        feature = this,
+        path = HubdleConfigAnalysisReaction.PATH,
+        parentEnabled = scope.isHubdleConfigEnabled(project),
+    )
 
-public val ReactionScope.isHubdleConfigAnalysisEnabled: Boolean
-    get() = ancestor(HubdleConfigAnalysis::class.java).orElse(null).isEffectivelyEnabled(this)
+public fun ReactionScope.isHubdleConfigAnalysisEnabled(project: Project): Boolean =
+    ancestor(HubdleConfigAnalysis::class.java)
+        .map { feature: HubdleConfigAnalysis -> feature.isEffectivelyEnabled(project, this) }
+        .orElse(false)

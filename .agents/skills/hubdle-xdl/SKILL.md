@@ -7,8 +7,9 @@ description: Add or change Hubdle Declarative features built with Gradle's XDL (
 
 ## Shape
 
-- `platform` owns the `HubdleFeature` trait (`enabled`, `loggingEnabled`), the `hubdle {}` root,
-  the enabled and logging helpers, and the XDL test fixtures (`xdlNode`, `reactionScope`).
+- `platform` owns the `HubdleFeature` trait (`enabled`, `loggingEnabled`), the `Enabled` union,
+  the `hubdle {}` root, the property sources, the enabled and logging helpers, and the XDL test
+  fixtures (`xdlNode`, `featureNode`, `xdlBranch`, `reactionScope`).
 - Each `hubdle-declarative-features/*` module owns one feature: an `extension` for its parent, a
   reaction and its enabled helpers. A feature module depends on its parent module.
 - `hubdle-declarative` owns the root reaction and the plugin descriptor
@@ -29,23 +30,34 @@ description: Add or change Hubdle Declarative features built with Gradle's XDL (
 
    extension Hubdle<Feature> with HubdleFeature for Hubdle<Parent> {
      <block> {
-       someOption: String?
+       someOption: String = "default"
      }
    }
    ```
 
-3. Add `isHubdle<Feature>Enabled.kt` with `Hubdle<Feature>?.isEffectivelyEnabled(scope)` and
-   `ReactionScope.isHubdle<Feature>Enabled`, built on the parent's helper and the feature default.
-4. Add `Hubdle<Feature>Reaction : Reaction<Hubdle<Feature>, Project>`, public, with a `NAME`
-   constant, doing nothing unless `data.isEffectivelyEnabled(scope)`.
+3. Add `isHubdle<Feature>Enabled.kt` with `Hubdle<Feature>.isEffectivelyEnabled(project, scope)`
+   and `ReactionScope.isHubdle<Feature>Enabled(project)`, built on `isFeatureEnabled` and the
+   parent's helper.
+4. Add `Hubdle<Feature>Reaction : Reaction<Hubdle<Feature>, Project>`, public, with `NAME` and
+   `PATH` (`"${<Parent>Reaction.PATH}.$NAME"`) constants, doing nothing unless
+   `data.isEffectivelyEnabled(project, scope)`.
 5. Add the reaction to the plugin descriptor and the module to `hubdle-declarative` dependencies.
 6. Add integration tests calling the reaction with facades built by
-   `Facade.from(xdlNode(...), providers)` and `reactionScope(parent, ..., hubdle)`, nearest
-   ancestor first.
+   `Facade.from(featureNode(...), providers)` and `reactionScope(parent, ..., hubdle)`, nearest
+   ancestor first. `featureNode` only adds the trait defaults, so pass every other field with a
+   default.
 
 ## Rules
 
-- A reaction only runs when its block is written, so a feature without a block is not applied.
+- A reaction only runs when its block is written, so a feature without a block is not applied,
+  and a written block is enabled unless `enabled` says otherwise.
+- Avoid nullable fields: give every field a literal default (`Bool = true`, `String = ""`).
+  Keep `?` only when the default is computed at build time; defaults can't reference other
+  fields.
+- `enabled` resolves in this order: the `hubdle.<path>.enabled` property, the `Enabled` value,
+  the parent. Read Gradle properties and environment variables with `findGradleProperty`,
+  `findEnvironmentVariable` and `findPropertyOrEnvironmentVariable`, never with `providers`
+  directly, so `local.properties`, `.env` and every name variant work.
 - Ancestors are in the `ReactionScope`; the feature data itself is not.
 - Read DSL values with `get()`/`orNull` in reactions: the data is complete when they run.
 - Keep `gradleApi()` `compileOnly` in `platform`: on the plugin classpath it breaks the facades.
@@ -58,11 +70,12 @@ description: Add or change Hubdle Declarative features built with Gradle's XDL (
   since Hubdle resets the Kotlin source directories.
 - The plugin is registered in `gradlePlugin`, because `xdl-gradle-plugin` only reads descriptors
   from `src/main/xdl`.
-- `testFunctional()` stays enabled because Hubdle only registers `integrationTest` with it.
+- `testFunctional()` stays enabled because Hubdle 0.23.0 only registers `integrationTest` with
+  it.
 
 ## Testing
 
 - Integration tests cover the reactions with ProjectBuilder.
-- TestKit can't load XDL schemas from the injected plugin classpath. To check `.xdl` scripts end
-  to end, use a build whose `settings.gradle.xdl` has
-  `pluginManagement { includedBuilds ["<repo>"] }` and the plugin repositories.
+- Functional tests in `hubdle-declarative` run `.xdl` builds with TestKit. XDL only loads
+  schemas from the settings classpath, so each test adds the plugin classpath to it with an init
+  script.

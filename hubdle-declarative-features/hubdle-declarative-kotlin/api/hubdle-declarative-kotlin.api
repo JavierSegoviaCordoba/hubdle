@@ -14,6 +14,7 @@ public final class com/javiersc/hubdle/hubdle/declarative/kotlin/HubdleDeclarati
 public final class hubdle/declarative/kotlin/HubdleKotlinReaction : org/gradle/api/xdl/Reaction {
 	public static final field Companion Lhubdle/declarative/kotlin/HubdleKotlinReaction$Companion;
 	public static final field NAME Ljava/lang/String;
+	public static final field PATH Ljava/lang/String;
 	public fun <init> ()V
 	public fun on (Lhubdle/declarative/kotlin/dsl/HubdleKotlin;Lorg/gradle/api/Project;Lorg/gradle/api/xdl/ReactionScope;)V
 	public synthetic fun on (Ljava/lang/Object;Ljava/lang/Object;Lorg/gradle/api/xdl/ReactionScope;)V
@@ -23,8 +24,8 @@ public final class hubdle/declarative/kotlin/HubdleKotlinReaction$Companion {
 }
 
 public final class hubdle/declarative/kotlin/IsHubdleKotlinEnabledKt {
-	public static final fun isEffectivelyEnabled (Lhubdle/declarative/kotlin/dsl/HubdleKotlin;Lorg/gradle/api/xdl/ReactionScope;)Z
-	public static final fun isHubdleKotlinEnabled (Lorg/gradle/api/xdl/ReactionScope;)Z
+	public static final fun isEffectivelyEnabled (Lhubdle/declarative/kotlin/dsl/HubdleKotlin;Lorg/gradle/api/Project;Lorg/gradle/api/xdl/ReactionScope;)Z
+	public static final fun isHubdleKotlinEnabled (Lorg/gradle/api/xdl/ReactionScope;Lorg/gradle/api/Project;)Z
 }
 
 public abstract interface class hubdle/declarative/kotlin/dsl/HubdleKotlin : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {

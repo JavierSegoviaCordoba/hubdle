@@ -5,10 +5,10 @@ import hubdle.declarative.config.analysis.dsl
 
 extension HubdleConfigAnalysisSonar with HubdleFeature for HubdleConfigAnalysis {
   sonar {
-    hostUrl: String?
-    token: String?
-    organization: String?
-    projectKey: String?
-    projectName: String?
+    hostUrl: String = "https://sonarcloud.io"
+    token: String = ""
+    organization: String = ""
+    projectKey: String = ""
+    projectName: String = ""
   }
 }

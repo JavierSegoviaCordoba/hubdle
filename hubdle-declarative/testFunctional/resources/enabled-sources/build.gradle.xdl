@@ -1,0 +1,12 @@
+hubdle {
+  config {
+    analysis {
+      enabled GradleProperty { value "hubdle.test.analysis" }
+    }
+    documentation {
+    }
+  }
+  kotlin {
+    enabled EnvironmentVariable { value "HUBDLE_TEST_KOTLIN", enabled false }
+  }
+}

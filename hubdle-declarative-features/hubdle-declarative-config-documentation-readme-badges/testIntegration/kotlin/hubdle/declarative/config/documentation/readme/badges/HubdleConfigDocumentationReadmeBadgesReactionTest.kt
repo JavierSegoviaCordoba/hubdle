@@ -6,12 +6,13 @@ import hubdle.declarative.config.documentation.readme.badges.dsl.HubdleConfigDoc
 import hubdle.declarative.config.documentation.readme.dsl.HubdleConfigDocumentationReadme
 import hubdle.declarative.config.dsl.HubdleConfig
 import hubdle.platform.dsl.Hubdle
+import hubdle.platform.featureNode
 import hubdle.platform.reactionScope
-import hubdle.platform.xdlNode
 import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.shouldBe
 import kotlin.test.Test
 import org.gradle.api.Project
+import org.gradle.api.xdl.ConfigurationNode
 import org.gradle.api.xdl.ReactionScope
 import org.gradle.kotlin.dsl.named
 
@@ -141,7 +142,7 @@ internal class HubdleConfigDocumentationReadmeBadgesReactionTest : GradleProject
     fun `readme badges are not registered when readme is disabled`() {
         gradleProjectTest(sandboxPath = SANDBOX_PATH, name = "sandbox-project") {
             val badges: HubdleConfigDocumentationReadmeBadges =
-                HubdleConfigDocumentationReadmeBadges.from(xdlNode(), providers)
+                HubdleConfigDocumentationReadmeBadges.from(badgesNode(), providers)
 
             HubdleConfigDocumentationReadmeBadgesReaction()
                 .on(badges, this, scope(readmeEnabled = false))
@@ -154,7 +155,7 @@ internal class HubdleConfigDocumentationReadmeBadgesReactionTest : GradleProject
     fun `readme badges are not registered when hubdle is disabled`() {
         gradleProjectTest(sandboxPath = SANDBOX_PATH, name = "sandbox-project") {
             val badges: HubdleConfigDocumentationReadmeBadges =
-                HubdleConfigDocumentationReadmeBadges.from(xdlNode("enabled" to true), providers)
+                HubdleConfigDocumentationReadmeBadges.from(badgesNode("enabled" to true), providers)
 
             HubdleConfigDocumentationReadmeBadgesReaction()
                 .on(badges, this, scope(hubdleEnabled = false))
@@ -166,20 +167,32 @@ internal class HubdleConfigDocumentationReadmeBadgesReactionTest : GradleProject
 
 private fun Project.applyBadges(vararg fields: Pair<String, Any?>) {
     val badges: HubdleConfigDocumentationReadmeBadges =
-        HubdleConfigDocumentationReadmeBadges.from(xdlNode(*fields), providers)
+        HubdleConfigDocumentationReadmeBadges.from(badgesNode(*fields), providers)
     HubdleConfigDocumentationReadmeBadgesReaction().on(badges, this, scope())
 }
+
+private fun badgesNode(vararg fields: Pair<String, Any?>): ConfigurationNode =
+    featureNode(
+        "kotlin" to true,
+        "mavenCentral" to true,
+        "snapshots" to true,
+        "build" to true,
+        "coverage" to true,
+        "quality" to true,
+        "techDebt" to true,
+        *fields,
+    )
 
 private fun Project.scope(
     readmeEnabled: Boolean = true,
     hubdleEnabled: Boolean = true,
 ): ReactionScope {
-    val hubdle: Hubdle = Hubdle.from(xdlNode("enabled" to hubdleEnabled), providers)
-    val config: HubdleConfig = HubdleConfig.from(xdlNode(), providers)
+    val hubdle: Hubdle = Hubdle.from(featureNode("enabled" to hubdleEnabled), providers)
+    val config: HubdleConfig = HubdleConfig.from(featureNode(), providers)
     val documentation: HubdleConfigDocumentation =
-        HubdleConfigDocumentation.from(xdlNode(), providers)
+        HubdleConfigDocumentation.from(featureNode(), providers)
     val readme: HubdleConfigDocumentationReadme =
-        HubdleConfigDocumentationReadme.from(xdlNode("enabled" to readmeEnabled), providers)
+        HubdleConfigDocumentationReadme.from(featureNode("enabled" to readmeEnabled), providers)
     return reactionScope(readme, documentation, config, hubdle)
 }
 

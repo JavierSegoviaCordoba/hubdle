@@ -12,6 +12,19 @@ val kotlinVersion: String? =
     getStringProperty("kotlinVersion").orNull.takeIf(String?::isNotNullNorBlank)
 val isMacOsCI: Boolean =
     System.getProperty("os.name").startsWith("Mac") && System.getenv("CI").toBoolean()
+val defaultMaxParallelForks: Int =
+    run {
+        val processors: Int = Runtime.getRuntime().availableProcessors()
+        val forksByProcessors: Int = (processors + 1) / 2
+        val operatingSystem: com.sun.management.OperatingSystemMXBean =
+            java.lang.management.ManagementFactory.getOperatingSystemMXBean()
+                as com.sun.management.OperatingSystemMXBean
+        val memoryGib: Double = operatingSystem.totalMemorySize / (1024.0 * 1024.0 * 1024.0)
+        val forksByMemory: Int = ((memoryGib - 4.0) / 1.5).toInt()
+        val forks: Int = minOf(forksByProcessors, forksByMemory).coerceAtLeast(1)
+        println("FORKS processors=$processors memoryGib=$memoryGib forks=$forks")
+        forks
+    }
 val semverTagPrefix: String =
     getStringProperty("semver.tagPrefix").orNull.takeIf { it != "null" } ?: "p"
 
@@ -46,7 +59,7 @@ hubdle {
             }
         }
         testing {
-            if (isMacOsCI) maxParallelForks(2)
+            maxParallelForks(defaultMaxParallelForks)
             test { //
                 systemProperties["KOTLIN_VERSION"] = kotlinVersion.orEmpty()
             }
@@ -196,7 +209,7 @@ tasks {
     }
 }
 
-if (isMacOsCI) {
+if (System.getenv("CI").toBoolean() && !System.getProperty("os.name").startsWith("Windows")) {
     tasks.withType<Test>().configureEach {
         val taskPath: String = path
         doFirst { printMemory("$taskPath start") }
@@ -205,8 +218,10 @@ if (isMacOsCI) {
 }
 
 fun printMemory(label: String) {
-    val command: List<String> =
-        listOf("sh", "-c", "sysctl -n hw.ncpu hw.memsize vm.swapusage; vm_stat; memory_pressure -Q")
+    val script: String =
+        if (isMacOsCI) "sysctl -n hw.ncpu hw.memsize vm.swapusage; vm_stat; memory_pressure -Q"
+        else "nproc; free -m; vmstat -s | grep -i swap"
+    val command: List<String> = listOf("sh", "-c", script)
     val output: String = ProcessBuilder(command).redirectErrorStream(true).start().inputStream.bufferedReader().readText()
     println("MEMORY $label")
     println(output)

@@ -61,7 +61,7 @@ internal fun HubdleSrcSetConfExt<*>.configurableTestFixtures() {
 }
 
 internal fun HubdleSrcSetConfExt<*>.configurableTestIntegrationSourceSets() =
-    lazyConfigurable(isEnabled = isTestFunctionalFullEnabled) {
+    lazyConfigurable(isEnabled = isTestIntegrationFullEnabled) {
         val testIntegrationSourceSet = the<SourceSetContainer>().maybeCreate(TEST_INTEGRATION)
 
         val integrationTestTask: TaskProvider<Test> =
@@ -84,7 +84,7 @@ internal fun HubdleSrcSetConfExt<*>.configurableTestIntegrationSourceSets() =
     }
 
 internal fun HubdleSrcSetConfExt<KotlinSourceSet>.configurableKotlinTestIntegrationSourceSets() {
-    lazyConfigurable(isEnabled = isTestIntegrationEnabled) {
+    lazyConfigurable(isEnabled = isTestIntegrationFullEnabled) {
         configure<KotlinProjectExtension> {
             sourceSets.maybeCreate(TEST_INTEGRATION)
             targets.forEach { target ->

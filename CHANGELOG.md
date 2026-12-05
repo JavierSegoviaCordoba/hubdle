@@ -10,6 +10,9 @@
 
 ### Fixed
 
+- `testIntegration` source set and `integrationTest` task depending on `testFunctional` being
+  enabled
+
 ### Removed
 
 ### Updated

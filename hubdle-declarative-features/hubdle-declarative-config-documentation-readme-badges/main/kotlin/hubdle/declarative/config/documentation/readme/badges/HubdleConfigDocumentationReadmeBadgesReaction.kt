@@ -1,6 +1,5 @@
 package hubdle.declarative.config.documentation.readme.badges
 
-import hubdle.declarative.config.documentation.readme.HubdleConfigDocumentationReadmeReaction
 import hubdle.declarative.config.documentation.readme.badges.dsl.HubdleConfigDocumentationReadmeBadges
 import hubdle.platform.HubdleProperties.Pom
 import hubdle.platform.HubdleProperties.Project.Name
@@ -13,7 +12,7 @@ import org.gradle.api.xdl.Reaction
 import org.gradle.api.xdl.ReactionScope
 import org.gradle.kotlin.dsl.register
 
-public class HubdleConfigDocumentationReadmeBadgesReaction :
+internal class HubdleConfigDocumentationReadmeBadgesReaction :
     Reaction<HubdleConfigDocumentationReadmeBadges, Project> {
 
     override fun on(
@@ -47,8 +46,8 @@ public class HubdleConfigDocumentationReadmeBadgesReaction :
         }
     }
 
-    public companion object {
-        public const val NAME: String = "badges"
-        public const val PATH: String = "${HubdleConfigDocumentationReadmeReaction.PATH}.$NAME"
+    companion object {
+        const val NAME: String = "badges"
+        const val PATH: String = "hubdle.config.documentation.readme.badges"
     }
 }

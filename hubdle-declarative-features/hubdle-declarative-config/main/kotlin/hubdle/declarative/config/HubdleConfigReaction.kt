@@ -2,7 +2,6 @@ package hubdle.declarative.config
 
 import com.javiersc.kotlin.stdlib.isNotNullNorBlank
 import hubdle.declarative.config.dsl.HubdleConfig
-import hubdle.platform.HUBDLE_PATH
 import hubdle.platform.HubdleProperties
 import hubdle.platform.findGradleProperty
 import hubdle.platform.logLifecycle
@@ -10,7 +9,7 @@ import org.gradle.api.Project
 import org.gradle.api.xdl.Reaction
 import org.gradle.api.xdl.ReactionScope
 
-public class HubdleConfigReaction : Reaction<HubdleConfig, Project> {
+internal class HubdleConfigReaction : Reaction<HubdleConfig, Project> {
 
     override fun on(data: HubdleConfig, project: Project, scope: ReactionScope) {
         if (data.isEffectivelyEnabled(project, scope)) {
@@ -32,8 +31,8 @@ public class HubdleConfigReaction : Reaction<HubdleConfig, Project> {
         }
     }
 
-    public companion object {
-        public const val NAME: String = "config"
-        public const val PATH: String = "$HUBDLE_PATH.$NAME"
+    companion object {
+        const val NAME: String = "config"
+        const val PATH: String = "hubdle.config"
     }
 }

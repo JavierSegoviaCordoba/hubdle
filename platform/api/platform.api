@@ -12,9 +12,7 @@ public final class com/javiersc/hubdle/platform/PlatformProjectData {
 }
 
 public final class hubdle/platform/HubdleFeaturesKt {
-	public static final field HUBDLE_PATH Ljava/lang/String;
 	public static final fun isEffectivelyEnabled (Lhubdle/platform/dsl/Hubdle;Lorg/gradle/api/Project;)Z
-	public static final fun isEnabled (Lorg/gradle/api/Project;Lhubdle/platform/dsl/Enabled;)Z
 	public static final fun isFeatureEnabled (Lorg/gradle/api/Project;Lhubdle/platform/dsl/HubdleFeature;Ljava/lang/String;Z)Z
 	public static final fun isHubdleEnabled (Lorg/gradle/api/xdl/ReactionScope;Lorg/gradle/api/Project;)Z
 	public static final fun logLifecycle (Lorg/gradle/api/Project;Lhubdle/platform/dsl/HubdleFeature;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V
@@ -79,15 +77,8 @@ public final class hubdle/platform/PluginIdsKt {
 	public static final fun applyPlugin (Lorg/gradle/api/Project;Lhubdle/platform/PluginIds;)V
 }
 
-public final class hubdle/platform/PropertyNamesKt {
-	public static final fun propertyNameVariants (Ljava/lang/String;)Ljava/util/Set;
-}
-
 public final class hubdle/platform/PropertySourcesKt {
-	public static final fun findEnvironmentVariable (Lorg/gradle/api/Project;Ljava/lang/String;)Ljava/lang/String;
 	public static final fun findGradleProperty (Lorg/gradle/api/Project;Ljava/lang/String;)Ljava/lang/String;
-	public static final fun findPropertyOrEnvironmentVariable (Lorg/gradle/api/Project;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-	public static final fun toBooleanValue (Ljava/lang/String;Ljava/lang/String;)Z
 }
 
 public abstract interface class hubdle/platform/dsl/Enabled {

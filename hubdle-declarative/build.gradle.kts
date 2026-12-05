@@ -49,28 +49,8 @@ hubdle {
         }
     }
 
-    gradle {
-        plugin {
-            gradlePlugin {
-                plugins {
-                    create("hubdle-declarative") {
-                        id = "com.javiersc.hubdle.declarative"
-                        displayName = "Hubdle Declarative"
-                        description = "Conventions using Gradle Declarative"
-                        implementationClass = "xdl.generated.plugins.ComJavierscHubdleDeclarativePlugin"
-                        tags.set(
-                            listOf(
-                                "hubdle",
-                                "settings",
-                                "project",
-                                "declarative",
-                                "Gradle-Declarative",
-                            )
-                        )
-                    }
-                }
-            }
-        }
+    gradle { //
+        plugin()
     }
 
     kotlin {

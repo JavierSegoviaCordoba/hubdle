@@ -16,12 +16,15 @@ public fun Project.findGradleProperty(name: String): String? =
         source.find(name)
     }
 
-public fun Project.findEnvironmentVariable(name: String): String? =
+internal fun Project.findEnvironmentVariable(name: String): String? =
     environmentVariableSources.firstNotNullOfOrNull { source: PropertySource ->
         source.find(name)
     }
 
-public fun Project.findPropertyOrEnvironmentVariable(property: String, variable: String): String? {
+internal fun Project.findPropertyOrEnvironmentVariable(
+    property: String,
+    variable: String,
+): String? {
     val lookups: List<Pair<PropertySource, String>> = buildList {
         add(commandLineSource to property)
         add(gradleProjectEnvironmentVariablesSource to property)
@@ -36,7 +39,7 @@ public fun Project.findPropertyOrEnvironmentVariable(property: String, variable:
     }
 }
 
-public fun String.toBooleanValue(name: String): Boolean =
+internal fun String.toBooleanValue(name: String): Boolean =
     trim().lowercase().toBooleanStrictOrNull()
         ?: throw GradleException("'$name' must be 'true' or 'false', but it is '$this'")
 

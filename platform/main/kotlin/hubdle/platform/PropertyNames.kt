@@ -3,7 +3,7 @@ package hubdle.platform
 private val PROPERTY_NAME_SEPARATORS: Regex = Regex("[._]")
 private val CAMEL_CASE_BOUNDARY: Regex = Regex("(?<=[a-z0-9])(?=[A-Z])")
 
-public fun propertyNameVariants(name: String): Set<String> {
+internal fun propertyNameVariants(name: String): Set<String> {
     val segments: List<String> = name.split(".").filter(String::isNotEmpty)
     val words: List<String> = segments.flatMap { segment: String -> segment.split("_") }
     val lowercaseWords: List<String> =

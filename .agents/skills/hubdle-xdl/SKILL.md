@@ -9,12 +9,13 @@ description: Add or change Hubdle Declarative features built with Gradle's XDL (
 
 - `platform` owns the `HubdleFeature` trait (`enabled`, `loggingEnabled`), the `Enabled` union,
   the `hubdle {}` root, the property sources, the enabled and logging helpers, and the XDL test
-  fixtures (`xdlNode`, `featureNode`, `xdlBranch`, `reactionScope`).
+  fixtures (`xdlNode`, `featureNode`, `xdlBranchNode`, `reactionScope`, `XdlGradleTestKitTest`).
 - Each `hubdle-declarative-features/*` module owns one feature: an `extension` for its parent, a
   reaction and its enabled helpers. A feature module depends on its parent module.
 - `hubdle-declarative` owns the root reaction and the plugin descriptor
-  `main/xdl/com.javiersc.hubdle.declarative.xdl`, which lists every reaction. The generated
-  carrier, `xdl.generated.plugins.ComJavierscHubdleDeclarativePlugin`, is the plugin class.
+  `main/xdl/com.javiersc.hubdle.declarative.xdl`, which lists every reaction and the plugin
+  metadata. `xdl-gradle-plugin` registers the plugin from it, with the generated carrier as the
+  plugin class.
 
 ## New feature
 
@@ -38,11 +39,14 @@ description: Add or change Hubdle Declarative features built with Gradle's XDL (
 3. Add `isHubdle<Feature>Enabled.kt` with `Hubdle<Feature>.isEffectivelyEnabled(project, scope)`
    and `ReactionScope.isHubdle<Feature>Enabled(project)`, built on `isFeatureEnabled` and the
    parent's helper.
-4. Add `Hubdle<Feature>Reaction : Reaction<Hubdle<Feature>, Project>`, public, with `NAME` and
-   `PATH` (`"${<Parent>Reaction.PATH}.$NAME"`) constants, doing nothing unless
-   `data.isEffectivelyEnabled(project, scope)`.
+4. Add `internal class Hubdle<Feature>Reaction : Reaction<Hubdle<Feature>, Project>` with `NAME`
+   and `PATH` (the full block path, such as `"hubdle.config.analysis"`) constants, doing nothing
+   unless `data.isEffectivelyEnabled(project, scope)`. Only `ReactionScope.isHubdle<Feature>Enabled`
+   is public, and only when the feature has children.
 5. Add the reaction to the plugin descriptor and the module to `hubdle-declarative` dependencies.
-6. Add integration tests calling the reaction with facades built by
+6. Add functional tests extending `XdlGradleTestKitTest`, with `basic` and `hubdle-disabled`
+   sandboxes, like the sibling features.
+7. Add integration tests calling the reaction with facades built by
    `Facade.from(featureNode(...), providers)` and `reactionScope(parent, ..., hubdle)`, nearest
    ancestor first. `featureNode` only adds the trait defaults, so pass every other field with a
    default.
@@ -68,14 +72,11 @@ description: Add or change Hubdle Declarative features built with Gradle's XDL (
   into `build/generated/main`.
 - Each module adds `kotlin.srcDir(layout.buildDirectory.dir("generated/main/java"))` to `main`,
   since Hubdle resets the Kotlin source directories.
-- The plugin is registered in `gradlePlugin`, because `xdl-gradle-plugin` only reads descriptors
-  from `src/main/xdl`.
-- `testFunctional()` stays enabled because Hubdle 0.23.0 only registers `integrationTest` with
-  it.
+- Don't declare the plugin in `gradlePlugin`: the descriptor already registers it.
 
 ## Testing
 
 - Integration tests cover the reactions with ProjectBuilder.
-- Functional tests in `hubdle-declarative` run `.xdl` builds with TestKit. XDL only loads
-  schemas from the settings classpath, so each test adds the plugin classpath to it with an init
-  script.
+- Functional tests run `.xdl` builds with TestKit through `XdlGradleTestKitTest`. XDL only loads
+  schemas from the settings classpath, so it adds the plugin classpath to it with an init script.
+  Use `xdlGradlew` instead of `gradlew`.

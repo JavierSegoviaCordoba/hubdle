@@ -10,11 +10,8 @@ fun xdlNode(vararg fields: Pair<String, Any?>): ConfigurationNode = XdlNode(mapO
 fun featureNode(vararg fields: Pair<String, Any?>): ConfigurationNode =
     xdlNode("enabled" to true, "loggingEnabled" to false, *fields)
 
-fun xdlBranch(name: String, vararg fields: Pair<String, Any?>): Any =
-    XdlBranch(name, mapOf(*fields))
-
 fun xdlBranchNode(name: String, vararg fields: Pair<String, Any?>): ConfigurationNode =
-    XdlNode(xdlBranch(name, *fields))
+    XdlNode(XdlBranch(name, mapOf(*fields)))
 
 fun reactionScope(vararg ancestors: Any): ReactionScope = XdlReactionScope(ancestors.toList())
 

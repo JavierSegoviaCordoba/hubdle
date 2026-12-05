@@ -49,8 +49,10 @@ hubdle {
         }
     }
 
-    gradle { //
-        plugin()
+    gradle {
+        plugin {
+            pluginUnderTestProjects(projects.hubdleDeclarative)
+        }
     }
 
     kotlin {
@@ -74,7 +76,12 @@ hubdle {
             }
 
             testFixtures()
-            testFunctional()
+            testFunctional {
+                dependencies { //
+                    implementation(projects.hubdleDeclarative)
+                    implementation(testFixtures(projects.platform))
+                }
+            }
             testIntegration {
                 dependencies { //
                     implementation(testFixtures(projects.platform))

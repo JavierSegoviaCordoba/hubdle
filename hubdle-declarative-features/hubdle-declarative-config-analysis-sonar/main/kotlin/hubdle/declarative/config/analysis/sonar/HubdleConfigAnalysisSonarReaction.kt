@@ -1,6 +1,5 @@
 package hubdle.declarative.config.analysis.sonar
 
-import hubdle.declarative.config.analysis.HubdleConfigAnalysisReaction
 import hubdle.declarative.config.analysis.sonar.dsl.HubdleConfigAnalysisSonar
 import hubdle.platform.PluginIds
 import hubdle.platform.applyPlugin
@@ -12,7 +11,7 @@ import org.gradle.kotlin.dsl.configure
 import org.sonarqube.gradle.SonarExtension
 import org.sonarqube.gradle.SonarProperties
 
-public class HubdleConfigAnalysisSonarReaction : Reaction<HubdleConfigAnalysisSonar, Project> {
+internal class HubdleConfigAnalysisSonarReaction : Reaction<HubdleConfigAnalysisSonar, Project> {
 
     override fun on(data: HubdleConfigAnalysisSonar, project: Project, scope: ReactionScope) {
         if (data.isEffectivelyEnabled(project, scope)) {
@@ -42,8 +41,8 @@ public class HubdleConfigAnalysisSonarReaction : Reaction<HubdleConfigAnalysisSo
         }
     }
 
-    public companion object {
-        public const val NAME: String = "sonar"
-        public const val PATH: String = "${HubdleConfigAnalysisReaction.PATH}.$NAME"
+    companion object {
+        const val NAME: String = "sonar"
+        const val PATH: String = "hubdle.config.analysis.sonar"
     }
 }

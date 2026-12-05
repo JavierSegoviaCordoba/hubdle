@@ -1,13 +1,12 @@
 package hubdle.declarative.kotlin
 
 import hubdle.declarative.kotlin.dsl.HubdleKotlin
-import hubdle.platform.HUBDLE_PATH
 import hubdle.platform.logLifecycle
 import org.gradle.api.Project
 import org.gradle.api.xdl.Reaction
 import org.gradle.api.xdl.ReactionScope
 
-public class HubdleKotlinReaction : Reaction<HubdleKotlin, Project> {
+internal class HubdleKotlinReaction : Reaction<HubdleKotlin, Project> {
 
     override fun on(data: HubdleKotlin, project: Project, scope: ReactionScope) {
         if (data.isEffectivelyEnabled(project, scope)) {
@@ -15,8 +14,8 @@ public class HubdleKotlinReaction : Reaction<HubdleKotlin, Project> {
         }
     }
 
-    public companion object {
-        public const val NAME: String = "kotlin"
-        public const val PATH: String = "$HUBDLE_PATH.$NAME"
+    companion object {
+        const val NAME: String = "kotlin"
+        const val PATH: String = "hubdle.kotlin"
     }
 }

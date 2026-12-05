@@ -13,7 +13,7 @@ import org.gradle.api.xdl.Reaction
 import org.gradle.api.xdl.ReactionScope
 import org.gradle.kotlin.dsl.apply
 
-public class HubdleReaction : Reaction<Hubdle, Project> {
+internal class HubdleReaction : Reaction<Hubdle, Project> {
 
     override fun on(data: Hubdle, project: Project, scope: ReactionScope) {
         if (data.isEffectivelyEnabled(project)) {
@@ -38,7 +38,7 @@ public class HubdleReaction : Reaction<Hubdle, Project> {
         logLifecycle(data, NAME) { "Registering '$taskName' task" }
     }
 
-    public companion object {
-        public const val NAME: String = "hubdle"
+    companion object {
+        const val NAME: String = "hubdle"
     }
 }

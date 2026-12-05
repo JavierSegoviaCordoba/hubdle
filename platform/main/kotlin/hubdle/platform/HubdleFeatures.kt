@@ -13,9 +13,9 @@ import org.gradle.api.Project
 import org.gradle.api.logging.LogLevel.LIFECYCLE
 import org.gradle.api.xdl.ReactionScope
 
-public const val HUBDLE_PATH: String = "hubdle"
+private const val HUBDLE_PATH: String = "hubdle"
 
-public fun Project.isEnabled(enabled: Enabled): Boolean =
+internal fun Project.isEnabled(enabled: Enabled): Boolean =
     when (enabled) {
         is Enabled.BoolValue -> enabled.value()
         is GradleProperty -> {

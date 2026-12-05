@@ -54,8 +54,10 @@ hubdle {
             }
 
             testFixtures {
-                dependencies { //
+                dependencies {
                     implementation(gradleApi())
+                    implementation(gradleTestKit())
+                    implementation(hubdle.javiersc.gradle.test.extensions)
                 }
             }
             testFunctional()

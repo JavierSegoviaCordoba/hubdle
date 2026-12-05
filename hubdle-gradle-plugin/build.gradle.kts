@@ -215,14 +215,25 @@ if (System.getenv("CI").toBoolean() && !System.getProperty("os.name").startsWith
         doFirst { printMemory("$taskPath start") }
         doLast { printMemory("$taskPath end") }
     }
+    tasks.matching { task -> task.name == "compileKotlin" }.configureEach {
+        val taskPath: String = path
+        doLast { printMemory("$taskPath end") }
+    }
 }
 
 fun printMemory(label: String) {
     val script: String =
         if (isMacOsCI) "sysctl -n hw.ncpu hw.memsize vm.swapusage; vm_stat; memory_pressure -Q"
         else "nproc; free -m; vmstat -s | grep -i swap"
-    val command: List<String> = listOf("sh", "-c", script)
+    val processes: String =
+        "ps -axo rss=,args= | sort -nr | head -8 | awk '{ printf \"%6d MB %s\\n\", $1 / 1024, substr($0, index($0, $2), 160) }'"
+    val command: List<String> = listOf("sh", "-c", "$script; $processes")
     val output: String = ProcessBuilder(command).redirectErrorStream(true).start().inputStream.bufferedReader().readText()
+    val pools: String =
+        java.lang.management.ManagementFactory.getMemoryPoolMXBeans().joinToString("\n") { pool ->
+            "PEAK ${pool.name}: ${pool.peakUsage.used / (1024 * 1024)} MB"
+        }
     println("MEMORY $label")
     println(output)
+    println(pools)
 }

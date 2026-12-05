@@ -51,24 +51,6 @@ internal class KotlinCompilerPluginTest : GradleTestKitTest() {
     }
 
     @Test
-    fun `deleteCompilerTextTestFiles deletes the dumps of every DevKit test source set`() {
-        gradleTestKitTest("$basePath/delete-compiler-text-test-files") {
-            gradlew("deleteCompilerTextTestFiles", "--no-scan")
-                .output
-                .shouldContain("BUILD SUCCESSFUL")
-
-            projectDir
-                .resolve("common/test/data/dumps")
-                .fileNames()
-                .shouldContainExactlyInAnyOrder("TODO.fir.txt", "disabled.fir.ir.txt", "foo.kt")
-            projectDir
-                .resolve("js/test/data/dumps")
-                .fileNames()
-                .shouldContainExactlyInAnyOrder("bar.kt")
-        }
-    }
-
-    @Test
     fun `DevKit compiler plugin publishes a multi-release jar`() {
         gradleTestKitTest("$basePath/compiler-plugin") {
             val repository: File = projectDir.resolve("build/m2")

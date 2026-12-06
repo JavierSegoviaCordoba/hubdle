@@ -441,6 +441,26 @@ hubdle {
 `pom` sets the POM values, and every value that is not written keeps its `pom.*` property, such as
 `pom.name` or `pom.scm.developerConnection`.
 
+```
+hubdle {
+  config {
+    publishing {
+      signing {
+        gnupgKey "..."
+        gnupgPassphrase "..."
+        shouldSign false
+      }
+    }
+  }
+}
+```
+
+`signing` applies the `signing` plugin and signs every publication, with the in-memory GnuPG key
+and passphrase, which default to the `signing.gnupg.key` and `signing.gnupg.passphrase`
+properties, when the build runs a publish task that is not a Maven local one and the version is a
+semantic version that is not a snapshot, or when `shouldSign`, which defaults to the
+`publishing.sign` property, is `true`. The plugin defaults activate it in every `publishing`.
+
 #### Testing
 
 ```

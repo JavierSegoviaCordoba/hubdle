@@ -44,6 +44,12 @@ public object HubdleProperties {
 
     public object Publishing {
         public const val NonSemver: String = "publishing.nonSemver"
+        public const val Sign: String = "publishing.sign"
+    }
+
+    public object Signing {
+        public const val GnupgKey: String = "signing.gnupg.key"
+        public const val GnupgPassphrase: String = "signing.gnupg.passphrase"
     }
 
     public object Semver {

@@ -4,6 +4,8 @@
 
 ### Added
 
+- `signing { gnupgKey, gnupgPassphrase, shouldSign }` to the Hubdle Declarative
+  `config.publishing` feature
 - `pom { name, description, url, licenseName, licenseUrl, developerId, developerName,
   developerEmail, scmUrl, scmConnection, scmDeveloperConnection }` to the Hubdle Declarative
   `config.publishing.maven` feature

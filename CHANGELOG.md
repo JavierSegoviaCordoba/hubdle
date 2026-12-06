@@ -10,6 +10,9 @@
 
 ### Changed
 
+- The Kotlin format line endings to `LF` (`LineEnding.UNIX`) instead of the ones from the Git
+  attributes
+
 ### Deprecated
 
 ### Fixed
@@ -18,8 +21,9 @@
 - `testIntegration` source set and `integrationTest` task depending on `testFunctional` being
   enabled
 - configuration cache incompatibilities: `addChangelogItem` using `Task.project` at execution
-  time, and the root `checkFormat`, `applyFormat` and `fixChecks` entries being discarded by any
-  other build because of the `build` and `.gradle` Spotless excludes
+  time, and the `checkFormat`, `applyFormat` and `fixChecks` entries being discarded after writing
+  into the `build` directory or editing a Kotlin file, as Spotless walked the format targets at
+  configuration time to compute the line endings from the Git attributes
 - `buildSite` writing the API docs into a directory named after the `projectVersion` property
   instead of its value
 - `addChangelogItem --renovateCommitTable` not finding the Git directory in Git worktrees
@@ -27,6 +31,8 @@
 ### Removed
 
 - `pluginUnderTestDependencies`, `pluginUnderTestExternalDependencies` and `pluginUnderTestProjects`
+- The `build` and `.gradle` Kotlin format excludes, as the default includes only cover the source
+  set directories
 
 ### Updated
 

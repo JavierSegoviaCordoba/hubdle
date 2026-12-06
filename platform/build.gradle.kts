@@ -1,7 +1,5 @@
-import com.javiersc.hubdle.logic.getSemverTagPrefixOrElse
 import com.javiersc.hubdle.logic.kotlinVersion
-import com.javiersc.hubdle.logic.mapIfKotlinVersionIsProvided
-import com.javiersc.kotlin.stdlib.isNotNullNorBlank
+import com.javiersc.hubdle.logic.mapKotlinVersion
 
 hubdle {
     config {
@@ -17,19 +15,14 @@ hubdle {
         projectConfig()
         publishing()
         versioning {
-            semver { //
+            semver {
                 tagPrefix.set("d")
-                val hasSameTagPrefix: Boolean = getSemverTagPrefixOrElse("d") == tagPrefix.get()
-                if (kotlinVersion.isNotNullNorBlank() && hasSameTagPrefix) {
-                    mapVersion { gradleVersion ->
-                        mapIfKotlinVersionIsProvided(gradleVersion, kotlinVersion!!)
-                    }
-                }
+                mapKotlinVersion("d", ::mapVersion)
             }
         }
         testing {
             test { //
-                systemProperties["KOTLIN_VERSION"] = kotlinVersion.orEmpty()
+                systemProperties["KOTLIN_VERSION"] = kotlinVersion.get()
             }
         }
     }

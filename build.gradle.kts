@@ -1,10 +1,14 @@
 import com.javiersc.gradle.properties.extensions.getStringProperty
+import org.gradle.api.provider.Provider
 
 plugins { //
     alias(hubdle.plugins.javiersc.hubdle)
 }
 
-val isGradlePlugin = getStringProperty("semver.tagPrefix").orNull == "p"
+val isGradlePlugin: Provider<Boolean> =
+    getStringProperty("semver.tagPrefix")
+        .map { tagPrefix: String -> tagPrefix == "p" }
+        .orElse(false)
 
 hubdle {
     config {
@@ -22,33 +26,12 @@ hubdle {
     }
 }
 
-tasks.named("patchChangelog").configure { //
-    onlyIf { isGradlePlugin }
+tasks.named("patchChangelog").configure {
+    val shouldRun: Provider<Boolean> = isGradlePlugin
+    onlyIf { _: Task -> shouldRun.get() }
 }
 
-tasks.named("addChangelogItem").configure { //
-    onlyIf { isGradlePlugin }
-}
-
-tasks.register("buildItself") {
-    val publishToMavenLocalTasks: List<Task> =
-        allprojects.mapNotNull { it.tasks.findByName("publishToMavenLocal") }
-
-    for (task: Task in publishToMavenLocalTasks) {
-        dependsOn(task)
-    }
-
-    doFirst {
-        val libsTomlFile: File = rootDir.resolve("gradle/libs.versions.toml")
-        val libsContent: String =
-            libsTomlFile.readLines().joinToString("\n") { line ->
-                if (line.startsWith("""hubdle = """")) """hubdle = "$version"""" else line
-            }
-
-        libsTomlFile.writeText(libsContent)
-
-        val settingsFile: File = rootDir.resolve("settings.gradle.kts")
-        val settingsContent: String = settingsFile.readText()
-        settingsFile.writeText(settingsContent.replace("// mavenLocal()", "mavenLocal()"))
-    }
+tasks.named("addChangelogItem").configure {
+    val shouldRun: Provider<Boolean> = isGradlePlugin
+    onlyIf { _: Task -> shouldRun.get() }
 }

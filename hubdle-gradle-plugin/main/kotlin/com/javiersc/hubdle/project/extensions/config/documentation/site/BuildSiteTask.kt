@@ -102,7 +102,8 @@ constructor(
         with(fileSystemOperations) {
             val dokkaHtmlPath: String = dokkaHtml.get().asFile.apply(File::mkdirs).path
             val apiDirPath: File = apiDir.get().asFile
-            if (projectVersion.get().endsWith("-SNAPSHOT")) {
+            val version: String = projectVersion.get()
+            if (version.endsWith("-SNAPSHOT")) {
                 copy { copy ->
                     copy.from(dokkaHtmlPath)
                     copy.into(apiDirPath.resolve("snapshot").path)
@@ -110,21 +111,21 @@ constructor(
             } else {
                 apiDirPath.resolve("index.html").apply {
                     createNewFile()
-                    writeText(apiIndexHtmlContent)
+                    writeText(apiIndexHtmlContent(version))
                 }
                 copy { copy ->
                     copy.from(dokkaHtmlPath)
-                    copy.into(apiDirPath.resolve("versions/$projectVersion").path)
+                    copy.into(apiDirPath.resolve("versions/$version").path)
                 }
             }
         }
     }
 
-    private val apiIndexHtmlContent: String =
+    private fun apiIndexHtmlContent(version: String): String =
         """
             <html xmlns="http://www.w3.org/1999/xhtml">
             <head>
-                <meta http-equiv="refresh" content="0;URL='versions/$projectVersion'" />
+                <meta http-equiv="refresh" content="0;URL='versions/$version'" />
             </head>
             <body>
             </body>

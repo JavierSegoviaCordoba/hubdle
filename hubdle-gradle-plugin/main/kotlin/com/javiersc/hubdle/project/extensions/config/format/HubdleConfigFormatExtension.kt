@@ -3,6 +3,7 @@ package com.javiersc.hubdle.project.extensions.config.format
 import com.android.build.gradle.internal.tasks.factory.dependsOn
 import com.diffplug.gradle.spotless.SpotlessExtension
 import com.diffplug.gradle.spotless.SpotlessExtensionPredeclare
+import com.diffplug.spotless.LineEnding
 import com.diffplug.spotless.kotlin.KtfmtStep.TrailingCommaManagementStrategy.ONLY_ADD
 import com.javiersc.hubdle.project.extensions.HubdleDslMarker
 import com.javiersc.hubdle.project.extensions._internal.ApplicablePlugin.Scope
@@ -48,7 +49,7 @@ public open class HubdleConfigFormatExtension @Inject constructor(project: Proje
     }
 
     public val excludes: SetProperty<String> = setProperty {
-        excludedSpecialDirs.get() + excludedResourceSourceSetDirsKotlinFiles.get()
+        excludedResourceSourceSetDirsKotlinFiles.get()
     }
 
     @HubdleDslMarker
@@ -123,6 +124,7 @@ public open class HubdleConfigFormatExtension @Inject constructor(project: Proje
                 kotlin { kotlin ->
                     kotlin.target(includes.get())
                     kotlin.targetExclude(excludes.get())
+                    kotlin.lineEndings = LineEnding.UNIX
                     kotlin.ktfmt(ktfmtVersion.get()).kotlinlangStyle().configure {
                         it.setRemoveUnusedImports(true)
                         it.setTrailingCommaManagementStrategy(ONLY_ADD)
@@ -144,16 +146,6 @@ public open class HubdleConfigFormatExtension @Inject constructor(project: Proje
                 ?.flatMap { listOf("${it.unixPath}/**/*.kt", "${it.unixPath}/*.kt") }
                 ?.toSet()
                 .orEmpty()
-        }
-
-    private val excludedSpecialDirs: SetProperty<String>
-        get() = setProperty {
-            setOf(
-                "${layout.buildDirectory.asFile.get().name}/**/*.kt",
-                "${layout.buildDirectory.asFile.get().name}/*.kt",
-                ".gradle/**/*.kt",
-                ".gradle/*.kt",
-            )
         }
 
     private val excludedResourceSourceSetDirsKotlinFiles: SetProperty<String>

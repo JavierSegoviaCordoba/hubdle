@@ -19,6 +19,10 @@ public object HubdleProperties {
         public const val Enabled: String = "hubdle.logging.enabled"
     }
 
+    public object Pom {
+        public const val ScmUrl: String = "pom.scm.url"
+    }
+
     public object Project {
         public const val Group: String = "project.group"
     }

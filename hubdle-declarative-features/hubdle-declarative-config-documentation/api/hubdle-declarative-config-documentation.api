@@ -29,3 +29,12 @@ public final class hubdle/declarative/config/documentation/dsl/HubdleConfigDocum
 	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
 }
 
+public abstract interface class hubdle/declarative/config/documentation/dsl/HubdleConfigDocumentationChangelog : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/config/documentation/dsl/HubdleConfigDocumentationChangelog;
+}
+
+public final class hubdle/declarative/config/documentation/dsl/HubdleConfigDocumentationChangelog$Impl$ : hubdle/declarative/config/documentation/dsl/HubdleConfigDocumentationChangelog {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+}
+

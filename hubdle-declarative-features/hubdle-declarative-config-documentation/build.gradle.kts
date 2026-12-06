@@ -61,7 +61,11 @@ hubdle {
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeConfig)
 
                     api(hubdle.jetbrains.kotlin.gradle.plugin.asProvider())
+                    api(hubdle.plugins.javiersc.semver.artifact)
+                    api(hubdle.plugins.jetbrains.changelog.artifact)
                     api(hubdle.plugins.jetbrains.dokka.artifact)
+
+                    implementation(hubdle.eclipse.jgit)
                 }
             }
         }

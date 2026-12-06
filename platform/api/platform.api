@@ -92,6 +92,18 @@ public final class hubdle/platform/HubdleValuesKt {
 	public static final fun setHubdleValue (Lorg/gradle/api/Project;Ljava/lang/String;Ljava/lang/String;)V
 }
 
+public final class hubdle/platform/KotlinSourceSetNames {
+	public static final field AndroidMain Ljava/lang/String;
+	public static final field CommonMain Ljava/lang/String;
+	public static final field CommonTest Ljava/lang/String;
+	public static final field INSTANCE Lhubdle/platform/KotlinSourceSetNames;
+	public static final field Main Ljava/lang/String;
+	public static final field Test Ljava/lang/String;
+	public static final field TestFixtures Ljava/lang/String;
+	public static final field TestFunctional Ljava/lang/String;
+	public static final field TestIntegration Ljava/lang/String;
+}
+
 public final class hubdle/platform/PropertySourcesKt {
 	public static final fun findBooleanPropertyOrEnvironmentVariable (Lorg/gradle/api/Project;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Boolean;
 	public static final fun findGradleProperty (Lorg/gradle/api/Project;Ljava/lang/String;)Ljava/lang/String;
@@ -100,6 +112,10 @@ public final class hubdle/platform/PropertySourcesKt {
 
 public final class hubdle/platform/WithKotlinKt {
 	public static final fun withKotlin (Lorg/gradle/api/Project;Lkotlin/jvm/functions/Function1;)V
+}
+
+public final class hubdle/platform/WithKotlinSourceSetsKt {
+	public static final fun withKotlinSourceSets (Lorg/gradle/api/Project;[Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
 }
 
 public abstract interface class hubdle/platform/dsl/Dependencies : org/gradle/api/xdl/Facade {

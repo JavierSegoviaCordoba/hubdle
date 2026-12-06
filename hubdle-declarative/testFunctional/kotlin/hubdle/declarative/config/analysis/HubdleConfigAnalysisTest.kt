@@ -6,6 +6,7 @@ import hubdle.platform.xdlGradleVersion
 import hubdle.platform.xdlSandbox
 import io.kotest.matchers.file.shouldBeADirectory
 import io.kotest.matchers.file.shouldBeAFile
+import io.kotest.matchers.file.shouldNotExist
 import io.kotest.matchers.string.shouldContain
 import io.kotest.matchers.string.shouldNotContain
 import java.io.File
@@ -49,6 +50,28 @@ internal class HubdleConfigAnalysisTest {
     }
 
     @Test
+    fun `GIVEN reports WHEN building THEN detekt generates only the enabled reports`() {
+        val projectDir: File = xdlSandbox("config/analysis/reports")
+        build(projectDir, "build").shouldContain(REPORTS_ENABLED_LOG)
+        val detektDir: File = projectDir.resolve("build/reports/detekt")
+        detektDir.resolve("detekt.md").shouldNotExist()
+        detektDir.resolve("detekt.html").shouldBeAFile()
+        detektDir.resolve("detekt.sarif").shouldNotExist()
+        detektDir.resolve("detekt.xml").shouldBeAFile()
+    }
+
+    @Test
+    fun `GIVEN reports disabled WHEN building THEN detekt generates every report`() {
+        val projectDir: File = xdlSandbox("config/analysis/reports-disabled")
+        build(projectDir, "build").shouldNotContain(REPORTS_ENABLED_LOG)
+        val detektDir: File = projectDir.resolve("build/reports/detekt")
+        detektDir.resolve("detekt.md").shouldBeAFile()
+        detektDir.resolve("detekt.html").shouldBeAFile()
+        detektDir.resolve("detekt.sarif").shouldBeAFile()
+        detektDir.resolve("detekt.xml").shouldBeAFile()
+    }
+
+    @Test
     fun `GIVEN analysis disabled WHEN building THEN detekt is not applied`() {
         val output: String =
             build(xdlSandbox("config/analysis/analysis-disabled"), "tasks", "--all")
@@ -62,6 +85,9 @@ private val CONFIG_ENABLED_LOG: String = lifecycle("config") { "Feature 'config'
 
 private val ANALYSIS_ENABLED_LOG: String =
     lifecycle("analysis") { "Feature 'analysis' enabled on ':'" }
+
+private val REPORTS_ENABLED_LOG: String =
+    lifecycle("reports") { "Feature 'reports' enabled on ':'" }
 
 private fun build(projectDir: File, vararg arguments: String): String =
     GradleBuilder.build(

@@ -14,6 +14,7 @@
 
 ### Fixed
 
+- test tasks realized during the configuration by the `kotlin-test` JVM dependency
 - `testIntegration` source set and `integrationTest` task depending on `testFunctional` being
   enabled
 

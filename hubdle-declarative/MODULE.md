@@ -195,7 +195,8 @@ hubdle {
 `documentation` is the parent of the documentation features and it does not configure anything.
 
 `api` applies [Dokka](https://github.com/Kotlin/dokka) and includes the `MODULE.md` and
-`README.md` files of the project, when they exist, in every Dokka source set.
+`README.md` files of the project, when they exist, in every Dokka source set. The Dokka of every
+subproject with `api` is merged into the root project Dokka when the root project has `api`.
 
 ```
 hubdle {
@@ -260,6 +261,24 @@ above the first title of `README.md`. The artifact is the project group and `mai
 defaults to the `main.project.name` property or the project name, the repository is the
 `pom.scm.url` property and the Sonar project is the `analysis.sonar.projectKey` property, read as
 `PropertyOrEnvironmentVariable`.
+
+```
+hubdle {
+  config {
+    documentation {
+      site {
+      }
+    }
+  }
+}
+```
+
+`site` applies the [MkDocs](https://github.com/xvik/gradle-mkdocs-plugin) build plugin and it
+must be written only in the root project. It registers `preBuildSite`, which writes `build/.docs`
+from `.docs`, creating a default `mkdocs.yml` when it is missing, with `README.md` as the index,
+`CHANGELOG.md` without the unreleased version, the API docs and the `MODULE.md` or `README.md` of
+every subproject, and `buildSite`, which builds the site in `build/docs/_site` and copies the Dokka
+HTML of `api` to `api/snapshot` or `api/versions/<version>`.
 
 #### Explicit API
 

@@ -3,6 +3,7 @@ package hubdle.declarative.config.documentation
 import hubdle.declarative.config.documentation.dsl.HubdleConfigDocumentationApi
 import hubdle.platform.logLifecycle
 import org.gradle.api.Project
+import org.gradle.api.plugins.AppliedPlugin
 import org.gradle.api.xdl.Reaction
 import org.gradle.api.xdl.ReactionScope
 import org.jetbrains.dokka.gradle.DokkaExtension
@@ -15,6 +16,7 @@ internal class HubdleConfigDocumentationApiReaction :
         if (data.isEffectivelyEnabled(project, scope)) {
             project.logLifecycle(data, NAME) { "Feature '$NAME' enabled on '${project.path}'" }
             project.configureDokka()
+            project.mergeDokkaIntoRootProject()
         }
     }
 
@@ -30,10 +32,21 @@ internal class HubdleConfigDocumentationApiReaction :
         }
     }
 
+    private fun Project.mergeDokkaIntoRootProject() {
+        if (this == rootProject) return
+        rootProject.pluginManager.withPlugin(DOKKA_PLUGIN_ID) { _: AppliedPlugin ->
+            rootProject.dependencies.add(
+                DOKKA_CONFIGURATION,
+                rootProject.dependencies.project(mapOf("path" to path)),
+            )
+        }
+    }
+
     companion object {
         const val NAME: String = "api"
         const val PATH: String = "hubdle.config.documentation.api"
         private const val DOKKA_PLUGIN_ID: String = "org.jetbrains.dokka"
+        private const val DOKKA_CONFIGURATION: String = "dokka"
         private val INCLUDES: List<String> = listOf("MODULE.md", "README.md")
     }
 }

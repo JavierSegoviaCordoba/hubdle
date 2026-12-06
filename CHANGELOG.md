@@ -4,6 +4,7 @@
 
 ### Added
 
+- `format { includes, excludes, ktfmtVersion }` to the Hubdle Declarative `config` feature
 - `explicitApi { mode }` to the Hubdle Declarative `config` feature
 - `languageSettings { optIn }` to the Hubdle Declarative `config` feature
 - `versioning { semver { tagPrefix } }` to the Hubdle Declarative `config` feature

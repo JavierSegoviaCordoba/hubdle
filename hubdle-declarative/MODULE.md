@@ -84,6 +84,26 @@ hubdle {
 `explicitApi` sets the explicit API mode of Kotlin once a Kotlin plugin is applied. `mode` is
 `:strict` (default), `:warning` or `:disabled`.
 
+#### Format
+
+```
+hubdle {
+  config {
+    format {
+      includes ["main/kotlin/**/*.kt"]
+      excludes ["main/kotlin/generated/**/*.kt"]
+      ktfmtVersion "0.64"
+    }
+  }
+}
+```
+
+`format` applies [Spotless](https://github.com/diffplug/spotless) to format Kotlin files with ktfmt
+and registers the `checkFormat`, `checkKotlinFormat`, `applyFormat` and `applyKotlinFormat` tasks.
+`check` depends on `checkFormat`. The Kotlin source directories are included and the build,
+`.gradle` and Kotlin resource directories are excluded by default; `includes` and `excludes` add
+patterns to them. `ktfmtVersion` defaults to the ktfmt version of Spotless.
+
 #### Language settings
 
 ```

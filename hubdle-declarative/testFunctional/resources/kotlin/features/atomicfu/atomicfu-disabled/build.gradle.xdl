@@ -1,0 +1,17 @@
+hubdle {
+  kotlin {
+    features {
+      atomicfu {
+        enabled false
+        jvmIrTransformation true
+      }
+    }
+    jvm {
+      main {
+        dependencies {
+          implementation ["org.jetbrains.kotlinx:atomicfu:0.33.0"]
+        }
+      }
+    }
+  }
+}

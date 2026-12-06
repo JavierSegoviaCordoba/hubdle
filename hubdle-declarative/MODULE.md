@@ -630,6 +630,23 @@ hubdle {
 (default), and the [softwork](https://github.com/hfhbd/kotlinx-serialization-csv) CSV and FLF formats
 when `csv` and `flf` are `true` (both `false` by default), with the versions of the Hubdle catalog.
 
+```
+hubdle {
+  kotlin {
+    features {
+      atomicfu {
+        jsIrTransformation false
+        jvmIrTransformation false
+        nativeIrTransformation false
+      }
+    }
+  }
+}
+```
+
+`atomicfu` applies the Kotlin [atomicfu](https://github.com/Kotlin/kotlinx-atomicfu) compiler plugin
+with the JS, JVM and native IR transformations, all `false` by default.
+
 #### JVM
 
 ```

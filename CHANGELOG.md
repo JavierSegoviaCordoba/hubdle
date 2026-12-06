@@ -4,6 +4,9 @@
 
 ### Added
 
+- `android { namespace, minSdk, compileSdk, main, test }` and `jvmAndAndroid { }` to the Hubdle
+  Declarative `kotlin.multiplatform` feature; Hubdle Declarative depends on the Android Gradle Plugin,
+  so the Google Maven repository must be in `pluginManagement`
 - `linux { }`, `mingw { }` and `native { allEnabled, main, test }` to the Hubdle Declarative
   `kotlin.multiplatform` feature, without the Android Native targets because they are deprecated in
   Kotlin 2.5

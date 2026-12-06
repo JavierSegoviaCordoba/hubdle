@@ -9,11 +9,17 @@ Hubdle conventions written with Gradle XDL. Every feature is disabled until its 
 ```
 // settings.gradle.xdl
 settings {
+  pluginManagement {
+    repositories [:gradlePluginPortal, :mavenCentral, "https://dl.google.com/dl/android/maven2"]
+  }
   plugins [
     { id "com.javiersc.hubdle.declarative", version "$version" }
   ]
 }
 ```
+
+Hubdle Declarative depends on the Android Gradle Plugin, which is published in the Google Maven
+repository.
 
 ```
 // build.gradle.xdl
@@ -977,6 +983,42 @@ hubdle {
 
 `jvm` adds the JVM target, with its sources in `jvm/main` and `jvm/test`, and its `main` and `test`
 add the dependencies of their `dependencies` block to the `jvmMain` and `jvmTest` source sets.
+
+```
+hubdle {
+  kotlin {
+    multiplatform {
+      android {
+        namespace "com.example"
+        minSdk 23
+        compileSdk 35
+        main {
+          dependencies {
+            implementation ["org.example:implementation:1.0.0"]
+          }
+        }
+        test {
+          dependencies {
+            implementation ["org.example:test:1.0.0"]
+          }
+        }
+      }
+      jvmAndAndroid {
+      }
+    }
+  }
+}
+```
+
+`android` applies the Android Kotlin Multiplatform Library plugin and adds the Android target with
+host tests, with its sources in `android/main` and `android/test`. `namespace` defaults to the
+project group and name, `minSdk` to `23` and `compileSdk` to `35`, and `main` and `test` add the
+dependencies of their `dependencies` block to the `androidMain` and `androidHostTest` source sets,
+which also gets `kotlin-test-junit`. The Android SDK is found with `ANDROID_HOME` or the `sdk.dir`
+property in `local.properties`.
+
+`jvmAndAndroid` adds the `jvmAndAndroid/main` and `jvmAndAndroid/test` sources to the JVM and
+Android source sets.
 
 ```
 hubdle {

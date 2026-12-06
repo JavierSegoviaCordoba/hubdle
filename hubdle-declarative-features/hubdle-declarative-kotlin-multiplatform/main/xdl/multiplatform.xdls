@@ -25,6 +25,21 @@ extension HubdleKotlinMultiplatformJvm with HubdleFeature for HubdleKotlinMultip
   }
 }
 
+extension HubdleKotlinMultiplatformAndroid with HubdleFeature for HubdleKotlinMultiplatform {
+  android {
+    namespace: String?
+    minSdk: Int = 23
+    compileSdk: Int = 35
+    main: HubdleKotlinMultiplatformSourceSet?
+    test: HubdleKotlinMultiplatformSourceSet?
+  }
+}
+
+extension HubdleKotlinMultiplatformJvmAndAndroid with HubdleFeature for HubdleKotlinMultiplatform {
+  jvmAndAndroid {
+  }
+}
+
 extension HubdleKotlinMultiplatformJs with HubdleFeature for HubdleKotlinMultiplatform {
   js {
     browser: Bool = false

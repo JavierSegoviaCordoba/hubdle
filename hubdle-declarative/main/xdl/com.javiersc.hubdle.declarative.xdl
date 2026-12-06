@@ -23,10 +23,17 @@ plugin {
     :hubdle.declarative.config.install.HubdleConfigInstallReaction
     :hubdle.declarative.config.install.pre.commits.HubdleConfigInstallPreCommitsReaction
     :hubdle.declarative.config.language.settings.HubdleConfigLanguageSettingsReaction
+    :hubdle.declarative.config.testing.HubdleConfigTestingReaction
     :hubdle.declarative.config.versioning.HubdleConfigVersioningReaction
     :hubdle.declarative.config.versioning.HubdleConfigVersioningSemverReaction
     :hubdle.declarative.kotlin.HubdleKotlinReaction
     :hubdle.declarative.kotlin.jvm.HubdleKotlinJvmReaction
     :hubdle.declarative.kotlin.jvm.HubdleKotlinJvmFeaturesReaction
+  ]
+  defaults [
+    config {
+      testing {
+      }
+    }
   ]
 }

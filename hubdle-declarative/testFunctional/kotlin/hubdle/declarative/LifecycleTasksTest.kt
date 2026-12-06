@@ -17,6 +17,7 @@ internal class LifecycleTasksTest {
             shouldContain("fixChecks")
             shouldContain("generate")
             shouldContain("tests")
+            shouldContain("prepareKotlinIdeaImport")
         }
     }
 
@@ -36,11 +37,18 @@ internal class LifecycleTasksTest {
     }
 
     @Test
+    fun `GIVEN hubdle and Kotlin JVM WHEN preparing the IDEA import THEN the task is run`() {
+        build(xdlSandbox("lifecycle/kotlin-jvm"), "prepareKotlinIdeaImport", "--dry-run")
+            .shouldContain(":prepareKotlinIdeaImport SKIPPED")
+    }
+
+    @Test
     fun `GIVEN hubdle disabled WHEN listing the tasks THEN the lifecycle tasks are not registered`() {
         build(xdlSandbox("hubdle-disabled"), "tasks", "--all").apply {
             shouldNotContain("fixChecks")
             shouldNotContain("generate")
             shouldNotContain("tests -")
+            shouldNotContain("prepareKotlinIdeaImport")
         }
     }
 }

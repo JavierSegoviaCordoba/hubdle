@@ -858,3 +858,21 @@ toolchain of Kotlin and Java instead of `jvmVersion`: `javaVersion` defaults to 
 vendor name or one of `:adoptium`, `:amazon`, `:apple`, `:azul`, `:bellsoft`, `:graalVm`,
 `:hewlettPackard`, `:ibm`, `:jetbrains`, `:microsoft`, `:oracle`, `:sap` and `:tencent`, and
 `implementation` is `:vendorSpecific` or `:j9`.
+
+```
+hubdle {
+  kotlin {
+    jvm {
+      features {
+        application {
+          mainClass "com.example.MainKt"
+        }
+      }
+    }
+  }
+}
+```
+
+`application` applies the Gradle Application plugin, so the project can be run with the `run` task
+and distributed with `installDist` and `distZip`, and `mainClass` is the class with the `main`
+function.

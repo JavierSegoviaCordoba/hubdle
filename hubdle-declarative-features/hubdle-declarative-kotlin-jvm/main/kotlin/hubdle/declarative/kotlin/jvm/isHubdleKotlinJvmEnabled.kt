@@ -36,3 +36,8 @@ internal fun HubdleJvmToolchain.isEffectivelyEnabled(project: Project): Boolean 
         path = HubdleKotlinJvmFeaturesReaction.JVM_TOOLCHAIN_PATH,
         parentEnabled = true,
     )
+
+internal fun ReactionScope.isHubdleKotlinJvmFeaturesEnabled(project: Project): Boolean =
+    ancestor(HubdleKotlinJvmFeatures::class.java)
+        .map { feature: HubdleKotlinJvmFeatures -> feature.isEffectivelyEnabled(project, this) }
+        .orElse(false)

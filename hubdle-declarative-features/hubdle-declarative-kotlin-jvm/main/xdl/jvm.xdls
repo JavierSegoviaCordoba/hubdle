@@ -48,3 +48,9 @@ extension HubdleKotlinJvmFeatures with HubdleFeature for HubdleKotlinJvm {
     jvmToolchain: HubdleJvmToolchain?
   }
 }
+
+extension HubdleKotlinJvmFeaturesApplication with HubdleFeature for HubdleKotlinJvmFeatures {
+  application {
+    mainClass: String?
+  }
+}

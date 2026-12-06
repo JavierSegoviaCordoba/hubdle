@@ -4,6 +4,7 @@ import hubdle.declarative.config.language.settings.dsl.HubdleConfigLanguageSetti
 import hubdle.declarative.config.language.settings.dsl.KnownOptIn
 import hubdle.declarative.config.language.settings.dsl.OptIn
 import hubdle.platform.logLifecycle
+import hubdle.platform.withKotlin
 import org.gradle.api.Project
 import org.gradle.api.xdl.Reaction
 import org.gradle.api.xdl.ReactionScope

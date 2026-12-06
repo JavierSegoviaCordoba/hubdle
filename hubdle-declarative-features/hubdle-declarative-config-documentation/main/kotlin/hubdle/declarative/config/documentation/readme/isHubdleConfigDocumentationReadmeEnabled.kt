@@ -15,3 +15,10 @@ internal fun HubdleConfigDocumentationReadme.isEffectivelyEnabled(
         path = HubdleConfigDocumentationReadmeReaction.PATH,
         parentEnabled = scope.isHubdleConfigDocumentationEnabled(project),
     )
+
+internal fun ReactionScope.isHubdleConfigDocumentationReadmeEnabled(project: Project): Boolean =
+    ancestor(HubdleConfigDocumentationReadme::class.java)
+        .map { feature: HubdleConfigDocumentationReadme ->
+            feature.isEffectivelyEnabled(project, this)
+        }
+        .orElse(false)

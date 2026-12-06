@@ -4,6 +4,17 @@ package hubdle.platform
 
 public object HubdleProperties {
 
+    public object Analysis {
+
+        public object Sonar {
+            public const val HostUrl: String = "analysis.sonar.host.url"
+            public const val Token: String = "analysis.sonar.token"
+            public const val Organization: String = "analysis.sonar.organization"
+            public const val ProjectKey: String = "analysis.sonar.projectKey"
+            public const val ProjectName: String = "analysis.sonar.projectName"
+        }
+    }
+
     public object Logging {
         public const val Enabled: String = "hubdle.logging.enabled"
     }

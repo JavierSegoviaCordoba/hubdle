@@ -2,6 +2,7 @@ package hubdle.declarative.config.analysis
 
 import hubdle.declarative.config.analysis.dsl.HubdleConfigAnalysis
 import hubdle.declarative.config.analysis.dsl.HubdleConfigAnalysisReports
+import hubdle.declarative.config.analysis.dsl.HubdleConfigAnalysisSonar
 import hubdle.declarative.config.isHubdleConfigEnabled
 import hubdle.platform.isFeatureEnabled
 import org.gradle.api.Project
@@ -31,3 +32,13 @@ internal fun ReactionScope.isHubdleConfigAnalysisEnabled(project: Project): Bool
     ancestor(HubdleConfigAnalysis::class.java)
         .map { feature: HubdleConfigAnalysis -> feature.isEffectivelyEnabled(project, this) }
         .orElse(false)
+
+internal fun HubdleConfigAnalysisSonar.isEffectivelyEnabled(
+    project: Project,
+    scope: ReactionScope,
+): Boolean =
+    project.isFeatureEnabled(
+        feature = this,
+        path = HubdleConfigAnalysisSonarReaction.PATH,
+        parentEnabled = scope.isHubdleConfigAnalysisEnabled(project),
+    )

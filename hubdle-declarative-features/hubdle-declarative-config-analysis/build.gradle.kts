@@ -62,6 +62,7 @@ hubdle {
 
                     api(hubdle.jetbrains.kotlin.gradle.plugin.asProvider())
                     api(hubdle.plugins.detekt.artifact)
+                    api(hubdle.plugins.sonarqube.artifact)
                 }
             }
         }

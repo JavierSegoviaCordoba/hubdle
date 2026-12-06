@@ -29,6 +29,7 @@ import org.gradle.api.artifacts.MinimalExternalModuleDependency
 import org.gradle.api.provider.Property
 import org.gradle.api.provider.Provider
 import org.gradle.api.tasks.testing.Test
+import org.gradle.api.tasks.testing.TestFrameworkOptions
 import org.gradle.api.tasks.testing.junit.JUnitOptions
 import org.gradle.api.tasks.testing.junitplatform.JUnitPlatformOptions
 import org.gradle.api.tasks.testing.testng.TestNGOptions
@@ -87,13 +88,17 @@ public interface HubdleKotlinExtendedStdlibDelegateFeatureExtension : BaseHubdle
 }
 
 private fun Project.calculateJavierScKotlinTestJvmDependency():
-    Provider<MinimalExternalModuleDependency> =
-    when (tasks.withType<Test>().firstOrNull()?.options) {
-        is JUnitOptions -> library(javiersc_kotlin_test_junit)
-        is JUnitPlatformOptions -> library(javiersc_kotlin_test_junit5)
-        is TestNGOptions -> library(javiersc_kotlin_test_testng)
-        else -> library(javiersc_kotlin_test_junit)
-    }
+    Provider<MinimalExternalModuleDependency> = provider {
+    val options: TestFrameworkOptions? = tasks.withType<Test>().firstOrNull()?.options
+    val dependency: Provider<MinimalExternalModuleDependency> =
+        when (options) {
+            is JUnitOptions -> library(javiersc_kotlin_test_junit)
+            is JUnitPlatformOptions -> library(javiersc_kotlin_test_junit5)
+            is TestNGOptions -> library(javiersc_kotlin_test_testng)
+            else -> library(javiersc_kotlin_test_junit)
+        }
+    dependency.get()
+}
 
 internal val HubdleEnableableExtension.hubdleExtendedStdlibFeature:
     HubdleKotlinCoroutinesFeatureExtension

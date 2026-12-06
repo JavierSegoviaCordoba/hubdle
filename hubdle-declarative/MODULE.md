@@ -158,7 +158,8 @@ hubdle {
 [binary compatibility validator](https://github.com/Kotlin/binary-compatibility-validator) and it
 must be written only in the root project. Every project gets the `checkApi` and `dumpApi` tasks,
 which run `apiCheck` and `apiDump`, and `fixChecks` depends on every `dumpApi`. The validator reads
-class files up to the latest Java version.
+class files up to Java 22, so the projects must target an older JVM version, for example with
+`kotlin.jvm.features.jvmVersion`.
 
 #### Coverage
 
@@ -338,3 +339,27 @@ with their sources in `<sourceSet>/kotlin`, `<sourceSet>/java` and `<sourceSet>/
 `check`. They see the internal declarations of `main` and, with `testFixtures`, the fixtures, and
 they depend on `kotlin-test` for the framework of their task. They accept a `dependencies` block
 like `main`.
+
+```
+hubdle {
+  kotlin {
+    jvm {
+      features {
+        jvmVersion 17
+        jvmToolchain {
+          javaVersion 21
+          vendor :azul
+          implementation :vendorSpecific
+        }
+      }
+    }
+  }
+}
+```
+
+`features` is the parent of the Kotlin JVM features. `jvmVersion` sets the Java source and target
+compatibility and the Kotlin JVM target, and it defaults to `8`. `jvmToolchain` sets the JVM
+toolchain of Kotlin and Java instead of `jvmVersion`: `javaVersion` defaults to `8`, `vendor` is a
+vendor name or one of `:adoptium`, `:amazon`, `:apple`, `:azul`, `:bellsoft`, `:graalVm`,
+`:hewlettPackard`, `:ibm`, `:jetbrains`, `:microsoft`, `:oracle`, `:sap` and `:tencent`, and
+`implementation` is `:vendorSpecific` or `:j9`.

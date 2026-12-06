@@ -26,6 +26,25 @@ public final class hubdle/declarative/kotlin/android/dsl/HubdleKotlinAndroid$Imp
 	public fun namespace ()Lorg/gradle/api/provider/Provider;
 }
 
+public abstract interface class hubdle/declarative/kotlin/android/dsl/HubdleKotlinAndroidApplication : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public abstract fun applicationId ()Lorg/gradle/api/provider/Provider;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/android/dsl/HubdleKotlinAndroidApplication;
+	public abstract fun main ()Lorg/gradle/api/provider/Provider;
+	public abstract fun test ()Lorg/gradle/api/provider/Provider;
+	public abstract fun versionCode ()Lorg/gradle/api/provider/Provider;
+	public abstract fun versionName ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/kotlin/android/dsl/HubdleKotlinAndroidApplication$Impl$ : hubdle/declarative/kotlin/android/dsl/HubdleKotlinAndroidApplication {
+	public fun applicationId ()Lorg/gradle/api/provider/Provider;
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun main ()Lorg/gradle/api/provider/Provider;
+	public fun test ()Lorg/gradle/api/provider/Provider;
+	public fun versionCode ()Lorg/gradle/api/provider/Provider;
+	public fun versionName ()Lorg/gradle/api/provider/Provider;
+}
+
 public abstract interface class hubdle/declarative/kotlin/android/dsl/HubdleKotlinAndroidLibrary : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
 	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/android/dsl/HubdleKotlinAndroidLibrary;
 	public abstract fun main ()Lorg/gradle/api/provider/Provider;

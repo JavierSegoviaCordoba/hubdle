@@ -6,11 +6,11 @@ import hubdle.declarative.config.publishing.PUBLISH_TO_MAVEN_LOCAL_TEST
 import hubdle.declarative.config.versioning.isTagPrefixProject
 import hubdle.platform.HubdleProperties
 import hubdle.platform.hubdleValue
-import hubdle.platform.withKotlin
 import org.gradle.api.Project
 import org.gradle.api.Task
 import org.gradle.api.artifacts.repositories.ArtifactRepository
 import org.gradle.api.artifacts.repositories.MavenArtifactRepository
+import org.gradle.api.plugins.AppliedPlugin
 import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.publish.maven.MavenPom
 import org.gradle.api.publish.maven.MavenPomDeveloper
@@ -18,10 +18,13 @@ import org.gradle.api.publish.maven.MavenPomDeveloperSpec
 import org.gradle.api.publish.maven.MavenPomLicense
 import org.gradle.api.publish.maven.MavenPomLicenseSpec
 import org.gradle.api.publish.maven.MavenPomScm
-import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 
 internal fun Project.configureMavenPublishing(repositories: List<MavenRepository>) {
-    withKotlin { _: KotlinProjectExtension -> applyMavenPublishing(repositories) }
+    for (pluginId: String in PUBLISHABLE_PLUGIN_IDS) {
+        pluginManager.withPlugin(pluginId) { _: AppliedPlugin ->
+            applyMavenPublishing(repositories)
+        }
+    }
 }
 
 private fun Project.applyMavenPublishing(repositories: List<MavenRepository>) {
@@ -92,6 +95,12 @@ private fun Project.configurePublishOnlySemver() {
         }
 }
 
+private val PUBLISHABLE_PLUGIN_IDS: List<String> =
+    listOf(
+        "com.android.library",
+        "org.jetbrains.kotlin.jvm",
+        "org.jetbrains.kotlin.multiplatform",
+    )
 private const val MAVEN_PUBLISH_PLUGIN_ID: String = "maven-publish"
 private const val VANNIKTECH_MAVEN_PUBLISH_PLUGIN_ID: String = "com.vanniktech.maven.publish"
 private const val PUBLISH: String = "publish"

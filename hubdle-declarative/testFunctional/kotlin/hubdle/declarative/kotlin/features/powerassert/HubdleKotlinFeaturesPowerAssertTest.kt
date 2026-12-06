@@ -30,6 +30,14 @@ internal class HubdleKotlinFeaturesPowerAssertTest {
     }
 
     @Test
+    fun `GIVEN android application WHEN testing THEN power assert is enabled by default`() {
+        val output: String = buildAndFail("power-assert-android-application")
+        output.shouldContain(POWER_ASSERT_ENABLED_LOG)
+        output.shouldContain("assertTrue(foo == bar)")
+        output.shouldContain("           |   false")
+    }
+
+    @Test
     fun `GIVEN power assert functions WHEN testing THEN only those functions are transformed`() {
         val output: String = buildAndFail("power-assert-functions")
         output.shouldContain(POWER_ASSERT_ENABLED_LOG)

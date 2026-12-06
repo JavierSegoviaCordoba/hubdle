@@ -14,6 +14,16 @@ extension HubdleKotlinAndroid with HubdleFeature for HubdleKotlin {
   }
 }
 
+extension HubdleKotlinAndroidApplication with HubdleFeature for HubdleKotlinAndroid {
+  application {
+    applicationId: String?
+    versionCode: Int = 1
+    versionName: String = "0.1.0"
+    main: HubdleKotlinAndroidSourceSet?
+    test: HubdleKotlinAndroidSourceSet?
+  }
+}
+
 extension HubdleKotlinAndroidLibrary with HubdleFeature for HubdleKotlinAndroid {
   library {
     main: HubdleKotlinAndroidSourceSet?

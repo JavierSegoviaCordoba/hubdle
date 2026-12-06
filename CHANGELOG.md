@@ -4,6 +4,7 @@
 
 ### Added
 
+- `intellij { plugin { ... } }` to the Hubdle Declarative `java.features` feature
 - `application { mainClass }` to the Hubdle Declarative `java.features` feature
 - `features { jvmVersion, jvmToolchain }` to the Hubdle Declarative `java` feature
 - `versionCatalog { version, replaceVersions, replaceStrictVersions }` to the Hubdle Declarative

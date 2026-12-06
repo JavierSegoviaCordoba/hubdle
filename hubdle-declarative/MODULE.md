@@ -725,6 +725,24 @@ hubdle {
 
 `application` applies the Gradle Application plugin with `mainClass`, like the Kotlin JVM one.
 
+```
+hubdle {
+  java {
+    features {
+      intellij {
+        plugin {
+          sinceBuild "253"
+          version "2025.3"
+        }
+      }
+    }
+  }
+}
+```
+
+`intellij.plugin` builds an IntelliJ plugin written in Java with the same options and properties as
+the Kotlin JVM one.
+
 ### Kotlin
 
 ```

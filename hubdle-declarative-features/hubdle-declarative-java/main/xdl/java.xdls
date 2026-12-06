@@ -19,3 +19,19 @@ extension HubdleJavaFeaturesApplication with HubdleFeature for HubdleJavaFeature
     mainClass: String?
   }
 }
+
+extension HubdleJavaFeaturesIntellij with HubdleFeature for HubdleJavaFeatures {
+  intellij {
+  }
+}
+
+extension HubdleJavaFeaturesIntellijPlugin with HubdleFeature for HubdleJavaFeaturesIntellij {
+  plugin {
+    sinceBuild: String?
+    version: String?
+    token: String?
+    jetbrainsMarketplaceCertificateChain: String?
+    jetbrainsMarketplaceKey: String?
+    jetbrainsMarketplaceKeyPassphrase: String?
+  }
+}

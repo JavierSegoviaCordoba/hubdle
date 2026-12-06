@@ -75,3 +75,10 @@ extension HubdleKotlinFeaturesMolecule with HubdleFeature for HubdleKotlinFeatur
   molecule {
   }
 }
+
+extension HubdleKotlinFeaturesPowerAssert with HubdleFeature for HubdleKotlinFeatures {
+  powerAssert {
+    functions: [String]?
+    includedSourceSets: [String]?
+  }
+}

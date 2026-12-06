@@ -133,6 +133,19 @@ public final class hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesMo
 	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
 }
 
+public abstract interface class hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesPowerAssert : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesPowerAssert;
+	public abstract fun functions ()Lorg/gradle/api/provider/Provider;
+	public abstract fun includedSourceSets ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesPowerAssert$Impl$ : hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesPowerAssert {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun functions ()Lorg/gradle/api/provider/Provider;
+	public fun includedSourceSets ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+}
+
 public abstract interface class hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesSerialization : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
 	public abstract fun csv ()Lorg/gradle/api/provider/Provider;
 	public abstract fun flf ()Lorg/gradle/api/provider/Provider;

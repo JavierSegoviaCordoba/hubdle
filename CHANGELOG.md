@@ -4,6 +4,8 @@
 
 ### Added
 
+- `versionCatalog { version, replaceVersions, replaceStrictVersions }` to the Hubdle Declarative
+  `settings` feature
 - `buildScan { publishAlways }` to the Hubdle Declarative `settings` feature
 - `settings { hubdle { autoInclude { includes, excludes, includedBuilds, excludedBuilds } } }`
   to Hubdle Declarative

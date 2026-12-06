@@ -83,6 +83,11 @@ settings {
     buildScan {
       publishAlways EnvironmentVariable { value "CI" }
     }
+    versionCatalog {
+      version "0.16.0"
+      replaceVersions ["jetbrains-kotlin": "2.3.0"]
+      replaceStrictVersions ["android": "9.0.0"]
+    }
   }
 }
 ```
@@ -97,6 +102,12 @@ Hidden directories, `gradle`, `buildSrc` and the ones starting with `build` are 
 
 `buildScan` applies the `com.gradle.develocity` plugin, agrees to the Gradle terms of use and
 publishes a build scan on every build when `publishAlways`, `false` by default, is enabled.
+
+`versionCatalog` registers the `hubdle` catalog from `com.javiersc.hubdle:hubdle-version-catalog`
+with the required `version`, replacing the versions of `replaceVersions` and strictly the ones of
+`replaceStrictVersions`, and registers every `gradle/<name>-libs.versions.toml` or
+`gradle/<name>.libs.versions.toml` file as the `<name>Libs` catalog. The catalogs are available in
+the projects written with the Kotlin DSL.
 
 ## Features
 

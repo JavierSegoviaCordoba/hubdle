@@ -716,6 +716,25 @@ hubdle {
 [Molecule](https://github.com/cashapp/molecule) `molecule-runtime`, with the version of the Hubdle
 catalog, to the `main` and `commonMain` source sets.
 
+```
+hubdle {
+  kotlin {
+    features {
+      powerAssert {
+        functions ["kotlin.assert", "kotlin.test.assertTrue"]
+        includedSourceSets ["test"]
+      }
+    }
+  }
+}
+```
+
+`powerAssert` applies the Kotlin [Power-assert](https://kotlinlang.org/docs/power-assert.html)
+compiler plugin, and it is enabled by default in every `features`. `functions` are the transformed
+functions, by default the `kotlin`, `kotlin.test` and extended stdlib `kotlin-test` assertions, and
+`includedSourceSets` are the transformed source sets, by default the ones whose name starts with
+`test` or ends with `Test`.
+
 #### JVM
 
 ```

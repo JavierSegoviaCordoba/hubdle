@@ -81,6 +81,7 @@ hubdle {
                     api(hubdle.plugins.jetbrains.compose.artifact)
                     api(hubdle.plugins.jetbrains.kotlin.plugin.atomicfu.artifact)
                     api(hubdle.plugins.jetbrains.kotlin.plugin.compose.artifact)
+                    api(hubdle.plugins.jetbrains.kotlin.plugin.power.assert.artifact)
                     api(hubdle.plugins.jetbrains.kotlin.plugin.serialization.artifact)
                 }
             }

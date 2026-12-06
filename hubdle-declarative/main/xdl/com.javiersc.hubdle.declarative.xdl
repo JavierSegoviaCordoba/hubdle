@@ -43,6 +43,7 @@ plugin {
     :hubdle.declarative.kotlin.features.compose.HubdleKotlinFeaturesComposeReaction
     :hubdle.declarative.kotlin.features.kopy.HubdleKotlinFeaturesKopyReaction
     :hubdle.declarative.kotlin.features.molecule.HubdleKotlinFeaturesMoleculeReaction
+    :hubdle.declarative.kotlin.features.powerassert.HubdleKotlinFeaturesPowerAssertReaction
     :hubdle.declarative.kotlin.jvm.HubdleKotlinJvmReaction
     :hubdle.declarative.kotlin.jvm.HubdleKotlinJvmFeaturesReaction
   ]
@@ -71,6 +72,8 @@ plugin {
     }
     hubdle.declarative.kotlin.features.dsl.HubdleKotlinFeatures {
       extendedStdlib {
+      }
+      powerAssert {
       }
     }
     publishing {

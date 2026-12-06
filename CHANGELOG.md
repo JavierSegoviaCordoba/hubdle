@@ -4,6 +4,8 @@
 
 ### Added
 
+- `powerAssert { functions, includedSourceSets }` to the Hubdle Declarative `kotlin.features`
+  feature, enabled by default
 - `molecule { }` to the Hubdle Declarative `kotlin.features` feature
 - `kopy { functions, visibility }` to the Hubdle Declarative `kotlin.features` feature
 - `compose { }` to the Hubdle Declarative `kotlin.features` feature

@@ -4,6 +4,8 @@
 
 ### Added
 
+- `features { jvmVersion, jvmToolchain { javaVersion, vendor, implementation } }` to the Hubdle
+  Declarative `kotlin.jvm` feature
 - `binaryCompatibilityValidator { }` to the Hubdle Declarative `config` feature
 - `coverage { jacoco }` to the Hubdle Declarative `config` feature
 - `sonar { hostUrl, token, organization, projectKey, projectName }` to the Hubdle Declarative

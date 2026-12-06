@@ -1,0 +1,12 @@
+package hubdle.declarative.config.analysis.dsl
+
+import hubdle.platform.dsl
+import hubdle.declarative.config.dsl
+
+extension HubdleConfigAnalysis with HubdleFeature for HubdleConfig {
+  analysis {
+    ignoreFailures: Bool = true
+    includes: [String]?
+    excludes: [String]?
+  }
+}

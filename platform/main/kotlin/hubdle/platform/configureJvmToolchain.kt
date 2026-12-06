@@ -4,6 +4,7 @@ import hubdle.platform.dsl.HubdleJvmToolchain
 import hubdle.platform.dsl.JvmImplementation
 import hubdle.platform.dsl.JvmVendor
 import hubdle.platform.dsl.KnownJvmVendor
+import org.gradle.api.plugins.JavaPluginExtension
 import org.gradle.jvm.toolchain.JavaLanguageVersion
 import org.gradle.jvm.toolchain.JavaToolchainSpec
 import org.gradle.jvm.toolchain.JvmImplementation as GradleJvmImplementation
@@ -11,15 +12,21 @@ import org.gradle.jvm.toolchain.JvmVendorSpec
 import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 
 public fun KotlinProjectExtension.configureJvmToolchain(toolchain: HubdleJvmToolchain) {
+    jvmToolchain { spec: JavaToolchainSpec -> spec.configure(toolchain) }
+}
+
+public fun JavaPluginExtension.configureJvmToolchain(toolchain: HubdleJvmToolchain) {
+    toolchain { spec: JavaToolchainSpec -> spec.configure(toolchain) }
+}
+
+private fun JavaToolchainSpec.configure(toolchain: HubdleJvmToolchain) {
     val javaVersion: Int = toolchain.javaVersion().get()
     val vendor: JvmVendor? = toolchain.vendor().orNull
     val implementation: JvmImplementation? = toolchain.implementation().orNull
-    jvmToolchain { spec: JavaToolchainSpec ->
-        spec.languageVersion.set(JavaLanguageVersion.of(javaVersion))
-        if (vendor != null) spec.vendor.set(vendor.toJvmVendorSpec())
-        if (implementation != null) {
-            spec.implementation.set(implementation.toGradleJvmImplementation())
-        }
+    languageVersion.set(JavaLanguageVersion.of(javaVersion))
+    if (vendor != null) this.vendor.set(vendor.toJvmVendorSpec())
+    if (implementation != null) {
+        this.implementation.set(implementation.toGradleJvmImplementation())
     }
 }
 

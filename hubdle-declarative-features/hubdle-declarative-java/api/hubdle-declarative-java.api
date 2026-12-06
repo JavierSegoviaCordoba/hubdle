@@ -20,3 +20,16 @@ public final class hubdle/declarative/java/dsl/HubdleJava$Impl$ : hubdle/declara
 	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
 }
 
+public abstract interface class hubdle/declarative/java/dsl/HubdleJavaFeatures : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/java/dsl/HubdleJavaFeatures;
+	public abstract fun jvmToolchain ()Lorg/gradle/api/provider/Provider;
+	public abstract fun jvmVersion ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/java/dsl/HubdleJavaFeatures$Impl$ : hubdle/declarative/java/dsl/HubdleJavaFeatures {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun jvmToolchain ()Lorg/gradle/api/provider/Provider;
+	public fun jvmVersion ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+}
+

@@ -1,5 +1,10 @@
 package hubdle.declarative.kotlin.multiplatform.apple
 
+import hubdle.declarative.kotlin.multiplatform.IOS_ARM64
+import hubdle.declarative.kotlin.multiplatform.IOS_SIMULATOR_ARM64
+import hubdle.declarative.kotlin.multiplatform.IOS_X64
+import hubdle.declarative.kotlin.multiplatform.NativeGroup
+import hubdle.declarative.kotlin.multiplatform.configureNativeGroup
 import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatformIos
 import org.gradle.api.Project
 import org.gradle.api.xdl.Reaction
@@ -10,8 +15,8 @@ internal class HubdleKotlinMultiplatformIosReaction :
 
     override fun on(data: HubdleKotlinMultiplatformIos, project: Project, scope: ReactionScope) {
         if (data.isEffectivelyEnabled(project, scope)) {
-            project.configureAppleGroup(
-                AppleGroup(
+            project.configureNativeGroup(
+                NativeGroup(
                     feature = data,
                     name = NAME,
                     path = PATH,

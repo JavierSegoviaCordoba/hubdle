@@ -1,6 +1,10 @@
 package hubdle.declarative.kotlin.multiplatform.apple
 
+import hubdle.declarative.kotlin.multiplatform.APPLE_TARGETS
+import hubdle.declarative.kotlin.multiplatform.NativeTarget
+import hubdle.declarative.kotlin.multiplatform.configureSourceSetDependencies
 import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatformApple
+import hubdle.declarative.kotlin.multiplatform.withKotlinMultiplatform
 import hubdle.platform.logLifecycle
 import org.gradle.api.Project
 import org.gradle.api.xdl.Reaction
@@ -15,7 +19,7 @@ internal class HubdleKotlinMultiplatformAppleReaction :
             project.logLifecycle(data, NAME) { "Feature '$NAME' enabled on '${project.path}'" }
             project.withKotlinMultiplatform { kotlin: KotlinMultiplatformExtension ->
                 if (data.allEnabled().get()) {
-                    for (target: AppleTarget in APPLE_TARGETS) target.create(kotlin)
+                    for (target: NativeTarget in APPLE_TARGETS) target.create(kotlin)
                 }
                 kotlin.configureSourceSetDependencies(NAME, data.main(), data.test())
             }

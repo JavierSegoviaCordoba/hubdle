@@ -1,5 +1,9 @@
 package hubdle.declarative.kotlin.multiplatform.apple
 
+import hubdle.declarative.kotlin.multiplatform.NativeGroup
+import hubdle.declarative.kotlin.multiplatform.TVOS_ARM64
+import hubdle.declarative.kotlin.multiplatform.TVOS_SIMULATOR_ARM64
+import hubdle.declarative.kotlin.multiplatform.configureNativeGroup
 import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatformTvos
 import org.gradle.api.Project
 import org.gradle.api.xdl.Reaction
@@ -10,8 +14,8 @@ internal class HubdleKotlinMultiplatformTvosReaction :
 
     override fun on(data: HubdleKotlinMultiplatformTvos, project: Project, scope: ReactionScope) {
         if (data.isEffectivelyEnabled(project, scope)) {
-            project.configureAppleGroup(
-                AppleGroup(
+            project.configureNativeGroup(
+                NativeGroup(
                     feature = data,
                     name = NAME,
                     path = PATH,

@@ -112,3 +112,30 @@ extension HubdleKotlinMultiplatformWatchos with HubdleFeature for HubdleKotlinMu
     watchosSimulatorArm64: HubdleKotlinMultiplatformTarget?
   }
 }
+
+extension HubdleKotlinMultiplatformLinux with HubdleFeature for HubdleKotlinMultiplatform {
+  linux {
+    allEnabled: Bool = false
+    main: HubdleKotlinMultiplatformSourceSet?
+    test: HubdleKotlinMultiplatformSourceSet?
+    linuxArm64: HubdleKotlinMultiplatformTarget?
+    linuxX64: HubdleKotlinMultiplatformTarget?
+  }
+}
+
+extension HubdleKotlinMultiplatformMingw with HubdleFeature for HubdleKotlinMultiplatform {
+  mingw {
+    allEnabled: Bool = false
+    main: HubdleKotlinMultiplatformSourceSet?
+    test: HubdleKotlinMultiplatformSourceSet?
+    mingwX64: HubdleKotlinMultiplatformTarget?
+  }
+}
+
+extension HubdleKotlinMultiplatformNative with HubdleFeature for HubdleKotlinMultiplatform {
+  native {
+    allEnabled: Bool = false
+    main: HubdleKotlinMultiplatformSourceSet?
+    test: HubdleKotlinMultiplatformSourceSet?
+  }
+}

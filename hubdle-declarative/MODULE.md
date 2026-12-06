@@ -1087,3 +1087,31 @@ target block adds that target, `allEnabled` adds every target of the group, or o
 accept `main` and `test` blocks that add the dependencies of their `dependencies` block to their
 source sets, for example `appleMain`, `iosTest` or `iosArm64Main`, with the sources in
 `<name>/main` and `<name>/test`.
+
+```
+hubdle {
+  kotlin {
+    multiplatform {
+      native {
+        allEnabled false
+      }
+      linux {
+        linuxArm64 {
+        }
+        linuxX64 {
+        }
+      }
+      mingw {
+        mingwX64 {
+        }
+      }
+    }
+  }
+}
+```
+
+`linux` and `mingw` work like the `apple` groups: each target block adds that target, `allEnabled`
+adds every target of the group, and the groups and targets accept `main` and `test`. `native` accepts
+`main` and `test` for the `nativeMain` and `nativeTest` source sets, and its `allEnabled` adds every
+Apple, Linux and MinGW target. The Android Native targets are not supported because they are
+deprecated in Kotlin 2.5.

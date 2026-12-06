@@ -1,5 +1,8 @@
 package hubdle.declarative.kotlin.multiplatform.apple
 
+import hubdle.declarative.kotlin.multiplatform.MACOS_ARM64
+import hubdle.declarative.kotlin.multiplatform.NativeGroup
+import hubdle.declarative.kotlin.multiplatform.configureNativeGroup
 import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatformMacos
 import org.gradle.api.Project
 import org.gradle.api.xdl.Reaction
@@ -10,8 +13,8 @@ internal class HubdleKotlinMultiplatformMacosReaction :
 
     override fun on(data: HubdleKotlinMultiplatformMacos, project: Project, scope: ReactionScope) {
         if (data.isEffectivelyEnabled(project, scope)) {
-            project.configureAppleGroup(
-                AppleGroup(
+            project.configureNativeGroup(
+                NativeGroup(
                     feature = data,
                     name = NAME,
                     path = PATH,

@@ -4,6 +4,9 @@
 
 ### Added
 
+- `linux { }`, `mingw { }` and `native { allEnabled, main, test }` to the Hubdle Declarative
+  `kotlin.multiplatform` feature, without the Android Native targets because they are deprecated in
+  Kotlin 2.5
 - `apple { allEnabled, main, test, ios { }, macos { }, tvos { }, watchos { } }` to the Hubdle
   Declarative `kotlin.multiplatform` feature
 - `wasm { main, test, js { browser, d8, nodejs, main, test }, wasi { wasmtime, main, test } }` to the

@@ -1,5 +1,10 @@
 package hubdle.declarative.kotlin.multiplatform.apple
 
+import hubdle.declarative.kotlin.multiplatform.NativeGroup
+import hubdle.declarative.kotlin.multiplatform.WATCHOS_ARM64
+import hubdle.declarative.kotlin.multiplatform.WATCHOS_DEVICE_ARM64
+import hubdle.declarative.kotlin.multiplatform.WATCHOS_SIMULATOR_ARM64
+import hubdle.declarative.kotlin.multiplatform.configureNativeGroup
 import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatformWatchos
 import org.gradle.api.Project
 import org.gradle.api.xdl.Reaction
@@ -14,8 +19,8 @@ internal class HubdleKotlinMultiplatformWatchosReaction :
         scope: ReactionScope,
     ) {
         if (data.isEffectivelyEnabled(project, scope)) {
-            project.configureAppleGroup(
-                AppleGroup(
+            project.configureNativeGroup(
+                NativeGroup(
                     feature = data,
                     name = NAME,
                     path = PATH,

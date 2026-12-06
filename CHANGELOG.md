@@ -4,6 +4,7 @@
 
 ### Added
 
+- `java { }` to Hubdle Declarative, with the Hubdle layout
 - `versionCatalogs { toml }` to the Hubdle Declarative `gradle` feature, published by the
   `publishing` feature
 - `compilerPluginDevKit { compilerPlugin, cliVersions, testAgainst, useLatestDev,

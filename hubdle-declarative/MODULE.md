@@ -639,6 +639,19 @@ hubdle {
 `versionCatalogs` applies the `version-catalog` plugin with the catalog from `toml`, a path relative
 to the project, and `publishing` publishes it.
 
+### Java
+
+```
+hubdle {
+  java {
+  }
+}
+```
+
+`java` applies the `java` plugin with the Hubdle layout: the Java sources of a source set live in
+`<sourceSet>/java` and its resources in `<sourceSet>/resources`, plus `build/generated/<sourceSet>`.
+With `gradle { plugin { } }`, it builds a Gradle plugin written in Java.
+
 ### Kotlin
 
 ```

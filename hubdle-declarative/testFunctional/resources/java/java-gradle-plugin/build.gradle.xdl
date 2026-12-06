@@ -1,0 +1,15 @@
+hubdle {
+  config {
+    group "com.java"
+  }
+  gradle {
+    plugin {
+      extendedGradle false
+      plugins [
+        { name "sandbox", id "com.java.sandbox", implementationClass "com.java.SandboxPlugin" }
+      ]
+    }
+  }
+  java {
+  }
+}

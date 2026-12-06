@@ -72,6 +72,7 @@ hubdle {
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeConfigVersioning)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeGradle)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeJava)
+                    api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeSettings)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeKotlin)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeKotlinCompilerDevkit)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeKotlinCompilerOptions)

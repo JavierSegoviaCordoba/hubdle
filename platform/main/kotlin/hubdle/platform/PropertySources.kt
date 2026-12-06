@@ -5,6 +5,9 @@ import java.io.StringReader
 import java.util.Properties
 import org.gradle.api.GradleException
 import org.gradle.api.Project
+import org.gradle.api.initialization.Settings
+import org.gradle.api.invocation.Gradle
+import org.gradle.api.provider.ProviderFactory
 
 private const val GRADLE_PROPERTIES_FILE_NAME: String = "gradle.properties"
 private const val LOCAL_PROPERTIES_FILE_NAME: String = "local.properties"
@@ -12,16 +15,83 @@ private const val DOT_ENV_FILE_NAME: String = ".env"
 private const val GRADLE_PROJECT_ENVIRONMENT_VARIABLE_PREFIX: String = "ORG_GRADLE_PROJECT_"
 
 public fun Project.findGradleProperty(name: String): String? =
+    propertyContext.findGradleProperty(name)
+
+public fun Settings.findGradleProperty(name: String): String? =
+    propertyContext.findGradleProperty(name)
+
+internal fun Project.findEnvironmentVariable(name: String): String? =
+    propertyContext.findEnvironmentVariable(name)
+
+internal fun Settings.findEnvironmentVariable(name: String): String? =
+    propertyContext.findEnvironmentVariable(name)
+
+public fun Project.findPropertyOrEnvironmentVariable(
+    property: String,
+    variable: String,
+): String? = propertyContext.findPropertyOrEnvironmentVariable(property, variable)
+
+public fun Settings.findPropertyOrEnvironmentVariable(
+    property: String,
+    variable: String,
+): String? = propertyContext.findPropertyOrEnvironmentVariable(property, variable)
+
+public fun Project.findBooleanPropertyOrEnvironmentVariable(
+    property: String,
+    variable: String,
+): Boolean? = findPropertyOrEnvironmentVariable(property, variable)?.toBooleanValue(property)
+
+internal fun String.toBooleanValue(name: String): Boolean =
+    trim().lowercase().toBooleanStrictOrNull()
+        ?: throw GradleException("'$name' must be 'true' or 'false', but it is '$this'")
+
+private class PropertyContext(
+    val gradle: Gradle,
+    val providers: ProviderFactory,
+    val directories: List<File>,
+    val fileText: (file: File) -> String?,
+)
+
+private val Project.propertyContext: PropertyContext
+    get() =
+        PropertyContext(
+            gradle = gradle,
+            providers = providers,
+            directories =
+                generateSequence(projectDir) { directory: File ->
+                        directory.parentFile.takeIf { directory != rootDir }
+                    }
+                    .toList(),
+            fileText = { file: File ->
+                providers.fileContents(objects.fileProperty().fileValue(file)).asText.orNull
+            },
+        )
+
+private val Settings.propertyContext: PropertyContext
+    get() =
+        PropertyContext(
+            gradle = gradle,
+            providers = providers,
+            directories = listOf(settingsDir),
+            fileText = { file: File ->
+                providers
+                    .fileContents(layout.settingsDirectory.file(file.absolutePath))
+                    .asText
+                    .orNull
+            },
+        )
+
+private fun PropertyContext.findGradleProperty(name: String): String? =
     gradlePropertySources.firstNotNullOfOrNull { source: PropertySource ->
         source.find(name)
     }
 
-internal fun Project.findEnvironmentVariable(name: String): String? =
+private fun PropertyContext.findEnvironmentVariable(name: String): String? =
     environmentVariableSources.firstNotNullOfOrNull { source: PropertySource ->
         source.find(name)
     }
 
-public fun Project.findPropertyOrEnvironmentVariable(
+private fun PropertyContext.findPropertyOrEnvironmentVariable(
     property: String,
     variable: String,
 ): String? {
@@ -38,15 +108,6 @@ public fun Project.findPropertyOrEnvironmentVariable(
         source.find(name)
     }
 }
-
-public fun Project.findBooleanPropertyOrEnvironmentVariable(
-    property: String,
-    variable: String,
-): Boolean? = findPropertyOrEnvironmentVariable(property, variable)?.toBooleanValue(property)
-
-internal fun String.toBooleanValue(name: String): Boolean =
-    trim().lowercase().toBooleanStrictOrNull()
-        ?: throw GradleException("'$name' must be 'true' or 'false', but it is '$this'")
 
 private class PropertySource(
     private val description: String,
@@ -76,7 +137,7 @@ private class PropertySource(
     }
 }
 
-private val Project.gradlePropertySources: List<PropertySource>
+private val PropertyContext.gradlePropertySources: List<PropertySource>
     get() = buildList {
         add(commandLineSource)
         add(gradleProjectEnvironmentVariablesSource)
@@ -85,53 +146,46 @@ private val Project.gradlePropertySources: List<PropertySource>
         addAll(gradlePropertiesSources)
     }
 
-private val Project.environmentVariableSources: List<PropertySource>
+private val PropertyContext.environmentVariableSources: List<PropertySource>
     get() = listOf(environmentVariablesSource) + dotEnvSources
 
-private val Project.commandLineSource: PropertySource
+private val PropertyContext.commandLineSource: PropertySource
     get() =
         PropertySource("the command line") { name: String ->
             gradle.startParameter.projectProperties[name]
         }
 
-private val Project.gradleProjectEnvironmentVariablesSource: PropertySource
+private val PropertyContext.gradleProjectEnvironmentVariablesSource: PropertySource
     get() =
         PropertySource("the environment variables") { name: String ->
             providers.environmentVariable("$GRADLE_PROJECT_ENVIRONMENT_VARIABLE_PREFIX$name").orNull
         }
 
-private val Project.environmentVariablesSource: PropertySource
+private val PropertyContext.environmentVariablesSource: PropertySource
     get() =
         PropertySource("the environment variables") { name: String ->
             providers.environmentVariable(name).orNull
         }
 
-private val Project.localPropertiesSources: List<PropertySource>
+private val PropertyContext.localPropertiesSources: List<PropertySource>
     get() = directories.map { directory: File ->
         propertiesSource(directory.resolve(LOCAL_PROPERTIES_FILE_NAME))
     }
 
-private val Project.userGradlePropertiesSource: PropertySource
+private val PropertyContext.userGradlePropertiesSource: PropertySource
     get() = propertiesSource(gradle.gradleUserHomeDir.resolve(GRADLE_PROPERTIES_FILE_NAME))
 
-private val Project.gradlePropertiesSources: List<PropertySource>
+private val PropertyContext.gradlePropertiesSources: List<PropertySource>
     get() = directories.map { directory: File ->
         propertiesSource(directory.resolve(GRADLE_PROPERTIES_FILE_NAME))
     }
 
-private val Project.dotEnvSources: List<PropertySource>
+private val PropertyContext.dotEnvSources: List<PropertySource>
     get() = directories.map { directory: File ->
         dotEnvSource(directory.resolve(DOT_ENV_FILE_NAME))
     }
 
-private val Project.directories: List<File>
-    get() =
-        generateSequence(projectDir) { directory: File ->
-                directory.parentFile.takeIf { directory != rootDir }
-            }
-            .toList()
-
-private fun Project.propertiesSource(file: File): PropertySource {
+private fun PropertyContext.propertiesSource(file: File): PropertySource {
     val properties: Map<String, String> by lazy {
         val text: String? = fileText(file)
         if (text == null) emptyMap()
@@ -143,10 +197,7 @@ private fun Project.propertiesSource(file: File): PropertySource {
     return PropertySource("'${file.path}'") { name: String -> properties[name] }
 }
 
-private fun Project.fileText(file: File): String? =
-    providers.fileContents(objects.fileProperty().fileValue(file)).asText.orNull
-
-private fun Project.dotEnvSource(file: File): PropertySource {
+private fun PropertyContext.dotEnvSource(file: File): PropertySource {
     val variables: Map<String, String> by lazy { fileText(file)?.parseDotEnv().orEmpty() }
     return PropertySource("'${file.path}'") { name: String -> variables[name] }
 }

@@ -1,0 +1,39 @@
+public final class com/javiersc/hubdle/hubdle/declarative/settings/HubdleDeclarativeSettingsProjectData {
+	public static final field Group Ljava/lang/String;
+	public static final field INSTANCE Lcom/javiersc/hubdle/hubdle/declarative/settings/HubdleDeclarativeSettingsProjectData;
+	public static final field Library Ljava/lang/String;
+	public static final field Name Ljava/lang/String;
+	public static final field ProjectDirAbsolutePath Ljava/lang/String;
+	public static final field ProjectDirPath Ljava/lang/String;
+	public static final field RelativeDirPath Ljava/lang/String;
+	public static final field RootDirAbsolutePath Ljava/lang/String;
+	public static final field RootDirPath Ljava/lang/String;
+	public static final field Version Ljava/lang/String;
+}
+
+public abstract interface class hubdle/declarative/settings/dsl/HubdleSettings : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/settings/dsl/HubdleSettings;
+}
+
+public final class hubdle/declarative/settings/dsl/HubdleSettings$Impl$ : hubdle/declarative/settings/dsl/HubdleSettings {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract interface class hubdle/declarative/settings/dsl/HubdleSettingsAutoInclude : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public abstract fun excludedBuilds ()Lorg/gradle/api/provider/Provider;
+	public abstract fun excludes ()Lorg/gradle/api/provider/Provider;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/settings/dsl/HubdleSettingsAutoInclude;
+	public abstract fun includedBuilds ()Lorg/gradle/api/provider/Provider;
+	public abstract fun includes ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/settings/dsl/HubdleSettingsAutoInclude$Impl$ : hubdle/declarative/settings/dsl/HubdleSettingsAutoInclude {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun excludedBuilds ()Lorg/gradle/api/provider/Provider;
+	public fun excludes ()Lorg/gradle/api/provider/Provider;
+	public fun includedBuilds ()Lorg/gradle/api/provider/Provider;
+	public fun includes ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+}
+

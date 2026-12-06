@@ -38,8 +38,10 @@ public final class hubdle/platform/DependencyConfigurations {
 public final class hubdle/platform/HubdleFeaturesKt {
 	public static final fun isEffectivelyEnabled (Lhubdle/platform/dsl/Hubdle;Lorg/gradle/api/Project;)Z
 	public static final fun isFeatureEnabled (Lorg/gradle/api/Project;Lhubdle/platform/dsl/HubdleFeature;Ljava/lang/String;Z)Z
+	public static final fun isFeatureEnabled (Lorg/gradle/api/initialization/Settings;Lhubdle/platform/dsl/HubdleFeature;Ljava/lang/String;Z)Z
 	public static final fun isHubdleEnabled (Lorg/gradle/api/xdl/ReactionScope;Lorg/gradle/api/Project;)Z
 	public static final fun logLifecycle (Lorg/gradle/api/Project;Lhubdle/platform/dsl/HubdleFeature;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V
+	public static final fun logLifecycle (Lorg/gradle/api/initialization/Settings;Lhubdle/platform/dsl/HubdleFeature;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V
 }
 
 public final class hubdle/platform/HubdleProperties {
@@ -147,7 +149,9 @@ public final class hubdle/platform/KotlinSourceSetNames {
 public final class hubdle/platform/PropertySourcesKt {
 	public static final fun findBooleanPropertyOrEnvironmentVariable (Lorg/gradle/api/Project;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Boolean;
 	public static final fun findGradleProperty (Lorg/gradle/api/Project;Ljava/lang/String;)Ljava/lang/String;
+	public static final fun findGradleProperty (Lorg/gradle/api/initialization/Settings;Ljava/lang/String;)Ljava/lang/String;
 	public static final fun findPropertyOrEnvironmentVariable (Lorg/gradle/api/Project;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public static final fun findPropertyOrEnvironmentVariable (Lorg/gradle/api/initialization/Settings;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 }
 
 public final class hubdle/platform/WithKotlinKt {

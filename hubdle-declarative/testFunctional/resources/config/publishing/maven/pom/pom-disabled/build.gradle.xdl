@@ -1,0 +1,23 @@
+hubdle {
+  config {
+    publishing {
+      maven {
+        repositories [
+          { name "mavenLocalBuildTest", url "build/mavenLocalBuildTest/repository" }
+        ]
+        pom {
+          enabled false
+          name "Custom name"
+          description "Custom description"
+          licenseName "MIT"
+          developerEmail "custom@example.com"
+          scmUrl "https://github.com/example/custom"
+        }
+      }
+    }
+  }
+  kotlin {
+    jvm {
+    }
+  }
+}

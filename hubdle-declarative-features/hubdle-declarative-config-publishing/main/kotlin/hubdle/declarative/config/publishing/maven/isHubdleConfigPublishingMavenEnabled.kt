@@ -15,3 +15,8 @@ internal fun HubdleConfigPublishingMaven.isEffectivelyEnabled(
         path = HubdleConfigPublishingMavenReaction.PATH,
         parentEnabled = scope.isHubdleConfigPublishingEnabled(project),
     )
+
+internal fun ReactionScope.isHubdleConfigPublishingMavenEnabled(project: Project): Boolean =
+    ancestor(HubdleConfigPublishingMaven::class.java)
+        .map { feature: HubdleConfigPublishingMaven -> feature.isEffectivelyEnabled(project, this) }
+        .orElse(false)

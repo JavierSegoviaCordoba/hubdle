@@ -414,6 +414,33 @@ repositories, with the URL relative to the project directory, and the `mavenLoca
 the projects whose semver tag prefix is the `semver.tagPrefix` property, or in every project
 without semver.
 
+```
+hubdle {
+  config {
+    publishing {
+      maven {
+        pom {
+          name "Example"
+          description "Example description"
+          url "https://github.com/example/example"
+          licenseName "The Apache License, Version 2.0"
+          licenseUrl "https://www.apache.org/licenses/LICENSE-2.0.txt"
+          developerId "example"
+          developerName "Example"
+          developerEmail "example@example.com"
+          scmUrl "https://github.com/example/example"
+          scmConnection "scm:git:git@github.com:example/example.git"
+          scmDeveloperConnection "scm:git:git@github.com:example/example.git"
+        }
+      }
+    }
+  }
+}
+```
+
+`pom` sets the POM values, and every value that is not written keeps its `pom.*` property, such as
+`pom.name` or `pom.scm.developerConnection`.
+
 #### Testing
 
 ```

@@ -1,0 +1,45 @@
+public final class com/javiersc/hubdle/hubdle/declarative/config/install/HubdleDeclarativeConfigInstallProjectData {
+	public static final field Group Ljava/lang/String;
+	public static final field INSTANCE Lcom/javiersc/hubdle/hubdle/declarative/config/install/HubdleDeclarativeConfigInstallProjectData;
+	public static final field Library Ljava/lang/String;
+	public static final field Name Ljava/lang/String;
+	public static final field ProjectDirAbsolutePath Ljava/lang/String;
+	public static final field ProjectDirPath Ljava/lang/String;
+	public static final field RelativeDirPath Ljava/lang/String;
+	public static final field RootDirAbsolutePath Ljava/lang/String;
+	public static final field RootDirPath Ljava/lang/String;
+	public static final field Version Ljava/lang/String;
+}
+
+public abstract interface class hubdle/declarative/config/install/dsl/HubdleConfigInstall : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/config/install/dsl/HubdleConfigInstall;
+}
+
+public final class hubdle/declarative/config/install/dsl/HubdleConfigInstall$Impl$ : hubdle/declarative/config/install/dsl/HubdleConfigInstall {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract interface class hubdle/declarative/config/install/dsl/HubdleConfigInstallPreCommits : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public abstract fun applyFormat ()Lorg/gradle/api/provider/Provider;
+	public abstract fun assemble ()Lorg/gradle/api/provider/Provider;
+	public abstract fun checkAnalysis ()Lorg/gradle/api/provider/Provider;
+	public abstract fun checkApi ()Lorg/gradle/api/provider/Provider;
+	public abstract fun checkFormat ()Lorg/gradle/api/provider/Provider;
+	public abstract fun dumpApi ()Lorg/gradle/api/provider/Provider;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/config/install/dsl/HubdleConfigInstallPreCommits;
+	public abstract fun tests ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/config/install/dsl/HubdleConfigInstallPreCommits$Impl$ : hubdle/declarative/config/install/dsl/HubdleConfigInstallPreCommits {
+	public fun applyFormat ()Lorg/gradle/api/provider/Provider;
+	public fun assemble ()Lorg/gradle/api/provider/Provider;
+	public fun checkAnalysis ()Lorg/gradle/api/provider/Provider;
+	public fun checkApi ()Lorg/gradle/api/provider/Provider;
+	public fun checkFormat ()Lorg/gradle/api/provider/Provider;
+	public fun dumpApi ()Lorg/gradle/api/provider/Provider;
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun tests ()Lorg/gradle/api/provider/Provider;
+}
+

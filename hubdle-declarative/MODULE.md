@@ -316,6 +316,7 @@ hubdle {
 `explicitApi` sets the explicit API mode of Kotlin once a Kotlin plugin is applied. `mode` is
 `:strict` (default), `:warning` or `:disabled`.
 
+
 #### Format
 
 ```
@@ -336,6 +337,32 @@ and registers the `checkFormat` and `applyFormat` tasks, plus `checkKotlinFormat
 `fixChecks` depends on `applyFormat`. The Kotlin source directories are included and the build,
 `.gradle` and Kotlin resource directories are excluded by default; `includes` and `excludes` add
 patterns to them. `ktfmtVersion` defaults to the ktfmt version of the Hubdle catalog.
+
+#### Install
+
+```
+hubdle {
+  config {
+    install {
+      preCommits {
+        tests true
+        applyFormat true
+        assemble true
+        checkAnalysis true
+        checkApi true
+        checkFormat true
+        dumpApi true
+      }
+    }
+  }
+}
+```
+
+`install` is the parent of the install features and it does not configure anything.
+
+`preCommits` must be written only in the root project. It registers `installPreCommit`, which
+depends on an `install<Command>PreCommit` task for each enabled command, all disabled by default,
+and `writeFilePreCommit`, which appends `./gradlew <command>` to `.git/hooks/pre-commit`.
 
 #### Language settings
 

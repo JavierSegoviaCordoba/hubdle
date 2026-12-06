@@ -1,0 +1,21 @@
+package hubdle.declarative.config.install.dsl
+
+import hubdle.platform.dsl
+import hubdle.declarative.config.dsl
+
+extension HubdleConfigInstall with HubdleFeature for HubdleConfig {
+  install {
+  }
+}
+
+extension HubdleConfigInstallPreCommits with HubdleFeature for HubdleConfigInstall {
+  preCommits {
+    tests: Bool = false
+    applyFormat: Bool = false
+    assemble: Bool = false
+    checkAnalysis: Bool = false
+    checkApi: Bool = false
+    checkFormat: Bool = false
+    dumpApi: Bool = false
+  }
+}

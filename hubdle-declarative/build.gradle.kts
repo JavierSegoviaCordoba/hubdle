@@ -65,6 +65,7 @@ hubdle {
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeConfigDocumentation)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeConfigExplicitApi)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeConfigFormat)
+                    api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeConfigInstall)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeConfigLanguageSettings)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeConfigVersioning)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeKotlin)

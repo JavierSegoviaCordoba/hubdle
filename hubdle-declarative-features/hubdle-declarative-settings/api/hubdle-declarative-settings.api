@@ -37,3 +37,14 @@ public final class hubdle/declarative/settings/dsl/HubdleSettingsAutoInclude$Imp
 	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
 }
 
+public abstract interface class hubdle/declarative/settings/dsl/HubdleSettingsBuildScan : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/settings/dsl/HubdleSettingsBuildScan;
+	public abstract fun publishAlways ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/settings/dsl/HubdleSettingsBuildScan$Impl$ : hubdle/declarative/settings/dsl/HubdleSettingsBuildScan {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun publishAlways ()Lorg/gradle/api/provider/Provider;
+}
+

@@ -4,6 +4,7 @@
 
 ### Added
 
+- `buildScan { publishAlways }` to the Hubdle Declarative `settings` feature
 - `settings { hubdle { autoInclude { includes, excludes, includedBuilds, excludedBuilds } } }`
   to Hubdle Declarative
 - `java { }` to Hubdle Declarative, with the Hubdle layout

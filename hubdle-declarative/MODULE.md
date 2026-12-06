@@ -80,6 +80,9 @@ settings {
       includedBuilds ["../other-build"]
       excludedBuilds ["sandbox"]
     }
+    buildScan {
+      publishAlways EnvironmentVariable { value "CI" }
+    }
   }
 }
 ```
@@ -91,6 +94,9 @@ by the `hubdle.settings.enabled` property.
 `build.gradle` file as a project, and every directory with a settings file as an included build.
 Hidden directories, `gradle`, `buildSrc` and the ones starting with `build` are not scanned.
 `includes` and `includedBuilds` add more, and `excludes` and `excludedBuilds` remove them.
+
+`buildScan` applies the `com.gradle.develocity` plugin, agrees to the Gradle terms of use and
+publishes a build scan on every build when `publishAlways`, `false` by default, is enabled.
 
 ## Features
 

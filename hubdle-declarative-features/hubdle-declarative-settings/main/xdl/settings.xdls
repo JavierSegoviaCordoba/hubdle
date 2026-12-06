@@ -16,3 +16,9 @@ extension HubdleSettingsAutoInclude with HubdleFeature for HubdleSettings {
     excludedBuilds: [String]?
   }
 }
+
+extension HubdleSettingsBuildScan with HubdleFeature for HubdleSettings {
+  buildScan {
+    publishAlways: Enabled = false
+  }
+}

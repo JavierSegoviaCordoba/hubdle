@@ -24,7 +24,7 @@ internal class HubdleConfigVersioningTest {
     }
 
     @Test
-    fun `GIVEN semver AND the semver tag prefix property WHEN building THEN the version has the tag prefix of the property`() {
+    fun `GIVEN the semver tag prefix property WHEN building THEN it is the tag prefix`() {
         build("config/versioning/semver-tag-prefix-property")
             .shouldContainInOrder(
                 lifecycle("semver") { "Project ':' has set the tag prefix to 'v'" },

@@ -81,3 +81,18 @@ public final class hubdle/declarative/config/documentation/dsl/HubdleConfigDocum
 	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
 }
 
+public abstract interface class hubdle/declarative/config/documentation/dsl/HubdleConfigDocumentationSiteAnalysis : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/config/documentation/dsl/HubdleConfigDocumentationSiteAnalysis;
+	public abstract fun qodana ()Lorg/gradle/api/provider/Provider;
+	public abstract fun qodanaProjectKey ()Lorg/gradle/api/provider/Provider;
+	public abstract fun sonar ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/config/documentation/dsl/HubdleConfigDocumentationSiteAnalysis$Impl$ : hubdle/declarative/config/documentation/dsl/HubdleConfigDocumentationSiteAnalysis {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun qodana ()Lorg/gradle/api/provider/Provider;
+	public fun qodanaProjectKey ()Lorg/gradle/api/provider/Provider;
+	public fun sonar ()Lorg/gradle/api/provider/Provider;
+}
+

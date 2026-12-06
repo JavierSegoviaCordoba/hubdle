@@ -1,6 +1,8 @@
 package hubdle.declarative.config.documentation.site
 
 import hubdle.declarative.config.documentation.dsl.HubdleConfigDocumentationSite
+import hubdle.platform.HubdleProperties
+import hubdle.platform.findPropertyOrEnvironmentVariable
 import hubdle.platform.logLifecycle
 import org.gradle.api.GradleException
 import org.gradle.api.Project
@@ -35,7 +37,15 @@ internal class HubdleConfigDocumentationSiteReaction :
             mkdocs.publish.docPath = "_site"
         }
         val preBuildSite: TaskProvider<PreBuildSiteTask> = PreBuildSiteTask.register(this)
-        preBuildSite.configure { task: PreBuildSiteTask -> task.projectsInfo.set(projectsInfo) }
+        val qodanaProjectKey: String? = findPropertyOrEnvironmentVariable(QODANA, QODANA)
+        val sonarProjectKey: String? = findPropertyOrEnvironmentVariable(SONAR, SONAR)
+        preBuildSite.configure { task: PreBuildSiteTask ->
+            task.projectsInfo.set(projectsInfo)
+            task.qodana.convention(true)
+            task.sonar.convention(true)
+            if (qodanaProjectKey != null) task.qodanaProjectKey.convention(qodanaProjectKey)
+            if (sonarProjectKey != null) task.sonarProjectId.convention(sonarProjectKey)
+        }
         val buildSite: TaskProvider<BuildSiteTask> = BuildSiteTask.register(this)
         buildSite.configure { task: BuildSiteTask ->
             task.projectVersion.set(provider { "$version" })
@@ -58,5 +68,7 @@ internal class HubdleConfigDocumentationSiteReaction :
         private const val MKDOCS_BUILD_TASK_NAME: String = "mkdocsBuild"
         private const val DOKKA_PLUGIN_ID: String = "org.jetbrains.dokka"
         private const val DOKKA_GENERATE_TASK_NAME: String = "dokkaGenerate"
+        private const val QODANA: String = HubdleProperties.Analysis.Qodana.ProjectKey
+        private const val SONAR: String = HubdleProperties.Analysis.Sonar.ProjectKey
     }
 }

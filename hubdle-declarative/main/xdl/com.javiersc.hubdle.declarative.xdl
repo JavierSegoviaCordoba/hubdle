@@ -24,6 +24,7 @@ plugin {
     :hubdle.declarative.config.install.pre.commits.HubdleConfigInstallPreCommitsReaction
     :hubdle.declarative.config.language.settings.HubdleConfigLanguageSettingsReaction
     :hubdle.declarative.config.publishing.HubdleConfigPublishingReaction
+    :hubdle.declarative.config.publishing.gradle.portal.HubdleConfigPublishingGradlePortalReaction
     :hubdle.declarative.config.publishing.maven.HubdleConfigPublishingMavenReaction
     :hubdle.declarative.config.publishing.maven.pom.HubdleConfigPublishingMavenPomReaction
     :hubdle.declarative.config.publishing.signing.HubdleConfigPublishingSigningReaction
@@ -40,6 +41,8 @@ plugin {
       }
     }
     publishing {
+      gradlePortal {
+      }
       maven {
       }
       signing {

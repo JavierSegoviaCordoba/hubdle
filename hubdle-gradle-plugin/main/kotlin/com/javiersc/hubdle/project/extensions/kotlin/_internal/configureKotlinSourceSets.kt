@@ -24,6 +24,7 @@ import org.gradle.api.Project
 import org.gradle.api.file.SourceDirectorySet
 import org.gradle.api.plugins.ExtensionAware
 import org.gradle.api.plugins.JavaPluginExtension
+import org.gradle.api.provider.Property
 import org.gradle.api.provider.Provider
 import org.gradle.api.provider.SetProperty
 import org.gradle.api.tasks.SourceSet
@@ -102,8 +103,10 @@ internal fun HubdleSrcSetConfExt<KotlinSourceSet>.configurableKotlinTestIntegrat
     }
 }
 
-internal fun HubdleSrcSetConfExt<*>.configurableTestFunctionalSourceSets() {
-    lazyConfigurable(isEnabled = isTestFunctionalFullEnabled) {
+internal fun HubdleSrcSetConfExt<*>.configurableTestFunctionalSourceSets(
+    isEnabled: Property<Boolean> = isTestFunctionalFullEnabled
+) {
+    lazyConfigurable(isEnabled = isEnabled) {
         val testFunctionalSourceSet = the<SourceSetContainer>().maybeCreate(TEST_FUNCTIONAL)
 
         val functionalTestTask: TaskProvider<Test> =
@@ -126,8 +129,10 @@ internal fun HubdleSrcSetConfExt<*>.configurableTestFunctionalSourceSets() {
     }
 }
 
-internal fun HubdleSrcSetConfExt<KotlinSourceSet>.configurableKotlinTestFunctionalSourceSets() {
-    lazyConfigurable(isEnabled = isTestFunctionalFullEnabled) {
+internal fun HubdleSrcSetConfExt<KotlinSourceSet>.configurableKotlinTestFunctionalSourceSets(
+    isEnabled: Property<Boolean> = isTestFunctionalFullEnabled
+) {
+    lazyConfigurable(isEnabled = isEnabled) {
         configure<KotlinProjectExtension> {
             sourceSets.maybeCreate(TEST_FUNCTIONAL)
             targets.forEach { target ->

@@ -78,17 +78,6 @@ public open class HubdleGradlePluginExtension @Inject constructor(project: Proje
         applicablePlugin(scope = Scope.CurrentProject, pluginId = PluginId.MavenPublish)
         applicablePlugin(scope = Scope.CurrentProject, pluginId = PluginId.AutonomousappsTestkit)
 
-        beforeConfigurable {
-            check(!hubdleKotlinJvm.isTestFunctionalEnabled.get()) {
-                """
-                |The Gradle TestKit plugin already creates the functional tests of Gradle plugins, in
-                |`$TEST_FUNCTIONAL/kotlin`. Remove `testFunctional { }`, and configure them with
-                |`kotlin { jvm { kotlin { sourceSets.named("$TEST_KIT_FUNCTIONAL_TEST") { } } } }`.
-                """
-                    .trimMargin()
-            }
-        }
-
         lazyConfigurable {
             val functionalTest: SourceSet =
                 checkNotNull(testKitFunctionalTestSourceSet) {

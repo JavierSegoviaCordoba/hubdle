@@ -19,8 +19,6 @@
 
 ### Removed
 
-- `testFunctional { }` support in `gradle { plugin() }`, the TestKit plugin creates the functional
-  tests
 - `pluginUnderTestDependencies`, `pluginUnderTestExternalDependencies` and `pluginUnderTestProjects`
 
 ### Updated

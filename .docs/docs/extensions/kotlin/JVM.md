@@ -92,7 +92,7 @@ hubdle {
 }
 ```
 
-- The functional tests are in `testFunctional/kotlin`, as in any other Hubdle project. Don't use
-  `testFunctional { }`: the TestKit plugin creates them, in the `functionalTest` source set.
+- The functional tests are in `testFunctional/kotlin`, as in any other Hubdle project, and
+  `testFunctional { }` configures them.
 - The tests get the repository and the version from the `com.autonomousapps.plugin-under-test.repo`
   and `com.autonomousapps.plugin-under-test.version` system properties.

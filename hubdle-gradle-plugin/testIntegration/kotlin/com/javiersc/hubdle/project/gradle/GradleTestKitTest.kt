@@ -3,11 +3,8 @@ package com.javiersc.hubdle.project.gradle
 import com.javiersc.gradle.project.test.extensions.GradleProjectTest
 import com.javiersc.hubdle.project.extensions.HubdleExtension
 import hubdle
-import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldContain
-import io.kotest.matchers.nulls.shouldNotBeNull
-import io.kotest.matchers.string.shouldContain
 import java.io.File
 import kotlin.test.Test
 import org.gradle.api.Project
@@ -38,25 +35,35 @@ internal class GradleTestKitTest : GradleProjectTest() {
     }
 
     @Test
-    fun `TestKit fails with the Hubdle functional tests`() {
+    fun `testFunctional configures the TestKit functional tests`() {
         gradleProjectTest(name = "example-gradle-plugin") {
             pluginManager.apply("com.javiersc.hubdle")
+            hubdle { hubdle -> hubdle.exampleGradlePlugin(withTestFunctional = true) }
 
-            val exception: IllegalStateException =
-                shouldThrow<IllegalStateException> {
-                    hubdle { hubdle -> hubdle.exampleGradlePlugin(withTestFunctional = true) }
-                    project.evaluate()
-                }
-            exception.message
-                .shouldNotBeNull()
-                .shouldContain("The Gradle TestKit plugin already creates the functional tests")
+            project.evaluate()
+
+            val sourceSets: List<String> = kotlinSourceSets
+            sourceSets.shouldContain(
+                "functionalTest " +
+                    "kotlin=[build/generated/testFunctional/kotlin, testFunctional/kotlin] " +
+                    "resources=[build/generated/testFunctional/resources, testFunctional/extra, testFunctional/resources]"
+            )
+            sourceSets
+                .filter { sourceSet: String -> sourceSet.startsWith("testFunctional ") }
+                .shouldBeEmpty()
         }
     }
 
     private fun HubdleExtension.exampleGradlePlugin(withTestFunctional: Boolean) {
         config { config -> config.versioning { versioning -> versioning.isEnabled.set(false) } }
         kotlin { kotlin ->
-            kotlin.jvm { jvm -> if (withTestFunctional) jvm.testFunctional() }
+            kotlin.jvm { jvm ->
+                if (withTestFunctional) {
+                    jvm.testFunctional { testFunctional ->
+                        testFunctional.resources.srcDir("testFunctional/extra")
+                    }
+                }
+            }
         }
         gradle { gradle ->
             gradle.plugin { plugin ->

@@ -1,0 +1,20 @@
+hubdle {
+  config {
+    publishing {
+    }
+  }
+  kotlin {
+    multiplatform {
+      wasm {
+        js {
+          browser true
+          d8 true
+          nodejs true
+        }
+        wasi {
+          wasmtime true
+        }
+      }
+    }
+  }
+}

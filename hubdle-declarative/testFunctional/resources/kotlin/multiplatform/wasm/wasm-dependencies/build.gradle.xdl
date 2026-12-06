@@ -1,0 +1,45 @@
+hubdle {
+  kotlin {
+    multiplatform {
+      wasm {
+        main {
+          dependencies {
+            implementation ["org.example:wasm-implementation:1.0.0"]
+          }
+        }
+        test {
+          dependencies {
+            implementation ["org.example:wasm-test:1.0.0"]
+          }
+        }
+        js {
+          main {
+            dependencies {
+              api ["org.example:wasm-js-api:1.0.0"]
+              implementation ["org.example:wasm-js-implementation:1.0.0"]
+              compileOnly ["org.example:wasm-js-compile-only:1.0.0"]
+              runtimeOnly ["org.example:wasm-js-runtime-only:1.0.0"]
+            }
+          }
+          test {
+            dependencies {
+              implementation ["org.example:wasm-js-test:1.0.0"]
+            }
+          }
+        }
+        wasi {
+          main {
+            dependencies {
+              implementation ["org.example:wasm-wasi-implementation:1.0.0"]
+            }
+          }
+          test {
+            dependencies {
+              implementation ["org.example:wasm-wasi-test:1.0.0"]
+            }
+          }
+        }
+      }
+    }
+  }
+}

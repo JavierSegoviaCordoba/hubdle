@@ -33,3 +33,28 @@ extension HubdleKotlinMultiplatformJs with HubdleFeature for HubdleKotlinMultipl
     test: HubdleKotlinMultiplatformSourceSet?
   }
 }
+
+extension HubdleKotlinMultiplatformWasm with HubdleFeature for HubdleKotlinMultiplatform {
+  wasm {
+    main: HubdleKotlinMultiplatformSourceSet?
+    test: HubdleKotlinMultiplatformSourceSet?
+  }
+}
+
+extension HubdleKotlinMultiplatformWasmJs with HubdleFeature for HubdleKotlinMultiplatformWasm {
+  js {
+    browser: Bool = false
+    d8: Bool = false
+    nodejs: Bool = false
+    main: HubdleKotlinMultiplatformSourceSet?
+    test: HubdleKotlinMultiplatformSourceSet?
+  }
+}
+
+extension HubdleKotlinMultiplatformWasmWasi with HubdleFeature for HubdleKotlinMultiplatformWasm {
+  wasi {
+    wasmtime: Bool = false
+    main: HubdleKotlinMultiplatformSourceSet?
+    test: HubdleKotlinMultiplatformSourceSet?
+  }
+}

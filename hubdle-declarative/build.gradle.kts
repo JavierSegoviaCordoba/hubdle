@@ -74,6 +74,7 @@ hubdle {
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeKotlinCompilerOptions)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeKotlinFeatures)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeKotlinJvm)
+                    api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeKotlinMultiplatform)
                 }
             }
 

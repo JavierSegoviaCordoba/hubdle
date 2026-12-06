@@ -17,6 +17,8 @@
 
 ### Updated
 
+- Gradle to the XDL EAP `9.10.0-branch-xdclRelease-20261129174504+0000`
+
 ## [0.23.0] - 2026-12-05
 
 ### Added

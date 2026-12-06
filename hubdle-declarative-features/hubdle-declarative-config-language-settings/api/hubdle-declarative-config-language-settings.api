@@ -1,0 +1,59 @@
+public final class com/javiersc/hubdle/hubdle/declarative/config/language/settings/HubdleDeclarativeConfigLanguageSettingsProjectData {
+	public static final field Group Ljava/lang/String;
+	public static final field INSTANCE Lcom/javiersc/hubdle/hubdle/declarative/config/language/settings/HubdleDeclarativeConfigLanguageSettingsProjectData;
+	public static final field Library Ljava/lang/String;
+	public static final field Name Ljava/lang/String;
+	public static final field ProjectDirAbsolutePath Ljava/lang/String;
+	public static final field ProjectDirPath Ljava/lang/String;
+	public static final field RelativeDirPath Ljava/lang/String;
+	public static final field RootDirAbsolutePath Ljava/lang/String;
+	public static final field RootDirPath Ljava/lang/String;
+	public static final field Version Ljava/lang/String;
+}
+
+public abstract interface class hubdle/declarative/config/language/settings/dsl/HubdleConfigLanguageSettings : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/config/language/settings/dsl/HubdleConfigLanguageSettings;
+	public abstract fun optIn ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/config/language/settings/dsl/HubdleConfigLanguageSettings$Impl$ : hubdle/declarative/config/language/settings/dsl/HubdleConfigLanguageSettings {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun optIn ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/config/language/settings/dsl/KnownOptIn : java/lang/Enum, hubdle/declarative/config/language/settings/dsl/OptIn {
+	public static final field experimentalCompilerApi Lhubdle/declarative/config/language/settings/dsl/KnownOptIn;
+	public static final field experimentalComposeUiApi Lhubdle/declarative/config/language/settings/dsl/KnownOptIn;
+	public static final field experimentalContracts Lhubdle/declarative/config/language/settings/dsl/KnownOptIn;
+	public static final field experimentalCoroutinesApi Lhubdle/declarative/config/language/settings/dsl/KnownOptIn;
+	public static final field experimentalFoundationApi Lhubdle/declarative/config/language/settings/dsl/KnownOptIn;
+	public static final field experimentalLayoutApi Lhubdle/declarative/config/language/settings/dsl/KnownOptIn;
+	public static final field experimentalMaterial3Api Lhubdle/declarative/config/language/settings/dsl/KnownOptIn;
+	public static final field experimentalMaterial3WindowSizeClassApi Lhubdle/declarative/config/language/settings/dsl/KnownOptIn;
+	public static final field experimentalMetricApi Lhubdle/declarative/config/language/settings/dsl/KnownOptIn;
+	public static final field experimentalSerializationApi Lhubdle/declarative/config/language/settings/dsl/KnownOptIn;
+	public static final field experimentalStdlibApi Lhubdle/declarative/config/language/settings/dsl/KnownOptIn;
+	public static final field experimentalTime Lhubdle/declarative/config/language/settings/dsl/KnownOptIn;
+	public static final field flowPreview Lhubdle/declarative/config/language/settings/dsl/KnownOptIn;
+	public static final field ktorInternalAPI Lhubdle/declarative/config/language/settings/dsl/KnownOptIn;
+	public static final field requiresOptIn Lhubdle/declarative/config/language/settings/dsl/KnownOptIn;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;)Lhubdle/declarative/config/language/settings/dsl/KnownOptIn;
+	public fun toString ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lhubdle/declarative/config/language/settings/dsl/KnownOptIn;
+	public static fun values ()[Lhubdle/declarative/config/language/settings/dsl/KnownOptIn;
+}
+
+public abstract interface class hubdle/declarative/config/language/settings/dsl/OptIn {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;)Lhubdle/declarative/config/language/settings/dsl/OptIn;
+}
+
+public final class hubdle/declarative/config/language/settings/dsl/OptIn$StringValue : java/lang/Record, hubdle/declarative/config/language/settings/dsl/OptIn {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun equals (Ljava/lang/Object;)Z
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;)Lhubdle/declarative/config/language/settings/dsl/OptIn$StringValue;
+	public final fun hashCode ()I
+	public final fun toString ()Ljava/lang/String;
+	public fun value ()Ljava/lang/String;
+}
+

@@ -1,0 +1,30 @@
+package hubdle.declarative.config.language.settings.dsl
+
+import hubdle.platform.dsl
+import hubdle.declarative.config.dsl
+
+type OptIn = KnownOptIn | String
+
+type KnownOptIn = Symbol where it in [
+  :experimentalCompilerApi,
+  :experimentalComposeUiApi,
+  :experimentalContracts,
+  :experimentalCoroutinesApi,
+  :experimentalFoundationApi,
+  :experimentalLayoutApi,
+  :experimentalMaterial3Api,
+  :experimentalMaterial3WindowSizeClassApi,
+  :experimentalMetricApi,
+  :experimentalSerializationApi,
+  :experimentalStdlibApi,
+  :experimentalTime,
+  :flowPreview,
+  :ktorInternalAPI,
+  :requiresOptIn
+]
+
+extension HubdleConfigLanguageSettings with HubdleFeature for HubdleConfig {
+  languageSettings {
+    optIn: [OptIn]?
+  }
+}

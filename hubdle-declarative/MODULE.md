@@ -57,9 +57,10 @@ and camel case words are separated by underscores in uppercase names (`mavenCent
 
 ### Lifecycle tasks
 
-When `hubdle` is enabled, the `fixChecks`, `generate` and `tests` tasks are registered. `assemble`
-depends on `generate`, `tests` depends on every test task and `check` depends on `tests`. Features
-add the tasks that fix the checks to `fixChecks`, and the ones that generate code to `generate`.
+When `hubdle` is enabled, the `fixChecks`, `generate`, `tests` and `prepareKotlinIdeaImport` tasks
+are registered. `assemble` depends on `generate`, `tests` depends on every test task and `check`
+depends on `tests`. Features add the tasks that fix the checks to `fixChecks`, and the ones that
+generate code to `generate` and `prepareKotlinIdeaImport`.
 
 ## Features
 

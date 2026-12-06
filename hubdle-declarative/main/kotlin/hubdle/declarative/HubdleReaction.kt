@@ -5,6 +5,7 @@ import hubdle.platform.isEffectivelyEnabled
 import hubdle.platform.logLifecycle
 import hubdle.platform.tasks.FixChecksTask
 import hubdle.platform.tasks.GenerateTask
+import hubdle.platform.tasks.PrepareKotlinIdeaImportTask
 import hubdle.platform.tasks.TestsTask
 import org.gradle.api.Project
 import org.gradle.api.plugins.BasePlugin
@@ -20,6 +21,7 @@ internal class HubdleReaction : Reaction<Hubdle, Project> {
             FixChecksTask.register(project)
             GenerateTask.register(project)
             TestsTask.register(project)
+            PrepareKotlinIdeaImportTask.register(project)
         }
     }
 

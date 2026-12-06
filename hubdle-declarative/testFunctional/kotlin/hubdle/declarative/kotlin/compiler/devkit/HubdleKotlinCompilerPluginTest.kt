@@ -3,7 +3,6 @@ package hubdle.declarative.kotlin.compiler.devkit
 import com.autonomousapps.kit.GradleBuilder
 import hubdle.platform.LogFixture.lifecycle
 import hubdle.platform.xdlGradleVersion
-import hubdle.platform.xdlSandbox
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.collections.shouldContainExactlyInAnyOrder
@@ -21,7 +20,7 @@ internal class HubdleKotlinCompilerPluginTest {
 
     @Test
     fun `GIVEN compilerPlugin WHEN testing and publishing THEN the tests run AND the jar is multi-release`() {
-        val projectDir: File = xdlSandbox("$BASE_PATH/compiler-plugin-publishing")
+        val projectDir: File = devKitSandbox("$BASE_PATH/compiler-plugin-publishing")
         val repository: File = projectDir.resolve("build/m2")
         build(projectDir, "allTests", "publishToMavenLocal", "-Dmaven.repo.local=$repository")
             .shouldContain(ENABLED_LOG)
@@ -84,7 +83,7 @@ internal class HubdleKotlinCompilerPluginTest {
 
     @Test
     fun `GIVEN dumps WHEN deleting the compiler text test files THEN only the dumps are deleted`() {
-        val projectDir: File = xdlSandbox("$BASE_PATH/compiler-plugin")
+        val projectDir: File = devKitSandbox("$BASE_PATH/compiler-plugin")
         val commonDumpsDir: File = projectDir.resolve("common/test/data/dumps")
         val jsDumpsDir: File = projectDir.resolve("js/test/data/dumps")
         val dumps: List<File> =
@@ -113,7 +112,7 @@ internal class HubdleKotlinCompilerPluginTest {
 
     @Test
     fun `GIVEN pluginId, classLoaderId and generatedClassesPackage WHEN configuring THEN the DevKit uses them`() {
-        build(xdlSandbox("$BASE_PATH/compiler-plugin-ids"), "help")
+        build(devKitSandbox("$BASE_PATH/compiler-plugin-ids"), "help")
             .shouldContain(
                 devKitLog(
                     pluginId = "com.kotlin.devkit.plugin",
@@ -127,7 +126,7 @@ internal class HubdleKotlinCompilerPluginTest {
     @Test
     fun `GIVEN the Kotlin versions 2_4_0 to 2_5_0 WHEN configuring THEN each version is a target AND the hierarchy is split`() {
         val output: String =
-            build(xdlSandbox("$BASE_PATH/compiler-plugin-version-range"), "tasks", "--all")
+            build(devKitSandbox("$BASE_PATH/compiler-plugin-version-range"), "tasks", "--all")
         for (target: String in listOf("k240", "k2410", "k2420", "k2421", "k250")) {
             output.shouldContain("${target}Test ")
         }
@@ -137,17 +136,24 @@ internal class HubdleKotlinCompilerPluginTest {
 
     @Test
     fun `GIVEN the Kotlin version options WHEN configuring THEN the DevKit uses them`() {
-        val projectDir: File = xdlSandbox("$BASE_PATH/compiler-plugin-version-options")
+        val projectDir: File = devKitSandbox("$BASE_PATH/compiler-plugin-version-options")
         val output: String = build(projectDir, "tasks", "--all")
         for (target: String in VERSION_OPTIONS_TARGETS) output.shouldContain("${target}Test ")
         output.shouldNotContain("k250Test ")
-        output.shouldContain("generateTests=false")
+        output.shouldContain(
+            devKitLog(
+                pluginId = "com.kotlin.devkit",
+                classLoaderId = "com.kotlin.devkit",
+                generatedClassesPackage = "com.kotlin.devkit",
+                generateTests = false,
+            )
+        )
         build(projectDir, "defaultTest", "--dry-run").shouldContain(":k2421Test SKIPPED")
     }
 
     @Test
     fun `GIVEN compilerPlugin disabled WHEN configuring THEN the DevKit is not applied`() {
-        build(xdlSandbox("$BASE_PATH/compiler-plugin-disabled"), "tasks", "--all").apply {
+        build(devKitSandbox("$BASE_PATH/compiler-plugin-disabled"), "tasks", "--all").apply {
             shouldNotContain(ENABLED_LOG)
             shouldNotContain(DeleteCompilerTextTestFiles.NAME)
         }

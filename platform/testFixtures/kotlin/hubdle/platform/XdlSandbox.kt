@@ -16,7 +16,7 @@ private const val XDL_EXTENSION: String = "xdl"
 val xdlGradleVersion: GradleVersion
     get() = GradleVersion.version(systemProperty(XDL_GRADLE_VERSION))
 
-fun xdlSandbox(sandboxPath: String): File {
+fun xdlSandbox(sandboxPath: String, placeholders: Map<String, String> = emptyMap()): File {
     val resource: URL =
         checkNotNull(Thread.currentThread().contextClassLoader.getResource(sandboxPath)) {
             "The sandbox '$sandboxPath' does not exist"
@@ -29,11 +29,14 @@ fun xdlSandbox(sandboxPath: String): File {
         .walkTopDown()
         .filter { file: File -> file.isFile && file.extension == XDL_EXTENSION }
         .forEach { file: File ->
+            val replacements: Map<String, String> =
+                mapOf(MAVEN_LOCAL_TEST to repository, HUBDLE_VERSION to version) + placeholders
             val content: String =
-                file
-                    .readText()
-                    .replace(MAVEN_LOCAL_TEST, repository)
-                    .replace(HUBDLE_VERSION, version)
+                replacements.entries.fold(file.readText()) {
+                    text: String,
+                    replacement: Map.Entry<String, String> ->
+                    text.replace(replacement.key, replacement.value)
+                }
             file.writeText(content)
         }
     return projectDir

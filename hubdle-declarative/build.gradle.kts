@@ -92,4 +92,8 @@ hubdle {
 
 tasks.withType<Test>().configureEach {
     systemProperty("hubdle.catalog.ktfmt.version", hubdle.versions.facebook.ktfmt.get())
+    systemProperty(
+        "hubdle.catalog.jetbrains.kotlin.compiler.plugin.devkit.version",
+        hubdle.versions.jetbrains.kotlin.compiler.plugin.devkit.get(),
+    )
 }

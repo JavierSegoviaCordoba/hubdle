@@ -22,3 +22,11 @@ extension HubdleSettingsBuildScan with HubdleFeature for HubdleSettings {
     publishAlways: Enabled = false
   }
 }
+
+extension HubdleSettingsVersionCatalog with HubdleFeature for HubdleSettings {
+  versionCatalog {
+    version: String
+    replaceVersions: [String: String]?
+    replaceStrictVersions: [String: String]?
+  }
+}

@@ -26,3 +26,20 @@ public final class hubdle/declarative/config/analysis/dsl/HubdleConfigAnalysis$I
 	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
 }
 
+public abstract interface class hubdle/declarative/config/analysis/dsl/HubdleConfigAnalysisReports : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/config/analysis/dsl/HubdleConfigAnalysisReports;
+	public abstract fun html ()Lorg/gradle/api/provider/Provider;
+	public abstract fun md ()Lorg/gradle/api/provider/Provider;
+	public abstract fun sarif ()Lorg/gradle/api/provider/Provider;
+	public abstract fun xml ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/config/analysis/dsl/HubdleConfigAnalysisReports$Impl$ : hubdle/declarative/config/analysis/dsl/HubdleConfigAnalysisReports {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun html ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun md ()Lorg/gradle/api/provider/Provider;
+	public fun sarif ()Lorg/gradle/api/provider/Provider;
+	public fun xml ()Lorg/gradle/api/provider/Provider;
+}
+

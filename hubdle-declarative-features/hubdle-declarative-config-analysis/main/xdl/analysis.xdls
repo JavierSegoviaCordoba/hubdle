@@ -10,3 +10,12 @@ extension HubdleConfigAnalysis with HubdleFeature for HubdleConfig {
     excludes: [String]?
   }
 }
+
+extension HubdleConfigAnalysisReports with HubdleFeature for HubdleConfigAnalysis {
+  reports {
+    md: Bool = true
+    html: Bool = true
+    sarif: Bool = true
+    xml: Bool = true
+  }
+}

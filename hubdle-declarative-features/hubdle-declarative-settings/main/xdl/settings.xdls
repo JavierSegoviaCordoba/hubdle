@@ -1,0 +1,18 @@
+package hubdle.declarative.settings.dsl
+
+import hubdle.platform.dsl
+import xdl.gradle.bootstrap
+
+extension HubdleSettings with HubdleFeature for Settings {
+  hubdle {
+  }
+}
+
+extension HubdleSettingsAutoInclude with HubdleFeature for HubdleSettings {
+  autoInclude {
+    includes: [String]?
+    excludes: [String]?
+    includedBuilds: [String]?
+    excludedBuilds: [String]?
+  }
+}

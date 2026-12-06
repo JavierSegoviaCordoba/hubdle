@@ -68,6 +68,30 @@ are registered. `assemble` depends on `generate`, `tests` depends on every test 
 depends on `tests`. Features add the tasks that fix the checks to `fixChecks`, and the ones that
 generate code to `generate` and `prepareKotlinIdeaImport`.
 
+### Settings
+
+```
+// settings.gradle.xdl
+settings {
+  hubdle {
+    autoInclude {
+      includes ["manual"]
+      excludes ["excluded"]
+      includedBuilds ["../other-build"]
+      excludedBuilds ["sandbox"]
+    }
+  }
+}
+```
+
+`hubdle` in the settings is read from the settings directory with the same sources and overridden
+by the `hubdle.settings.enabled` property.
+
+`autoInclude` includes every directory with a `build.gradle.xdl`, `build.gradle.kts` or
+`build.gradle` file as a project, and every directory with a settings file as an included build.
+Hidden directories, `gradle`, `buildSrc` and the ones starting with `build` are not scanned.
+`includes` and `includedBuilds` add more, and `excludes` and `excludedBuilds` remove them.
+
 ## Features
 
 ### Config

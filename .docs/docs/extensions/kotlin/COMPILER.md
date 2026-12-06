@@ -174,8 +174,8 @@ hubdle {
   of a project with the same group and version, or the coordinates (`com.example:example:1.0.0`).
 - The DevKit generates a `PluginInfo` object, in the `generatedClassesPackage` package, with the plugin ID
   and the compiler plugin artifact, `PluginInfo.PLUGIN_ID` and `PluginInfo.PLUGIN_ARTIFACT`.
-- The functional tests are in `testFunctional/kotlin`, as in any other Hubdle project. Don't use
-  `testFunctional { }`: the DevKit creates them, in the `functionalTest` source set.
+- The functional tests are in `testFunctional/kotlin`, as in any other Hubdle project, and
+  `testFunctional { }` configures them.
 - `<version>FunctionalTest` runs the functional tests against a Kotlin version, for example
   `k2421FunctionalTest`, and `allVersionedFunctionalTests` runs all of them. `cliVersions(min, max)`
   adds versions to the Kotlin Gradle Plugin version of the build (see [Versions](#versions)).

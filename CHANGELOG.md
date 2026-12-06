@@ -4,16 +4,23 @@
 
 ### Added
 
+- `com.autonomousapps.testkit` plugin to `gradle { plugin() }`, which publishes the plugin and its
+  project dependencies to a local repository before the functional tests run
+- `gradle { testKit() }` for the projects that a Gradle plugin depends on
+
 ### Changed
 
 ### Deprecated
 
 ### Fixed
 
+- test tasks realized during the configuration by the `kotlin-test` JVM dependency
 - `testIntegration` source set and `integrationTest` task depending on `testFunctional` being
   enabled
 
 ### Removed
+
+- `pluginUnderTestDependencies`, `pluginUnderTestExternalDependencies` and `pluginUnderTestProjects`
 
 ### Updated
 

@@ -6,6 +6,7 @@ import com.javiersc.hubdle.project.extensions._internal.TEST
 import com.javiersc.hubdle.project.extensions._internal.TEST_FIXTURES
 import com.javiersc.hubdle.project.extensions._internal.TEST_FUNCTIONAL
 import com.javiersc.hubdle.project.extensions._internal.TEST_INTEGRATION
+import com.javiersc.hubdle.project.extensions._internal.TEST_KIT_FUNCTIONAL_TEST
 import com.javiersc.hubdle.project.extensions._internal.getHubdleExtension
 import com.javiersc.hubdle.project.extensions._internal.library
 import com.javiersc.hubdle.project.extensions.apis.BaseHubdleExtension
@@ -34,6 +35,7 @@ public open class HubdleKotlinKotestFeatureExtension @Inject constructor(project
                 TEST,
                 COMMON_TEST,
                 TEST_FUNCTIONAL,
+                TEST_KIT_FUNCTIONAL_TEST,
                 TEST_INTEGRATION,
                 TEST_FIXTURES,
             ) {

@@ -104,6 +104,7 @@ hubdle {
                     api(hubdle.jetbrains.kotlin.serialization)
 
                     api(hubdle.plugins.adarshr.test.logger.artifact)
+                    api(hubdle.plugins.autonomousapps.testkit.artifact)
                     api(hubdle.plugins.cash.sqldelight.artifact)
                     api(hubdle.plugins.codingfeline.buildkonfig.artifact)
                     api(hubdle.plugins.detekt.artifact)

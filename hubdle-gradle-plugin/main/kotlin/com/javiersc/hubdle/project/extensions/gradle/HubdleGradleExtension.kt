@@ -30,6 +30,14 @@ public open class HubdleGradleExtension @Inject constructor(project: Project) :
         plugin.enableAndExecute(action)
     }
 
+    public val testKit: HubdleGradleTestKitExtension
+        get() = getHubdleExtension()
+
+    @HubdleDslMarker
+    public fun testKit(action: Action<HubdleGradleTestKitExtension> = Action {}) {
+        testKit.enableAndExecute(action)
+    }
+
     private val versionCatalog: HubdleGradleVersionCatalogExtension
         get() = getHubdleExtension()
 

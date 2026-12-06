@@ -5,6 +5,7 @@ public enum class PluginId(public val id: String) {
     AndroidApplication("com.android.application"),
     AndroidLibrary("com.android.library"),
     AndroidKotlinMultiplatformLibrary("com.android.kotlin.multiplatform.library"),
+    AutonomousappsTestkit("com.autonomousapps.testkit"),
     CodingfelineBuildkonfig("com.codingfeline.buildkonfig"),
     Detekt("dev.detekt"),
     DiffplugSpotless("com.diffplug.spotless"),

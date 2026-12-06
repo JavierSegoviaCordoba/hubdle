@@ -2,7 +2,6 @@ package com.javiersc.hubdle.project.extensions.gradle
 
 import com.javiersc.hubdle.project.extensions.HubdleDslMarker
 import com.javiersc.hubdle.project.extensions._internal.ApplicablePlugin.Scope
-import com.javiersc.hubdle.project.extensions._internal.TEST_FUNCTIONAL
 import com.javiersc.hubdle.project.extensions._internal.getHubdleExtension
 import com.javiersc.hubdle.project.extensions.apis.HubdleConfigurableExtension
 import com.javiersc.hubdle.project.extensions.apis.HubdleEnableableExtension
@@ -11,17 +10,12 @@ import com.javiersc.hubdle.project.extensions.kotlin.compiler.devkit._internal.c
 import com.javiersc.hubdle.project.extensions.kotlin.compiler.devkit._internal.configureOptions
 import com.javiersc.hubdle.project.extensions.kotlin.jvm.hubdleKotlinJvm
 import com.javiersc.hubdle.project.extensions.shared.PluginId
-import java.io.File
 import javax.inject.Inject
 import org.gradle.api.Action
 import org.gradle.api.Project
 import org.gradle.api.artifacts.ProjectDependency
-import org.gradle.api.file.SourceDirectorySet
-import org.gradle.api.plugins.ExtensionAware
 import org.gradle.api.provider.Property
 import org.gradle.api.provider.SetProperty
-import org.gradle.api.tasks.SourceSet
-import org.gradle.api.tasks.SourceSetContainer
 import org.jetbrains.kotlin.compiler.plugin.devkit.BetaAndRc
 import org.jetbrains.kotlin.compiler.plugin.devkit.GradlePluginConfigExtension
 
@@ -95,18 +89,9 @@ public open class HubdleGradlePluginDevKitExtension @Inject constructor(project:
 
         beforeConfigurable {
             checkDevKitSettingsPlugin()
-            check(!hubdleKotlinJvm.isTestFunctionalEnabled.get()) {
-                """
-                |The Kotlin Compiler Plugin DevKit already creates the functional tests, in
-                |`$TEST_FUNCTIONAL/kotlin`. Remove `testFunctional { }`, and configure them with
-                |`kotlin { jvm { kotlin { sourceSets.named("$DevKitFunctionalTest") { } } } }`.
-                """
-                    .trimMargin()
-            }
         }
 
         lazyConfigurable {
-            remapFunctionalTestDirs()
             configureDevKit(the())
         }
     }
@@ -120,41 +105,7 @@ public open class HubdleGradlePluginDevKitExtension @Inject constructor(project:
             else devKit.compilerPlugin(compilerPlugin)
         }
     }
-
-    /**
-     * The testkit plugin of the DevKit creates the `functionalTest` source set, that Hubdle puts in
-     * `functionalTest`. This moves it to `testFunctional`, the directory of the functional tests in
-     * Hubdle.
-     */
-    private fun Project.remapFunctionalTestDirs() {
-        val sourceSet: SourceSet =
-            checkNotNull(the<SourceSetContainer>().findByName(DevKitFunctionalTest)) {
-                "The Kotlin Compiler Plugin DevKit has no `$DevKitFunctionalTest` source set"
-            }
-        val kotlin: SourceDirectorySet? =
-            (sourceSet as ExtensionAware).extensions.findByName("kotlin") as? SourceDirectorySet
-        for (directories in listOfNotNull(sourceSet.java, kotlin, sourceSet.resources)) {
-            directories.setSrcDirs(directories.srcDirs.map(::remapFunctionalTestDir))
-        }
-    }
-
-    private fun remapFunctionalTestDir(dir: File): File {
-        val generatedDir: File = project.layout.buildDirectory.dir("generated").get().asFile
-        for (root in listOf(project.projectDir, generatedDir)) {
-            val relativePath: String =
-                dir.relativeToOrNull(root)?.invariantSeparatorsPath ?: continue
-            if (relativePath.startsWith("$DevKitFunctionalTest/")) {
-                return root.resolve(
-                    TEST_FUNCTIONAL + relativePath.removePrefix(DevKitFunctionalTest)
-                )
-            }
-        }
-        return dir
-    }
 }
-
-/** The functional test source set of the DevKit, created by the testkit plugin. */
-internal const val DevKitFunctionalTest = "functionalTest"
 
 internal val HubdleEnableableExtension.hubdleGradlePluginDevKit: HubdleGradlePluginDevKitExtension
     get() = getHubdleExtension()

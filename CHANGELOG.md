@@ -4,6 +4,7 @@
 
 ### Added
 
+- `compose { }` to the Hubdle Declarative `kotlin.features` feature
 - `buildKonfig { packageName, objectName, fields }` to the Hubdle Declarative `kotlin.features`
   feature
 - `atomicfu { jsIrTransformation, jvmIrTransformation, nativeIrTransformation }` to the Hubdle

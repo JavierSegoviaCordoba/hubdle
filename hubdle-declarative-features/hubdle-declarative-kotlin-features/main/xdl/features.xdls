@@ -38,3 +38,19 @@ extension HubdleKotlinFeaturesAtomicfu with HubdleFeature for HubdleKotlinFeatur
     nativeIrTransformation: Bool = false
   }
 }
+
+type BuildKonfigFieldType = Symbol where it in [:string, :int, :long, :float, :boolean]
+
+record BuildKonfigField {
+  type: BuildKonfigFieldType = :string
+  name: String
+  value: String
+}
+
+extension HubdleKotlinFeaturesBuildKonfig with HubdleFeature for HubdleKotlinFeatures {
+  buildKonfig {
+    packageName: String?
+    objectName: String?
+    fields: [BuildKonfigField]?
+  }
+}

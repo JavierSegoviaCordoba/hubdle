@@ -11,6 +11,31 @@ public final class com/javiersc/hubdle/hubdle/declarative/kotlin/features/Hubdle
 	public static final field Version Ljava/lang/String;
 }
 
+public abstract interface class hubdle/declarative/kotlin/features/dsl/BuildKonfigField : org/gradle/api/xdl/Facade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/features/dsl/BuildKonfigField;
+	public abstract fun name ()Lorg/gradle/api/provider/Provider;
+	public abstract fun type ()Lorg/gradle/api/provider/Provider;
+	public abstract fun value ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/kotlin/features/dsl/BuildKonfigField$Impl$ : hubdle/declarative/kotlin/features/dsl/BuildKonfigField {
+	public fun name ()Lorg/gradle/api/provider/Provider;
+	public fun type ()Lorg/gradle/api/provider/Provider;
+	public fun value ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/kotlin/features/dsl/BuildKonfigFieldType : java/lang/Enum {
+	public static final field boolean_ Lhubdle/declarative/kotlin/features/dsl/BuildKonfigFieldType;
+	public static final field float_ Lhubdle/declarative/kotlin/features/dsl/BuildKonfigFieldType;
+	public static final field int_ Lhubdle/declarative/kotlin/features/dsl/BuildKonfigFieldType;
+	public static final field long_ Lhubdle/declarative/kotlin/features/dsl/BuildKonfigFieldType;
+	public static final field string Lhubdle/declarative/kotlin/features/dsl/BuildKonfigFieldType;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;)Lhubdle/declarative/kotlin/features/dsl/BuildKonfigFieldType;
+	public fun toString ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lhubdle/declarative/kotlin/features/dsl/BuildKonfigFieldType;
+	public static fun values ()[Lhubdle/declarative/kotlin/features/dsl/BuildKonfigFieldType;
+}
+
 public abstract interface class hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeatures : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
 	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/features/dsl/HubdleKotlinFeatures;
 }
@@ -33,6 +58,21 @@ public final class hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesAt
 	public fun jvmIrTransformation ()Lorg/gradle/api/provider/Provider;
 	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
 	public fun nativeIrTransformation ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract interface class hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesBuildKonfig : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public abstract fun fields ()Lorg/gradle/api/provider/Provider;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesBuildKonfig;
+	public abstract fun objectName ()Lorg/gradle/api/provider/Provider;
+	public abstract fun packageName ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesBuildKonfig$Impl$ : hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesBuildKonfig {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun fields ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun objectName ()Lorg/gradle/api/provider/Provider;
+	public fun packageName ()Lorg/gradle/api/provider/Provider;
 }
 
 public abstract interface class hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesCoroutines : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {

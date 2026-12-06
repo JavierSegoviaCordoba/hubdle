@@ -4,6 +4,8 @@
 
 ### Added
 
+- `buildKonfig { packageName, objectName, fields }` to the Hubdle Declarative `kotlin.features`
+  feature
 - `atomicfu { jsIrTransformation, jvmIrTransformation, nativeIrTransformation }` to the Hubdle
   Declarative `kotlin.features` feature
 - `serialization { csv, flf, json }` to the Hubdle Declarative `kotlin.features` feature

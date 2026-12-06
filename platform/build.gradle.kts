@@ -1,7 +1,10 @@
 import com.javiersc.hubdle.logic.getSemverTagPrefixOrElse
 import com.javiersc.hubdle.logic.kotlinVersion
 import com.javiersc.hubdle.logic.mapIfKotlinVersionIsProvided
+import com.javiersc.hubdle.logic.xdl
 import com.javiersc.kotlin.stdlib.isNotNullNorBlank
+
+xdl()
 
 hubdle {
     config {
@@ -42,6 +45,13 @@ hubdle {
         jvm {
             features { //
                 jvmVersion(JavaVersion.VERSION_17)
+            }
+
+            main {
+                kotlin.srcDir(layout.buildDirectory.dir("generated/main/java"))
+                dependencies { //
+                    compileOnly(gradleApi())
+                }
             }
 
             testFixtures {

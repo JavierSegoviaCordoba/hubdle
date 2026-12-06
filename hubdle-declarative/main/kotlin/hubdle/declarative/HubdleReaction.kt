@@ -1,0 +1,23 @@
+package hubdle.declarative
+
+import hubdle.platform.dsl.Hubdle
+import hubdle.platform.isEffectivelyEnabled
+import hubdle.platform.logLifecycle
+import org.gradle.api.Project
+import org.gradle.api.plugins.BasePlugin
+import org.gradle.api.xdl.Reaction
+import org.gradle.api.xdl.ReactionScope
+
+internal class HubdleReaction : Reaction<Hubdle, Project> {
+
+    override fun on(data: Hubdle, project: Project, scope: ReactionScope) {
+        if (data.isEffectivelyEnabled()) {
+            project.logLifecycle(data, NAME) { "Feature '$NAME' enabled on '${project.path}'" }
+            project.pluginManager.apply(BasePlugin::class.java)
+        }
+    }
+
+    companion object {
+        const val NAME: String = "hubdle"
+    }
+}

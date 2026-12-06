@@ -1000,3 +1000,34 @@ hubdle {
 `false` by default, add the browser and Node.js environments with their `jsBrowserTest` and
 `jsNodeTest` tasks, and `main` and `test` add the dependencies of their `dependencies` block to the
 `jsMain` and `jsTest` source sets.
+
+```
+hubdle {
+  kotlin {
+    multiplatform {
+      wasm {
+        main {
+          dependencies {
+            implementation ["org.example:implementation:1.0.0"]
+          }
+        }
+        js {
+          browser true
+          d8 true
+          nodejs true
+        }
+        wasi {
+          wasmtime true
+        }
+      }
+    }
+  }
+}
+```
+
+`wasm` is the parent of the Wasm targets, and its `main` and `test` add the dependencies of their
+`dependencies` block to the `main` and `test` source sets of every Wasm target. `js` adds the Wasm
+JS target, with its sources in `wasmJs/main` and `wasmJs/test`, and `browser`, `d8` and `nodejs` add
+its environments. `wasi` adds the Wasm WASI target, with its sources in `wasmWasi/main` and
+`wasmWasi/test`, and `wasmtime` adds its Wasmtime environment. The environments are `false` by
+default, and `js` and `wasi` accept `main` and `test` like `wasm`.

@@ -4,6 +4,8 @@
 
 ### Added
 
+- `wasm { main, test, js { browser, d8, nodejs, main, test }, wasi { wasmtime, main, test } }` to the
+  Hubdle Declarative `kotlin.multiplatform` feature
 - `js { browser, nodejs, main, test }` to the Hubdle Declarative `kotlin.multiplatform` feature
 - `jvm { main, test }` to the Hubdle Declarative `kotlin.multiplatform` feature
 - `multiplatform { common { main, test } }` to the Hubdle Declarative `kotlin` feature, `common`

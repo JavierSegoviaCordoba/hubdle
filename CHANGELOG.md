@@ -36,6 +36,8 @@
 
 ### Updated
 
+- `com.autonomousapps.testkit` -> `0.21`
+
 ## [0.23.0] - 2026-12-05
 
 ### Added

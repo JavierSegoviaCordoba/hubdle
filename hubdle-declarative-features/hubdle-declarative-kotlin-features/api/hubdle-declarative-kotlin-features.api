@@ -20,6 +20,21 @@ public final class hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeatures$I
 	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
 }
 
+public abstract interface class hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesAtomicfu : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesAtomicfu;
+	public abstract fun jsIrTransformation ()Lorg/gradle/api/provider/Provider;
+	public abstract fun jvmIrTransformation ()Lorg/gradle/api/provider/Provider;
+	public abstract fun nativeIrTransformation ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesAtomicfu$Impl$ : hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesAtomicfu {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun jsIrTransformation ()Lorg/gradle/api/provider/Provider;
+	public fun jvmIrTransformation ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun nativeIrTransformation ()Lorg/gradle/api/provider/Provider;
+}
+
 public abstract interface class hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesCoroutines : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
 	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesCoroutines;
 }

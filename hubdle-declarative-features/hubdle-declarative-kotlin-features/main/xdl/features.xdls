@@ -30,3 +30,11 @@ extension HubdleKotlinFeaturesSerialization with HubdleFeature for HubdleKotlinF
     json: Bool = true
   }
 }
+
+extension HubdleKotlinFeaturesAtomicfu with HubdleFeature for HubdleKotlinFeatures {
+  atomicfu {
+    jsIrTransformation: Bool = false
+    jvmIrTransformation: Bool = false
+    nativeIrTransformation: Bool = false
+  }
+}

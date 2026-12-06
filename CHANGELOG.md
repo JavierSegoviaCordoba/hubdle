@@ -4,6 +4,8 @@
 
 ### Added
 
+- `atomicfu { jsIrTransformation, jvmIrTransformation, nativeIrTransformation }` to the Hubdle
+  Declarative `kotlin.features` feature
 - `serialization { csv, flf, json }` to the Hubdle Declarative `kotlin.features` feature
 - `kotest { }` to the Hubdle Declarative `kotlin.features` feature
 - `extendedStdlib { }` to the Hubdle Declarative `kotlin.features` feature, enabled by default

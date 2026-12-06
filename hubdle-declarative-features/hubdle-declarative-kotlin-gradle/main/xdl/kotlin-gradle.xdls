@@ -1,0 +1,49 @@
+package hubdle.declarative.kotlin.gradle.dsl
+
+import hubdle.platform.dsl
+import hubdle.declarative.kotlin.dsl
+import hubdle.declarative.kotlin.jvm.dsl
+
+record HubdleKotlinGradlePluginDeclaration {
+  name: String
+  id: String
+  implementationClass: String
+  displayName: String?
+  description: String?
+  tags: [String]?
+}
+
+extension HubdleKotlinGradlePlugin with HubdleFeature for HubdleKotlin {
+  gradlePlugin {
+    extendedGradle: Bool = true
+    plugins: [HubdleKotlinGradlePluginDeclaration]?
+    main: HubdleKotlinJvmSourceSet?
+    test: HubdleKotlinJvmSourceSet?
+    testFixtures: HubdleKotlinJvmSourceSet?
+    testFunctional: HubdleKotlinJvmSourceSet?
+    testIntegration: HubdleKotlinJvmSourceSet?
+  }
+}
+
+extension HubdleKotlinGradlePluginFeatures with HubdleFeature for HubdleKotlinGradlePlugin {
+  features {
+    jvmVersion: Int = 8
+    jvmToolchain: HubdleJvmToolchain?
+  }
+}
+
+extension HubdleKotlinGradleLibrary with HubdleFeature for HubdleKotlin {
+  gradleLibrary {
+    main: HubdleKotlinJvmSourceSet?
+    test: HubdleKotlinJvmSourceSet?
+    testFixtures: HubdleKotlinJvmSourceSet?
+    testIntegration: HubdleKotlinJvmSourceSet?
+  }
+}
+
+extension HubdleKotlinGradleLibraryFeatures with HubdleFeature for HubdleKotlinGradleLibrary {
+  features {
+    jvmVersion: Int = 8
+    jvmToolchain: HubdleJvmToolchain?
+  }
+}

@@ -4,6 +4,7 @@ import hubdle.declarative.kotlin.features.HubdleCatalogVersions.KOTEST_ASSERTION
 import hubdle.declarative.kotlin.features.addImplementationDependency
 import hubdle.declarative.kotlin.features.dsl.HubdleKotlinFeaturesKotest
 import hubdle.platform.KotlinSourceSetNames.CommonTest
+import hubdle.platform.KotlinSourceSetNames.FunctionalTest
 import hubdle.platform.KotlinSourceSetNames.Test
 import hubdle.platform.KotlinSourceSetNames.TestFixtures
 import hubdle.platform.KotlinSourceSetNames.TestFunctional
@@ -23,6 +24,7 @@ internal class HubdleKotlinFeaturesKotestReaction : Reaction<HubdleKotlinFeature
                 Test,
                 CommonTest,
                 TestFunctional,
+                FunctionalTest,
                 TestIntegration,
                 TestFixtures,
             )

@@ -4,6 +4,9 @@
 
 ### Added
 
+- `gradlePlugin { extendedGradle, plugins, features, main, test, testFixtures, testFunctional,
+  testIntegration }` and `gradleLibrary { features, main, test, testFixtures, testIntegration }` to
+  the Hubdle Declarative `kotlin` feature, with the Gradle TestKit plugin for the functional tests
 - `compilerPlugin { }` and `compilerLibrary { }` to the Hubdle Declarative `kotlin` feature, built
   with the Kotlin Compiler Plugin DevKit, and the `deleteCompilerTextTestFiles` task
 - `features { jvmVersion, jvmToolchain, buildFeatures { aidl, buildConfig, compose, resValues,

@@ -1,6 +1,5 @@
 package hubdle.declarative.kotlin.jvm
 
-import hubdle.declarative.kotlin.jvm.HubdleKotlinJvmReaction.Companion.KOTLIN_TEST
 import hubdle.declarative.kotlin.jvm.dsl.HubdleKotlinJvmSourceSet
 import hubdle.platform.configureDependencies
 import org.gradle.api.Project
@@ -38,6 +37,15 @@ internal fun Project.configureTestSourceSet(
                 tasks.named { testTaskName: String -> testTaskName == TEST_SOURCE_SET_NAME }
             )
         }
+    configureKotlinJvmTestCompilation(name, testTask, data, hasTestFixtures)
+}
+
+public fun Project.configureKotlinJvmTestCompilation(
+    name: String,
+    testTask: TaskProvider<Test>,
+    data: Provider<HubdleKotlinJvmSourceSet>,
+    hasTestFixtures: Boolean,
+) {
     val kotlin: KotlinJvmProjectExtension =
         extensions.getByType(KotlinJvmProjectExtension::class.java)
     kotlin.target.compilations.named(name).configure { compilation: KotlinCompilation<*> ->

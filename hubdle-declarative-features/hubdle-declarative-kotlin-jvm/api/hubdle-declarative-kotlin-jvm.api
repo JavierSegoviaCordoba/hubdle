@@ -11,6 +11,19 @@ public final class com/javiersc/hubdle/hubdle/declarative/kotlin/jvm/HubdleDecla
 	public static final field Version Ljava/lang/String;
 }
 
+public final class hubdle/declarative/kotlin/jvm/ConfigureKotlinJvmKt {
+	public static final fun configureKotlinJvm (Lorg/gradle/api/Project;Lorg/gradle/api/provider/Provider;Lorg/gradle/api/provider/Provider;Lorg/gradle/api/provider/Provider;Lorg/gradle/api/provider/Provider;Ljava/util/Map;)V
+}
+
+public final class hubdle/declarative/kotlin/jvm/ConfigureKotlinJvmTargetKt {
+	public static final fun configureKotlinJvmToolchain (Lorg/gradle/api/Project;Lhubdle/platform/dsl/HubdleJvmToolchain;)V
+	public static final fun configureKotlinJvmVersion (Lorg/gradle/api/Project;Lorg/gradle/api/JavaVersion;)V
+}
+
+public final class hubdle/declarative/kotlin/jvm/ConfigureTestSourceSetKt {
+	public static final fun configureKotlinJvmTestCompilation (Lorg/gradle/api/Project;Ljava/lang/String;Lorg/gradle/api/tasks/TaskProvider;Lorg/gradle/api/provider/Provider;Z)V
+}
+
 public abstract interface class hubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvm : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
 	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvm;
 	public abstract fun main ()Lorg/gradle/api/provider/Provider;

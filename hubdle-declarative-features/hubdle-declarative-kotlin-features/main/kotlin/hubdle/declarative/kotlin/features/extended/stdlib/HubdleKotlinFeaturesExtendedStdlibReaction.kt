@@ -5,6 +5,7 @@ import hubdle.declarative.kotlin.features.addImplementationDependency
 import hubdle.declarative.kotlin.features.dsl.HubdleKotlinFeaturesExtendedStdlib
 import hubdle.platform.KotlinSourceSetNames.CommonMain
 import hubdle.platform.KotlinSourceSetNames.CommonTest
+import hubdle.platform.KotlinSourceSetNames.FunctionalTest
 import hubdle.platform.KotlinSourceSetNames.Main
 import hubdle.platform.KotlinSourceSetNames.Test
 import hubdle.platform.KotlinSourceSetNames.TestFixtures
@@ -39,6 +40,7 @@ internal class HubdleKotlinFeaturesExtendedStdlibReaction :
                 Test,
                 TestFixtures,
                 TestFunctional,
+                FunctionalTest,
                 TestIntegration,
             )
             project.addImplementationDependency(
@@ -47,6 +49,7 @@ internal class HubdleKotlinFeaturesExtendedStdlibReaction :
                 Test,
                 TestFixtures,
                 TestFunctional,
+                FunctionalTest,
                 TestIntegration,
             )
             project.addImplementationDependency(
@@ -54,6 +57,7 @@ internal class HubdleKotlinFeaturesExtendedStdlibReaction :
                 Test,
                 TestFixtures,
                 TestFunctional,
+                FunctionalTest,
                 TestIntegration,
             )
         }

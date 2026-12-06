@@ -1,0 +1,17 @@
+hubdle {
+  config {
+    group "com.example.testkit"
+  }
+  kotlin {
+    gradlePlugin {
+      plugins [
+        { name "example", id "com.example.testkit", implementationClass "com.example.testkit.ExamplePlugin" }
+      ]
+      main {
+        dependencies {
+          implementation [{ project ":example-library" }]
+        }
+      }
+    }
+  }
+}

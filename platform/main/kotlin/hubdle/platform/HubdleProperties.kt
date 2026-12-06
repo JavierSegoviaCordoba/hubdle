@@ -11,4 +11,8 @@ public object HubdleProperties {
     public object Project {
         public const val Group: String = "project.group"
     }
+
+    public object Semver {
+        public const val TagPrefix: String = "semver.tagPrefix"
+    }
 }

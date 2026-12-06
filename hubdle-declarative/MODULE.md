@@ -54,3 +54,35 @@ variables, the environment, `local.properties`, `.env`, `~/.gradle/gradle.proper
 `foo.bar.baz`, `FOO.BAR.BAZ`, `foo_bar_baz` and `FOO_BAR_BAZ` are the same name in every source,
 and camel case words are separated by underscores in uppercase names (`mavenCentral` is
 `MAVEN_CENTRAL`). The exact name wins within a source; different values for its variants fail.
+
+## Features
+
+### Config
+
+```
+hubdle {
+  config {
+    group "com.example"
+  }
+}
+```
+
+`group` sets the project group, and it defaults to the `project.group` property.
+
+#### Versioning
+
+```
+hubdle {
+  config {
+    versioning {
+      semver {
+        tagPrefix "v"
+      }
+    }
+  }
+}
+```
+
+`semver` applies the [semver](https://github.com/JavierSegoviaCordoba/semver-gradle-plugin)
+plugin with `tagPrefix`, which defaults to the `semver.tagPrefix` property in the root project and
+to an empty string in the rest.

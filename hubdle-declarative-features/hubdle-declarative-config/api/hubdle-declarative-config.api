@@ -1,0 +1,28 @@
+public final class com/javiersc/hubdle/hubdle/declarative/config/HubdleDeclarativeConfigProjectData {
+	public static final field Group Ljava/lang/String;
+	public static final field INSTANCE Lcom/javiersc/hubdle/hubdle/declarative/config/HubdleDeclarativeConfigProjectData;
+	public static final field Library Ljava/lang/String;
+	public static final field Name Ljava/lang/String;
+	public static final field ProjectDirAbsolutePath Ljava/lang/String;
+	public static final field ProjectDirPath Ljava/lang/String;
+	public static final field RelativeDirPath Ljava/lang/String;
+	public static final field RootDirAbsolutePath Ljava/lang/String;
+	public static final field RootDirPath Ljava/lang/String;
+	public static final field Version Ljava/lang/String;
+}
+
+public final class hubdle/declarative/config/IsHubdleConfigEnabledKt {
+	public static final fun isHubdleConfigEnabled (Lorg/gradle/api/xdl/ReactionScope;Lorg/gradle/api/Project;)Z
+}
+
+public abstract interface class hubdle/declarative/config/dsl/HubdleConfig : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/config/dsl/HubdleConfig;
+	public abstract fun group ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/config/dsl/HubdleConfig$Impl$ : hubdle/declarative/config/dsl/HubdleConfig {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun group ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+}
+

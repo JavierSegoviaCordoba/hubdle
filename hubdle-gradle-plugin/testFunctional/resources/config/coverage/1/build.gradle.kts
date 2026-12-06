@@ -8,8 +8,6 @@ version = "1.0.0"
 
 hubdle {
     config {
-        coverage()
-
         format {
             isEnabled.set(false)
         }

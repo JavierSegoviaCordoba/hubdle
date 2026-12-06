@@ -19,6 +19,19 @@ public object HubdleProperties {
         }
     }
 
+    public object IntelliJ {
+        public const val SinceBuild: String = "intellij.sinceBuild"
+        public const val Token: String = "intellij.token"
+        public const val Version: String = "intellij.version"
+    }
+
+    public object JetBrains {
+        public const val MarketplaceCertificateChain: String =
+            "jetbrains.marketplace.certificateChain"
+        public const val MarketplaceKey: String = "jetbrains.marketplace.key"
+        public const val MarketplaceKeyPassphrase: String = "jetbrains.marketplace.keyPassphrase"
+    }
+
     public object Logging {
         public const val Enabled: String = "hubdle.logging.enabled"
     }

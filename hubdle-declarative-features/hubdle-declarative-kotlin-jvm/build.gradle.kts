@@ -1,3 +1,4 @@
+import com.javiersc.gradle.extensions.version.catalogs.artifact
 import com.javiersc.hubdle.logic.getSemverTagPrefixOrElse
 import com.javiersc.hubdle.logic.kotlinVersion
 import com.javiersc.hubdle.logic.mapIfKotlinVersionIsProvided
@@ -60,6 +61,7 @@ hubdle {
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeKotlin)
 
                     api(hubdle.jetbrains.kotlin.gradle.plugin.asProvider())
+                    api(hubdle.plugins.jetbrains.intellij.artifact)
                 }
             }
         }

@@ -4,6 +4,9 @@
 
 ### Added
 
+- `intellij { plugin { sinceBuild, version, token, jetbrainsMarketplaceCertificateChain,
+  jetbrainsMarketplaceKey, jetbrainsMarketplaceKeyPassphrase } }` to the Hubdle Declarative
+  `kotlin.jvm.features` feature
 - `application { mainClass }` to the Hubdle Declarative `kotlin.jvm.features` feature
 - `sqlDelight { databases }` to the Hubdle Declarative `kotlin.features` feature
 - `powerAssert { functions, includedSourceSets }` to the Hubdle Declarative `kotlin.features`

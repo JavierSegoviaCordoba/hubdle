@@ -54,3 +54,19 @@ extension HubdleKotlinJvmFeaturesApplication with HubdleFeature for HubdleKotlin
     mainClass: String?
   }
 }
+
+extension HubdleKotlinJvmFeaturesIntellij with HubdleFeature for HubdleKotlinJvmFeatures {
+  intellij {
+  }
+}
+
+extension HubdleKotlinJvmFeaturesIntellijPlugin with HubdleFeature for HubdleKotlinJvmFeaturesIntellij {
+  plugin {
+    sinceBuild: String?
+    version: String?
+    token: String?
+    jetbrainsMarketplaceCertificateChain: String?
+    jetbrainsMarketplaceKey: String?
+    jetbrainsMarketplaceKeyPassphrase: String?
+  }
+}

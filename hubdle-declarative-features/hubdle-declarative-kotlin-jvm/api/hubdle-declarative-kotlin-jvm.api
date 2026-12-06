@@ -69,6 +69,36 @@ public final class hubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvmFeaturesAppl
 	public fun mainClass ()Lorg/gradle/api/provider/Provider;
 }
 
+public abstract interface class hubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvmFeaturesIntellij : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvmFeaturesIntellij;
+}
+
+public final class hubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvmFeaturesIntellij$Impl$ : hubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvmFeaturesIntellij {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract interface class hubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvmFeaturesIntellijPlugin : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvmFeaturesIntellijPlugin;
+	public abstract fun jetbrainsMarketplaceCertificateChain ()Lorg/gradle/api/provider/Provider;
+	public abstract fun jetbrainsMarketplaceKey ()Lorg/gradle/api/provider/Provider;
+	public abstract fun jetbrainsMarketplaceKeyPassphrase ()Lorg/gradle/api/provider/Provider;
+	public abstract fun sinceBuild ()Lorg/gradle/api/provider/Provider;
+	public abstract fun token ()Lorg/gradle/api/provider/Provider;
+	public abstract fun version ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvmFeaturesIntellijPlugin$Impl$ : hubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvmFeaturesIntellijPlugin {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun jetbrainsMarketplaceCertificateChain ()Lorg/gradle/api/provider/Provider;
+	public fun jetbrainsMarketplaceKey ()Lorg/gradle/api/provider/Provider;
+	public fun jetbrainsMarketplaceKeyPassphrase ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun sinceBuild ()Lorg/gradle/api/provider/Provider;
+	public fun token ()Lorg/gradle/api/provider/Provider;
+	public fun version ()Lorg/gradle/api/provider/Provider;
+}
+
 public abstract interface class hubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvmSourceSet : hubdle/platform/dsl/HasDependencies {
 	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvmSourceSet;
 }

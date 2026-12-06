@@ -12,6 +12,9 @@ repositories {
 }
 
 dependencies {
+    compileOnly("com.javiersc.hubdle:hubdle-gradle-plugin:${hubdle.versions.javiersc.hubdle.get()}") {
+        isTransitive = false
+    }
     compileOnly(hubdle.plugins.javiersc.semver.artifact)
 
     compileOnly(hubdle.javiersc.gradle.extensions)

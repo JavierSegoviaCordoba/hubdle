@@ -1,17 +1,11 @@
 import com.javiersc.gradle.extensions.version.catalogs.artifact
-import com.javiersc.gradle.properties.extensions.getStringProperty
-import com.javiersc.gradle.version.GradleVersion
 import com.javiersc.hubdle.logic.GenerateHubdleTask
 import com.javiersc.hubdle.logic.GenerateHubdleTask.HubdleDependency
 import com.javiersc.hubdle.logic.kotlinVersion
-import com.javiersc.hubdle.logic.mapIfKotlinVersionIsProvided
-import com.javiersc.hubdle.logic.semverStage
+import com.javiersc.hubdle.logic.tagPrefixWithKotlinVersion
 import kotlin.jvm.optionals.getOrNull
 import org.gradle.api.provider.Provider
 import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
-
-val semverTagPrefix: String =
-    getStringProperty("semver.tagPrefix").orNull.takeIf { it != "null" } ?: "p"
 
 hubdle {
     config {
@@ -33,17 +27,7 @@ hubdle {
             }
         }
         versioning {
-            semver { //
-                tagPrefix.set("p")
-                val hasSameTagPrefix: Boolean = semverTagPrefix == tagPrefix.get()
-                val mappedKotlinVersion: String = kotlinVersion.get()
-                if (mappedKotlinVersion.isNotBlank() && hasSameTagPrefix) {
-                    val stage: String = semverStage.get()
-                    mapVersion { gradleVersion: GradleVersion ->
-                        gradleVersion.mapIfKotlinVersionIsProvided(mappedKotlinVersion, stage)
-                    }
-                }
-            }
+            semver { tagPrefixWithKotlinVersion("p") }
         }
         testing {
             test { //

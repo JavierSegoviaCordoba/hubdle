@@ -4,6 +4,7 @@
 
 ### Added
 
+- `sqlDelight { databases }` to the Hubdle Declarative `kotlin.features` feature
 - `powerAssert { functions, includedSourceSets }` to the Hubdle Declarative `kotlin.features`
   feature, enabled by default
 - `molecule { }` to the Hubdle Declarative `kotlin.features` feature

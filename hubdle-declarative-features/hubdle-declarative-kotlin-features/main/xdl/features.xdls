@@ -82,3 +82,16 @@ extension HubdleKotlinFeaturesPowerAssert with HubdleFeature for HubdleKotlinFea
     includedSourceSets: [String]?
   }
 }
+
+record SqlDelightDatabase {
+  name: String
+  packageName: String
+  dialect: String?
+  srcDirs: [String]?
+}
+
+extension HubdleKotlinFeaturesSqlDelight with HubdleFeature for HubdleKotlinFeatures {
+  sqlDelight {
+    databases: [SqlDelightDatabase]?
+  }
+}

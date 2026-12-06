@@ -161,6 +161,17 @@ public final class hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesSe
 	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
 }
 
+public abstract interface class hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesSqlDelight : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public abstract fun databases ()Lorg/gradle/api/provider/Provider;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesSqlDelight;
+}
+
+public final class hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesSqlDelight$Impl$ : hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesSqlDelight {
+	public fun databases ()Lorg/gradle/api/provider/Provider;
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+}
+
 public final class hubdle/declarative/kotlin/features/dsl/KopyCopyFunction : java/lang/Enum {
 	public static final field copy Lhubdle/declarative/kotlin/features/dsl/KopyCopyFunction;
 	public static final field invoke Lhubdle/declarative/kotlin/features/dsl/KopyCopyFunction;
@@ -180,5 +191,20 @@ public final class hubdle/declarative/kotlin/features/dsl/KopyVisibility : java/
 	public fun toString ()Ljava/lang/String;
 	public static fun valueOf (Ljava/lang/String;)Lhubdle/declarative/kotlin/features/dsl/KopyVisibility;
 	public static fun values ()[Lhubdle/declarative/kotlin/features/dsl/KopyVisibility;
+}
+
+public abstract interface class hubdle/declarative/kotlin/features/dsl/SqlDelightDatabase : org/gradle/api/xdl/Facade {
+	public abstract fun dialect ()Lorg/gradle/api/provider/Provider;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/features/dsl/SqlDelightDatabase;
+	public abstract fun name ()Lorg/gradle/api/provider/Provider;
+	public abstract fun packageName ()Lorg/gradle/api/provider/Provider;
+	public abstract fun srcDirs ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/kotlin/features/dsl/SqlDelightDatabase$Impl$ : hubdle/declarative/kotlin/features/dsl/SqlDelightDatabase {
+	public fun dialect ()Lorg/gradle/api/provider/Provider;
+	public fun name ()Lorg/gradle/api/provider/Provider;
+	public fun packageName ()Lorg/gradle/api/provider/Provider;
+	public fun srcDirs ()Lorg/gradle/api/provider/Provider;
 }
 

@@ -1,0 +1,37 @@
+hubdle {
+  kotlin {
+    multiplatform {
+      native {
+        main {
+          dependencies {
+            implementation ["org.example:native-implementation:1.0.0"]
+          }
+        }
+        test {
+          dependencies {
+            implementation ["org.example:native-test:1.0.0"]
+          }
+        }
+      }
+      linux {
+        main {
+          dependencies {
+            implementation ["org.example:linux-implementation:1.0.0"]
+          }
+        }
+        linuxArm64 {
+        }
+        linuxX64 {
+          main {
+            dependencies {
+              implementation ["org.example:linux-x64-implementation:1.0.0"]
+            }
+          }
+        }
+      }
+      mingw {
+        allEnabled true
+      }
+    }
+  }
+}

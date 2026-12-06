@@ -99,6 +99,25 @@ public final class hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMulti
 	public fun test ()Lorg/gradle/api/provider/Provider;
 }
 
+public abstract interface class hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformLinux : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public abstract fun allEnabled ()Lorg/gradle/api/provider/Provider;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformLinux;
+	public abstract fun linuxArm64 ()Lorg/gradle/api/provider/Provider;
+	public abstract fun linuxX64 ()Lorg/gradle/api/provider/Provider;
+	public abstract fun main ()Lorg/gradle/api/provider/Provider;
+	public abstract fun test ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformLinux$Impl$ : hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformLinux {
+	public fun allEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun linuxArm64 ()Lorg/gradle/api/provider/Provider;
+	public fun linuxX64 ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun main ()Lorg/gradle/api/provider/Provider;
+	public fun test ()Lorg/gradle/api/provider/Provider;
+}
+
 public abstract interface class hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformMacos : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
 	public abstract fun allEnabled ()Lorg/gradle/api/provider/Provider;
 	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformMacos;
@@ -112,6 +131,38 @@ public final class hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMulti
 	public fun enabled ()Lorg/gradle/api/provider/Provider;
 	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
 	public fun macosArm64 ()Lorg/gradle/api/provider/Provider;
+	public fun main ()Lorg/gradle/api/provider/Provider;
+	public fun test ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract interface class hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformMingw : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public abstract fun allEnabled ()Lorg/gradle/api/provider/Provider;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformMingw;
+	public abstract fun main ()Lorg/gradle/api/provider/Provider;
+	public abstract fun mingwX64 ()Lorg/gradle/api/provider/Provider;
+	public abstract fun test ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformMingw$Impl$ : hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformMingw {
+	public fun allEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun main ()Lorg/gradle/api/provider/Provider;
+	public fun mingwX64 ()Lorg/gradle/api/provider/Provider;
+	public fun test ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract interface class hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformNative : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public abstract fun allEnabled ()Lorg/gradle/api/provider/Provider;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformNative;
+	public abstract fun main ()Lorg/gradle/api/provider/Provider;
+	public abstract fun test ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformNative$Impl$ : hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformNative {
+	public fun allEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
 	public fun main ()Lorg/gradle/api/provider/Provider;
 	public fun test ()Lorg/gradle/api/provider/Provider;
 }

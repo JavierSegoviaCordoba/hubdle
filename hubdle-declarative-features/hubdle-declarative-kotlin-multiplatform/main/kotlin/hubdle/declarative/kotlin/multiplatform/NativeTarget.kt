@@ -1,4 +1,4 @@
-package hubdle.declarative.kotlin.multiplatform.apple
+package hubdle.declarative.kotlin.multiplatform
 
 import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatformSourceSet
 import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatformTarget
@@ -12,47 +12,56 @@ import org.gradle.api.provider.Provider
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet
 
-internal class AppleTarget(
+internal class NativeTarget(
     val name: String,
     val create: (KotlinMultiplatformExtension) -> Unit,
 )
 
-internal val IOS_ARM64: AppleTarget =
-    AppleTarget("iosArm64") { kotlin: KotlinMultiplatformExtension -> kotlin.iosArm64() }
+internal val IOS_ARM64: NativeTarget =
+    NativeTarget("iosArm64") { kotlin: KotlinMultiplatformExtension -> kotlin.iosArm64() }
 
-internal val IOS_SIMULATOR_ARM64: AppleTarget =
-    AppleTarget("iosSimulatorArm64") { kotlin: KotlinMultiplatformExtension ->
+internal val IOS_SIMULATOR_ARM64: NativeTarget =
+    NativeTarget("iosSimulatorArm64") { kotlin: KotlinMultiplatformExtension ->
         kotlin.iosSimulatorArm64()
     }
 
-internal val IOS_X64: AppleTarget =
-    AppleTarget("iosX64") { kotlin: KotlinMultiplatformExtension -> kotlin.iosX64() }
+internal val IOS_X64: NativeTarget =
+    NativeTarget("iosX64") { kotlin: KotlinMultiplatformExtension -> kotlin.iosX64() }
 
-internal val MACOS_ARM64: AppleTarget =
-    AppleTarget("macosArm64") { kotlin: KotlinMultiplatformExtension -> kotlin.macosArm64() }
+internal val MACOS_ARM64: NativeTarget =
+    NativeTarget("macosArm64") { kotlin: KotlinMultiplatformExtension -> kotlin.macosArm64() }
 
-internal val TVOS_ARM64: AppleTarget =
-    AppleTarget("tvosArm64") { kotlin: KotlinMultiplatformExtension -> kotlin.tvosArm64() }
+internal val TVOS_ARM64: NativeTarget =
+    NativeTarget("tvosArm64") { kotlin: KotlinMultiplatformExtension -> kotlin.tvosArm64() }
 
-internal val TVOS_SIMULATOR_ARM64: AppleTarget =
-    AppleTarget("tvosSimulatorArm64") { kotlin: KotlinMultiplatformExtension ->
+internal val TVOS_SIMULATOR_ARM64: NativeTarget =
+    NativeTarget("tvosSimulatorArm64") { kotlin: KotlinMultiplatformExtension ->
         kotlin.tvosSimulatorArm64()
     }
 
-internal val WATCHOS_ARM64: AppleTarget =
-    AppleTarget("watchosArm64") { kotlin: KotlinMultiplatformExtension -> kotlin.watchosArm64() }
+internal val WATCHOS_ARM64: NativeTarget =
+    NativeTarget("watchosArm64") { kotlin: KotlinMultiplatformExtension -> kotlin.watchosArm64() }
 
-internal val WATCHOS_DEVICE_ARM64: AppleTarget =
-    AppleTarget("watchosDeviceArm64") { kotlin: KotlinMultiplatformExtension ->
+internal val WATCHOS_DEVICE_ARM64: NativeTarget =
+    NativeTarget("watchosDeviceArm64") { kotlin: KotlinMultiplatformExtension ->
         kotlin.watchosDeviceArm64()
     }
 
-internal val WATCHOS_SIMULATOR_ARM64: AppleTarget =
-    AppleTarget("watchosSimulatorArm64") { kotlin: KotlinMultiplatformExtension ->
+internal val WATCHOS_SIMULATOR_ARM64: NativeTarget =
+    NativeTarget("watchosSimulatorArm64") { kotlin: KotlinMultiplatformExtension ->
         kotlin.watchosSimulatorArm64()
     }
 
-internal val APPLE_TARGETS: List<AppleTarget> =
+internal val LINUX_ARM64: NativeTarget =
+    NativeTarget("linuxArm64") { kotlin: KotlinMultiplatformExtension -> kotlin.linuxArm64() }
+
+internal val LINUX_X64: NativeTarget =
+    NativeTarget("linuxX64") { kotlin: KotlinMultiplatformExtension -> kotlin.linuxX64() }
+
+internal val MINGW_X64: NativeTarget =
+    NativeTarget("mingwX64") { kotlin: KotlinMultiplatformExtension -> kotlin.mingwX64() }
+
+internal val APPLE_TARGETS: List<NativeTarget> =
     listOf(
         IOS_ARM64,
         IOS_SIMULATOR_ARM64,
@@ -65,23 +74,29 @@ internal val APPLE_TARGETS: List<AppleTarget> =
         WATCHOS_SIMULATOR_ARM64,
     )
 
-internal class AppleGroup(
+internal val LINUX_TARGETS: List<NativeTarget> = listOf(LINUX_ARM64, LINUX_X64)
+
+internal val MINGW_TARGETS: List<NativeTarget> = listOf(MINGW_X64)
+
+internal val NATIVE_TARGETS: List<NativeTarget> = APPLE_TARGETS + LINUX_TARGETS + MINGW_TARGETS
+
+internal class NativeGroup(
     val feature: HubdleFeature,
     val name: String,
     val path: String,
     val allEnabled: Boolean,
     val main: Provider<HubdleKotlinMultiplatformSourceSet>,
     val test: Provider<HubdleKotlinMultiplatformSourceSet>,
-    val targets: Map<AppleTarget, Provider<HubdleKotlinMultiplatformTarget>>,
+    val targets: Map<NativeTarget, Provider<HubdleKotlinMultiplatformTarget>>,
 )
 
-internal fun Project.configureAppleGroup(group: AppleGroup) {
+internal fun Project.configureNativeGroup(group: NativeGroup) {
     logLifecycle(group.feature, group.name) {
         "Feature '${group.name}' enabled on '$path'"
     }
     withKotlinMultiplatform { kotlin: KotlinMultiplatformExtension ->
         kotlin.configureSourceSetDependencies(group.name, group.main, group.test)
-        for ((target: AppleTarget, data: Provider<HubdleKotlinMultiplatformTarget>) in
+        for ((target: NativeTarget, data: Provider<HubdleKotlinMultiplatformTarget>) in
             group.targets) {
             val targetData: HubdleKotlinMultiplatformTarget? = data.orNull
             val targetPath: String = "${group.path}.${target.name}"

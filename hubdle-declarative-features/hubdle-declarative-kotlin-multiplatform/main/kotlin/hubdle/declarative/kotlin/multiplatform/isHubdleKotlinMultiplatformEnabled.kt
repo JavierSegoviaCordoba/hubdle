@@ -5,6 +5,9 @@ import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatform
 import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatformCommon
 import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatformJs
 import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatformJvm
+import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatformLinux
+import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatformMingw
+import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatformNative
 import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatformWasm
 import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatformWasmJs
 import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatformWasmWasi
@@ -92,4 +95,34 @@ internal fun HubdleKotlinMultiplatformWasmWasi.isEffectivelyEnabled(
         feature = this,
         path = HubdleKotlinMultiplatformWasmWasiReaction.PATH,
         parentEnabled = scope.isHubdleKotlinMultiplatformWasmEnabled(project),
+    )
+
+internal fun HubdleKotlinMultiplatformLinux.isEffectivelyEnabled(
+    project: Project,
+    scope: ReactionScope,
+): Boolean =
+    project.isFeatureEnabled(
+        feature = this,
+        path = HubdleKotlinMultiplatformLinuxReaction.PATH,
+        parentEnabled = scope.isHubdleKotlinMultiplatformEnabled(project),
+    )
+
+internal fun HubdleKotlinMultiplatformMingw.isEffectivelyEnabled(
+    project: Project,
+    scope: ReactionScope,
+): Boolean =
+    project.isFeatureEnabled(
+        feature = this,
+        path = HubdleKotlinMultiplatformMingwReaction.PATH,
+        parentEnabled = scope.isHubdleKotlinMultiplatformEnabled(project),
+    )
+
+internal fun HubdleKotlinMultiplatformNative.isEffectivelyEnabled(
+    project: Project,
+    scope: ReactionScope,
+): Boolean =
+    project.isFeatureEnabled(
+        feature = this,
+        path = HubdleKotlinMultiplatformNativeReaction.PATH,
+        parentEnabled = scope.isHubdleKotlinMultiplatformEnabled(project),
     )

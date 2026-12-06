@@ -28,7 +28,7 @@ private fun ReactionScope.isHubdleKotlinMultiplatformAppleEnabled(project: Proje
         }
         .orElse(false)
 
-private fun HubdleFeature.isAppleGroupEnabled(
+private fun HubdleFeature.isNativeGroupEnabled(
     project: Project,
     scope: ReactionScope,
     path: String,
@@ -42,19 +42,19 @@ private fun HubdleFeature.isAppleGroupEnabled(
 internal fun HubdleKotlinMultiplatformIos.isEffectivelyEnabled(
     project: Project,
     scope: ReactionScope,
-): Boolean = isAppleGroupEnabled(project, scope, HubdleKotlinMultiplatformIosReaction.PATH)
+): Boolean = isNativeGroupEnabled(project, scope, HubdleKotlinMultiplatformIosReaction.PATH)
 
 internal fun HubdleKotlinMultiplatformMacos.isEffectivelyEnabled(
     project: Project,
     scope: ReactionScope,
-): Boolean = isAppleGroupEnabled(project, scope, HubdleKotlinMultiplatformMacosReaction.PATH)
+): Boolean = isNativeGroupEnabled(project, scope, HubdleKotlinMultiplatformMacosReaction.PATH)
 
 internal fun HubdleKotlinMultiplatformTvos.isEffectivelyEnabled(
     project: Project,
     scope: ReactionScope,
-): Boolean = isAppleGroupEnabled(project, scope, HubdleKotlinMultiplatformTvosReaction.PATH)
+): Boolean = isNativeGroupEnabled(project, scope, HubdleKotlinMultiplatformTvosReaction.PATH)
 
 internal fun HubdleKotlinMultiplatformWatchos.isEffectivelyEnabled(
     project: Project,
     scope: ReactionScope,
-): Boolean = isAppleGroupEnabled(project, scope, HubdleKotlinMultiplatformWatchosReaction.PATH)
+): Boolean = isNativeGroupEnabled(project, scope, HubdleKotlinMultiplatformWatchosReaction.PATH)

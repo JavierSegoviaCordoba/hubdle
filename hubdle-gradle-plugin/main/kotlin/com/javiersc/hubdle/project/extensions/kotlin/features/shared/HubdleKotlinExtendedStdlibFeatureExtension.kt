@@ -8,6 +8,7 @@ import com.javiersc.hubdle.project.extensions._internal.TEST
 import com.javiersc.hubdle.project.extensions._internal.TEST_FIXTURES
 import com.javiersc.hubdle.project.extensions._internal.TEST_FUNCTIONAL
 import com.javiersc.hubdle.project.extensions._internal.TEST_INTEGRATION
+import com.javiersc.hubdle.project.extensions._internal.TEST_KIT_FUNCTIONAL_TEST
 import com.javiersc.hubdle.project.extensions._internal.getHubdleExtension
 import com.javiersc.hubdle.project.extensions._internal.library
 import com.javiersc.hubdle.project.extensions.apis.BaseHubdleExtension
@@ -50,12 +51,19 @@ public open class HubdleKotlinExtendedStdlibFeatureExtension @Inject constructor
                 TEST,
                 TEST_FIXTURES,
                 TEST_FUNCTIONAL,
+                TEST_KIT_FUNCTIONAL_TEST,
                 TEST_INTEGRATION,
             ) {
                 implementation(library(javiersc_kotlin_stdlib))
             }
 
-            forKotlinSetsDependencies(TEST, TEST_FIXTURES, TEST_FUNCTIONAL, TEST_INTEGRATION) {
+            forKotlinSetsDependencies(
+                TEST,
+                TEST_FIXTURES,
+                TEST_FUNCTIONAL,
+                TEST_KIT_FUNCTIONAL_TEST,
+                TEST_INTEGRATION,
+            ) {
                 implementation(library(javiersc_kotlin_test))
                 implementation(calculateJavierScKotlinTestJvmDependency())
             }

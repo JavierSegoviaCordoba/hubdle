@@ -222,6 +222,10 @@ private fun Project.calculateKmpSourceSetDirectory(
 private val SourceSet.kotlin: SourceDirectorySet?
     get() = (this as ExtensionAware).extensions.findByName("kotlin") as? SourceDirectorySet
 
+internal fun KotlinProjectExtension.configureAdditionalTestCompilations(name: String) {
+    targets.forEach { target -> target.configureAdditionalTestCompilations(name) }
+}
+
 private fun KotlinTarget.configureAdditionalTestCompilations(name: String) {
     val additionalTestCompilation = compilation(name)
     val testFixturesCompilation = testFixturesCompilation

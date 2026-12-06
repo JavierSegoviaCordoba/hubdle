@@ -19,6 +19,7 @@ internal fun HubdleConfigurableExtension.configurableDependencies() {
             COMMON_TEST,
             TEST_FIXTURES,
             TEST_FUNCTIONAL,
+            TEST_KIT_FUNCTIONAL_TEST,
             TEST_INTEGRATION,
         ) {
             implementation(library(jetbrains_kotlin_test))
@@ -30,6 +31,7 @@ internal fun HubdleConfigurableExtension.configurableDependencies() {
             JVM_TEST,
             TEST_FIXTURES,
             TEST_FUNCTIONAL,
+            TEST_KIT_FUNCTIONAL_TEST,
             TEST_INTEGRATION,
         ) {
             if (hubdleTesting.isFullEnabled.get()) {

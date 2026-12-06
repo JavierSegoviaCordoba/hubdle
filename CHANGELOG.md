@@ -4,6 +4,10 @@
 
 ### Added
 
+- `com.autonomousapps.testkit` plugin to `gradle { plugin() }`, which publishes the plugin and its
+  project dependencies to a local repository before the functional tests run
+- `gradle { testKit() }` for the projects that a Gradle plugin depends on
+
 ### Changed
 
 ### Deprecated
@@ -14,6 +18,10 @@
   enabled
 
 ### Removed
+
+- `testFunctional { }` support in `gradle { plugin() }`, the TestKit plugin creates the functional
+  tests
+- `pluginUnderTestDependencies`, `pluginUnderTestExternalDependencies` and `pluginUnderTestProjects`
 
 ### Updated
 

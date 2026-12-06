@@ -4,6 +4,8 @@
 
 ### Added
 
+- `com.autonomousapps.testkit:com.autonomousapps.testkit.gradle.plugin -> 0.19`
+
 ### Changed
 
 ### Deprecated

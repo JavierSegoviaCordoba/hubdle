@@ -7,6 +7,8 @@ import com.javiersc.hubdle.project.extensions._internal.TEST
 import com.javiersc.hubdle.project.extensions._internal.TEST_FIXTURES
 import com.javiersc.hubdle.project.extensions._internal.TEST_FUNCTIONAL
 import com.javiersc.hubdle.project.extensions._internal.TEST_INTEGRATION
+import com.javiersc.hubdle.project.extensions._internal.TEST_KIT_FUNCTIONAL_TEST
+import com.javiersc.hubdle.project.extensions._internal.TEST_KIT_FUNCTIONAL_TEST_IMPLEMENTATION
 import com.javiersc.hubdle.project.extensions._internal.getHubdleExtension
 import com.javiersc.hubdle.project.extensions._internal.library
 import com.javiersc.hubdle.project.extensions.apis.BaseHubdleExtension
@@ -17,29 +19,27 @@ import com.javiersc.hubdle.project.extensions.config.publishing.gradle.portal.co
 import com.javiersc.hubdle.project.extensions.config.publishing.maven.hubdlePublishingMavenPom
 import com.javiersc.hubdle.project.extensions.dependencies._internal.aliases.javiersc_gradle_extensions
 import com.javiersc.hubdle.project.extensions.dependencies._internal.aliases.javiersc_gradle_test_extensions
+import com.javiersc.hubdle.project.extensions.gradle._internal.remapTestKitFunctionalTestDirs
+import com.javiersc.hubdle.project.extensions.gradle._internal.testKitFunctionalTestSourceSet
 import com.javiersc.hubdle.project.extensions.java.hubdleJava
+import com.javiersc.hubdle.project.extensions.kotlin._internal.configureAdditionalTestCompilations
 import com.javiersc.hubdle.project.extensions.kotlin._internal.forKotlinSetsDependencies
 import com.javiersc.hubdle.project.extensions.kotlin.jvm.hubdleKotlinJvm
 import com.javiersc.hubdle.project.extensions.shared.HubdleGradleDependencies
 import com.javiersc.hubdle.project.extensions.shared.PluginId
+import com.javiersc.hubdle.project.tasks._internal.lifecycle.TestsTask
 import javax.inject.Inject
 import org.gradle.api.Action
 import org.gradle.api.Project
-import org.gradle.api.artifacts.Configuration
-import org.gradle.api.artifacts.MinimalExternalModuleDependency
-import org.gradle.api.internal.catalog.DelegatingProjectDependency
-import org.gradle.api.internal.catalog.ExternalModuleDependencyFactory.DependencyNotationSupplier
-import org.gradle.api.provider.ListProperty
+import org.gradle.api.Task
 import org.gradle.api.provider.Property
-import org.gradle.api.provider.Provider
-import org.gradle.api.provider.ProviderConvertible
 import org.gradle.api.tasks.SourceSet
 import org.gradle.api.tasks.SourceSetContainer
 import org.gradle.kotlin.dsl.dependencies
 import org.gradle.kotlin.dsl.withType
 import org.gradle.plugin.devel.GradlePluginDevelopmentExtension
-import org.gradle.plugin.devel.tasks.PluginUnderTestMetadata
 import org.gradle.plugin.devel.tasks.ValidatePlugins
+import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 
 public open class HubdleGradlePluginExtension @Inject constructor(project: Project) :
     HubdleConfigurableExtension(project), HubdleGradleDependencies {
@@ -73,117 +73,33 @@ public open class HubdleGradlePluginExtension @Inject constructor(project: Proje
         lazyConfigurable { action.execute(the()) }
     }
 
-    public val pluginUnderTestDependencies: ListProperty<String> = listProperty { emptyList() }
-
-    public val pluginUnderTestExternalDependencies: ListProperty<MinimalExternalModuleDependency> =
-        listProperty {
-            emptyList()
-        }
-
-    public val pluginUnderTestProjects: ListProperty<DelegatingProjectDependency> = listProperty {
-        emptyList()
-    }
-
-    @HubdleDslMarker
-    public fun pluginUnderTestDependencies(vararg dependencies: Any) {
-        for (dependency in dependencies) {
-            when (dependency) {
-                is String -> {
-                    pluginUnderTestDependencies.add(dependency)
-                }
-                is MinimalExternalModuleDependency -> {
-                    pluginUnderTestExternalDependencies(dependency)
-                }
-                is DelegatingProjectDependency -> {
-                    pluginUnderTestProjects(dependency)
-                }
-                is DependencyNotationSupplier -> {
-                    pluginUnderTestExternalDependencies(dependency.asProvider())
-                }
-                is Provider<*> -> {
-                    val string: String? = dependency.orNull as? String
-                    string?.let { pluginUnderTestDependencies.add(it) }
-
-                    val minimalExternalModuleDependency: MinimalExternalModuleDependency? =
-                        dependency.orNull as? MinimalExternalModuleDependency
-                    minimalExternalModuleDependency?.let { pluginUnderTestExternalDependencies(it) }
-
-                    val projectDependency: DelegatingProjectDependency? =
-                        dependency.orNull as? DelegatingProjectDependency
-                    projectDependency?.let { pluginUnderTestProjects(it) }
-                }
-                else -> {
-                    throw IllegalArgumentException("Unknown type: ${dependency::class.simpleName}")
-                }
-            }
-        }
-    }
-
-    @HubdleDslMarker
-    public fun pluginUnderTestExternalDependencies(
-        vararg dependencies: ProviderConvertible<MinimalExternalModuleDependency>
-    ) {
-        this.pluginUnderTestExternalDependencies.addAll(
-            provider { dependencies.map { it.asProvider().get() } }
-        )
-    }
-
-    @HubdleDslMarker
-    public fun pluginUnderTestExternalDependencies(
-        vararg dependencies: MinimalExternalModuleDependency
-    ) {
-        this.pluginUnderTestExternalDependencies.addAll(dependencies.toList())
-    }
-
-    @HubdleDslMarker
-    public fun pluginUnderTestExternalDependencies(
-        vararg dependencies: Provider<MinimalExternalModuleDependency>
-    ) {
-        this.pluginUnderTestExternalDependencies.addAll(provider { dependencies.map { it.get() } })
-    }
-
-    @HubdleDslMarker
-    public fun pluginUnderTestProjects(vararg projects: DelegatingProjectDependency) {
-        this.pluginUnderTestProjects.addAll(projects.toList())
-    }
-
-    @HubdleDslMarker
-    public fun pluginUnderTestProjects(vararg projects: Provider<DelegatingProjectDependency>) {
-        this.pluginUnderTestProjects.addAll(provider { projects.map { it.get() } })
-    }
-
     override fun Project.defaultConfiguration() {
         applicablePlugin(scope = Scope.CurrentProject, pluginId = PluginId.JavaGradlePlugin)
         applicablePlugin(scope = Scope.CurrentProject, pluginId = PluginId.MavenPublish)
+        applicablePlugin(scope = Scope.CurrentProject, pluginId = PluginId.AutonomousappsTestkit)
+
+        beforeConfigurable {
+            check(!hubdleKotlinJvm.isTestFunctionalEnabled.get()) {
+                """
+                |The Gradle TestKit plugin already creates the functional tests of Gradle plugins, in
+                |`$TEST_FUNCTIONAL/kotlin`. Remove `testFunctional { }`, and configure them with
+                |`kotlin { jvm { kotlin { sourceSets.named("$TEST_KIT_FUNCTIONAL_TEST") { } } } }`.
+                """
+                    .trimMargin()
+            }
+        }
+
+        lazyConfigurable {
+            val functionalTest: SourceSet =
+                checkNotNull(testKitFunctionalTestSourceSet) {
+                    "The Gradle TestKit plugin has no `$TEST_KIT_FUNCTIONAL_TEST` source set"
+                }
+            configureFunctionalTest(functionalTest)
+        }
 
         lazyConfigurable {
             tasks.withType<ValidatePlugins>().configureEach { validatePlugins ->
                 validatePlugins.enableStricterValidation.set(true)
-            }
-
-            val dependencies = pluginUnderTestDependencies.get()
-            val externalDependencies = pluginUnderTestExternalDependencies.get()
-            val projects = pluginUnderTestProjects.get()
-
-            if (externalDependencies.isNotEmpty() || projects.isNotEmpty()) {
-                val testPluginClasspath: Configuration =
-                    configurations.create("testPluginClasspath")
-
-                dependencies {
-                    for (dependency in dependencies) {
-                        testPluginClasspath(dependency)
-                    }
-                    for (dependency in externalDependencies) {
-                        testPluginClasspath(dependency)
-                    }
-                    for (dependency in projects) {
-                        testPluginClasspath(dependency)
-                    }
-                }
-
-                tasks.withType<PluginUnderTestMetadata>().configureEach { metadata ->
-                    metadata.pluginClasspath.from(testPluginClasspath)
-                }
             }
 
             if (extendedGradle.get()) {
@@ -197,7 +113,7 @@ public open class HubdleGradlePluginExtension @Inject constructor(project: Proje
                     TEST_FUNCTIONAL,
                     TEST_INTEGRATION,
                     TEST_FIXTURES,
-                    DevKitFunctionalTest,
+                    TEST_KIT_FUNCTIONAL_TEST,
                 ) {
                     implementation(gradleTestKit())
                     implementation(library(javiersc_gradle_test_extensions))
@@ -226,6 +142,22 @@ public open class HubdleGradlePluginExtension @Inject constructor(project: Proje
         )
 
         configurableGradlePortalPublishing()
+    }
+
+    private fun Project.configureFunctionalTest(functionalTest: SourceSet) {
+        remapTestKitFunctionalTestDirs(functionalTest)
+        configure<KotlinProjectExtension> {
+            configureAdditionalTestCompilations(TEST_KIT_FUNCTIONAL_TEST)
+        }
+        dependencies {
+            add(TEST_KIT_FUNCTIONAL_TEST_IMPLEMENTATION, project)
+            if (hubdleKotlinJvm.isTestFixturesFullEnabled.get()) {
+                add(TEST_KIT_FUNCTIONAL_TEST_IMPLEMENTATION, testFixtures(project))
+            }
+        }
+        tasks.named(TestsTask.NAME).configure { task: Task ->
+            task.dependsOn(tasks.named(TEST_KIT_FUNCTIONAL_TEST))
+        }
     }
 }
 

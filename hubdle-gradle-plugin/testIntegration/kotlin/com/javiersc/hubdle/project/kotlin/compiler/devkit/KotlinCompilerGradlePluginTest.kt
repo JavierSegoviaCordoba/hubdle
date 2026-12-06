@@ -3,11 +3,8 @@ package com.javiersc.hubdle.project.kotlin.compiler.devkit
 import com.javiersc.gradle.project.test.extensions.GradleProjectTest
 import com.javiersc.hubdle.project.extensions.HubdleExtension
 import hubdle
-import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldContain
-import io.kotest.matchers.nulls.shouldNotBeNull
-import io.kotest.matchers.string.shouldContain
 import java.io.File
 import kotlin.test.Test
 import org.gradle.api.Project
@@ -22,7 +19,7 @@ internal class KotlinCompilerGradlePluginTest : GradleProjectTest() {
         devKitProjectsTest { rootProject: Project ->
             gradleProjectTest(name = "example-gradle-plugin", parent = rootProject) {
                 pluginManager.apply("com.javiersc.hubdle")
-                hubdle { hubdle -> hubdle.exampleGradlePlugin(withTestFunctional = false) }
+                hubdle { hubdle -> hubdle.exampleGradlePlugin() }
 
                 project.evaluate()
 
@@ -36,26 +33,6 @@ internal class KotlinCompilerGradlePluginTest : GradleProjectTest() {
                 sourceSets
                     .filter { sourceSet -> sourceSet.contains("functionalTest/") }
                     .shouldBeEmpty()
-            }
-        }
-    }
-
-    @Test
-    fun `DevKit Gradle plugin fails with the Hubdle functional tests`() {
-        devKitProjectsTest { rootProject: Project ->
-            gradleProjectTest(name = "example-gradle-plugin", parent = rootProject) {
-                pluginManager.apply("com.javiersc.hubdle")
-
-                val exception: IllegalStateException =
-                    shouldThrow<IllegalStateException> {
-                        hubdle { hubdle -> hubdle.exampleGradlePlugin(withTestFunctional = true) }
-                        project.evaluate()
-                    }
-                exception.message
-                    .shouldNotBeNull()
-                    .shouldContain(
-                        "The Kotlin Compiler Plugin DevKit already creates the functional"
-                    )
             }
         }
     }
@@ -96,10 +73,10 @@ internal class KotlinCompilerGradlePluginTest : GradleProjectTest() {
         }
     }
 
-    private fun HubdleExtension.exampleGradlePlugin(withTestFunctional: Boolean) {
+    private fun HubdleExtension.exampleGradlePlugin() {
         config { config -> config.versioning { versioning -> versioning.isEnabled.set(false) } }
         kotlin { kotlin ->
-            kotlin.jvm { jvm -> if (withTestFunctional) jvm.testFunctional() }
+            kotlin.jvm()
         }
         gradle { gradle ->
             gradle.plugin { plugin ->

@@ -866,9 +866,12 @@ public class com/javiersc/hubdle/project/extensions/gradle/HubdleGradleExtension
 	public final fun catalog (Lorg/gradle/api/plugins/catalog/CatalogPluginExtension;Lorg/gradle/api/Action;)V
 	public static synthetic fun catalog$default (Lcom/javiersc/hubdle/project/extensions/gradle/HubdleGradleExtension;Lorg/gradle/api/plugins/catalog/CatalogPluginExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
 	public final fun getPlugin ()Lcom/javiersc/hubdle/project/extensions/gradle/HubdleGradlePluginExtension;
+	public final fun getTestKit ()Lcom/javiersc/hubdle/project/extensions/gradle/HubdleGradleTestKitExtension;
 	public fun isEnabled ()Lorg/gradle/api/provider/Property;
 	public final fun plugin (Lorg/gradle/api/Action;)V
 	public static synthetic fun plugin$default (Lcom/javiersc/hubdle/project/extensions/gradle/HubdleGradleExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
+	public final fun testKit (Lorg/gradle/api/Action;)V
+	public static synthetic fun testKit$default (Lcom/javiersc/hubdle/project/extensions/gradle/HubdleGradleExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
 	public final fun toml (Lorg/gradle/api/initialization/dsl/VersionCatalogBuilder;Ljava/io/File;)V
 	public final fun toml (Lorg/gradle/api/initialization/dsl/VersionCatalogBuilder;Lorg/gradle/api/file/RegularFile;)V
 	public final fun versionCatalogs (Lorg/gradle/api/Action;)V
@@ -925,9 +928,6 @@ public class com/javiersc/hubdle/project/extensions/gradle/HubdleGradlePluginExt
 	public final fun extendedGradle (Z)V
 	public final fun getCompilerPluginDevKit ()Lcom/javiersc/hubdle/project/extensions/gradle/HubdleGradlePluginDevKitExtension;
 	public final fun getExtendedGradle ()Lorg/gradle/api/provider/Property;
-	public final fun getPluginUnderTestDependencies ()Lorg/gradle/api/provider/ListProperty;
-	public final fun getPluginUnderTestExternalDependencies ()Lorg/gradle/api/provider/ListProperty;
-	public final fun getPluginUnderTestProjects ()Lorg/gradle/api/provider/ListProperty;
 	public fun gradleApi (Lcom/javiersc/hubdle/project/extensions/apis/HubdleEnableableExtension;)Lorg/gradle/api/artifacts/Dependency;
 	public fun gradleApi (Lorg/gradle/api/Project;)Lorg/gradle/api/artifacts/Dependency;
 	public fun gradleKotlinDsl (Lcom/javiersc/hubdle/project/extensions/apis/HubdleEnableableExtension;)Lorg/gradle/api/artifacts/Dependency;
@@ -938,12 +938,11 @@ public class com/javiersc/hubdle/project/extensions/gradle/HubdleGradlePluginExt
 	public fun isEnabled ()Lorg/gradle/api/provider/Property;
 	public fun localGroovy (Lcom/javiersc/hubdle/project/extensions/apis/HubdleEnableableExtension;)Lorg/gradle/api/artifacts/Dependency;
 	public fun localGroovy (Lorg/gradle/api/Project;)Lorg/gradle/api/artifacts/Dependency;
-	public final fun pluginUnderTestDependencies ([Ljava/lang/Object;)V
-	public final fun pluginUnderTestExternalDependencies ([Lorg/gradle/api/artifacts/MinimalExternalModuleDependency;)V
-	public final fun pluginUnderTestExternalDependencies ([Lorg/gradle/api/provider/Provider;)V
-	public final fun pluginUnderTestExternalDependencies ([Lorg/gradle/api/provider/ProviderConvertible;)V
-	public final fun pluginUnderTestProjects ([Lorg/gradle/api/internal/catalog/DelegatingProjectDependency;)V
-	public final fun pluginUnderTestProjects ([Lorg/gradle/api/provider/Provider;)V
+}
+
+public class com/javiersc/hubdle/project/extensions/gradle/HubdleGradleTestKitExtension : com/javiersc/hubdle/project/extensions/apis/HubdleConfigurableExtension {
+	public fun <init> (Lorg/gradle/api/Project;)V
+	public fun isEnabled ()Lorg/gradle/api/provider/Property;
 }
 
 public class com/javiersc/hubdle/project/extensions/gradle/HubdleGradleVersionCatalogExtension : com/javiersc/hubdle/project/extensions/apis/HubdleConfigurableExtension {
@@ -2263,6 +2262,7 @@ public final class com/javiersc/hubdle/project/extensions/shared/PluginId : java
 	public static final field AndroidApplication Lcom/javiersc/hubdle/project/extensions/shared/PluginId;
 	public static final field AndroidKotlinMultiplatformLibrary Lcom/javiersc/hubdle/project/extensions/shared/PluginId;
 	public static final field AndroidLibrary Lcom/javiersc/hubdle/project/extensions/shared/PluginId;
+	public static final field AutonomousappsTestkit Lcom/javiersc/hubdle/project/extensions/shared/PluginId;
 	public static final field CodingfelineBuildkonfig Lcom/javiersc/hubdle/project/extensions/shared/PluginId;
 	public static final field Detekt Lcom/javiersc/hubdle/project/extensions/shared/PluginId;
 	public static final field DiffplugSpotless Lcom/javiersc/hubdle/project/extensions/shared/PluginId;

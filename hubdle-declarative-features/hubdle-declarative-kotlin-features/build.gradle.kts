@@ -76,6 +76,7 @@ hubdle {
 
                     api(hubdle.jetbrains.kotlin.gradle.plugin.asProvider())
                     api(hubdle.plugins.codingfeline.buildkonfig.artifact)
+                    api(hubdle.plugins.javiersc.kotlin.kopy.artifact)
                     api(hubdle.plugins.jetbrains.compose.artifact)
                     api(hubdle.plugins.jetbrains.kotlin.plugin.atomicfu.artifact)
                     api(hubdle.plugins.jetbrains.kotlin.plugin.compose.artifact)

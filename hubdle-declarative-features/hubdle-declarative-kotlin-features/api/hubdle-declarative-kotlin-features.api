@@ -102,6 +102,19 @@ public final class hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesEx
 	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
 }
 
+public abstract interface class hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesKopy : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesKopy;
+	public abstract fun functions ()Lorg/gradle/api/provider/Provider;
+	public abstract fun visibility ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesKopy$Impl$ : hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesKopy {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun functions ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun visibility ()Lorg/gradle/api/provider/Provider;
+}
+
 public abstract interface class hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesKotest : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
 	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesKotest;
 }
@@ -124,5 +137,26 @@ public final class hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesSe
 	public fun flf ()Lorg/gradle/api/provider/Provider;
 	public fun json ()Lorg/gradle/api/provider/Provider;
 	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/kotlin/features/dsl/KopyCopyFunction : java/lang/Enum {
+	public static final field copy Lhubdle/declarative/kotlin/features/dsl/KopyCopyFunction;
+	public static final field invoke Lhubdle/declarative/kotlin/features/dsl/KopyCopyFunction;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;)Lhubdle/declarative/kotlin/features/dsl/KopyCopyFunction;
+	public fun toString ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lhubdle/declarative/kotlin/features/dsl/KopyCopyFunction;
+	public static fun values ()[Lhubdle/declarative/kotlin/features/dsl/KopyCopyFunction;
+}
+
+public final class hubdle/declarative/kotlin/features/dsl/KopyVisibility : java/lang/Enum {
+	public static final field auto Lhubdle/declarative/kotlin/features/dsl/KopyVisibility;
+	public static final field internal Lhubdle/declarative/kotlin/features/dsl/KopyVisibility;
+	public static final field private_ Lhubdle/declarative/kotlin/features/dsl/KopyVisibility;
+	public static final field protected_ Lhubdle/declarative/kotlin/features/dsl/KopyVisibility;
+	public static final field public_ Lhubdle/declarative/kotlin/features/dsl/KopyVisibility;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;)Lhubdle/declarative/kotlin/features/dsl/KopyVisibility;
+	public fun toString ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lhubdle/declarative/kotlin/features/dsl/KopyVisibility;
+	public static fun values ()[Lhubdle/declarative/kotlin/features/dsl/KopyVisibility;
 }
 

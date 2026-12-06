@@ -683,6 +683,24 @@ hubdle {
 plugin and the Kotlin Compose compiler plugin, and adds `activity-compose`, with the version of the
 Hubdle catalog, to the `main` source set of the Android projects.
 
+```
+hubdle {
+  kotlin {
+    features {
+      kopy {
+        functions [:copy, :invoke]
+        visibility :auto
+      }
+    }
+  }
+}
+```
+
+`kopy` applies the [Kopy](https://github.com/JavierSegoviaCordoba/kopy) and the Kotlin atomicfu
+plugins. `functions` are the generated copy functions, `:copy` and `:invoke` by default, and
+`visibility` is the visibility of the generated functions: `:auto` (default), `:public`,
+`:internal`, `:protected` or `:private`.
+
 #### JVM
 
 ```

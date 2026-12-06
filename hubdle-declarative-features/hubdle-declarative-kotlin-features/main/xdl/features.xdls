@@ -59,3 +59,14 @@ extension HubdleKotlinFeaturesCompose with HubdleFeature for HubdleKotlinFeature
   compose {
   }
 }
+
+type KopyCopyFunction = Symbol where it in [:copy, :invoke]
+
+type KopyVisibility = Symbol where it in [:auto, :public, :internal, :protected, :private]
+
+extension HubdleKotlinFeaturesKopy with HubdleFeature for HubdleKotlinFeatures {
+  kopy {
+    functions: [KopyCopyFunction]?
+    visibility: KopyVisibility = :auto
+  }
+}

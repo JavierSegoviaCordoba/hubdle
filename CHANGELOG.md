@@ -4,6 +4,7 @@
 
 ### Added
 
+- `kotlin { jvm { } }` to Hubdle Declarative
 - `format { includes, excludes, ktfmtVersion }` to the Hubdle Declarative `config` feature
 - `explicitApi { mode }` to the Hubdle Declarative `config` feature
 - `languageSettings { optIn }` to the Hubdle Declarative `config` feature

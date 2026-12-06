@@ -3,6 +3,7 @@ package hubdle.declarative.config.explicit.api
 import hubdle.declarative.config.explicit.api.dsl.ExplicitApiMode as ExplicitApiModeData
 import hubdle.declarative.config.explicit.api.dsl.HubdleConfigExplicitApi
 import hubdle.platform.logLifecycle
+import hubdle.platform.withKotlin
 import org.gradle.api.Project
 import org.gradle.api.xdl.Reaction
 import org.gradle.api.xdl.ReactionScope

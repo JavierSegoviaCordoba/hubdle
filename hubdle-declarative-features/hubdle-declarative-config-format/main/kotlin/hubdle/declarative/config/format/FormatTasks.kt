@@ -1,6 +1,7 @@
 package hubdle.declarative.config.format
 
 import hubdle.platform.tasks.FixChecksTask
+import hubdle.platform.withKotlin
 import org.gradle.api.DefaultTask
 import org.gradle.api.Project
 import org.gradle.api.Task
@@ -9,6 +10,7 @@ import org.gradle.language.base.plugins.LifecycleBasePlugin
 import org.gradle.language.base.plugins.LifecycleBasePlugin.CHECK_TASK_NAME
 import org.gradle.language.base.plugins.LifecycleBasePlugin.VERIFICATION_GROUP
 import org.gradle.work.DisableCachingByDefault
+import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 
 @DisableCachingByDefault(because = "Lifecycle task")
 internal abstract class CheckFormatTask : DefaultTask() {
@@ -93,7 +95,7 @@ internal object FormatTasks {
         project.tasks.withType(FixChecksTask::class.java).configureEach { task: FixChecksTask ->
             task.dependsOn(applyFormat)
         }
-        project.withKotlin {
+        project.withKotlin { _: KotlinProjectExtension ->
             val checkKotlinFormat: TaskProvider<CheckKotlinFormatTask> =
                 CheckKotlinFormatTask.register(project)
             checkFormat.configure { task: CheckFormatTask -> task.dependsOn(checkKotlinFormat) }

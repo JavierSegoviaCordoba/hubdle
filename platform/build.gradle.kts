@@ -49,8 +49,9 @@ hubdle {
 
             main {
                 kotlin.srcDir(layout.buildDirectory.dir("generated/main/java"))
-                dependencies { //
+                dependencies {
                     compileOnly(gradleApi())
+                    compileOnly(hubdle.jetbrains.kotlin.gradle.plugin.asProvider())
                 }
             }
 

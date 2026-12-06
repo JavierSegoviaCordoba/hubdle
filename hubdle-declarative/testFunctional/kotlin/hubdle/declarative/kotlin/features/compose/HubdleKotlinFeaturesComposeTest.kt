@@ -30,6 +30,15 @@ internal class HubdleKotlinFeaturesComposeTest {
         output.shouldNotContain(COMPOSE_ENABLED_LOG)
         output.shouldNotContain(COMPOSE_COMPILER_PLUGIN)
     }
+
+    @Test
+    fun `GIVEN compose and android library WHEN building THEN Compose compiles the Composables`() {
+        val projectDir: File = xdlSandbox("$BASE_PATH/compose-android-library")
+        build(projectDir, "build").shouldContain(COMPOSE_ENABLED_LOG)
+        build(projectDir, *ANDROID_COMPILER_PLUGIN_CLASSPATH).shouldContain(COMPOSE_COMPILER_PLUGIN)
+        build(projectDir, *ANDROID_RUNTIME_CLASSPATH).shouldContain(ACTIVITY_COMPOSE)
+        projectDir.androidClass("com/kotlin/jvm/FooKt.class").shouldContain(COMPOSER)
+    }
 }
 
 private const val BASE_PATH: String = "kotlin/features/compose"
@@ -53,3 +62,18 @@ private fun build(projectDir: File, vararg arguments: String): String =
             "-Phubdle.logging.enabled=true",
         )
         .output
+
+private const val ACTIVITY_COMPOSE: String = "androidx.activity:activity-compose"
+
+private val ANDROID_COMPILER_PLUGIN_CLASSPATH: Array<String> =
+    arrayOf("dependencies", "--configuration", "kotlinCompilerPluginClasspathDebug")
+
+private val ANDROID_RUNTIME_CLASSPATH: Array<String> =
+    arrayOf("dependencies", "--configuration", "debugRuntimeClasspath")
+
+private fun File.androidClass(path: String): String =
+    resolve("build/intermediates")
+        .walkTopDown()
+        .first { file: File -> file.invariantSeparatorsPath.endsWith(path) }
+        .readBytes()
+        .toString(Charsets.ISO_8859_1)

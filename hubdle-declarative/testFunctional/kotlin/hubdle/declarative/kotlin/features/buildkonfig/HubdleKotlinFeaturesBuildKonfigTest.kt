@@ -27,6 +27,14 @@ internal class HubdleKotlinFeaturesBuildKonfigTest {
         output.shouldNotContain(BUILD_KONFIG_ENABLED_LOG)
         output.shouldNotContain(GENERATE_BUILD_KONFIG)
     }
+
+    @Test
+    fun `GIVEN buildKonfig and android library WHEN building THEN the plugin is not applied`() {
+        val output: String =
+            build(xdlSandbox("$BASE_PATH/build-konfig-android-library"), "tasks", "--all")
+        output.shouldContain(BUILD_KONFIG_ENABLED_LOG)
+        output.shouldNotContain(GENERATE_BUILD_KONFIG)
+    }
 }
 
 private const val BASE_PATH: String = "kotlin/features/build-konfig"

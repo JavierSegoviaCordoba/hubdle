@@ -1,0 +1,19 @@
+hubdle {
+  kotlin {
+    features {
+      atomicfu {
+        jvmIrTransformation true
+      }
+    }
+    android {
+      namespace "com.kotlin.android"
+      library {
+        main {
+          dependencies {
+            implementation ["org.jetbrains.kotlinx:atomicfu:0.33.0"]
+          }
+        }
+      }
+    }
+  }
+}

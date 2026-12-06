@@ -7,7 +7,7 @@ type TestingOptions = Symbol where it in [:junit, :junitPlatform, :testNG]
 
 extension HubdleConfigTesting with HubdleFeature for HubdleConfig {
   testing {
-    options: TestingOptions = :junitPlatform
+    options: TestingOptions?
     maxParallelForks: Int?
     showStandardStreams: Bool = true
     sharedTestKitDir: Bool = true

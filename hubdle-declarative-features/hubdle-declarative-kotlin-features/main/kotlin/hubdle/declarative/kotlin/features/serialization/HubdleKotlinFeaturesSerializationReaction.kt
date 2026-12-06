@@ -2,18 +2,16 @@ package hubdle.declarative.kotlin.features.serialization
 
 import hubdle.declarative.kotlin.features.HubdleCatalogVersions.JETBRAINS_KOTLINX_SERIALIZATION
 import hubdle.declarative.kotlin.features.HubdleCatalogVersions.SOFTWORK_KOTLINX_SERIALIZATION
+import hubdle.declarative.kotlin.features.addImplementationDependency
 import hubdle.declarative.kotlin.features.dsl.HubdleKotlinFeaturesSerialization
 import hubdle.platform.KotlinSourceSetNames.CommonMain
 import hubdle.platform.KotlinSourceSetNames.Main
 import hubdle.platform.logLifecycle
 import hubdle.platform.withKotlin
-import hubdle.platform.withKotlinSourceSets
 import org.gradle.api.Project
 import org.gradle.api.xdl.Reaction
 import org.gradle.api.xdl.ReactionScope
 import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
-import org.jetbrains.kotlin.gradle.plugin.KotlinDependencyHandler
-import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet
 
 internal class HubdleKotlinFeaturesSerializationReaction :
     Reaction<HubdleKotlinFeaturesSerialization, Project> {
@@ -34,10 +32,8 @@ internal class HubdleKotlinFeaturesSerializationReaction :
             project.withKotlin { _: KotlinProjectExtension ->
                 project.pluginManager.apply(SERIALIZATION_PLUGIN_ID)
             }
-            project.withKotlinSourceSets(Main, CommonMain) { sourceSet: KotlinSourceSet ->
-                sourceSet.dependencies { handler: KotlinDependencyHandler ->
-                    for (dependency: String in dependencies) handler.implementation(dependency)
-                }
+            for (dependency: String in dependencies) {
+                project.addImplementationDependency(dependency, Main, CommonMain)
             }
         }
     }

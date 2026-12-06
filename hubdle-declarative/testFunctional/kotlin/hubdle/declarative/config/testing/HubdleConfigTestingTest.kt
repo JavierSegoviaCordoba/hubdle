@@ -4,6 +4,7 @@ import com.autonomousapps.kit.GradleBuilder
 import hubdle.platform.LogFixture.lifecycle
 import hubdle.platform.xdlGradleVersion
 import hubdle.platform.xdlSandbox
+import io.kotest.matchers.file.shouldBeAFile
 import io.kotest.matchers.string.shouldContain
 import io.kotest.matchers.string.shouldNotContain
 import java.io.File
@@ -51,6 +52,20 @@ internal class HubdleConfigTestingTest {
             )
         output.shouldNotContain(TESTING_ENABLED_LOG)
         output.shouldNotContain("configured with Testing")
+    }
+
+    @Test
+    fun `GIVEN android library WHEN testing THEN the test tasks use JUnit by default`() {
+        val projectDir: File = xdlSandbox("$BASE_PATH/testing-android-library")
+        val output: String = build(projectDir, "testDebugUnitTest")
+        output.shouldContain(TESTING_ENABLED_LOG)
+        output.shouldContain("Task ':testDebugUnitTest' configured with Testing(options=JUnit,")
+        projectDir
+            .resolve(
+                "build/test-results/testDebugUnitTest/" +
+                    "TEST-com.kotlin.jvm.testing.TestingAndroidLibraryTest.xml"
+            )
+            .shouldBeAFile()
     }
 }
 

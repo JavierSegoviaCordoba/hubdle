@@ -4,12 +4,15 @@ import hubdle.declarative.kotlin.features.dsl.HubdleKotlinFeaturesPowerAssert
 import hubdle.platform.logLifecycle
 import hubdle.platform.withKotlin
 import org.gradle.api.Project
-import org.gradle.api.plugins.AppliedPlugin
 import org.gradle.api.xdl.Reaction
 import org.gradle.api.xdl.ReactionScope
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
+import org.jetbrains.kotlin.gradle.dsl.KotlinSingleTargetExtension
 import org.jetbrains.kotlin.gradle.plugin.KotlinCompilation
+import org.jetbrains.kotlin.gradle.plugin.KotlinDependencyHandler
+import org.jetbrains.kotlin.gradle.plugin.KotlinTarget
 import org.jetbrains.kotlin.powerassert.gradle.PowerAssertCompilationFilter
 import org.jetbrains.kotlin.powerassert.gradle.PowerAssertGradleExtension
 
@@ -21,11 +24,14 @@ internal class HubdleKotlinFeaturesPowerAssertReaction :
             project.logLifecycle(data, NAME) { "Feature '$NAME' enabled on '${project.path}'" }
             val functions: List<String> = data.functions().orNull ?: DEFAULT_FUNCTIONS
             val includedSourceSets: List<String> = data.includedSourceSets().orNull.orEmpty()
-            project.withKotlin { _: KotlinProjectExtension ->
+            val filter: PowerAssertCompilationFilter =
+                SourceSetsCompilationFilter(includedSourceSets)
+            project.withKotlin { kotlin: KotlinProjectExtension ->
                 project.pluginManager.apply(POWER_ASSERT_PLUGIN_ID)
-            }
-            project.pluginManager.withPlugin(POWER_ASSERT_PLUGIN_ID) { _: AppliedPlugin ->
-                project.configurePowerAssert(functions, includedSourceSets)
+                project.configurePowerAssert(functions, filter)
+                kotlin.withCompilations { compilation: KotlinCompilation<*> ->
+                    if (filter.check(compilation)) compilation.addRuntimeDependency(kotlin)
+                }
             }
         }
     }
@@ -33,12 +39,31 @@ internal class HubdleKotlinFeaturesPowerAssertReaction :
     @OptIn(ExperimentalKotlinGradlePluginApi::class)
     private fun Project.configurePowerAssert(
         functions: List<String>,
-        includedSourceSets: List<String>,
+        filter: PowerAssertCompilationFilter,
     ) {
         extensions.configure(PowerAssertGradleExtension::class.java) {
             powerAssert: PowerAssertGradleExtension ->
+            powerAssert.addRuntimeDependency.set(false)
             powerAssert.functions.set(functions)
-            powerAssert.compilationFilter.set(SourceSetsCompilationFilter(includedSourceSets))
+            powerAssert.compilationFilter.set(filter)
+        }
+    }
+
+    private fun KotlinProjectExtension.withCompilations(action: (KotlinCompilation<*>) -> Unit) {
+        when (this) {
+            is KotlinSingleTargetExtension<*> -> target.compilations.configureEach(action)
+            is KotlinMultiplatformExtension ->
+                targets.configureEach { target: KotlinTarget ->
+                    target.compilations.configureEach(action)
+                }
+        }
+    }
+
+    private fun KotlinCompilation<*>.addRuntimeDependency(kotlin: KotlinProjectExtension) {
+        defaultSourceSet.dependencies { handler: KotlinDependencyHandler ->
+            handler.implementation(
+                handler.kotlin(POWER_ASSERT_RUNTIME, kotlin.coreLibrariesVersion)
+            )
         }
     }
 
@@ -47,6 +72,7 @@ internal class HubdleKotlinFeaturesPowerAssertReaction :
         const val PATH: String = "hubdle.kotlin.features.powerAssert"
         private const val POWER_ASSERT_PLUGIN_ID: String =
             "org.jetbrains.kotlin.plugin.power-assert"
+        private const val POWER_ASSERT_RUNTIME: String = "power-assert-runtime"
         private val DEFAULT_FUNCTIONS: List<String> =
             listOf(
                 "com.javiersc.kotlin.test.assertContains",

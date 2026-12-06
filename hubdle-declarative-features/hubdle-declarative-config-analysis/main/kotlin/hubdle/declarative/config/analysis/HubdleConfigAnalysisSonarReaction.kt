@@ -3,6 +3,7 @@ package hubdle.declarative.config.analysis
 import hubdle.declarative.config.analysis.dsl.HubdleConfigAnalysisSonar
 import hubdle.platform.HubdleProperties.Analysis.Sonar
 import hubdle.platform.findPropertyOrEnvironmentVariable
+import hubdle.platform.kotlinSourceDirectories
 import hubdle.platform.logLifecycle
 import hubdle.platform.setHubdleValue
 import java.io.File
@@ -10,8 +11,6 @@ import org.gradle.api.Project
 import org.gradle.api.provider.Provider
 import org.gradle.api.xdl.Reaction
 import org.gradle.api.xdl.ReactionScope
-import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
-import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet
 import org.sonarqube.gradle.SonarExtension
 import org.sonarqube.gradle.SonarProperties
 
@@ -68,14 +67,7 @@ internal class HubdleConfigAnalysisSonarReaction : Reaction<HubdleConfigAnalysis
 
     private fun Project.kotlinDirectories(): Map<Boolean, List<String>> {
         val buildDir: File = layout.buildDirectory.asFile.get()
-        val sourceSets: List<KotlinSourceSet> =
-            extensions
-                .findByType(KotlinProjectExtension::class.java)
-                ?.sourceSets
-                ?.toList()
-                .orEmpty()
-        return sourceSets
-            .flatMap { sourceSet: KotlinSourceSet -> sourceSet.kotlin.srcDirs }
+        return kotlinSourceDirectories()
             .filter { directory: File -> directory.exists() && !directory.startsWith(buildDir) }
             .distinct()
             .groupBy(

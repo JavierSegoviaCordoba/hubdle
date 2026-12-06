@@ -4,6 +4,7 @@ import com.autonomousapps.kit.GradleBuilder
 import hubdle.platform.LogFixture.lifecycle
 import hubdle.platform.xdlGradleVersion
 import hubdle.platform.xdlSandbox
+import io.kotest.matchers.booleans.shouldBeTrue
 import io.kotest.matchers.string.shouldContain
 import io.kotest.matchers.string.shouldNotContain
 import java.io.File
@@ -38,6 +39,17 @@ internal class HubdleKotlinFeaturesKotestTest {
         output.shouldNotContain(KOTEST_ENABLED_LOG)
         output.shouldNotContain(KOTEST_ASSERTIONS)
     }
+
+    @Test
+    fun `GIVEN kotest and android library WHEN building THEN the test source set uses Kotest`() {
+        val projectDir: File = xdlSandbox("$BASE_PATH/kotest-android-library")
+        build(projectDir, "build").shouldContain(KOTEST_ENABLED_LOG)
+        build(projectDir, *ANDROID_TEST_RUNTIME_CLASSPATH).shouldContain("$KOTEST_ASSERTIONS:")
+        projectDir
+            .resolve("build/test-results/testDebugUnitTest/TEST-com.kotlin.jvm.KotlinJvmTest.xml")
+            .isFile
+            .shouldBeTrue()
+    }
 }
 
 private const val BASE_PATH: String = "kotlin/features/kotest"
@@ -57,3 +69,6 @@ private fun build(projectDir: File, vararg arguments: String): String =
             "-Phubdle.logging.enabled=true",
         )
         .output
+
+private val ANDROID_TEST_RUNTIME_CLASSPATH: Array<String> =
+    arrayOf("dependencies", "--configuration", "debugUnitTestRuntimeClasspath")

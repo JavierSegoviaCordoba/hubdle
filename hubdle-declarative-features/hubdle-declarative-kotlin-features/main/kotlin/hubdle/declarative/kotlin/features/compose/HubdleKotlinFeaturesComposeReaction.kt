@@ -1,18 +1,16 @@
 package hubdle.declarative.kotlin.features.compose
 
 import hubdle.declarative.kotlin.features.HubdleCatalogVersions.ANDROIDX_ACTIVITY_COMPOSE
+import hubdle.declarative.kotlin.features.addImplementationDependency
 import hubdle.declarative.kotlin.features.dsl.HubdleKotlinFeaturesCompose
 import hubdle.declarative.kotlin.features.withAndroid
 import hubdle.platform.KotlinSourceSetNames.Main
 import hubdle.platform.logLifecycle
 import hubdle.platform.withKotlin
-import hubdle.platform.withKotlinSourceSets
 import org.gradle.api.Project
 import org.gradle.api.xdl.Reaction
 import org.gradle.api.xdl.ReactionScope
 import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
-import org.jetbrains.kotlin.gradle.plugin.KotlinDependencyHandler
-import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet
 
 internal class HubdleKotlinFeaturesComposeReaction :
     Reaction<HubdleKotlinFeaturesCompose, Project> {
@@ -24,13 +22,7 @@ internal class HubdleKotlinFeaturesComposeReaction :
                 project.pluginManager.apply(COMPOSE_PLUGIN_ID)
                 project.pluginManager.apply(KOTLIN_COMPOSE_PLUGIN_ID)
             }
-            project.withAndroid {
-                project.withKotlinSourceSets(Main) { sourceSet: KotlinSourceSet ->
-                    sourceSet.dependencies { handler: KotlinDependencyHandler ->
-                        handler.implementation(ACTIVITY_COMPOSE)
-                    }
-                }
-            }
+            project.withAndroid { project.addImplementationDependency(ACTIVITY_COMPOSE, Main) }
         }
     }
 

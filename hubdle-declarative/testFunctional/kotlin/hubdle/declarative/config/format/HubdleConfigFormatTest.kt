@@ -85,6 +85,22 @@ internal class HubdleConfigFormatTest {
         output.shouldNotContain("checkFormat")
         output.shouldNotContain("spotless")
     }
+
+    @Test
+    fun `GIVEN format and android library WHEN applying the format THEN Kotlin is formatted`() {
+        val projectDir: File = xdlSandbox("config/format/apply-android-library")
+        build(projectDir, "applyFormat")
+            .shouldContainInOrder(
+                FORMAT_ENABLED_LOG,
+                ktfmtLog(CATALOG_KTFMT_VERSION),
+                ":applyKotlinFormat",
+            )
+        projectDir
+            .resolve("main/kotlin/Format.kt")
+            .readLines()
+            .fifth()
+            .shouldBe("const val format = 1")
+    }
 }
 
 private const val FORMATTED: String = "val hello = 1"

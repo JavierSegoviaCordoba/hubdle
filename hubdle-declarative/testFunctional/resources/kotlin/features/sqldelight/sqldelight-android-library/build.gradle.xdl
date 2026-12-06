@@ -1,0 +1,16 @@
+hubdle {
+  kotlin {
+    features {
+      sqlDelight {
+        databases [
+          { name "Database", packageName "com.kotlin.jvm.db" }
+        ]
+      }
+    }
+    android {
+      namespace "com.kotlin.android"
+      library {
+      }
+    }
+  }
+}

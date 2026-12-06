@@ -1,0 +1,19 @@
+hubdle {
+  kotlin {
+    features {
+      compose {
+      }
+    }
+    android {
+      namespace "com.kotlin.android"
+      compileSdk 37
+      library {
+        main {
+          dependencies {
+            implementation ["org.jetbrains.compose.runtime:runtime:1.13.0"]
+          }
+        }
+      }
+    }
+  }
+}

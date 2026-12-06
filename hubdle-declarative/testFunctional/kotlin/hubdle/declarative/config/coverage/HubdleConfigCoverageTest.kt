@@ -56,6 +56,18 @@ internal class HubdleConfigCoverageTest {
         output.shouldNotContain(COVERAGE_ENABLED_LOG)
         output.shouldNotContain("kover")
     }
+
+    @Test
+    fun `GIVEN coverage and android libraries WHEN building THEN the root report merges them`() {
+        val projectDir: File = xdlSandbox("config/coverage/coverage-android-library")
+        build(projectDir, "build").shouldContain(COVERAGE_ENABLED_LOG)
+        val report: String = projectDir.resolve("build/reports/kover/xml/report.xml").readText()
+        report.shouldContain(
+            "name=\"com/kotlin/jvm/sandbox/project/library/BKt\" sourcefilename=\"b.kt\""
+        )
+        report.shouldContain("name=\"com/kotlin/jvm/sandbox/project/AKt\" sourcefilename=\"a.kt\"")
+        report.shouldNotContain("ATest")
+    }
 }
 
 private val CONFIG_ENABLED_LOG: String = lifecycle("config") { "Feature 'config' enabled on ':'" }

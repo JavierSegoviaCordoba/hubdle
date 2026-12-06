@@ -75,6 +75,7 @@ hubdle {
                     api(projects.platform)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeKotlin)
 
+                    api(hubdle.android.tools.build.gradle)
                     api(hubdle.jetbrains.kotlin.gradle.plugin.asProvider())
                     api(hubdle.plugins.cash.sqldelight.artifact)
                     api(hubdle.plugins.codingfeline.buildkonfig.artifact)

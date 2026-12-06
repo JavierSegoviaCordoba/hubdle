@@ -6,12 +6,13 @@ import java.io.File
 import java.lang.management.ManagementFactory
 import org.gradle.api.Project
 import org.gradle.api.plugins.BasePlugin
+import org.gradle.api.provider.Provider
 import org.gradle.api.tasks.Internal
 import org.gradle.api.tasks.testing.Test
 import org.gradle.process.CommandLineArgumentProvider
 
 internal data class Testing(
-    val options: TestingOptions = TestingOptions.JUnitPlatform,
+    val options: TestingOptions,
     val maxParallelForks: Int = defaultMaxParallelForks,
     val showStandardStreams: Boolean = true,
     val sharedTestKitDir: Boolean = true,
@@ -30,11 +31,20 @@ internal fun TestingOptionsData.toTestingOptions(): TestingOptions =
         TestingOptionsData.testNG -> TestingOptions.TestNG
     }
 
-internal fun Project.configureTesting(testing: Testing, log: (message: () -> String) -> Unit) {
+internal val Project.defaultTestingOptions: TestingOptions
+    get() =
+        if (ANDROID_PLUGIN_IDS.any(pluginManager::hasPlugin)) TestingOptions.JUnit
+        else TestingOptions.JUnitPlatform
+
+internal fun Project.configureTesting(
+    testingProvider: Provider<Testing>,
+    log: (message: () -> String) -> Unit,
+) {
     pluginManager.apply(BasePlugin::class.java)
     pluginManager.apply(TEST_LOGGER_PLUGIN_ID)
     val testKitDir: File = gradle.gradleUserHomeDir.resolve(TEST_KIT_DIR_NAME)
     tasks.withType(Test::class.java).configureEach { task: Test ->
+        val testing: Testing = testingProvider.get()
         task.testLogging.showStandardStreams = testing.showStandardStreams
         task.maxParallelForks = testing.maxParallelForks
         if (testing.sharedTestKitDir) {
@@ -67,6 +77,8 @@ internal val defaultMaxParallelForks: Int
         return minOf(forksByProcessors, forksByMemory, MAX_DEFAULT_FORKS).coerceAtLeast(1)
     }
 
+private val ANDROID_PLUGIN_IDS: List<String> =
+    listOf("com.android.application", "com.android.library")
 private const val TEST_LOGGER_PLUGIN_ID: String = "com.adarshr.test-logger"
 private const val TEST_KIT_DIR_NAME: String = "testkit"
 private const val BYTES_PER_GIB: Double = 1024.0 * 1024.0 * 1024.0

@@ -1,0 +1,20 @@
+hubdle {
+  kotlin {
+    features {
+      buildKonfig {
+        packageName "com.kotlin.jvm"
+        objectName "KotlinJvmKonfig"
+        fields [
+          { name "greeting", value "Hello" },
+          { type :int, name "answer", value "42" },
+          { type :boolean, name "enabled", value "true" }
+        ]
+      }
+    }
+    android {
+      namespace "com.kotlin.android"
+      library {
+      }
+    }
+  }
+}

@@ -7,12 +7,10 @@ import hubdle.declarative.kotlin.features.dsl.BuildKonfigField
 import hubdle.declarative.kotlin.features.dsl.BuildKonfigFieldType
 import hubdle.declarative.kotlin.features.dsl.HubdleKotlinFeaturesBuildKonfig
 import hubdle.platform.logLifecycle
-import hubdle.platform.withKotlin
 import org.gradle.api.Project
 import org.gradle.api.plugins.AppliedPlugin
 import org.gradle.api.xdl.Reaction
 import org.gradle.api.xdl.ReactionScope
-import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 
 internal class HubdleKotlinFeaturesBuildKonfigReaction :
     Reaction<HubdleKotlinFeaturesBuildKonfig, Project> {
@@ -20,8 +18,10 @@ internal class HubdleKotlinFeaturesBuildKonfigReaction :
     override fun on(data: HubdleKotlinFeaturesBuildKonfig, project: Project, scope: ReactionScope) {
         if (data.isEffectivelyEnabled(project, scope)) {
             project.logLifecycle(data, NAME) { "Feature '$NAME' enabled on '${project.path}'" }
-            project.withKotlin { _: KotlinProjectExtension ->
-                project.pluginManager.apply(BUILD_KONFIG_PLUGIN_ID)
+            for (pluginId: String in BUILD_KONFIG_KOTLIN_PLUGIN_IDS) {
+                project.pluginManager.withPlugin(pluginId) { _: AppliedPlugin ->
+                    project.pluginManager.apply(BUILD_KONFIG_PLUGIN_ID)
+                }
             }
             project.pluginManager.withPlugin(BUILD_KONFIG_PLUGIN_ID) { _: AppliedPlugin ->
                 project.extensions.configure(BuildKonfigExtension::class.java) {
@@ -55,6 +55,8 @@ internal class HubdleKotlinFeaturesBuildKonfigReaction :
         const val NAME: String = "buildKonfig"
         const val PATH: String = "hubdle.kotlin.features.buildKonfig"
         private const val BUILD_KONFIG_PLUGIN_ID: String = "com.codingfeline.buildkonfig"
+        private val BUILD_KONFIG_KOTLIN_PLUGIN_IDS: List<String> =
+            listOf("org.jetbrains.kotlin.jvm", "org.jetbrains.kotlin.multiplatform")
     }
 }
 

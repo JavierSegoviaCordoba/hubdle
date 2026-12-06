@@ -4,6 +4,7 @@ import com.autonomousapps.kit.GradleBuilder
 import hubdle.platform.LogFixture.lifecycle
 import hubdle.platform.xdlGradleVersion
 import hubdle.platform.xdlSandbox
+import io.kotest.matchers.booleans.shouldBeTrue
 import io.kotest.matchers.string.shouldContain
 import io.kotest.matchers.string.shouldNotContain
 import java.io.File
@@ -40,6 +41,20 @@ internal class HubdleKotlinFeaturesCoroutinesTest {
         output.shouldNotContain(COROUTINES_CORE)
         output.shouldNotContain(COROUTINES_TEST)
     }
+
+    @Test
+    fun `GIVEN coroutines and android library WHEN building THEN main and test use coroutines`() {
+        val projectDir: File = xdlSandbox("$BASE_PATH/coroutines-android-library")
+        build(projectDir, "build").shouldContain(COROUTINES_ENABLED_LOG)
+        val dependencies: String = build(projectDir, *ANDROID_TEST_RUNTIME_CLASSPATH)
+        dependencies.shouldContain("$COROUTINES_CORE:")
+        dependencies.shouldContain("$COROUTINES_ANDROID:")
+        dependencies.shouldContain("$COROUTINES_TEST:")
+        projectDir
+            .resolve("build/test-results/testDebugUnitTest/TEST-com.kotlin.jvm.KotlinJvmTest.xml")
+            .isFile
+            .shouldBeTrue()
+    }
 }
 
 private const val BASE_PATH: String = "kotlin/features/coroutines"
@@ -62,3 +77,8 @@ private fun build(projectDir: File, vararg arguments: String): String =
             "-Phubdle.logging.enabled=true",
         )
         .output
+
+private const val COROUTINES_ANDROID: String = "org.jetbrains.kotlinx:kotlinx-coroutines-android"
+
+private val ANDROID_TEST_RUNTIME_CLASSPATH: Array<String> =
+    arrayOf("dependencies", "--configuration", "debugUnitTestRuntimeClasspath")

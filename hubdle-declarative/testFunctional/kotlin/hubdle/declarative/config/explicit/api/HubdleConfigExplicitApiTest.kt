@@ -53,6 +53,17 @@ internal class HubdleConfigExplicitApiTest {
         build("config/explicit-api/kotlin-explicit-api-disabled", "build")
             .shouldNotContain(VISIBILITY_MESSAGE)
     }
+
+    @Test
+    fun `GIVEN explicit API and android library WHEN building THEN the compilation fails`() {
+        GradleBuilder.buildAndFail(
+                xdlGradleVersion,
+                xdlSandbox("config/explicit-api/kotlin-strict-android-library"),
+                "build",
+            )
+            .output
+            .shouldContainInOrder(E_PREFIX, VISIBILITY_MESSAGE)
+    }
 }
 
 private const val E_PREFIX: String = "e: "

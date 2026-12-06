@@ -138,6 +138,23 @@ defaults to `https://sonarcloud.io`. The Kotlin source directories are the sourc
 the detekt Checkstyle report and the Kover XML report are imported, and the tests are excluded from
 the coverage.
 
+#### Binary compatibility validator
+
+```
+hubdle {
+  config {
+    binaryCompatibilityValidator {
+    }
+  }
+}
+```
+
+`binaryCompatibilityValidator` applies the
+[binary compatibility validator](https://github.com/Kotlin/binary-compatibility-validator) and it
+must be written only in the root project. Every project gets the `checkApi` and `dumpApi` tasks,
+which run `apiCheck` and `apiDump`, and `fixChecks` depends on every `dumpApi`. The validator reads
+class files up to the latest Java version.
+
 #### Coverage
 
 ```

@@ -19,3 +19,19 @@ extension HubdleConfigPublishingMaven with HubdleFeature for HubdleConfigPublish
     repositories: [MavenRepository]?
   }
 }
+
+extension HubdleConfigPublishingMavenPom with HubdleFeature for HubdleConfigPublishingMaven {
+  pom {
+    name: String?
+    description: String?
+    url: String?
+    licenseName: String?
+    licenseUrl: String?
+    developerId: String?
+    developerName: String?
+    developerEmail: String?
+    scmUrl: String?
+    scmConnection: String?
+    scmDeveloperConnection: String?
+  }
+}

@@ -33,6 +33,37 @@ public final class hubdle/declarative/config/publishing/dsl/HubdleConfigPublishi
 	public fun repositories ()Lorg/gradle/api/provider/Provider;
 }
 
+public abstract interface class hubdle/declarative/config/publishing/dsl/HubdleConfigPublishingMavenPom : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public abstract fun description ()Lorg/gradle/api/provider/Provider;
+	public abstract fun developerEmail ()Lorg/gradle/api/provider/Provider;
+	public abstract fun developerId ()Lorg/gradle/api/provider/Provider;
+	public abstract fun developerName ()Lorg/gradle/api/provider/Provider;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/config/publishing/dsl/HubdleConfigPublishingMavenPom;
+	public abstract fun licenseName ()Lorg/gradle/api/provider/Provider;
+	public abstract fun licenseUrl ()Lorg/gradle/api/provider/Provider;
+	public abstract fun name ()Lorg/gradle/api/provider/Provider;
+	public abstract fun scmConnection ()Lorg/gradle/api/provider/Provider;
+	public abstract fun scmDeveloperConnection ()Lorg/gradle/api/provider/Provider;
+	public abstract fun scmUrl ()Lorg/gradle/api/provider/Provider;
+	public abstract fun url ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/config/publishing/dsl/HubdleConfigPublishingMavenPom$Impl$ : hubdle/declarative/config/publishing/dsl/HubdleConfigPublishingMavenPom {
+	public fun description ()Lorg/gradle/api/provider/Provider;
+	public fun developerEmail ()Lorg/gradle/api/provider/Provider;
+	public fun developerId ()Lorg/gradle/api/provider/Provider;
+	public fun developerName ()Lorg/gradle/api/provider/Provider;
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun licenseName ()Lorg/gradle/api/provider/Provider;
+	public fun licenseUrl ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun name ()Lorg/gradle/api/provider/Provider;
+	public fun scmConnection ()Lorg/gradle/api/provider/Provider;
+	public fun scmDeveloperConnection ()Lorg/gradle/api/provider/Provider;
+	public fun scmUrl ()Lorg/gradle/api/provider/Provider;
+	public fun url ()Lorg/gradle/api/provider/Provider;
+}
+
 public abstract interface class hubdle/declarative/config/publishing/dsl/MavenRepository : org/gradle/api/xdl/Facade {
 	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/config/publishing/dsl/MavenRepository;
 	public abstract fun name ()Lorg/gradle/api/provider/Provider;

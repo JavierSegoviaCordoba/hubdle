@@ -4,6 +4,9 @@
 
 ### Added
 
+- `pom { name, description, url, licenseName, licenseUrl, developerId, developerName,
+  developerEmail, scmUrl, scmConnection, scmDeveloperConnection }` to the Hubdle Declarative
+  `config.publishing.maven` feature
 - `publishing { publishNonSemver, maven { repositories } }` to the Hubdle Declarative `config`
   feature
 - `testing { options, maxParallelForks, showStandardStreams, sharedTestKitDir }` to the Hubdle

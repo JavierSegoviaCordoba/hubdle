@@ -5,6 +5,11 @@ import hubdle.declarative.config.dsl
 
 extension HubdleConfigAnalysis with HubdleFeature for HubdleConfig {
   analysis {
+  }
+}
+
+extension HubdleConfigAnalysisDetekt with HubdleFeature for HubdleConfigAnalysis {
+  detekt {
     ignoreFailures: Bool = true
     includes: [String]?
     excludes: [String]?

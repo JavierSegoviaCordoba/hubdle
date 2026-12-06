@@ -532,6 +532,23 @@ hubdle {
 
 `kotlin` is the parent of the Kotlin features and it does not apply any Kotlin plugin.
 
+#### Compiler options
+
+```
+hubdle {
+  kotlin {
+    compilerOptions {
+      apiVersion "2.2"
+      languageVersion "2.3"
+    }
+  }
+}
+```
+
+`compilerOptions` sets the Kotlin API and language versions of every Kotlin compilation task.
+Each version is a Kotlin version such as `"2.3"`, and the Kotlin Gradle Plugin default is kept when
+it is not written.
+
 #### JVM
 
 ```

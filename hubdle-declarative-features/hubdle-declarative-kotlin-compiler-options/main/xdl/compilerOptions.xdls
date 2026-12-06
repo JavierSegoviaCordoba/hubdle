@@ -1,0 +1,11 @@
+package hubdle.declarative.kotlin.compiler.options.dsl
+
+import hubdle.platform.dsl
+import hubdle.declarative.kotlin.dsl
+
+extension HubdleKotlinCompilerOptions with HubdleFeature for HubdleKotlin {
+  compilerOptions {
+    apiVersion: String?
+    languageVersion: String?
+  }
+}

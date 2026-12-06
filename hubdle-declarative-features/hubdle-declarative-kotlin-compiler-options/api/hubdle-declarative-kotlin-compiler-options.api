@@ -1,0 +1,26 @@
+public final class com/javiersc/hubdle/hubdle/declarative/kotlin/compiler/options/HubdleDeclarativeKotlinCompilerOptionsProjectData {
+	public static final field Group Ljava/lang/String;
+	public static final field INSTANCE Lcom/javiersc/hubdle/hubdle/declarative/kotlin/compiler/options/HubdleDeclarativeKotlinCompilerOptionsProjectData;
+	public static final field Library Ljava/lang/String;
+	public static final field Name Ljava/lang/String;
+	public static final field ProjectDirAbsolutePath Ljava/lang/String;
+	public static final field ProjectDirPath Ljava/lang/String;
+	public static final field RelativeDirPath Ljava/lang/String;
+	public static final field RootDirAbsolutePath Ljava/lang/String;
+	public static final field RootDirPath Ljava/lang/String;
+	public static final field Version Ljava/lang/String;
+}
+
+public abstract interface class hubdle/declarative/kotlin/compiler/options/dsl/HubdleKotlinCompilerOptions : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public abstract fun apiVersion ()Lorg/gradle/api/provider/Provider;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/compiler/options/dsl/HubdleKotlinCompilerOptions;
+	public abstract fun languageVersion ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/kotlin/compiler/options/dsl/HubdleKotlinCompilerOptions$Impl$ : hubdle/declarative/kotlin/compiler/options/dsl/HubdleKotlinCompilerOptions {
+	public fun apiVersion ()Lorg/gradle/api/provider/Provider;
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun languageVersion ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+}
+

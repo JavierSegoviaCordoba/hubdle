@@ -76,6 +76,26 @@ hubdle {
 
 `group` sets the project group, and it defaults to the `project.group` property.
 
+#### Analysis
+
+```
+hubdle {
+  config {
+    analysis {
+      ignoreFailures false
+      includes ["**/*.kt"]
+      excludes ["**/generated/**"]
+    }
+  }
+}
+```
+
+`analysis` applies [detekt](https://detekt.dev) on top of its default config, with the Hubdle
+config that allows underscores in package names. Its sources are the Kotlin source directories,
+without the build directory, once a Kotlin plugin is applied. `ignoreFailures` defaults to `true`,
+`includes` replaces the default `**/*.kt` and `**/*.kts` patterns, and `excludes` adds patterns to
+`**/build/**`.
+
 #### Explicit API
 
 ```

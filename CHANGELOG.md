@@ -4,6 +4,7 @@
 
 ### Added
 
+- `analysis { ignoreFailures, includes, excludes }` to the Hubdle Declarative `config` feature
 - `prepareKotlinIdeaImport` lifecycle task to Hubdle Declarative
 - `testIntegration { }` and `testFunctional { }` to the Hubdle Declarative `kotlin.jvm` feature
 - `testFixtures { }` to the Hubdle Declarative `kotlin.jvm` feature

@@ -40,3 +40,11 @@ extension HubdleConfigDocumentationSite with HubdleFeature for HubdleConfigDocum
   site {
   }
 }
+
+extension HubdleConfigDocumentationSiteAnalysis with HubdleFeature for HubdleConfigDocumentationSite {
+  analysis {
+    qodana: Bool = true
+    qodanaProjectKey: String?
+    sonar: Bool = true
+  }
+}

@@ -4,6 +4,8 @@
 
 ### Added
 
+- `analysis { qodana, qodanaProjectKey, sonar }` to the Hubdle Declarative
+  `config.documentation.site` feature
 - `site { }` to the Hubdle Declarative `config.documentation` feature
 - `badges { mainProjectName, kotlin, mavenCentral, snapshots, build, coverage, quality, techDebt }`
   to the Hubdle Declarative `config.documentation.readme` feature

@@ -12,10 +12,13 @@ import org.gradle.api.file.FileSystemOperations
 import org.gradle.api.file.ProjectLayout
 import org.gradle.api.model.ObjectFactory
 import org.gradle.api.provider.ListProperty
+import org.gradle.api.provider.Property
 import org.gradle.api.tasks.CacheableTask
+import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputFiles
 import org.gradle.api.tasks.Internal
 import org.gradle.api.tasks.Nested
+import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.OutputDirectory
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
@@ -51,6 +54,18 @@ constructor(
     @get:Nested
     val projectsInfo: ListProperty<ProjectInfo> = objects.listProperty(ProjectInfo::class.java)
 
+    @get:Input val qodana: Property<Boolean> = objects.property(Boolean::class.java)
+
+    @get:Input
+    @get:Optional
+    val qodanaProjectKey: Property<String> = objects.property(String::class.java)
+
+    @get:Input val sonar: Property<Boolean> = objects.property(Boolean::class.java)
+
+    @get:Input
+    @get:Optional
+    val sonarProjectId: Property<String> = objects.property(String::class.java)
+
     @get:OutputDirectory
     val dotDocsDirectory: DirectoryProperty =
         objects.directoryProperty().convention(layout.projectDirectory.dir(DOT_DOCS))
@@ -69,6 +84,7 @@ constructor(
         buildChangelogInDocs(root, buildDotDocs)
         buildApiInDocs(buildDotDocs)
         buildProjectsInDocs(buildDotDocs, projectsInfo.get())
+        buildAnalysisInDocs(buildDotDocs)
         sanitizeMkDocsFile(buildDotDocs)
     }
 
@@ -169,6 +185,19 @@ constructor(
         mkDocsFile.writeNavigation(mkDocsFile.docsNavigation.navs + "  - Projects:" + navProjects)
     }
 
+    private fun buildAnalysisInDocs(buildDotDocs: File) {
+        val qodana: Boolean = qodana.get()
+        val sonar: Boolean = sonar.get()
+        val newTab: String = "\" target=\"_blank"
+        val navReports: List<String> = buildList {
+            if (qodana || sonar) add("  - Analysis:")
+            if (qodana) add("    - Qodana: $QODANA_PROJECTS_URL/${qodanaProjectKey.orNull}$newTab")
+            if (sonar) add("    - Sonar: $SONAR_OVERVIEW_URL=${sonarProjectId.orNull}$newTab")
+        }
+        val mkDocsFile: File = buildDotDocs.resolve(MKDOCS_FILE_NAME)
+        mkDocsFile.writeNavigation(mkDocsFile.docsNavigation.navs + navReports)
+    }
+
     private fun sanitizeMkDocsFile(buildDotDocs: File) {
         val mkDocsFile: File = buildDotDocs.resolve(MKDOCS_FILE_NAME)
         mkDocsFile.writeText(mkDocsFile.readLines().removeDuplicateEmptyLines().endWithNewLine())
@@ -257,6 +286,10 @@ private fun String.isReference(): Boolean =
 private fun String.isReferenceOf(reference: String): Boolean =
     trimIndent().takeWhile { char: Char -> char != ':' } ==
         reference.trimIndent().takeWhile { char: Char -> char != ':' }
+
+private const val QODANA_PROJECTS_URL: String = "https://qodana.cloud/projects"
+
+private const val SONAR_OVERVIEW_URL: String = "https://sonarcloud.io/project/overview?id"
 
 private const val DOT_DOCS: String = ".docs"
 

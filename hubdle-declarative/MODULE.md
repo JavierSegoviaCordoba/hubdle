@@ -280,6 +280,27 @@ from `.docs`, creating a default `mkdocs.yml` when it is missing, with `README.m
 every subproject, and `buildSite`, which builds the site in `build/docs/_site` and copies the Dokka
 HTML of `api` to `api/snapshot` or `api/versions/<version>`.
 
+```
+hubdle {
+  config {
+    documentation {
+      site {
+        analysis {
+          qodana true
+          qodanaProjectKey "AxaDsdd"
+          sonar true
+        }
+      }
+    }
+  }
+}
+```
+
+`analysis` adds the Qodana and Sonar links to the site navigation. It is enabled by default with
+`site`, so a site without `analysis` links both. `qodanaProjectKey` defaults to the
+`analysis.qodana.projectKey` property and the Sonar project is the `analysis.sonar.projectKey`
+property, read as `PropertyOrEnvironmentVariable`.
+
 #### Explicit API
 
 ```

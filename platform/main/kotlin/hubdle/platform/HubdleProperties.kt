@@ -6,6 +6,10 @@ public object HubdleProperties {
 
     public object Analysis {
 
+        public object Qodana {
+            public const val ProjectKey: String = "analysis.qodana.projectKey"
+        }
+
         public object Sonar {
             public const val HostUrl: String = "analysis.sonar.host.url"
             public const val Token: String = "analysis.sonar.token"

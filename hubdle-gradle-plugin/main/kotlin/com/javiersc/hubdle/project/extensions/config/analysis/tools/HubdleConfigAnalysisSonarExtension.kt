@@ -70,13 +70,14 @@ public open class HubdleConfigAnalysisSonarExtension @Inject constructor(project
         project.configure<SonarExtension> {
             isSkipProject = !isFullEnabled.get()
             val buildDir = project.layout.buildDirectory.asFile.get()
+            val coverageReport: File = project.rootDir.resolve("build/reports/kover/report.xml")
             properties { properties ->
                 fun prop(key: String, value: Any) = properties.property("sonar.$key", value)
 
                 project.configureAndroidLintReportPaths(properties)
 
                 prop("coverage.exclusions", KotlinGlob.allTests)
-                prop("coverage.jacoco.xmlReportPaths", "$buildDir/reports/kover/xml/report.xml")
+                prop("coverage.jacoco.xmlReportPaths", coverageReport.path)
                 prop("exclusions", "$buildDir/**/*")
                 prop("host.url", hostUrl.get())
                 prop("kotlin.detekt.reportPaths", "$buildDir/reports/detekt/detekt.xml")

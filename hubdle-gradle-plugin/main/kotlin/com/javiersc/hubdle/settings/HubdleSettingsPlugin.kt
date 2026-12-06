@@ -15,7 +15,7 @@ import com.javiersc.hubdle.project.extensions.config.HubdleConfigExtension.Proje
 import com.javiersc.hubdle.project.extensions.kotlin.compiler.devkit._internal.DevKitProperty
 import com.javiersc.hubdle.project.extensions.shared.PluginId
 import com.javiersc.hubdle.project.extensions.shared.PluginId.JetbrainsDokka
-import com.javiersc.hubdle.project.extensions.shared.PluginId.JetbrainsKotlinxKover
+import com.javiersc.hubdle.project.tasks._internal.lifecycle.TestsTask
 import com.javiersc.hubdle.settings.extensions.extractedBuildProjects
 import com.javiersc.hubdle.settings.extensions.extractedProjects
 import com.javiersc.hubdle.settings.tasks.GenerateHubdleCatalogTask
@@ -23,8 +23,10 @@ import googleMavenCentral
 import java.io.File
 import java.time.ZoneId
 import javax.inject.Inject
+import kotlinx.kover.gradle.aggregation.settings.dsl.KoverSettingsExtension
 import org.gradle.api.Plugin
 import org.gradle.api.Project
+import org.gradle.api.Task
 import org.gradle.api.artifacts.MinimalExternalModuleDependency
 import org.gradle.api.artifacts.ModuleIdentifier
 import org.gradle.api.artifacts.dsl.RepositoryHandler
@@ -53,13 +55,17 @@ public open class HubdleSettingsPlugin @Inject constructor(private val objects: 
     override fun apply(target: Settings) {
         target.enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
-        target.extensions.create<HubdleSettingsExtension>("hubdleSettings")
+        target.pluginManager.apply(PluginId.JetbrainsKotlinxKoverAggregation.id)
+        target.extensions.create<HubdleSettingsExtension>(
+            "hubdleSettings",
+            target.the<KoverSettingsExtension>(),
+        )
 
         target.configureRootProjectName()
         target.configureRepositories()
         target.configureCompilerPluginDevKit()
         target.configureGradleDevelocity()
-        target.configureKoverMergeReports()
+        target.configureCoverage()
 
         target.gradle.settingsEvaluated { settings ->
             target.createHubdleVersionCatalog()
@@ -94,17 +100,6 @@ public open class HubdleSettingsPlugin @Inject constructor(private val objects: 
             }
             for ((alias, version) in catalog.replaceableStrictVersions.get().entries) {
                 builder.version(alias) { it.strictly(version) }
-            }
-        }
-    }
-
-    private fun Settings.configureKoverMergeReports() {
-        gradle.lifecycle.beforeProject { project ->
-            val rootProject: Project = project.rootProject
-            rootProject.pluginManager.withPlugin(JetbrainsKotlinxKover.id) {
-                project.pluginManager.withPlugin(JetbrainsKotlinxKover.id) {
-                    rootProject.dependencies { "kover"(project(project.path)) }
-                }
             }
         }
     }
@@ -335,3 +330,27 @@ private fun Settings.addRepositoriesBasedOnProperties() {
     pluginManagement.repositories(RepositoryHandler::configure)
     dependencyResolutionManagement.repositories(RepositoryHandler::configure)
 }
+
+private fun Settings.configureCoverage() {
+    gradle.settingsEvaluated { settings: Settings ->
+        if (settings.hubdleSettings.coverage.isEnabled.get()) {
+            settings.the<KoverSettingsExtension>().enableCoverage()
+            settings.gradle.lifecycle.beforeProject { project: Project ->
+                if (project.path == project.isolated.rootProject.path) {
+                    project.configureCoverageReports()
+                }
+            }
+        }
+    }
+}
+
+private fun Project.configureCoverageReports() {
+    tasks
+        .named { name: String -> name == TestsTask.NAME }
+        .configureEach { task: Task ->
+            task.dependsOn(KoverHtmlReportTaskName, KoverXmlReportTaskName)
+        }
+}
+
+private const val KoverHtmlReportTaskName: String = "koverHtmlReport"
+private const val KoverXmlReportTaskName: String = "koverXmlReport"

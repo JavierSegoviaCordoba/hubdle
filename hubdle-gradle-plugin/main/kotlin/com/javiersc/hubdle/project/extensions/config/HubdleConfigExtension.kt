@@ -8,7 +8,6 @@ import com.javiersc.hubdle.project.extensions.apis.HubdleEnableableExtension
 import com.javiersc.hubdle.project.extensions.apis.enableAndExecute
 import com.javiersc.hubdle.project.extensions.config.analysis.HubdleConfigAnalysisExtension
 import com.javiersc.hubdle.project.extensions.config.binary.compatibility.validator.HubdleConfigBinaryCompatibilityValidatorExtension
-import com.javiersc.hubdle.project.extensions.config.coverage.HubdleConfigCoverageExtension
 import com.javiersc.hubdle.project.extensions.config.documentation.HubdleConfigDocumentationExtension
 import com.javiersc.hubdle.project.extensions.config.format.HubdleConfigFormatExtension
 import com.javiersc.hubdle.project.extensions.config.install.HubdleConfigInstallExtension
@@ -50,14 +49,6 @@ public open class HubdleConfigExtension @Inject constructor(project: Project) :
         action: Action<HubdleConfigBinaryCompatibilityValidatorExtension> = Action {}
     ) {
         binaryCompatibilityValidator.enableAndExecute(action)
-    }
-
-    public val coverage: HubdleConfigCoverageExtension
-        get() = getHubdleExtension()
-
-    @HubdleDslMarker
-    public fun coverage(action: Action<HubdleConfigCoverageExtension> = Action {}) {
-        coverage.enableAndExecute(action)
     }
 
     public val documentation: HubdleConfigDocumentationExtension

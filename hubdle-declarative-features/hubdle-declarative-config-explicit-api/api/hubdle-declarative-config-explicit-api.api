@@ -1,0 +1,34 @@
+public final class com/javiersc/hubdle/hubdle/declarative/config/explicit/api/HubdleDeclarativeConfigExplicitApiProjectData {
+	public static final field Group Ljava/lang/String;
+	public static final field INSTANCE Lcom/javiersc/hubdle/hubdle/declarative/config/explicit/api/HubdleDeclarativeConfigExplicitApiProjectData;
+	public static final field Library Ljava/lang/String;
+	public static final field Name Ljava/lang/String;
+	public static final field ProjectDirAbsolutePath Ljava/lang/String;
+	public static final field ProjectDirPath Ljava/lang/String;
+	public static final field RelativeDirPath Ljava/lang/String;
+	public static final field RootDirAbsolutePath Ljava/lang/String;
+	public static final field RootDirPath Ljava/lang/String;
+	public static final field Version Ljava/lang/String;
+}
+
+public final class hubdle/declarative/config/explicit/api/dsl/ExplicitApiMode : java/lang/Enum {
+	public static final field disabled Lhubdle/declarative/config/explicit/api/dsl/ExplicitApiMode;
+	public static final field strict Lhubdle/declarative/config/explicit/api/dsl/ExplicitApiMode;
+	public static final field warning Lhubdle/declarative/config/explicit/api/dsl/ExplicitApiMode;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;)Lhubdle/declarative/config/explicit/api/dsl/ExplicitApiMode;
+	public fun toString ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lhubdle/declarative/config/explicit/api/dsl/ExplicitApiMode;
+	public static fun values ()[Lhubdle/declarative/config/explicit/api/dsl/ExplicitApiMode;
+}
+
+public abstract interface class hubdle/declarative/config/explicit/api/dsl/HubdleConfigExplicitApi : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/config/explicit/api/dsl/HubdleConfigExplicitApi;
+	public abstract fun mode ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/config/explicit/api/dsl/HubdleConfigExplicitApi$Impl$ : hubdle/declarative/config/explicit/api/dsl/HubdleConfigExplicitApi {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun mode ()Lorg/gradle/api/provider/Provider;
+}
+

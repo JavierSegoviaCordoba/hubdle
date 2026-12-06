@@ -1,0 +1,12 @@
+package hubdle.declarative.config.explicit.api.dsl
+
+import hubdle.platform.dsl
+import hubdle.declarative.config.dsl
+
+type ExplicitApiMode = Symbol where it in [:strict, :warning, :disabled]
+
+extension HubdleConfigExplicitApi with HubdleFeature for HubdleConfig {
+  explicitApi {
+    mode: ExplicitApiMode = :strict
+  }
+}

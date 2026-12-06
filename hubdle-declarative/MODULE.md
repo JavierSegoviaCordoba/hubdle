@@ -69,6 +69,21 @@ hubdle {
 
 `group` sets the project group, and it defaults to the `project.group` property.
 
+#### Explicit API
+
+```
+hubdle {
+  config {
+    explicitApi {
+      mode :warning
+    }
+  }
+}
+```
+
+`explicitApi` sets the explicit API mode of Kotlin once a Kotlin plugin is applied. `mode` is
+`:strict` (default), `:warning` or `:disabled`.
+
 #### Language settings
 
 ```

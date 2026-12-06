@@ -31,6 +31,6 @@ internal class HubdleConfigAnalysisReportsReaction :
 
     companion object {
         const val NAME: String = "reports"
-        const val PATH: String = "hubdle.config.analysis.reports"
+        const val PATH: String = "hubdle.config.analysis.detekt.reports"
     }
 }

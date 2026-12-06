@@ -5,6 +5,7 @@ import hubdle.declarative.config.publishing.CheckIsSemverTask
 import hubdle.declarative.config.publishing.PUBLISH_TO_MAVEN_LOCAL_TEST
 import hubdle.declarative.config.versioning.isTagPrefixProject
 import hubdle.platform.HubdleProperties
+import hubdle.platform.hubdleValue
 import hubdle.platform.withKotlin
 import org.gradle.api.Project
 import org.gradle.api.Task
@@ -36,26 +37,26 @@ internal fun Project.configureMavenPublishing(repositories: List<MavenRepository
 }
 
 private fun Project.configurePom(pom: MavenPom) {
-    pom.name.convention(pomValue(HubdleProperties.Pom.Name))
-    pom.description.convention(pomValue(HubdleProperties.Pom.Description))
-    pom.url.convention(pomValue(HubdleProperties.Pom.Url))
+    pom.name.convention(hubdleValue(HubdleProperties.Pom.Name))
+    pom.description.convention(hubdleValue(HubdleProperties.Pom.Description))
+    pom.url.convention(hubdleValue(HubdleProperties.Pom.Url))
     pom.licenses { licenses: MavenPomLicenseSpec ->
         licenses.license { license: MavenPomLicense ->
-            license.name.convention(pomValue(HubdleProperties.Pom.LicenseName))
-            license.url.convention(pomValue(HubdleProperties.Pom.LicenseUrl))
+            license.name.convention(hubdleValue(HubdleProperties.Pom.LicenseName))
+            license.url.convention(hubdleValue(HubdleProperties.Pom.LicenseUrl))
         }
     }
     pom.developers { developers: MavenPomDeveloperSpec ->
         developers.developer { developer: MavenPomDeveloper ->
-            developer.id.convention(pomValue(HubdleProperties.Pom.DeveloperId))
-            developer.name.convention(pomValue(HubdleProperties.Pom.DeveloperName))
-            developer.email.convention(pomValue(HubdleProperties.Pom.DeveloperEmail))
+            developer.id.convention(hubdleValue(HubdleProperties.Pom.DeveloperId))
+            developer.name.convention(hubdleValue(HubdleProperties.Pom.DeveloperName))
+            developer.email.convention(hubdleValue(HubdleProperties.Pom.DeveloperEmail))
         }
     }
     pom.scm { scm: MavenPomScm ->
-        scm.url.convention(pomValue(HubdleProperties.Pom.ScmUrl))
-        scm.connection.convention(pomValue(HubdleProperties.Pom.ScmConnection))
-        scm.developerConnection.convention(pomValue(HubdleProperties.Pom.ScmDeveloperConnection))
+        scm.url.convention(hubdleValue(HubdleProperties.Pom.ScmUrl))
+        scm.connection.convention(hubdleValue(HubdleProperties.Pom.ScmConnection))
+        scm.developerConnection.convention(hubdleValue(HubdleProperties.Pom.ScmDeveloperConnection))
     }
 }
 

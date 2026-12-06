@@ -47,6 +47,12 @@
 
 ### Changed
 
+- Hubdle Declarative `reports` to be a child of `config.analysis.detekt`
+- Hubdle Declarative `analysis` to enable `detekt`, its `reports` and `sonar` by default
+- Hubdle Declarative `kotlin.jvm.features` to be enabled by default, so `jvmVersion` defaults to `8`
+- Hubdle Declarative `changelog`, `badges` and `site.analysis` to read the `pom` `scmUrl` and the
+  `sonar` `projectKey`
+
 ### Deprecated
 
 ### Fixed

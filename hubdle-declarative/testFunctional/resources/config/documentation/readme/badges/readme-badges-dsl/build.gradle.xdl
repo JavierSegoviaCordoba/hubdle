@@ -1,0 +1,26 @@
+hubdle {
+  config {
+    analysis {
+      detekt {
+        enabled false
+      }
+      sonar {
+        projectKey "com.javiersc.gradle-extensions:gradle-extensions"
+      }
+    }
+    documentation {
+      readme {
+        badges {
+          coverage false
+        }
+      }
+    }
+    publishing {
+      maven {
+        pom {
+          scmUrl "https://github.com/JavierSegoviaCordoba/gradle-extensions"
+        }
+      }
+    }
+  }
+}

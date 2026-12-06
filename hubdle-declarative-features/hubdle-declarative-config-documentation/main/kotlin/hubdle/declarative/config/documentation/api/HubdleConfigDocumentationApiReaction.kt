@@ -1,4 +1,4 @@
-package hubdle.declarative.config.documentation
+package hubdle.declarative.config.documentation.api
 
 import hubdle.declarative.config.documentation.dsl.HubdleConfigDocumentationApi
 import hubdle.platform.logLifecycle

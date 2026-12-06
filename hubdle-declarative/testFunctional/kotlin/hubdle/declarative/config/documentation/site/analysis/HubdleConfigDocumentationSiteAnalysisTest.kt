@@ -25,6 +25,16 @@ internal class HubdleConfigDocumentationSiteAnalysisTest {
     }
 
     @Test
+    fun `site with the sonar project key`() {
+        val projectDir: File = xdlSandbox("$BASE_PATH/analysis-sonar-dsl")
+        build(projectDir, PRE_BUILD_SITE)
+        projectDir.mkdocsLines.shouldContainAll(
+            ANALYSIS_NAV,
+            """    - Sonar: https://sonarcloud.io/project/overview?id=sonar-dsl-project" target="_blank""",
+        )
+    }
+
+    @Test
     fun `site with custom analysis`() {
         val projectDir: File = xdlSandbox("$BASE_PATH/analysis-custom")
         build(projectDir, PRE_BUILD_SITE).shouldContain(ANALYSIS_ENABLED_LOG)

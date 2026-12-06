@@ -1,9 +1,9 @@
 package hubdle.declarative.config.publishing.maven.pom
 
 import hubdle.declarative.config.publishing.dsl.HubdleConfigPublishingMavenPom
-import hubdle.declarative.config.publishing.maven.pomOverrides
 import hubdle.platform.HubdleProperties
 import hubdle.platform.logLifecycle
+import hubdle.platform.setHubdleValue
 import org.gradle.api.Project
 import org.gradle.api.provider.Provider
 import org.gradle.api.xdl.Reaction
@@ -31,7 +31,7 @@ internal class HubdleConfigPublishingMavenPomReaction :
                 )
             values.forEach { (name: String, value: Provider<String>) ->
                 val presentValue: String? = value.orNull
-                if (presentValue != null) project.pomOverrides.values[name] = presentValue
+                if (presentValue != null) project.setHubdleValue(name, presentValue)
             }
         }
     }

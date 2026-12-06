@@ -12,7 +12,7 @@ plugin {
     :hubdle.declarative.config.binary.compatibility.validator.HubdleConfigBinaryCompatibilityValidatorReaction
     :hubdle.declarative.config.coverage.HubdleConfigCoverageReaction
     :hubdle.declarative.config.documentation.HubdleConfigDocumentationReaction
-    :hubdle.declarative.config.documentation.HubdleConfigDocumentationApiReaction
+    :hubdle.declarative.config.documentation.api.HubdleConfigDocumentationApiReaction
     :hubdle.declarative.config.documentation.changelog.HubdleConfigDocumentationChangelogReaction
     :hubdle.declarative.config.documentation.readme.HubdleConfigDocumentationReadmeReaction
     :hubdle.declarative.config.documentation.readme.badges.HubdleConfigDocumentationReadmeBadgesReaction
@@ -36,8 +36,22 @@ plugin {
     :hubdle.declarative.kotlin.jvm.HubdleKotlinJvmFeaturesReaction
   ]
   defaults [
+    hubdle.declarative.config.analysis.dsl.HubdleConfigAnalysis {
+      detekt {
+      }
+      sonar {
+      }
+    }
     config {
       testing {
+      }
+    }
+    detekt {
+      reports {
+      }
+    }
+    jvm {
+      features {
       }
     }
     publishing {

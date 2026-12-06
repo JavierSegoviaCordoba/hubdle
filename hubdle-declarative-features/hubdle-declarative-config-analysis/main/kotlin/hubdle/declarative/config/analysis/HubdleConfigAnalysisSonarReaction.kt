@@ -4,6 +4,7 @@ import hubdle.declarative.config.analysis.dsl.HubdleConfigAnalysisSonar
 import hubdle.platform.HubdleProperties.Analysis.Sonar
 import hubdle.platform.findPropertyOrEnvironmentVariable
 import hubdle.platform.logLifecycle
+import hubdle.platform.setHubdleValue
 import java.io.File
 import org.gradle.api.Project
 import org.gradle.api.provider.Provider
@@ -25,6 +26,8 @@ internal class HubdleConfigAnalysisSonarReaction : Reaction<HubdleConfigAnalysis
 
     private fun Project.configureSonar(data: HubdleConfigAnalysisSonar) {
         pluginManager.apply(SONARQUBE_PLUGIN_ID)
+        val dslProjectKey: String? = data.projectKey().orNull
+        if (dslProjectKey != null) setHubdleValue(Sonar.ProjectKey, dslProjectKey)
         val hostUrl: String = data.hostUrl().orProperty(this, Sonar.HostUrl, DEFAULT_HOST_URL)
         val token: String = data.token().orProperty(this, Sonar.Token, "")
         val organization: String = data.organization().orProperty(this, Sonar.Organization, "")

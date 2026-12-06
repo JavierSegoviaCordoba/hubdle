@@ -31,6 +31,11 @@ internal class PatchChangelogTest {
         patchChangelogTest("sandbox-patch-5", PATCH_CHANGELOG, MERGE_CHANGELOG)
     }
 
+    @Test
+    fun `patch with the pom scm url`() {
+        patchChangelogTest("sandbox-patch-pom-scm-url", PATCH_CHANGELOG)
+    }
+
     private fun patchChangelogTest(sandbox: String, vararg tasks: String) {
         val projectDir: File = xdlSandbox("$BASE_PATH/$sandbox")
         buildChangelog(projectDir, *tasks)

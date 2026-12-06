@@ -4,7 +4,7 @@ import com.javiersc.semver.project.gradle.plugin.SemverExtension
 import hubdle.declarative.config.documentation.dsl.HubdleConfigDocumentationChangelog
 import hubdle.platform.HubdleProperties
 import hubdle.platform.findGradleProperty
-import hubdle.platform.findPropertyOrEnvironmentVariable
+import hubdle.platform.hubdleValue
 import hubdle.platform.logLifecycle
 import org.gradle.api.Project
 import org.gradle.api.artifacts.Configuration
@@ -38,8 +38,7 @@ internal class HubdleConfigDocumentationChangelogReaction :
         pluginManager.apply(CHANGELOG_PLUGIN_ID)
         extensions.configure(ChangelogPluginExtension::class.java) {
             changelog: ChangelogPluginExtension ->
-            val repositoryUrl: String? = findPropertyOrEnvironmentVariable(SCM_URL, SCM_URL)
-            if (repositoryUrl != null) changelog.repositoryUrl.set(repositoryUrl)
+            changelog.repositoryUrl.set(hubdleValue(SCM_URL))
             changelog.groups.set(GROUPS)
             changelog.combinePreReleases.set(false)
             changelog.versionPrefix.set(provider { semverTagPrefix() })

@@ -3,6 +3,7 @@ package hubdle.declarative.config.documentation.site
 import hubdle.declarative.config.documentation.dsl.HubdleConfigDocumentationSite
 import hubdle.platform.HubdleProperties
 import hubdle.platform.findPropertyOrEnvironmentVariable
+import hubdle.platform.hubdleValue
 import hubdle.platform.logLifecycle
 import org.gradle.api.GradleException
 import org.gradle.api.Project
@@ -38,13 +39,12 @@ internal class HubdleConfigDocumentationSiteReaction :
         }
         val preBuildSite: TaskProvider<PreBuildSiteTask> = PreBuildSiteTask.register(this)
         val qodanaProjectKey: String? = findPropertyOrEnvironmentVariable(QODANA, QODANA)
-        val sonarProjectKey: String? = findPropertyOrEnvironmentVariable(SONAR, SONAR)
         preBuildSite.configure { task: PreBuildSiteTask ->
             task.projectsInfo.set(projectsInfo)
             task.qodana.convention(true)
             task.sonar.convention(true)
             if (qodanaProjectKey != null) task.qodanaProjectKey.convention(qodanaProjectKey)
-            if (sonarProjectKey != null) task.sonarProjectId.convention(sonarProjectKey)
+            task.sonarProjectId.convention(hubdleValue(SONAR))
         }
         val buildSite: TaskProvider<BuildSiteTask> = BuildSiteTask.register(this)
         buildSite.configure { task: BuildSiteTask ->

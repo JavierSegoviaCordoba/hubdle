@@ -711,6 +711,20 @@ hubdle {
 `features` is enabled by default. `jvmVersion`, `8` by default, sets the Java source and target
 compatibility. When `jvmToolchain` is written and enabled, the Java toolchain is used instead.
 
+```
+hubdle {
+  java {
+    features {
+      application {
+        mainClass "com.example.Main"
+      }
+    }
+  }
+}
+```
+
+`application` applies the Gradle Application plugin with `mainClass`, like the Kotlin JVM one.
+
 ### Kotlin
 
 ```

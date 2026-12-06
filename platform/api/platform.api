@@ -19,6 +19,18 @@ public final class hubdle/platform/ConfigureDependenciesKt {
 	public static final fun configureDependencies (Lorg/jetbrains/kotlin/gradle/plugin/KotlinSourceSet;Lorg/gradle/api/provider/Provider;)V
 }
 
+public final class hubdle/platform/ConfigureProjectDependenciesKt {
+	public static final fun configureDependencies (Lorg/gradle/api/Project;Lorg/gradle/api/provider/Provider;Lhubdle/platform/DependencyConfigurations;)V
+}
+
+public final class hubdle/platform/DependencyConfigurations {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun getApi ()Ljava/lang/String;
+	public final fun getCompileOnly ()Ljava/lang/String;
+	public final fun getImplementation ()Ljava/lang/String;
+	public final fun getRuntimeOnly ()Ljava/lang/String;
+}
+
 public final class hubdle/platform/HubdleFeaturesKt {
 	public static final fun isEffectivelyEnabled (Lhubdle/platform/dsl/Hubdle;Lorg/gradle/api/Project;)Z
 	public static final fun isFeatureEnabled (Lorg/gradle/api/Project;Lhubdle/platform/dsl/HubdleFeature;Ljava/lang/String;Z)Z

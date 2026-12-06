@@ -1,0 +1,40 @@
+public final class com/javiersc/hubdle/hubdle/declarative/config/testing/HubdleDeclarativeConfigTestingProjectData {
+	public static final field Group Ljava/lang/String;
+	public static final field INSTANCE Lcom/javiersc/hubdle/hubdle/declarative/config/testing/HubdleDeclarativeConfigTestingProjectData;
+	public static final field Library Ljava/lang/String;
+	public static final field Name Ljava/lang/String;
+	public static final field ProjectDirAbsolutePath Ljava/lang/String;
+	public static final field ProjectDirPath Ljava/lang/String;
+	public static final field RelativeDirPath Ljava/lang/String;
+	public static final field RootDirAbsolutePath Ljava/lang/String;
+	public static final field RootDirPath Ljava/lang/String;
+	public static final field Version Ljava/lang/String;
+}
+
+public abstract interface class hubdle/declarative/config/testing/dsl/HubdleConfigTesting : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/config/testing/dsl/HubdleConfigTesting;
+	public abstract fun maxParallelForks ()Lorg/gradle/api/provider/Provider;
+	public abstract fun options ()Lorg/gradle/api/provider/Provider;
+	public abstract fun sharedTestKitDir ()Lorg/gradle/api/provider/Provider;
+	public abstract fun showStandardStreams ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/config/testing/dsl/HubdleConfigTesting$Impl$ : hubdle/declarative/config/testing/dsl/HubdleConfigTesting {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun maxParallelForks ()Lorg/gradle/api/provider/Provider;
+	public fun options ()Lorg/gradle/api/provider/Provider;
+	public fun sharedTestKitDir ()Lorg/gradle/api/provider/Provider;
+	public fun showStandardStreams ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/config/testing/dsl/TestingOptions : java/lang/Enum {
+	public static final field junit Lhubdle/declarative/config/testing/dsl/TestingOptions;
+	public static final field junitPlatform Lhubdle/declarative/config/testing/dsl/TestingOptions;
+	public static final field testNG Lhubdle/declarative/config/testing/dsl/TestingOptions;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;)Lhubdle/declarative/config/testing/dsl/TestingOptions;
+	public fun toString ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lhubdle/declarative/config/testing/dsl/TestingOptions;
+	public static fun values ()[Lhubdle/declarative/config/testing/dsl/TestingOptions;
+}
+

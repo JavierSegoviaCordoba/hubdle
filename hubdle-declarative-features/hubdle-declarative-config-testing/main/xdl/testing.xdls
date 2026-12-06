@@ -1,0 +1,15 @@
+package hubdle.declarative.config.testing.dsl
+
+import hubdle.platform.dsl
+import hubdle.declarative.config.dsl
+
+type TestingOptions = Symbol where it in [:junit, :junitPlatform, :testNG]
+
+extension HubdleConfigTesting with HubdleFeature for HubdleConfig {
+  testing {
+    options: TestingOptions = :junitPlatform
+    maxParallelForks: Int?
+    showStandardStreams: Bool = true
+    sharedTestKitDir: Bool = true
+  }
+}

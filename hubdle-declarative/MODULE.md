@@ -384,6 +384,28 @@ accepts annotation names and these shortcuts: `:experimentalCompilerApi`,
 `:experimentalSerializationApi`, `:experimentalStdlibApi`, `:experimentalTime`, `:flowPreview`,
 `:ktorInternalAPI` and `:requiresOptIn`.
 
+#### Testing
+
+```
+hubdle {
+  config {
+    testing {
+      options :junitPlatform
+      maxParallelForks 2
+      showStandardStreams true
+      sharedTestKitDir true
+    }
+  }
+}
+```
+
+`testing` applies the [test logger](https://github.com/radarsh/gradle-test-logger-plugin) plugin
+and configures every `Test` task with the test framework (`:junit`, `:junitPlatform` or `:testNG`),
+the max parallel forks, which defaults to a value computed from the processors and the memory, the
+standard streams and a TestKit directory shared through the Gradle user home. The plugin defaults
+activate it in every `config`, so a project with `config` and without `testing` gets the defaults,
+unless `testing { enabled false }` or the `hubdle.config.testing.enabled` property is `false`.
+
 #### Versioning
 
 ```

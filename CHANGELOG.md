@@ -4,6 +4,7 @@
 
 ### Added
 
+- `coverage { jacoco }` to the Hubdle Declarative `config` feature
 - `sonar { hostUrl, token, organization, projectKey, projectName }` to the Hubdle Declarative
   `config.analysis` feature
 - `reports { md, html, sarif, xml }` to the Hubdle Declarative `config.analysis` feature

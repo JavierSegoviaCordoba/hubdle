@@ -624,6 +624,21 @@ hubdle {
 `testKit` applies the Gradle TestKit plugin to the projects a Gradle plugin depends on, so they are
 published to the functional tests repository too.
 
+#### Version catalogs
+
+```
+hubdle {
+  gradle {
+    versionCatalogs {
+      toml "gradle/libs.versions.toml"
+    }
+  }
+}
+```
+
+`versionCatalogs` applies the `version-catalog` plugin with the catalog from `toml`, a path relative
+to the project, and `publishing` publishes it.
+
 ### Kotlin
 
 ```

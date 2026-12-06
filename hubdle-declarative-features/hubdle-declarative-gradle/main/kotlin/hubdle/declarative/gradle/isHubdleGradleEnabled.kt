@@ -3,8 +3,10 @@ package hubdle.declarative.gradle
 import hubdle.declarative.gradle.dsl.HubdleGradle
 import hubdle.declarative.gradle.dsl.HubdleGradlePlugin
 import hubdle.declarative.gradle.dsl.HubdleGradleTestKit
+import hubdle.declarative.gradle.dsl.HubdleGradleVersionCatalogs
 import hubdle.declarative.gradle.plugin.HubdleGradlePluginReaction
 import hubdle.declarative.gradle.testkit.HubdleGradleTestKitReaction
+import hubdle.declarative.gradle.versioncatalogs.HubdleGradleVersionCatalogsReaction
 import hubdle.platform.isFeatureEnabled
 import hubdle.platform.isHubdleEnabled
 import org.gradle.api.Project
@@ -44,5 +46,15 @@ internal fun HubdleGradleTestKit.isEffectivelyEnabled(
     project.isFeatureEnabled(
         feature = this,
         path = HubdleGradleTestKitReaction.PATH,
+        parentEnabled = scope.isHubdleGradleEnabled(project),
+    )
+
+internal fun HubdleGradleVersionCatalogs.isEffectivelyEnabled(
+    project: Project,
+    scope: ReactionScope,
+): Boolean =
+    project.isFeatureEnabled(
+        feature = this,
+        path = HubdleGradleVersionCatalogsReaction.PATH,
         parentEnabled = scope.isHubdleGradleEnabled(project),
     )

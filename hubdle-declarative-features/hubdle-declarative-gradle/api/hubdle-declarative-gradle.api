@@ -66,3 +66,14 @@ public final class hubdle/declarative/gradle/dsl/HubdleGradleTestKit$Impl$ : hub
 	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
 }
 
+public abstract interface class hubdle/declarative/gradle/dsl/HubdleGradleVersionCatalogs : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/gradle/dsl/HubdleGradleVersionCatalogs;
+	public abstract fun toml ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/gradle/dsl/HubdleGradleVersionCatalogs$Impl$ : hubdle/declarative/gradle/dsl/HubdleGradleVersionCatalogs {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun toml ()Lorg/gradle/api/provider/Provider;
+}
+

@@ -35,3 +35,11 @@ extension HubdleConfigPublishingMavenPom with HubdleFeature for HubdleConfigPubl
     scmDeveloperConnection: String?
   }
 }
+
+extension HubdleConfigPublishingSigning with HubdleFeature for HubdleConfigPublishing {
+  signing {
+    gnupgKey: String?
+    gnupgPassphrase: String?
+    shouldSign: Bool?
+  }
+}

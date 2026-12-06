@@ -1,0 +1,16 @@
+hubdle {
+  config {
+    publishing {
+      maven {
+        repositories [
+          { name "mavenLocalBuildTest", url "build/mavenLocalBuildTest/repository" },
+          { name "mavenLocalRandom", url "build/mavenLocalRandom/repository" }
+        ]
+      }
+    }
+  }
+  kotlin {
+    jvm {
+    }
+  }
+}

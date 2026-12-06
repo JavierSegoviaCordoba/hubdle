@@ -64,6 +64,21 @@ public final class hubdle/declarative/config/publishing/dsl/HubdleConfigPublishi
 	public fun url ()Lorg/gradle/api/provider/Provider;
 }
 
+public abstract interface class hubdle/declarative/config/publishing/dsl/HubdleConfigPublishingSigning : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/config/publishing/dsl/HubdleConfigPublishingSigning;
+	public abstract fun gnupgKey ()Lorg/gradle/api/provider/Provider;
+	public abstract fun gnupgPassphrase ()Lorg/gradle/api/provider/Provider;
+	public abstract fun shouldSign ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/config/publishing/dsl/HubdleConfigPublishingSigning$Impl$ : hubdle/declarative/config/publishing/dsl/HubdleConfigPublishingSigning {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun gnupgKey ()Lorg/gradle/api/provider/Provider;
+	public fun gnupgPassphrase ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun shouldSign ()Lorg/gradle/api/provider/Provider;
+}
+
 public abstract interface class hubdle/declarative/config/publishing/dsl/MavenRepository : org/gradle/api/xdl/Facade {
 	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/config/publishing/dsl/MavenRepository;
 	public abstract fun name ()Lorg/gradle/api/provider/Provider;

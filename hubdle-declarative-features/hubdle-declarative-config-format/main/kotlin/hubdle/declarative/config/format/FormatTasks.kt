@@ -21,7 +21,7 @@ internal abstract class CheckFormatTask : DefaultTask() {
 
         fun register(project: Project): TaskProvider<CheckFormatTask> =
             project.tasks.register(NAME, CheckFormatTask::class.java) { task: CheckFormatTask ->
-                task.dependsOn(SPOTLESS_CHECK_TASK_NAME, CheckKotlinFormatTask.NAME)
+                task.dependsOn(SPOTLESS_CHECK_TASK_NAME)
             }
     }
 }
@@ -56,7 +56,7 @@ internal abstract class ApplyFormatTask : DefaultTask() {
 
         fun register(project: Project): TaskProvider<ApplyFormatTask> =
             project.tasks.register(NAME, ApplyFormatTask::class.java) { task: ApplyFormatTask ->
-                task.dependsOn(SPOTLESS_APPLY_TASK_NAME, ApplyKotlinFormatTask.NAME)
+                task.dependsOn(SPOTLESS_APPLY_TASK_NAME)
             }
     }
 }
@@ -82,15 +82,21 @@ internal abstract class ApplyKotlinFormatTask : DefaultTask() {
 internal object FormatTasks {
 
     fun register(project: Project) {
-        CheckKotlinFormatTask.register(project)
         val checkFormat: TaskProvider<CheckFormatTask> = CheckFormatTask.register(project)
         project.plugins.withType(LifecycleBasePlugin::class.java) { _: LifecycleBasePlugin ->
             project.tasks.named(CHECK_TASK_NAME).configure { task: Task ->
                 task.dependsOn(checkFormat)
             }
         }
-        ApplyKotlinFormatTask.register(project)
-        ApplyFormatTask.register(project)
+        val applyFormat: TaskProvider<ApplyFormatTask> = ApplyFormatTask.register(project)
+        project.withKotlin {
+            val checkKotlinFormat: TaskProvider<CheckKotlinFormatTask> =
+                CheckKotlinFormatTask.register(project)
+            checkFormat.configure { task: CheckFormatTask -> task.dependsOn(checkKotlinFormat) }
+            val applyKotlinFormat: TaskProvider<ApplyKotlinFormatTask> =
+                ApplyKotlinFormatTask.register(project)
+            applyFormat.configure { task: ApplyFormatTask -> task.dependsOn(applyKotlinFormat) }
+        }
     }
 }
 

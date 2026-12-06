@@ -17,7 +17,8 @@ internal class HubdleConfigFormatTest {
     @Test
     fun `GIVEN format WHEN applying the format THEN the Kotlin files are formatted`() {
         val projectDir: File = xdlSandbox("config/format/apply")
-        build(projectDir, "applyFormat").shouldContain(FORMAT_ENABLED_LOG)
+        build(projectDir, "applyFormat")
+            .shouldContainInOrder(FORMAT_ENABLED_LOG, ktfmtLog(CATALOG_KTFMT_VERSION))
         projectDir
             .resolve("main/kotlin/Format.kt")
             .readLines()
@@ -48,14 +49,30 @@ internal class HubdleConfigFormatTest {
     }
 
     @Test
-    fun `GIVEN format targets WHEN applying the format THEN only the targets are formatted`() {
-        val projectDir: File = xdlSandbox("config/format/targets")
-        build(projectDir, "applyFormat")
-            .shouldContain(lifecycle("format") { "Project ':' formats Kotlin with ktfmt '0.64'" })
-        projectDir.resolve("main/kotlin/Format.kt").readText().shouldContain(FORMATTED)
-        projectDir.resolve("main/kotlin/sub/Format.kt").readText().shouldContain(FORMATTED)
-        projectDir.resolve("main/resources/Format.kt").readText().shouldNotContain(FORMATTED)
-        projectDir.resolve("main/resources/sub/Format.kt").readText().shouldNotContain(FORMATTED)
+    fun `GIVEN format without Kotlin WHEN checking THEN no Kotlin format task is registered`() {
+        val projectDir: File = xdlSandbox("config/format/tasks-without-kotlin")
+        build(projectDir, "check", "--dry-run")
+            .shouldContainInOrder(
+                ":spotlessCheck SKIPPED",
+                ":checkFormat SKIPPED",
+                ":check SKIPPED",
+            )
+        build(projectDir, "tasks", "--all").apply {
+            shouldContain("checkFormat")
+            shouldContain("applyFormat")
+            shouldNotContain("checkKotlinFormat")
+            shouldNotContain("applyKotlinFormat")
+        }
+    }
+
+    @Test
+    fun `GIVEN format and Kotlin WHEN applying the format THEN the Kotlin sources are formatted`() {
+        assertFormattedTargets("config/format/targets")
+    }
+
+    @Test
+    fun `GIVEN includes and excludes WHEN applying the format THEN only they are formatted`() {
+        assertFormattedTargets("config/format/includes-excludes")
     }
 
     @Test
@@ -70,9 +87,26 @@ internal class HubdleConfigFormatTest {
 
 private const val FORMATTED: String = "val hello = 1"
 
+private val CATALOG_KTFMT_VERSION: String =
+    checkNotNull(System.getProperty("hubdle.catalog.ktfmt.version")) {
+        "The 'hubdle.catalog.ktfmt.version' system property is missing"
+    }
+
 private val CONFIG_ENABLED_LOG: String = lifecycle("config") { "Feature 'config' enabled on ':'" }
 
 private val FORMAT_ENABLED_LOG: String = lifecycle("format") { "Feature 'format' enabled on ':'" }
+
+private fun ktfmtLog(version: String): String =
+    lifecycle("format") { "Project ':' formats Kotlin with ktfmt '$version'" }
+
+private fun assertFormattedTargets(sandboxPath: String) {
+    val projectDir: File = xdlSandbox(sandboxPath)
+    build(projectDir, "applyFormat").shouldContain(ktfmtLog("0.64"))
+    projectDir.resolve("main/kotlin/Format.kt").readText().shouldContain(FORMATTED)
+    projectDir.resolve("main/kotlin/sub/Format.kt").readText().shouldContain(FORMATTED)
+    projectDir.resolve("main/resources/Format.kt").readText().shouldNotContain(FORMATTED)
+    projectDir.resolve("main/resources/sub/Format.kt").readText().shouldNotContain(FORMATTED)
+}
 
 private fun build(projectDir: File, vararg arguments: String): String =
     GradleBuilder.build(

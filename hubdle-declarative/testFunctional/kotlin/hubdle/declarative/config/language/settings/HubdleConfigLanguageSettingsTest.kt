@@ -29,6 +29,26 @@ internal class HubdleConfigLanguageSettingsTest {
         output.shouldNotContain(LANGUAGE_SETTINGS_ENABLED_LOG)
         output.shouldNotContain(optInLog("kotlin.ExperimentalStdlibApi"))
     }
+
+    @Test
+    fun `GIVEN an opt-in annotation and Kotlin WHEN building THEN the compilation opts in`() {
+        build("config/language-settings/kotlin", "build")
+            .shouldContainInOrder(
+                LANGUAGE_SETTINGS_ENABLED_LOG,
+                optInLog("com.kotlin.jvm.SandboxApi"),
+            )
+    }
+
+    @Test
+    fun `GIVEN language settings disabled and Kotlin WHEN building THEN the compilation fails`() {
+        GradleBuilder.buildAndFail(
+                xdlGradleVersion,
+                xdlSandbox("config/language-settings/kotlin-language-settings-disabled"),
+                "build",
+            )
+            .output
+            .shouldContain("This declaration needs opt-in")
+    }
 }
 
 private val CONFIG_ENABLED_LOG: String = lifecycle("config") { "Feature 'config' enabled on ':'" }
@@ -39,11 +59,11 @@ private val LANGUAGE_SETTINGS_ENABLED_LOG: String =
 private fun optInLog(annotationName: String): String =
     lifecycle("languageSettings") { "Project ':' opts in to '$annotationName'" }
 
-private fun build(sandboxPath: String): String =
+private fun build(sandboxPath: String, task: String = "assemble"): String =
     GradleBuilder.build(
             xdlGradleVersion,
             xdlSandbox(sandboxPath),
-            "assemble",
+            task,
             "-Phubdle.logging.enabled=true",
         )
         .output

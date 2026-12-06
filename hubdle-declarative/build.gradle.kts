@@ -76,3 +76,7 @@ hubdle {
         }
     }
 }
+
+tasks.withType<Test>().configureEach {
+    systemProperty("hubdle.catalog.ktfmt.version", hubdle.versions.facebook.ktfmt.get())
+}

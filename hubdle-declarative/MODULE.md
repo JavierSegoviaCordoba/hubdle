@@ -197,6 +197,29 @@ hubdle {
 `api` applies [Dokka](https://github.com/Kotlin/dokka) and includes the `MODULE.md` and
 `README.md` files of the project, when they exist, in every Dokka source set.
 
+```
+hubdle {
+  config {
+    documentation {
+      changelog {
+      }
+    }
+  }
+}
+```
+
+`changelog` applies the [changelog](https://github.com/JetBrains/gradle-changelog-plugin) plugin
+with the `Added`, `Changed`, `Deprecated`, `Fixed`, `Removed` and `Updated` groups, the
+`pom.scm.url` property or environment variable as the repository URL and the semver tag prefix as
+the version prefix. It registers `addChangelogItem`, which adds items to the unreleased version
+(`--added`, `--changed`, `--deprecated`, `--removed`, `--fixed`, `--updated`, and the Renovate
+updates with `--renovate`, `--renovatePath` or `--renovateCommitTable`), `mergeChangelog`, which
+merges the pre-release versions into their final version, `applyFormatChangelog`, which formats
+`CHANGELOG.md` after the changelog tasks, and `generateChangelogHtml`, which writes the HTML of the
+current version, published by the `generatedChangelogHtml` configuration. The changelog tasks run
+only in the projects whose semver tag prefix is the `semver.tagPrefix` property, or in every project
+without semver.
+
 #### Explicit API
 
 ```

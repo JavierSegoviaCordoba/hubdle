@@ -75,6 +75,7 @@ hubdle {
             testFunctional {
                 dependencies { //
                     implementation(testFixtures(projects.platform))
+                    implementation(hubdle.eclipse.jgit)
                 }
             }
         }

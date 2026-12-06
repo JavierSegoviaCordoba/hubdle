@@ -16,6 +16,11 @@ public fun Project.findGradleProperty(name: String): String? =
         source.find(name)
     }
 
+internal fun Project.findEnvironmentVariable(name: String): String? =
+    environmentVariableSources.firstNotNullOfOrNull { source: PropertySource ->
+        source.find(name)
+    }
+
 internal fun Project.findPropertyOrEnvironmentVariable(
     property: String,
     variable: String,
@@ -74,6 +79,9 @@ private val Project.gradlePropertySources: List<PropertySource>
         add(userGradlePropertiesSource)
         addAll(gradlePropertiesSources)
     }
+
+private val Project.environmentVariableSources: List<PropertySource>
+    get() = listOf(environmentVariablesSource) + dotEnvSources
 
 private val Project.commandLineSource: PropertySource
     get() =

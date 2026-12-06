@@ -138,6 +138,24 @@ defaults to `https://sonarcloud.io`. The Kotlin source directories are the sourc
 the detekt Checkstyle report and the Kover XML report are imported, and the tests are excluded from
 the coverage.
 
+#### Coverage
+
+```
+hubdle {
+  config {
+    coverage {
+      jacoco "0.8.14"
+    }
+  }
+}
+```
+
+`coverage` applies [Kover](https://github.com/Kotlin/kotlinx-kover), without the test source sets,
+and writes the total HTML report to `build/reports/kover/html` and the XML one to
+`build/reports/kover/xml/report.xml`. It registers `koverReport`, which generates both, and
+`tests` depends on it. The root project report merges the projects with `coverage`. `jacoco` sets
+the JaCoCo version to measure the coverage with JaCoCo instead of the Kover engine.
+
 #### Explicit API
 
 ```

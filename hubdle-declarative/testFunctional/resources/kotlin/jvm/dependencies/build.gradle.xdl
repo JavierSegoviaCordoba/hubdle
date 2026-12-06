@@ -1,0 +1,19 @@
+hubdle {
+  kotlin {
+    jvm {
+      main {
+        dependencies {
+          api [{ project ":library" }]
+          implementation ["org.jetbrains.kotlin:kotlin-script-runtime"]
+          compileOnly ["org.jetbrains.kotlin:kotlin-annotations-jvm"]
+          runtimeOnly ["org.jetbrains.kotlin:kotlin-scripting-common"]
+        }
+      }
+      test {
+        dependencies {
+          implementation ["org.jetbrains.kotlin:kotlin-reflect"]
+        }
+      }
+    }
+  }
+}

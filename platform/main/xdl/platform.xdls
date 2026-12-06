@@ -27,3 +27,20 @@ root Hubdle with HubdleFeature {
   hubdle {
   }
 }
+
+type DependencyDeclaration = String | ProjectDependencyDeclaration
+
+record ProjectDependencyDeclaration {
+  project: String
+}
+
+record Dependencies {
+  api: [DependencyDeclaration]?
+  implementation: [DependencyDeclaration]?
+  compileOnly: [DependencyDeclaration]?
+  runtimeOnly: [DependencyDeclaration]?
+}
+
+trait HasDependencies {
+  dependencies: Dependencies?
+}

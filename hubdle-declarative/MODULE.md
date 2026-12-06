@@ -174,3 +174,29 @@ hubdle {
 `jvm` applies the Kotlin JVM plugin and adds `kotlin-test` to the `test` source set. The sources of
 each source set are in `<sourceSet>/kotlin`, `<sourceSet>/java` and `<sourceSet>/resources`, for
 example `main/kotlin` and `test/resources`, and in the same directories inside `build/generated`.
+
+```
+hubdle {
+  kotlin {
+    jvm {
+      main {
+        dependencies {
+          api [{ project ":library" }]
+          implementation ["org.example:implementation:1.0.0"]
+          compileOnly ["org.example:compile-only:1.0.0"]
+          runtimeOnly ["org.example:runtime-only:1.0.0"]
+        }
+      }
+      test {
+        dependencies {
+          implementation ["org.example:test:1.0.0"]
+        }
+      }
+    }
+  }
+}
+```
+
+`main` and `test` add the dependencies of their `dependencies` block to the source set. Each
+dependency is a module notation, `"group:name:version"`, or a project of the build,
+`{ project ":path" }`.

@@ -13,10 +13,22 @@ public final class com/javiersc/hubdle/hubdle/declarative/kotlin/jvm/HubdleDecla
 
 public abstract interface class hubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvm : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
 	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvm;
+	public abstract fun main ()Lorg/gradle/api/provider/Provider;
+	public abstract fun test ()Lorg/gradle/api/provider/Provider;
 }
 
 public final class hubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvm$Impl$ : hubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvm {
 	public fun enabled ()Lorg/gradle/api/provider/Provider;
 	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun main ()Lorg/gradle/api/provider/Provider;
+	public fun test ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract interface class hubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvmSourceSet : hubdle/platform/dsl/HasDependencies {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvmSourceSet;
+}
+
+public final class hubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvmSourceSet$Impl$ : hubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvmSourceSet {
+	public fun dependencies ()Lorg/gradle/api/provider/Provider;
 }
 

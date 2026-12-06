@@ -17,6 +17,12 @@
 - test tasks realized during the configuration by the `kotlin-test` JVM dependency
 - `testIntegration` source set and `integrationTest` task depending on `testFunctional` being
   enabled
+- configuration cache incompatibilities: `addChangelogItem` using `Task.project` at execution
+  time, and the root `checkFormat`, `applyFormat` and `fixChecks` entries being discarded by any
+  other build because of the `build` and `.gradle` Spotless excludes
+- `buildSite` writing the API docs into a directory named after the `projectVersion` property
+  instead of its value
+- `addChangelogItem --renovateCommitTable` not finding the Git directory in Git worktrees
 
 ### Removed
 

@@ -1,18 +1,12 @@
 package com.javiersc.hubdle.logic
 
-import com.javiersc.gradle.properties.extensions.getStringProperty
 import com.javiersc.gradle.version.GradleVersion
 import com.javiersc.gradle.version.isSnapshot
-import org.gradle.api.Project
 
-fun Project.mapIfKotlinVersionIsProvided(version: GradleVersion, kotlinVersion: String): String {
-    val major: Int = version.major
-    val minor: Int = version.minor
-    val patch: Int = version.patch
-
-    val isKotlinDevVersion = kotlinVersion.isKotlinDevVersion() || kotlinVersion.contains("dev")
-    val isSnapshotStage =
-        version.isSnapshot || getStringProperty("semver.stage").orNull?.isSnapshot == true
+fun GradleVersion.mapIfKotlinVersionIsProvided(kotlinVersion: String, semverStage: String): String {
+    val isKotlinDevVersion: Boolean =
+        kotlinVersion.isKotlinDevVersion() || kotlinVersion.contains("dev")
+    val isSnapshotStage: Boolean = isSnapshot || semverStage.isSnapshot
 
     val newVersion: String =
         if (isKotlinDevVersion || isSnapshotStage) {

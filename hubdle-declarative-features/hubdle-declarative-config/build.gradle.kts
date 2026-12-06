@@ -1,7 +1,8 @@
 import com.javiersc.gradle.extensions.version.catalogs.artifact
 import com.javiersc.gradle.properties.extensions.getStringProperty
 import com.javiersc.gradle.version.GradleVersion
-import com.javiersc.gradle.version.isSnapshot
+import com.javiersc.hubdle.logic.mapIfKotlinVersionIsProvided
+import com.javiersc.hubdle.logic.semverStage
 import com.javiersc.kotlin.stdlib.isNotNullNorBlank
 
 val kotlinVersion: String? =
@@ -32,9 +33,11 @@ hubdle {
             semver { //
                 tagPrefix.set("d")
                 val hasSameTagPrefix: Boolean = semverTagPrefix == tagPrefix.get()
-                if (kotlinVersion.isNotNullNorBlank() && hasSameTagPrefix) {
-                    mapVersion { gradleVersion ->
-                        gradleVersion.mapIfKotlinVersionIsProvided(kotlinVersion)
+                val mappedKotlinVersion: String = kotlinVersion.orEmpty()
+                val stage: String = semverStage
+                if (mappedKotlinVersion.isNotBlank() && hasSameTagPrefix) {
+                    mapVersion { gradleVersion: GradleVersion ->
+                        gradleVersion.mapIfKotlinVersionIsProvided(mappedKotlinVersion, stage)
                     }
                 }
             }
@@ -119,23 +122,3 @@ hubdle {
         }
     }
 }
-
-fun GradleVersion.mapIfKotlinVersionIsProvided(kotlinVersion: String): String {
-    val major: Int = major
-    val minor: Int = minor
-    val patch: Int = patch
-
-    val isKotlinDevVersion = kotlinVersion.isKotlinDevVersion() || kotlinVersion.contains("dev")
-    val isSnapshotStage = isSnapshot || getStringProperty("semver.stage").orNull?.isSnapshot == true
-
-    val version: String =
-        if (isKotlinDevVersion || isSnapshotStage) {
-            "$major.$minor.$patch+$kotlinVersion-SNAPSHOT"
-        } else {
-            "$major.$minor.$patch+$kotlinVersion"
-        }
-    return version
-}
-
-fun String.isKotlinDevVersion(): Boolean =
-    matches(Regex("""(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)-dev-(0|[1-9]\d*)"""))

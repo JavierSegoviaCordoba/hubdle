@@ -48,7 +48,7 @@ public open class HubdleConfigFormatExtension @Inject constructor(project: Proje
     }
 
     public val excludes: SetProperty<String> = setProperty {
-        excludedSpecialDirs.get() + excludedResourceSourceSetDirsKotlinFiles.get()
+        excludedResourceSourceSetDirsKotlinFiles.get()
     }
 
     @HubdleDslMarker
@@ -144,16 +144,6 @@ public open class HubdleConfigFormatExtension @Inject constructor(project: Proje
                 ?.flatMap { listOf("${it.unixPath}/**/*.kt", "${it.unixPath}/*.kt") }
                 ?.toSet()
                 .orEmpty()
-        }
-
-    private val excludedSpecialDirs: SetProperty<String>
-        get() = setProperty {
-            setOf(
-                "${layout.buildDirectory.asFile.get().name}/**/*.kt",
-                "${layout.buildDirectory.asFile.get().name}/*.kt",
-                ".gradle/**/*.kt",
-                ".gradle/*.kt",
-            )
         }
 
     private val excludedResourceSourceSetDirsKotlinFiles: SetProperty<String>

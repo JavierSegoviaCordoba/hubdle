@@ -1,7 +1,6 @@
 package com.javiersc.hubdle.project.extensions.config.documentation.changelog
 
 import com.javiersc.hubdle.project.extensions.config.documentation.changelog._internal.Changelog
-import com.javiersc.hubdle.project.extensions.config.documentation.changelog._internal.changelogFile
 import com.javiersc.hubdle.project.extensions.config.documentation.changelog._internal.fromString
 import com.javiersc.kotlin.stdlib.isNotNullNorEmpty
 import com.javiersc.kotlin.stdlib.or
@@ -107,7 +106,7 @@ constructor(rootDir: File, objects: ObjectFactory, layout: ProjectLayout) : Defa
 
     @TaskAction
     public fun run() {
-        check(project.changelogFile.exists()) { "CHANGELOG.md file doesn't found" }
+        check(changelogFileInput.get().asFile.exists()) { "CHANGELOG.md file doesn't found" }
         setupSection("### Added", added.orNull)
         setupSection("### Changed", changed.orNull)
         setupSection("### Deprecated", deprecated.orNull)
@@ -248,10 +247,8 @@ private fun dependenciesFromRenovatePullRequestBody(
 }
 
 private fun dependenciesFromRenovateCommit(rootDir: File): List<String> {
-    val gitFolder = rootDir.walkTopDown().first { it.name == ".git" }
-
     val repository: Repository =
-        FileRepositoryBuilder().setGitDir(gitFolder).readEnvironment().findGitDir().build()
+        FileRepositoryBuilder().readEnvironment().findGitDir(rootDir).setMustExist(true).build()
 
     val head = repository.resolve(Constants.HEAD).name
 

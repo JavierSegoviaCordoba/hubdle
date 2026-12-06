@@ -28,6 +28,7 @@ public open class HubdleConfigDocumentationApiExtension @Inject constructor(proj
             withPlugin(pluginId = PluginId.JetbrainsDokka) {
                 configure<DokkaExtension> {
                     dokkaSourceSets.configureEach { set ->
+                        set.suppress.set(false)
                         val includes: List<String> = buildList {
                             if (projectDir.resolve("MODULE.md").exists()) add("MODULE.md")
                             if (projectDir.resolve("README.md").exists()) add("README.md")

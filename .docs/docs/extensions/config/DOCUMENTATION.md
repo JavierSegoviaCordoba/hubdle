@@ -7,9 +7,39 @@ Get a complete documentation site built with MkDocs, Dokka, and more.
 - documentation
     - `isEnabled: Property<Boolean>` // false
     - `enabled(value: Boolean = true)`
+    - api
     - [changelog](changelog/CHANGELOG_EXTENSION_OVERVIEW.md)
     - [readme](readme/README_EXTENSION_OVERVIEW.md)
     - [site](site/SITE_EXTENSION_OVERVIEW.md)
+
+## API
+
+Generate the API docs with Dokka by running
+
+```shell
+./gradlew dokkaGenerate
+```
+
+Hubdle applies Dokka to every project, and only the projects with `api()` enabled generate API
+docs, so the root project aggregates every subproject without any extra configuration.
+
+### Overview
+
+- api
+  - `isEnabled: Property<Boolean>` // false
+  - `enabled(value: Boolean = true)`
+
+### Configuration
+
+```kotlin
+hubdle {
+    config {
+        documentation {
+            api()
+        }
+    }
+}
+```
 
 ## Changelog
 

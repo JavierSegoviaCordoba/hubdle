@@ -9,22 +9,33 @@ import org.gradle.api.Project
 import org.gradle.api.logging.LogLevel.LIFECYCLE
 import org.gradle.api.xdl.ReactionScope
 
-public fun isFeatureEnabled(feature: HubdleFeature, parentEnabled: Boolean): Boolean =
-    parentEnabled && feature.enabled().get()
+private const val HUBDLE_PATH: String = "hubdle"
 
-public fun Hubdle.isEffectivelyEnabled(): Boolean =
-    isFeatureEnabled(feature = this, parentEnabled = true)
+public fun Project.isFeatureEnabled(
+    feature: HubdleFeature,
+    path: String,
+    parentEnabled: Boolean,
+): Boolean {
+    val name: String = "$path.enabled"
+    val enabledOverride: Boolean? = findGradleProperty(name)?.toBooleanValue(name)
+    return parentEnabled && (enabledOverride ?: feature.enabled().get())
+}
 
-public fun ReactionScope.isHubdleEnabled(): Boolean =
-    ancestor(Hubdle::class.java).map(Hubdle::isEffectivelyEnabled).orElse(false)
+public fun Hubdle.isEffectivelyEnabled(project: Project): Boolean =
+    project.isFeatureEnabled(feature = this, path = HUBDLE_PATH, parentEnabled = true)
+
+public fun ReactionScope.isHubdleEnabled(project: Project): Boolean =
+    ancestor(Hubdle::class.java)
+        .map { hubdle: Hubdle -> hubdle.isEffectivelyEnabled(project) }
+        .orElse(false)
 
 public fun Project.logLifecycle(
     feature: HubdleFeature,
     featureName: String,
     message: () -> String,
 ) {
-    val loggingOverride: Boolean? =
-        providers.gradleProperty(HubdleProperties.Logging.Enabled).orNull?.toBooleanStrict()
+    val name: String = HubdleProperties.Logging.Enabled
+    val loggingOverride: Boolean? = findGradleProperty(name)?.toBooleanValue(name)
     if (loggingOverride ?: feature.loggingEnabled().get()) {
         val label: String = "[HUBDLE|$featureName]".ansiColor(Cyan)
         val content: String = message().ansiColor(Yellow)

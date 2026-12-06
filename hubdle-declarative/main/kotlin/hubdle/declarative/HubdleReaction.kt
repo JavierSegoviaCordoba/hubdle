@@ -11,7 +11,7 @@ import org.gradle.api.xdl.ReactionScope
 internal class HubdleReaction : Reaction<Hubdle, Project> {
 
     override fun on(data: Hubdle, project: Project, scope: ReactionScope) {
-        if (data.isEffectivelyEnabled()) {
+        if (data.isEffectivelyEnabled(project)) {
             project.logLifecycle(data, NAME) { "Feature '$NAME' enabled on '${project.path}'" }
             project.pluginManager.apply(BasePlugin::class.java)
         }

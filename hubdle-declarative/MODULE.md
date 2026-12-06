@@ -215,3 +215,23 @@ hubdle {
 `testFixtures` applies the Java test fixtures plugin, with its sources in `testFixtures/kotlin`,
 `testFixtures/java` and `testFixtures/resources`. The fixtures see the internal declarations of
 `main`, and `test` depends on them. It accepts a `dependencies` block like `main`.
+
+```
+hubdle {
+  kotlin {
+    jvm {
+      testIntegration {
+      }
+      testFunctional {
+      }
+    }
+  }
+}
+```
+
+`testIntegration` and `testFunctional` add the `testIntegration` and `testFunctional` source sets,
+with their sources in `<sourceSet>/kotlin`, `<sourceSet>/java` and `<sourceSet>/resources`, and the
+`integrationTest` and `functionalTest` tasks, which run after `test` and are run by `tests` and
+`check`. They see the internal declarations of `main` and, with `testFixtures`, the fixtures, and
+they depend on `kotlin-test` for the framework of their task. They accept a `dependencies` block
+like `main`.

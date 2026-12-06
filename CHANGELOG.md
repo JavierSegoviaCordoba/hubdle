@@ -4,6 +4,7 @@
 
 ### Added
 
+- `testIntegration { }` and `testFunctional { }` to the Hubdle Declarative `kotlin.jvm` feature
 - `testFixtures { }` to the Hubdle Declarative `kotlin.jvm` feature
 - `main { dependencies { } }` and `test { dependencies { } }` to the Hubdle Declarative `kotlin.jvm`
   feature

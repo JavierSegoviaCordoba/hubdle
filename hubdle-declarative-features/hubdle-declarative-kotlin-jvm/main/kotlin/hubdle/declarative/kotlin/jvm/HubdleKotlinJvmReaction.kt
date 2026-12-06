@@ -23,6 +23,18 @@ internal class HubdleKotlinJvmReaction : Reaction<HubdleKotlinJvm, Project> {
             project.configureTestDependencies()
             project.configureSourceSetDependencies(data)
             project.configureTestFixtures(data)
+            project.configureTestSourceSet(
+                name = TEST_INTEGRATION,
+                taskName = INTEGRATION_TEST,
+                data = data.testIntegration(),
+                hasTestFixtures = data.testFixtures().isPresent,
+            )
+            project.configureTestSourceSet(
+                name = TEST_FUNCTIONAL,
+                taskName = FUNCTIONAL_TEST,
+                data = data.testFunctional(),
+                hasTestFixtures = data.testFixtures().isPresent,
+            )
         }
     }
 
@@ -72,7 +84,11 @@ internal class HubdleKotlinJvmReaction : Reaction<HubdleKotlinJvm, Project> {
         const val NAME: String = "jvm"
         const val PATH: String = "hubdle.kotlin.jvm"
         private const val KOTLIN_JVM_PLUGIN_ID: String = "org.jetbrains.kotlin.jvm"
-        private const val KOTLIN_TEST: String = "org.jetbrains.kotlin:kotlin-test"
+        const val KOTLIN_TEST: String = "org.jetbrains.kotlin:kotlin-test"
+        private const val TEST_INTEGRATION: String = "testIntegration"
+        private const val INTEGRATION_TEST: String = "integrationTest"
+        private const val TEST_FUNCTIONAL: String = "testFunctional"
+        private const val FUNCTIONAL_TEST: String = "functionalTest"
         private const val GENERATED: String = "generated"
         private const val JAVA: String = "java"
         private const val KOTLIN: String = "kotlin"

@@ -7,7 +7,6 @@ import com.diffplug.gradle.spotless.SpotlessExtensionPredeclare
 import com.javiersc.hubdle.project.extensions.shared.PluginId
 import com.javiersc.semver.project.gradle.plugin.SemverExtension
 import dev.detekt.gradle.extensions.DetektExtension
-import kotlinx.validation.ApiValidationExtension
 import org.gradle.api.Project
 import org.gradle.api.plugins.JavaApplication
 import org.gradle.api.plugins.JavaPluginExtension
@@ -60,13 +59,6 @@ internal inline fun Project.withKotlinMultiplatform(
     crossinline block: KotlinMultiplatformExtension.() -> Unit
 ) =
     pluginManager.withPlugin(PluginId.JetbrainsKotlinMultiplatform.id) {
-        block(extensions.getByType())
-    }
-
-internal inline fun Project.withKotlinBinaryCompatibilityValidator(
-    crossinline block: ApiValidationExtension.() -> Unit
-) =
-    pluginManager.withPlugin(PluginId.JetbrainsKotlinxBinaryCompatibilityValidator.id) {
         block(extensions.getByType())
     }
 

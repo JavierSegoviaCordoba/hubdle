@@ -1,24 +1,20 @@
 package com.javiersc.hubdle.project.extensions.config.binary.compatibility.validator
 
-import com.android.build.gradle.internal.tasks.factory.dependsOn
-import com.javiersc.gradle.project.extensions.isRootProject
-import com.javiersc.gradle.tasks.extensions.maybeNamed
 import com.javiersc.hubdle.project.extensions.HubdleDslMarker
-import com.javiersc.hubdle.project.extensions._internal.ApplicablePlugin.Scope
-import com.javiersc.hubdle.project.extensions._internal.fallbackAction
 import com.javiersc.hubdle.project.extensions._internal.getHubdleExtension
+import com.javiersc.hubdle.project.extensions._internal.withKotlin
 import com.javiersc.hubdle.project.extensions.apis.HubdleConfigurableExtension
 import com.javiersc.hubdle.project.extensions.apis.HubdleEnableableExtension
 import com.javiersc.hubdle.project.extensions.config.hubdleConfig
-import com.javiersc.hubdle.project.extensions.shared.PluginId
 import com.javiersc.hubdle.project.tasks._internal.lifecycle.FixChecksTask
 import javax.inject.Inject
-import kotlinx.validation.ApiValidationExtension
 import org.gradle.api.Action
 import org.gradle.api.Project
 import org.gradle.api.Task
 import org.gradle.api.provider.Property
 import org.gradle.api.tasks.TaskProvider
+import org.jetbrains.kotlin.gradle.dsl.abi.AbiValidationExtension
+import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 
 @HubdleDslMarker
 public open class HubdleConfigBinaryCompatibilityValidatorExtension
@@ -30,37 +26,18 @@ constructor(project: Project) : HubdleConfigurableExtension(project) {
     override val requiredExtensions: Set<HubdleEnableableExtension>
         get() = setOf(hubdleConfig)
 
-    @HubdleDslMarker
-    public fun apiValidation(action: Action<ApiValidationExtension>): Unit = fallbackAction(action)
+    @ExperimentalAbiValidation
+    public fun abiValidation(action: Action<AbiValidationExtension>) {
+        afterConfigurable { project.withKotlin { abiValidation(action) } }
+    }
 
+    @OptIn(ExperimentalAbiValidation::class)
     override fun Project.defaultConfiguration() {
-        applicablePlugin(
-            scope = Scope.CurrentProject,
-            pluginId = PluginId.JetbrainsKotlinxBinaryCompatibilityValidator,
-        )
-
         lazyConfigurable {
-            // TODO: Change this configurable with 0.7.0 as it must be applied on each project
-            check(isRootProject) {
-                "`binaryCompatibilityValidator` must be applied only on root project"
-            }
-            allprojects { allproject ->
-                val checkApiTask: TaskProvider<Task> = allproject.tasks.register("checkApi")
-                val dumpApiTask: TaskProvider<Task> = allproject.tasks.register("dumpApi")
-                tasks.named(FixChecksTask.NAME).dependsOn(dumpApiTask)
-
-                allproject.afterEvaluate {
-                    val apiCheckTask: TaskProvider<Task>? = allproject.tasks.maybeNamed("apiCheck")
-                    checkApiTask.configure { task ->
-                        task.group = "verification"
-                        apiCheckTask?.let { task.dependsOn(it) }
-                    }
-
-                    val apiDumpTask: TaskProvider<Task>? = allproject.tasks.maybeNamed("apiDump")
-                    dumpApiTask.configure { task ->
-                        task.group = "verification"
-                        apiDumpTask?.let { task.dependsOn(it) }
-                    }
+            withKotlin {
+                val updateKotlinAbi: TaskProvider<Task> = abiValidation.updateTaskProvider
+                tasks.named(FixChecksTask.NAME).configure { task: Task ->
+                    task.dependsOn(updateKotlinAbi)
                 }
             }
         }

@@ -8,12 +8,13 @@ import org.gradle.api.provider.Property
 import org.gradle.api.tasks.CacheableTask
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.TaskAction
+import org.gradle.api.tasks.TaskProvider
 import org.gradle.kotlin.dsl.named
 import org.gradle.kotlin.dsl.property
 import org.gradle.kotlin.dsl.register
 
 @CacheableTask
-public abstract class InstallDumpApiPreCommitTask
+public abstract class InstallUpdateKotlinAbiPreCommitTask
 @Inject
 constructor(objects: ObjectFactory, layout: ProjectLayout) : InstallPreCommitTask(layout) {
 
@@ -22,7 +23,8 @@ constructor(objects: ObjectFactory, layout: ProjectLayout) : InstallPreCommitTas
     }
 
     @Input
-    override val preCommitName: Property<String> = objects.property<String>().convention("dumpApi")
+    override val preCommitName: Property<String> =
+        objects.property<String>().convention("updateKotlinAbi")
 
     @TaskAction
     override fun install() {
@@ -30,18 +32,19 @@ constructor(objects: ObjectFactory, layout: ProjectLayout) : InstallPreCommitTas
     }
 
     public companion object {
-        public const val NAME: String = "installDumpApiPreCommit"
+        public const val NAME: String = "installUpdateKotlinAbiPreCommit"
 
         internal fun register(project: Project) {
-            val installApiCheckPreCommitTask =
-                project.tasks.register<InstallDumpApiPreCommitTask>(NAME)
+            val installUpdateKotlinAbiPreCommitTask:
+                TaskProvider<InstallUpdateKotlinAbiPreCommitTask> =
+                project.tasks.register<InstallUpdateKotlinAbiPreCommitTask>(NAME)
 
-            installApiCheckPreCommitTask.configure { task ->
+            installUpdateKotlinAbiPreCommitTask.configure { task ->
                 task.finalizedBy(WriteFilePreCommitTask.getTask(project))
             }
 
             project.tasks.named<InstallPreCommitTask>(InstallPreCommitTask.NAME).configure { task ->
-                task.dependsOn(installApiCheckPreCommitTask)
+                task.dependsOn(installUpdateKotlinAbiPreCommitTask)
             }
         }
     }

@@ -12,6 +12,11 @@
 
 - The Kotlin format line endings to `LF` (`LineEnding.UNIX`) instead of the ones from the Git
   attributes
+- `binaryCompatibilityValidator` uses the Kotlin Gradle plugin ABI validation instead of the
+  `org.jetbrains.kotlinx.binary-compatibility-validator` plugin, it must be enabled on each Kotlin
+  project instead of only the root project, `fixChecks` depends on `updateKotlinAbi` and the
+  `apiValidation` function is replaced by `abiValidation`
+- The `checkApi` and `dumpApi` pre-commits to `checkKotlinAbi` and `updateKotlinAbi`
 
 ### Deprecated
 
@@ -35,6 +40,8 @@
 - `pluginUnderTestDependencies`, `pluginUnderTestExternalDependencies` and `pluginUnderTestProjects`
 - The `build` and `.gradle` Kotlin format excludes, as the default includes only cover the source
   set directories
+- `checkApi` and `dumpApi` tasks, use `checkKotlinAbi` and `updateKotlinAbi` instead
+- `org.jetbrains.kotlinx.binary-compatibility-validator` plugin from the version catalog
 
 ### Updated
 

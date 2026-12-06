@@ -14,9 +14,9 @@ Any pre-commit can be installed easily by running:
         - `applyFormat: Property<Boolean>` // false
         - `assemble: Property<Boolean>` // false
         - `checkAnalysis: Property<Boolean>` // false
-        - `checkApi: Property<Boolean>` // false
         - `checkFormat: Property<Boolean>` // false
-        - `dumpApi: Property<Boolean>` // false
+        - `checkKotlinAbi: Property<Boolean>` // false
+        - `updateKotlinAbi: Property<Boolean>` // false
 
 ## Configuration
 
@@ -44,9 +44,9 @@ hubdle {
                 applyFormat.set(true)
                 assemble.set(true)
                 checkAnalysis.set(true)
-                checkApi.set(true)
                 checkFormat.set(true)
-                dumpApi.set(true)
+                checkKotlinAbi.set(true)
+                updateKotlinAbi.set(true)
             }
         }
     }
@@ -72,13 +72,13 @@ hubdle {
 ```
 
 ```shell
-./gradlew installCheckApiPreCommit
-```
-
-```shell
 ./gradlew installCheckFormatPreCommit
 ```
 
 ```shell
-./gradlew installDumpApiPreCommit
+./gradlew installCheckKotlinAbiPreCommit
+```
+
+```shell
+./gradlew installUpdateKotlinAbiPreCommit
 ```

@@ -74,6 +74,7 @@ hubdle {
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeKotlin)
 
                     api(hubdle.jetbrains.kotlin.gradle.plugin.asProvider())
+                    api(hubdle.plugins.codingfeline.buildkonfig.artifact)
                     api(hubdle.plugins.jetbrains.kotlin.plugin.atomicfu.artifact)
                     api(hubdle.plugins.jetbrains.kotlin.plugin.serialization.artifact)
                 }

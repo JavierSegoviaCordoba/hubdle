@@ -647,6 +647,27 @@ hubdle {
 `atomicfu` applies the Kotlin [atomicfu](https://github.com/Kotlin/kotlinx-atomicfu) compiler plugin
 with the JS, JVM and native IR transformations, all `false` by default.
 
+```
+hubdle {
+  kotlin {
+    features {
+      buildKonfig {
+        packageName "com.example"
+        objectName "BuildKonfig"
+        fields [
+          { name "greeting", value "Hello" },
+          { type :int, name "answer", value "42" }
+        ]
+      }
+    }
+  }
+}
+```
+
+`buildKonfig` applies the [BuildKonfig](https://github.com/yshrsmz/BuildKonfig) plugin with the
+package name, the object name and the default config fields. Each field type is `:string`
+(default), `:int`, `:long`, `:float` or `:boolean`.
+
 #### JVM
 
 ```

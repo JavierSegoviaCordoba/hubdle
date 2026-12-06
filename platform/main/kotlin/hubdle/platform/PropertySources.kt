@@ -21,7 +21,7 @@ internal fun Project.findEnvironmentVariable(name: String): String? =
         source.find(name)
     }
 
-internal fun Project.findPropertyOrEnvironmentVariable(
+public fun Project.findPropertyOrEnvironmentVariable(
     property: String,
     variable: String,
 ): String? {

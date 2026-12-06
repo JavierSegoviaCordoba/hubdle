@@ -19,3 +19,13 @@ extension HubdleConfigAnalysisReports with HubdleFeature for HubdleConfigAnalysi
     xml: Bool = true
   }
 }
+
+extension HubdleConfigAnalysisSonar with HubdleFeature for HubdleConfigAnalysis {
+  sonar {
+    hostUrl: String?
+    token: String?
+    organization: String?
+    projectKey: String?
+    projectName: String?
+  }
+}

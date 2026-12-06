@@ -26,6 +26,19 @@ public final class hubdle/platform/HubdleProperties {
 	public static final field INSTANCE Lhubdle/platform/HubdleProperties;
 }
 
+public final class hubdle/platform/HubdleProperties$Analysis {
+	public static final field INSTANCE Lhubdle/platform/HubdleProperties$Analysis;
+}
+
+public final class hubdle/platform/HubdleProperties$Analysis$Sonar {
+	public static final field HostUrl Ljava/lang/String;
+	public static final field INSTANCE Lhubdle/platform/HubdleProperties$Analysis$Sonar;
+	public static final field Organization Ljava/lang/String;
+	public static final field ProjectKey Ljava/lang/String;
+	public static final field ProjectName Ljava/lang/String;
+	public static final field Token Ljava/lang/String;
+}
+
 public final class hubdle/platform/HubdleProperties$Logging {
 	public static final field Enabled Ljava/lang/String;
 	public static final field INSTANCE Lhubdle/platform/HubdleProperties$Logging;
@@ -43,6 +56,7 @@ public final class hubdle/platform/HubdleProperties$Semver {
 
 public final class hubdle/platform/PropertySourcesKt {
 	public static final fun findGradleProperty (Lorg/gradle/api/Project;Ljava/lang/String;)Ljava/lang/String;
+	public static final fun findPropertyOrEnvironmentVariable (Lorg/gradle/api/Project;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 }
 
 public final class hubdle/platform/WithKotlinKt {

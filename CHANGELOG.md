@@ -4,6 +4,7 @@
 
 ### Added
 
+- `jvm { main, test }` to the Hubdle Declarative `kotlin.multiplatform` feature
 - `multiplatform { common { main, test } }` to the Hubdle Declarative `kotlin` feature, `common`
   enabled by default
 - `intellij { plugin { sinceBuild, version, token, jetbrainsMarketplaceCertificateChain,

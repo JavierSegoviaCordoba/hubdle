@@ -1,0 +1,21 @@
+hubdle {
+  kotlin {
+    multiplatform {
+      jvm {
+        main {
+          dependencies {
+            api ["org.example:jvm-api:1.0.0"]
+            implementation ["org.example:jvm-implementation:1.0.0"]
+            compileOnly ["org.example:jvm-compile-only:1.0.0"]
+            runtimeOnly ["org.example:jvm-runtime-only:1.0.0"]
+          }
+        }
+        test {
+          dependencies {
+            implementation ["org.example:jvm-test:1.0.0"]
+          }
+        }
+      }
+    }
+  }
+}

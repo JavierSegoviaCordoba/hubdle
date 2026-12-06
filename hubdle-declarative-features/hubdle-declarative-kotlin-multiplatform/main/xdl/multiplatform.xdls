@@ -17,3 +17,10 @@ extension HubdleKotlinMultiplatformCommon with HubdleFeature for HubdleKotlinMul
     test: HubdleKotlinMultiplatformSourceSet?
   }
 }
+
+extension HubdleKotlinMultiplatformJvm with HubdleFeature for HubdleKotlinMultiplatform {
+  jvm {
+    main: HubdleKotlinMultiplatformSourceSet?
+    test: HubdleKotlinMultiplatformSourceSet?
+  }
+}

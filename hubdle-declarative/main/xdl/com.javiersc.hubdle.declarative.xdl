@@ -52,6 +52,7 @@ plugin {
     :hubdle.declarative.kotlin.jvm.intellij.HubdleKotlinJvmFeaturesIntellijPluginReaction
     :hubdle.declarative.kotlin.multiplatform.HubdleKotlinMultiplatformReaction
     :hubdle.declarative.kotlin.multiplatform.HubdleKotlinMultiplatformCommonReaction
+    :hubdle.declarative.kotlin.multiplatform.HubdleKotlinMultiplatformJvmReaction
   ]
   defaults [
     hubdle.declarative.config.analysis.dsl.HubdleConfigAnalysis {
@@ -68,7 +69,7 @@ plugin {
       reports {
       }
     }
-    jvm {
+    hubdle.declarative.kotlin.jvm.dsl.HubdleKotlinJvm {
       features {
       }
     }

@@ -4,6 +4,8 @@
 
 ### Added
 
+- `install { preCommits { tests, applyFormat, assemble, checkAnalysis, checkApi, checkFormat,
+  dumpApi } }` to the Hubdle Declarative `config` feature
 - `analysis { qodana, qodanaProjectKey, sonar }` to the Hubdle Declarative
   `config.documentation.site` feature
 - `site { }` to the Hubdle Declarative `config.documentation` feature

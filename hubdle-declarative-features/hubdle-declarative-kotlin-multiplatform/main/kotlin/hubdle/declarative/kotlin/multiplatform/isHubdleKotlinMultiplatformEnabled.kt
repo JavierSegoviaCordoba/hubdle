@@ -2,9 +2,11 @@ package hubdle.declarative.kotlin.multiplatform
 
 import hubdle.declarative.kotlin.isHubdleKotlinEnabled
 import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatform
+import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatformAndroid
 import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatformCommon
 import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatformJs
 import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatformJvm
+import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatformJvmAndAndroid
 import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatformLinux
 import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatformMingw
 import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatformNative
@@ -124,5 +126,25 @@ internal fun HubdleKotlinMultiplatformNative.isEffectivelyEnabled(
     project.isFeatureEnabled(
         feature = this,
         path = HubdleKotlinMultiplatformNativeReaction.PATH,
+        parentEnabled = scope.isHubdleKotlinMultiplatformEnabled(project),
+    )
+
+internal fun HubdleKotlinMultiplatformAndroid.isEffectivelyEnabled(
+    project: Project,
+    scope: ReactionScope,
+): Boolean =
+    project.isFeatureEnabled(
+        feature = this,
+        path = HubdleKotlinMultiplatformAndroidReaction.PATH,
+        parentEnabled = scope.isHubdleKotlinMultiplatformEnabled(project),
+    )
+
+internal fun HubdleKotlinMultiplatformJvmAndAndroid.isEffectivelyEnabled(
+    project: Project,
+    scope: ReactionScope,
+): Boolean =
+    project.isFeatureEnabled(
+        feature = this,
+        path = HubdleKotlinMultiplatformJvmAndAndroidReaction.PATH,
         parentEnabled = scope.isHubdleKotlinMultiplatformEnabled(project),
     )

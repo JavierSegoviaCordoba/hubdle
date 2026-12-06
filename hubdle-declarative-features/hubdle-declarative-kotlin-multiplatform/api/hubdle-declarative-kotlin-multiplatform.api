@@ -20,6 +20,25 @@ public final class hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMulti
 	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
 }
 
+public abstract interface class hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformAndroid : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public abstract fun compileSdk ()Lorg/gradle/api/provider/Provider;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformAndroid;
+	public abstract fun main ()Lorg/gradle/api/provider/Provider;
+	public abstract fun minSdk ()Lorg/gradle/api/provider/Provider;
+	public abstract fun namespace ()Lorg/gradle/api/provider/Provider;
+	public abstract fun test ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformAndroid$Impl$ : hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformAndroid {
+	public fun compileSdk ()Lorg/gradle/api/provider/Provider;
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun main ()Lorg/gradle/api/provider/Provider;
+	public fun minSdk ()Lorg/gradle/api/provider/Provider;
+	public fun namespace ()Lorg/gradle/api/provider/Provider;
+	public fun test ()Lorg/gradle/api/provider/Provider;
+}
+
 public abstract interface class hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformApple : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
 	public abstract fun allEnabled ()Lorg/gradle/api/provider/Provider;
 	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformApple;
@@ -97,6 +116,15 @@ public final class hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMulti
 	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
 	public fun main ()Lorg/gradle/api/provider/Provider;
 	public fun test ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract interface class hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformJvmAndAndroid : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformJvmAndAndroid;
+}
+
+public final class hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformJvmAndAndroid$Impl$ : hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformJvmAndAndroid {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
 }
 
 public abstract interface class hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformLinux : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {

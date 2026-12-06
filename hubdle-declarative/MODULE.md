@@ -735,6 +735,29 @@ functions, by default the `kotlin`, `kotlin.test` and extended stdlib `kotlin-te
 `includedSourceSets` are the transformed source sets, by default the ones whose name starts with
 `test` or ends with `Test`.
 
+```
+hubdle {
+  kotlin {
+    features {
+      sqlDelight {
+        databases [
+          {
+            name "Database",
+            packageName "com.example.db",
+            dialect "app.cash.sqldelight:sqlite-3-38-dialect:2.4.1",
+            srcDirs ["main/sqldelight"]
+          }
+        ]
+      }
+    }
+  }
+}
+```
+
+`sqlDelight` applies the [SQLDelight](https://github.com/sqldelight/sqldelight) plugin and registers
+`databases`, each one with its name, package name, optional dialect and source directories, which
+default to `main/sqldelight`.
+
 #### JVM
 
 ```

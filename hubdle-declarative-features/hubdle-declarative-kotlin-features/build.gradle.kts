@@ -12,6 +12,7 @@ xdl()
 val hubdleCatalogVersions: TaskProvider<GenerateCatalogVersionsTask> =
     catalogVersions(
         "hubdle.declarative.kotlin.features",
+        "androidx-activity-compose",
         "javiersc-kotlin",
         "jetbrains-kotlinx-coroutines",
         "jetbrains-kotlinx-serialization",
@@ -75,7 +76,9 @@ hubdle {
 
                     api(hubdle.jetbrains.kotlin.gradle.plugin.asProvider())
                     api(hubdle.plugins.codingfeline.buildkonfig.artifact)
+                    api(hubdle.plugins.jetbrains.compose.artifact)
                     api(hubdle.plugins.jetbrains.kotlin.plugin.atomicfu.artifact)
+                    api(hubdle.plugins.jetbrains.kotlin.plugin.compose.artifact)
                     api(hubdle.plugins.jetbrains.kotlin.plugin.serialization.artifact)
                 }
             }

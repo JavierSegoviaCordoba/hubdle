@@ -1,0 +1,21 @@
+hubdle {
+  kotlin {
+    features {
+      compose {
+      }
+    }
+    jvm {
+      features {
+        jvmVersion 11
+      }
+      main {
+        dependencies {
+          implementation [
+            "org.jetbrains.compose.runtime:runtime:1.13.0",
+            "org.jetbrains.compose.foundation:foundation:1.13.0"
+          ]
+        }
+      }
+    }
+  }
+}

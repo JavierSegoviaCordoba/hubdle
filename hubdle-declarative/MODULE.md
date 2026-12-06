@@ -668,6 +668,21 @@ hubdle {
 package name, the object name and the default config fields. Each field type is `:string`
 (default), `:int`, `:long`, `:float` or `:boolean`.
 
+```
+hubdle {
+  kotlin {
+    features {
+      compose {
+      }
+    }
+  }
+}
+```
+
+`compose` applies the [Compose Multiplatform](https://github.com/JetBrains/compose-multiplatform)
+plugin and the Kotlin Compose compiler plugin, and adds `activity-compose`, with the version of the
+Hubdle catalog, to the `main` source set of the Android projects.
+
 #### JVM
 
 ```

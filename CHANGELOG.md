@@ -4,6 +4,8 @@
 
 ### Added
 
+- `publishing { publishNonSemver, maven { repositories } }` to the Hubdle Declarative `config`
+  feature
 - `testing { options, maxParallelForks, showStandardStreams, sharedTestKitDir }` to the Hubdle
   Declarative `config` feature, enabled by default
 - `install { preCommits { tests, applyFormat, assemble, checkAnalysis, checkApi, checkFormat,

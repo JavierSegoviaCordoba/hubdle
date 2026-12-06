@@ -1,0 +1,21 @@
+package hubdle.declarative.config.publishing.dsl
+
+import hubdle.platform.dsl
+import hubdle.declarative.config.dsl
+
+extension HubdleConfigPublishing with HubdleFeature for HubdleConfig {
+  publishing {
+    publishNonSemver: Bool?
+  }
+}
+
+record MavenRepository {
+  name: String
+  url: String
+}
+
+extension HubdleConfigPublishingMaven with HubdleFeature for HubdleConfigPublishing {
+  maven {
+    repositories: [MavenRepository]?
+  }
+}

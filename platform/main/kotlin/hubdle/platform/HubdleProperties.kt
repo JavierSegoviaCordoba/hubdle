@@ -24,12 +24,26 @@ public object HubdleProperties {
     }
 
     public object Pom {
+        public const val Description: String = "pom.description"
+        public const val DeveloperEmail: String = "pom.developer.email"
+        public const val DeveloperId: String = "pom.developer.id"
+        public const val DeveloperName: String = "pom.developer.name"
+        public const val LicenseName: String = "pom.license.name"
+        public const val LicenseUrl: String = "pom.license.url"
+        public const val Name: String = "pom.name"
+        public const val ScmConnection: String = "pom.scm.connection"
+        public const val ScmDeveloperConnection: String = "pom.scm.developerConnection"
         public const val ScmUrl: String = "pom.scm.url"
+        public const val Url: String = "pom.url"
     }
 
     public object Project {
         public const val Group: String = "project.group"
         public const val MainProjectName: String = "main.project.name"
+    }
+
+    public object Publishing {
+        public const val NonSemver: String = "publishing.nonSemver"
     }
 
     public object Semver {

@@ -4,6 +4,7 @@
 
 ### Added
 
+- `binaryCompatibilityValidator { }` to the Hubdle Declarative `config` feature
 - `coverage { jacoco }` to the Hubdle Declarative `config` feature
 - `sonar { hostUrl, token, organization, projectKey, projectName }` to the Hubdle Declarative
   `config.analysis` feature

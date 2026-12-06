@@ -953,3 +953,27 @@ hubdle {
 
 `common` is enabled by default in every `multiplatform` project, and its `main` and `test` add the
 dependencies of their `dependencies` block to the `commonMain` and `commonTest` source sets.
+
+```
+hubdle {
+  kotlin {
+    multiplatform {
+      jvm {
+        main {
+          dependencies {
+            implementation ["org.example:implementation:1.0.0"]
+          }
+        }
+        test {
+          dependencies {
+            implementation ["org.example:test:1.0.0"]
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+`jvm` adds the JVM target, with its sources in `jvm/main` and `jvm/test`, and its `main` and `test`
+add the dependencies of their `dependencies` block to the `jvmMain` and `jvmTest` source sets.

@@ -33,6 +33,19 @@ public final class hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMulti
 	public fun test ()Lorg/gradle/api/provider/Provider;
 }
 
+public abstract interface class hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformJvm : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformJvm;
+	public abstract fun main ()Lorg/gradle/api/provider/Provider;
+	public abstract fun test ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformJvm$Impl$ : hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformJvm {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun main ()Lorg/gradle/api/provider/Provider;
+	public fun test ()Lorg/gradle/api/provider/Provider;
+}
+
 public abstract interface class hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformSourceSet : hubdle/platform/dsl/HasDependencies {
 	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformSourceSet;
 }

@@ -59,9 +59,11 @@ hubdle {
                 dependencies {
                     api(projects.platform)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeKotlin)
+                    api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeKotlinGradle)
 
                     api(hubdle.plugins.jetbrains.kotlin.compiler.plugin.devkit.compiler.library.artifact)
                     api(hubdle.plugins.jetbrains.kotlin.compiler.plugin.devkit.compiler.plugin.artifact)
+                    api(hubdle.plugins.jetbrains.kotlin.compiler.plugin.devkit.gradle.plugin.artifact)
                     api(hubdle.jetbrains.kotlin.gradle.plugin.asProvider())
                 }
             }

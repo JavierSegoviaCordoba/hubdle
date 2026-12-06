@@ -10,6 +10,7 @@ import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.collections.shouldNotBeEmpty
 import io.kotest.matchers.file.shouldBeAFile
 import io.kotest.matchers.string.shouldContain
+import io.kotest.matchers.string.shouldMatch
 import io.kotest.matchers.string.shouldNotContain
 import java.io.File
 import java.util.zip.ZipEntry
@@ -19,33 +20,65 @@ import kotlin.test.Test
 internal class HubdleKotlinCompilerPluginTest {
 
     @Test
-    fun `GIVEN compilerPlugin WHEN testing and publishing THEN the tests run AND the jar is multi-release`() {
+    fun `DevKit compiler plugin and Gradle plugin are tested and published`() {
         val projectDir: File = devKitSandbox("$BASE_PATH/compiler-plugin-publishing")
+        val compilerDir: File = projectDir.resolve(COMPILER)
         val repository: File = projectDir.resolve("build/m2")
-        build(projectDir, "allTests", "publishToMavenLocal", "-Dmaven.repo.local=$repository")
-            .shouldContain(ENABLED_LOG)
+        val output: String =
+            build(
+                projectDir,
+                "allTests",
+                ":$GRADLE_PLUGIN:allVersionedFunctionalTests",
+                "publishToMavenLocal",
+                "-Dmaven.repo.local=$repository",
+            )
+        output.shouldContain(lifecycle(NAME) { "Feature '$NAME' enabled on ':$COMPILER'" })
+        output.shouldContain(
+            lifecycle(GRADLE_PLUGIN_NAME) {
+                "Feature '$GRADLE_PLUGIN_NAME' enabled on ':$GRADLE_PLUGIN'"
+            }
+        )
+        output.shouldContain(
+            lifecycle(GRADLE_PLUGIN_NAME) {
+                "Project ':$GRADLE_PLUGIN' applies the compiler plugin ':$COMPILER'"
+            }
+        )
 
-        projectDir
+        compilerDir
             .resolve("common/test/data/box")
             .fileNames()
             .shouldContainExactlyInAnyOrder("simple.fir.txt", "simple.ir.txt", "simple.kt")
-        projectDir
+        compilerDir
             .resolve("build/test-gen")
             .walkTopDown()
             .filter { file: File -> file.name == "JvmBoxTestGenerated.java" }
             .map(File::readText)
+            .filter { text: String ->
+                text.contains("""@TestMetadata("$COMPILER/common/test/data/box")""")
+            }
             .filter { text: String -> text.contains("public void testSimple()") }
             .toList()
             .shouldNotBeEmpty()
 
+        output.shouldContain("Task :$COMPILER:installForFunctionalTest")
+        output.shouldMatch(Regex("""(?s).*Task :$GRADLE_PLUGIN:k\d\w*FunctionalTest.*"""))
+        projectDir
+            .resolve("$GRADLE_PLUGIN/build/test-results")
+            .walkTopDown()
+            .filter { file: File ->
+                file.name == "TEST-com.kotlin.devkit.ExampleFunctionalTest.xml"
+            }
+            .toList()
+            .shouldNotBeEmpty()
+
         val groupDir: File = repository.resolve("com/kotlin/devkit")
-        val rootDir: File = groupDir.resolve("$NAME_PUBLISHING/1.2.3")
-        rootDir.resolve("$NAME_PUBLISHING-1.2.3.module").shouldBeAFile()
-        rootDir.resolve("$NAME_PUBLISHING-1.2.3.pom").shouldBeAFile()
+        val rootDir: File = groupDir.resolve("$COMPILER/1.2.3")
+        rootDir.resolve("$COMPILER-1.2.3.module").shouldBeAFile()
+        rootDir.resolve("$COMPILER-1.2.3.pom").shouldBeAFile()
 
         val targetDirs: List<File> =
             groupDir.listFiles().orEmpty().filter { file: File ->
-                file.name.startsWith("$NAME_PUBLISHING-k")
+                file.name.startsWith("$COMPILER-k")
             }
         targetDirs.shouldHaveSize(1)
         val target: String = targetDirs.single().name
@@ -164,7 +197,11 @@ private const val BASE_PATH: String = "kotlin/compiler/devkit"
 
 private const val NAME: String = "compilerPlugin"
 
-private const val NAME_PUBLISHING: String = "compiler-plugin-publishing"
+private const val COMPILER: String = "example-compiler"
+
+private const val GRADLE_PLUGIN: String = "example-gradle-plugin"
+
+private const val GRADLE_PLUGIN_NAME: String = "compilerPluginDevKit"
 
 private const val LOGGING_ENABLED: String = "-Phubdle.logging.enabled=true"
 

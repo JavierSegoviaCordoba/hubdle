@@ -1,0 +1,18 @@
+hubdle {
+  config {
+    group "com.kotlin.devkit"
+  }
+  kotlin {
+    gradlePlugin {
+      plugins [
+        { name "example", id "com.kotlin.devkit.example", implementationClass "com.kotlin.devkit.ExampleGradlePlugin" }
+      ]
+      compilerPluginDevKit {
+        compilerPlugin ":example-compiler"
+      }
+      features {
+        jvmVersion 17
+      }
+    }
+  }
+}

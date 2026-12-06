@@ -1002,6 +1002,35 @@ TestKit plugin, so it is published to the functional tests repository too.
 target compatibility and the Kotlin JVM target, and `jvmToolchain` sets the JVM toolchain instead,
 like `jvm.features`. The `config` features and the `kotlin.features` apply to both.
 
+```
+hubdle {
+  kotlin {
+    gradlePlugin {
+      compilerPluginDevKit {
+        compilerPlugin ":example-compiler"
+        cliVersions {
+          min "2.4.0"
+        }
+        testAgainst ["2.4.10"]
+        useLatestDev false
+        useLatestBootstrap false
+        defaultTestVersion "2.4.21"
+        companionLibraries [":annotations"]
+        pluginId "com.example"
+        generatedClassesPackage "com.example.generated"
+      }
+    }
+  }
+}
+```
+
+`compilerPluginDevKit` builds the Gradle plugin of a Kotlin compiler plugin with the DevKit
+`gradle-plugin` plugin, so the settings must apply the DevKit settings plugin. `compilerPlugin` is a
+project path (`:example-compiler`), the artifact of a project with the same group and version
+(`example-compiler`), or coordinates (`com.example:example-compiler:1.0.0`). The DevKit runs the
+functional tests in `testFunctional/kotlin` against every Kotlin version, one `<version>FunctionalTest`
+task each, and `allVersionedFunctionalTests` runs all of them.
+
 #### JVM
 
 ```

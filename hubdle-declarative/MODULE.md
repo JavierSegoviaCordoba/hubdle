@@ -233,6 +233,34 @@ hubdle {
 
 `readme` is the parent of the README features and it does not configure anything.
 
+```
+hubdle {
+  config {
+    documentation {
+      readme {
+        badges {
+          mainProjectName "example-core"
+          kotlin true
+          mavenCentral true
+          snapshots true
+          build true
+          coverage true
+          quality true
+          techDebt true
+        }
+      }
+    }
+  }
+}
+```
+
+`badges` registers `writeReadmeBadges`, which writes the Kotlin version, Maven Central, snapshots,
+GitHub Actions build and SonarCloud coverage, quality and tech debt badges, all enabled by default,
+above the first title of `README.md`. The artifact is the project group and `mainProjectName`, which
+defaults to the `main.project.name` property or the project name, the repository is the
+`pom.scm.url` property and the Sonar project is the `analysis.sonar.projectKey` property, read as
+`PropertyOrEnvironmentVariable`.
+
 #### Explicit API
 
 ```

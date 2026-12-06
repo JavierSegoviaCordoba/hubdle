@@ -25,6 +25,7 @@ public object HubdleProperties {
 
     public object Project {
         public const val Group: String = "project.group"
+        public const val MainProjectName: String = "main.project.name"
     }
 
     public object Semver {

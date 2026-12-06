@@ -18,8 +18,39 @@ settings {
 ```
 // build.gradle.xdl
 hubdle {
+  enabled PropertyOrEnvironmentVariable { property "hubdle.enabled" }
 }
 ```
 
-A written block is enabled unless `enabled false` is set. `loggingEnabled true`, or the
-`hubdle.logging.enabled` Gradle property, logs what each feature does.
+A feature is applied when its block is written. `enabled` and `loggingEnabled` accept:
+
+- `true` or `false`
+- `GradleProperty { value "name", enabled false }`
+- `EnvironmentVariable { value "NAME", enabled false }`
+- `PropertyOrEnvironmentVariable { property "name", variable "NAME", enabled false }`, where
+  `variable` defaults to `property`
+
+The inner `enabled` is used when the property or the variable is not found.
+
+The `hubdle.<path>.enabled` property, for example `hubdle.enabled`, overrides `enabled`, and the
+`hubdle.logging.enabled` property overrides `loggingEnabled`. Both are read as
+`PropertyOrEnvironmentVariable`.
+
+### Sources
+
+Gradle properties are read from, in this order:
+
+1. The command line (`-P`)
+2. `ORG_GRADLE_PROJECT_` environment variables
+3. `local.properties`
+4. `~/.gradle/gradle.properties`
+5. `gradle.properties`
+
+Environment variables are read from the environment and then from the `.env` file.
+`PropertyOrEnvironmentVariable` reads the command line, `ORG_GRADLE_PROJECT_` environment
+variables, the environment, `local.properties`, `.env`, `~/.gradle/gradle.properties` and
+`gradle.properties`, in this order.
+
+`foo.bar.baz`, `FOO.BAR.BAZ`, `foo_bar_baz` and `FOO_BAR_BAZ` are the same name in every source,
+and camel case words are separated by underscores in uppercase names (`mavenCentral` is
+`MAVEN_CENTRAL`). The exact name wins within a source; different values for its variants fail.

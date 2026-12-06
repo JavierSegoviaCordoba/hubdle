@@ -31,6 +31,41 @@ public final class hubdle/platform/PropertySourcesKt {
 	public static final fun findGradleProperty (Lorg/gradle/api/Project;Ljava/lang/String;)Ljava/lang/String;
 }
 
+public abstract interface class hubdle/platform/dsl/Enabled {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/platform/dsl/Enabled;
+}
+
+public final class hubdle/platform/dsl/Enabled$BoolValue : java/lang/Record, hubdle/platform/dsl/Enabled {
+	public fun <init> (Z)V
+	public final fun equals (Ljava/lang/Object;)Z
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;)Lhubdle/platform/dsl/Enabled$BoolValue;
+	public final fun hashCode ()I
+	public final fun toString ()Ljava/lang/String;
+	public fun value ()Z
+}
+
+public abstract interface class hubdle/platform/dsl/EnvironmentVariable : hubdle/platform/dsl/Enabled, org/gradle/api/xdl/Facade {
+	public abstract fun enabled ()Lorg/gradle/api/provider/Provider;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/platform/dsl/EnvironmentVariable;
+	public abstract fun value ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/platform/dsl/EnvironmentVariable$Impl$ : hubdle/platform/dsl/EnvironmentVariable {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun value ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract interface class hubdle/platform/dsl/GradleProperty : hubdle/platform/dsl/Enabled, org/gradle/api/xdl/Facade {
+	public abstract fun enabled ()Lorg/gradle/api/provider/Provider;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/platform/dsl/GradleProperty;
+	public abstract fun value ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/platform/dsl/GradleProperty$Impl$ : hubdle/platform/dsl/GradleProperty {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun value ()Lorg/gradle/api/provider/Provider;
+}
+
 public abstract interface class hubdle/platform/dsl/Hubdle : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/RootFacade {
 	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/platform/dsl/Hubdle;
 }
@@ -43,5 +78,18 @@ public final class hubdle/platform/dsl/Hubdle$Impl$ : hubdle/platform/dsl/Hubdle
 public abstract interface class hubdle/platform/dsl/HubdleFeature : org/gradle/api/xdl/Facade {
 	public abstract fun enabled ()Lorg/gradle/api/provider/Provider;
 	public abstract fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract interface class hubdle/platform/dsl/PropertyOrEnvironmentVariable : hubdle/platform/dsl/Enabled, org/gradle/api/xdl/Facade {
+	public abstract fun enabled ()Lorg/gradle/api/provider/Provider;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/platform/dsl/PropertyOrEnvironmentVariable;
+	public abstract fun property ()Lorg/gradle/api/provider/Provider;
+	public abstract fun variable ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/platform/dsl/PropertyOrEnvironmentVariable$Impl$ : hubdle/platform/dsl/PropertyOrEnvironmentVariable {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun property ()Lorg/gradle/api/provider/Provider;
+	public fun variable ()Lorg/gradle/api/provider/Provider;
 }
 

@@ -1,8 +1,26 @@
 package hubdle.platform.dsl
 
+type Enabled = Bool | GradleProperty | EnvironmentVariable | PropertyOrEnvironmentVariable
+
+record GradleProperty {
+  value: String
+  enabled: Bool = false
+}
+
+record EnvironmentVariable {
+  value: String
+  enabled: Bool = false
+}
+
+record PropertyOrEnvironmentVariable {
+  property: String
+  variable: String?
+  enabled: Bool = false
+}
+
 trait HubdleFeature {
-  enabled: Bool = true
-  loggingEnabled: Bool = false
+  enabled: Enabled = true
+  loggingEnabled: Enabled = false
 }
 
 root Hubdle with HubdleFeature {

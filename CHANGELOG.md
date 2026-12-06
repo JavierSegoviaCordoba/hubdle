@@ -4,6 +4,7 @@
 
 ### Added
 
+- `languageSettings { optIn }` to the Hubdle Declarative `config` feature
 - `versioning { semver { tagPrefix } }` to the Hubdle Declarative `config` feature
 
 ### Changed

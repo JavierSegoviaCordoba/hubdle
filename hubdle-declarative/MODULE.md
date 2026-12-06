@@ -69,6 +69,26 @@ hubdle {
 
 `group` sets the project group, and it defaults to the `project.group` property.
 
+#### Language settings
+
+```
+hubdle {
+  config {
+    languageSettings {
+      optIn [:experimentalStdlibApi, "org.example.SomeAnnotation"]
+    }
+  }
+}
+```
+
+`optIn` adds the opt-in annotations to every Kotlin source set once a Kotlin plugin is applied. It
+accepts annotation names and these shortcuts: `:experimentalCompilerApi`,
+`:experimentalComposeUiApi`, `:experimentalContracts`, `:experimentalCoroutinesApi`,
+`:experimentalFoundationApi`, `:experimentalLayoutApi`, `:experimentalMaterial3Api`,
+`:experimentalMaterial3WindowSizeClassApi`, `:experimentalMetricApi`,
+`:experimentalSerializationApi`, `:experimentalStdlibApi`, `:experimentalTime`, `:flowPreview`,
+`:ktorInternalAPI` and `:requiresOptIn`.
+
 #### Versioning
 
 ```

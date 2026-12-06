@@ -4,6 +4,7 @@
 
 ### Added
 
+- `readme { }` to the Hubdle Declarative `config.documentation` feature
 - `changelog { }` to the Hubdle Declarative `config.documentation` feature
 - `documentation { api { } }` to the Hubdle Declarative `config` feature
 - `features { jvmVersion, jvmToolchain { javaVersion, vendor, implementation } }` to the Hubdle

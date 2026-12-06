@@ -220,6 +220,19 @@ current version, published by the `generatedChangelogHtml` configuration. The ch
 only in the projects whose semver tag prefix is the `semver.tagPrefix` property, or in every project
 without semver.
 
+```
+hubdle {
+  config {
+    documentation {
+      readme {
+      }
+    }
+  }
+}
+```
+
+`readme` is the parent of the README features and it does not configure anything.
+
 #### Explicit API
 
 ```

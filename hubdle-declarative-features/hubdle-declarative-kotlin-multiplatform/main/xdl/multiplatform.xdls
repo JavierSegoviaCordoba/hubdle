@@ -58,3 +58,57 @@ extension HubdleKotlinMultiplatformWasmWasi with HubdleFeature for HubdleKotlinM
     test: HubdleKotlinMultiplatformSourceSet?
   }
 }
+
+record HubdleKotlinMultiplatformTarget with HubdleFeature {
+  main: HubdleKotlinMultiplatformSourceSet?
+  test: HubdleKotlinMultiplatformSourceSet?
+}
+
+extension HubdleKotlinMultiplatformApple with HubdleFeature for HubdleKotlinMultiplatform {
+  apple {
+    allEnabled: Bool = false
+    main: HubdleKotlinMultiplatformSourceSet?
+    test: HubdleKotlinMultiplatformSourceSet?
+  }
+}
+
+extension HubdleKotlinMultiplatformIos with HubdleFeature for HubdleKotlinMultiplatformApple {
+  ios {
+    allEnabled: Bool = false
+    main: HubdleKotlinMultiplatformSourceSet?
+    test: HubdleKotlinMultiplatformSourceSet?
+    iosArm64: HubdleKotlinMultiplatformTarget?
+    iosSimulatorArm64: HubdleKotlinMultiplatformTarget?
+    iosX64: HubdleKotlinMultiplatformTarget?
+  }
+}
+
+extension HubdleKotlinMultiplatformMacos with HubdleFeature for HubdleKotlinMultiplatformApple {
+  macos {
+    allEnabled: Bool = false
+    main: HubdleKotlinMultiplatformSourceSet?
+    test: HubdleKotlinMultiplatformSourceSet?
+    macosArm64: HubdleKotlinMultiplatformTarget?
+  }
+}
+
+extension HubdleKotlinMultiplatformTvos with HubdleFeature for HubdleKotlinMultiplatformApple {
+  tvos {
+    allEnabled: Bool = false
+    main: HubdleKotlinMultiplatformSourceSet?
+    test: HubdleKotlinMultiplatformSourceSet?
+    tvosArm64: HubdleKotlinMultiplatformTarget?
+    tvosSimulatorArm64: HubdleKotlinMultiplatformTarget?
+  }
+}
+
+extension HubdleKotlinMultiplatformWatchos with HubdleFeature for HubdleKotlinMultiplatformApple {
+  watchos {
+    allEnabled: Bool = false
+    main: HubdleKotlinMultiplatformSourceSet?
+    test: HubdleKotlinMultiplatformSourceSet?
+    watchosArm64: HubdleKotlinMultiplatformTarget?
+    watchosDeviceArm64: HubdleKotlinMultiplatformTarget?
+    watchosSimulatorArm64: HubdleKotlinMultiplatformTarget?
+  }
+}

@@ -1,0 +1,34 @@
+package hubdle.declarative.kotlin.multiplatform.apple
+
+import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatformMacos
+import org.gradle.api.Project
+import org.gradle.api.xdl.Reaction
+import org.gradle.api.xdl.ReactionScope
+
+internal class HubdleKotlinMultiplatformMacosReaction :
+    Reaction<HubdleKotlinMultiplatformMacos, Project> {
+
+    override fun on(data: HubdleKotlinMultiplatformMacos, project: Project, scope: ReactionScope) {
+        if (data.isEffectivelyEnabled(project, scope)) {
+            project.configureAppleGroup(
+                AppleGroup(
+                    feature = data,
+                    name = NAME,
+                    path = PATH,
+                    allEnabled = data.allEnabled().get(),
+                    main = data.main(),
+                    test = data.test(),
+                    targets =
+                        mapOf(
+                            MACOS_ARM64 to data.macosArm64(),
+                        ),
+                )
+            )
+        }
+    }
+
+    companion object {
+        const val NAME: String = "macos"
+        const val PATH: String = "hubdle.kotlin.multiplatform.apple.macos"
+    }
+}

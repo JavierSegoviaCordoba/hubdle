@@ -1031,3 +1031,59 @@ JS target, with its sources in `wasmJs/main` and `wasmJs/test`, and `browser`, `
 its environments. `wasi` adds the Wasm WASI target, with its sources in `wasmWasi/main` and
 `wasmWasi/test`, and `wasmtime` adds its Wasmtime environment. The environments are `false` by
 default, and `js` and `wasi` accept `main` and `test` like `wasm`.
+
+```
+hubdle {
+  kotlin {
+    multiplatform {
+      apple {
+        allEnabled false
+        main {
+          dependencies {
+            implementation ["org.example:implementation:1.0.0"]
+          }
+        }
+        ios {
+          allEnabled false
+          iosArm64 {
+            main {
+              dependencies {
+                implementation ["org.example:ios-arm64:1.0.0"]
+              }
+            }
+          }
+          iosSimulatorArm64 {
+          }
+          iosX64 {
+          }
+        }
+        macos {
+          macosArm64 {
+          }
+        }
+        tvos {
+          tvosArm64 {
+          }
+          tvosSimulatorArm64 {
+          }
+        }
+        watchos {
+          watchosArm64 {
+          }
+          watchosDeviceArm64 {
+          }
+          watchosSimulatorArm64 {
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+`apple` is the parent of the Apple targets, grouped in `ios`, `macos`, `tvos` and `watchos`. Each
+target block adds that target, `allEnabled` adds every target of the group, or of every group in
+`apple`, and a target block with `enabled false` is not added. `apple`, the groups and the targets
+accept `main` and `test` blocks that add the dependencies of their `dependencies` block to their
+source sets, for example `appleMain`, `iosTest` or `iosArm64Main`, with the sources in
+`<name>/main` and `<name>/test`.

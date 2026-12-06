@@ -72,3 +72,12 @@ public final class hubdle/declarative/config/documentation/dsl/HubdleConfigDocum
 	public fun techDebt ()Lorg/gradle/api/provider/Provider;
 }
 
+public abstract interface class hubdle/declarative/config/documentation/dsl/HubdleConfigDocumentationSite : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/config/documentation/dsl/HubdleConfigDocumentationSite;
+}
+
+public final class hubdle/declarative/config/documentation/dsl/HubdleConfigDocumentationSite$Impl$ : hubdle/declarative/config/documentation/dsl/HubdleConfigDocumentationSite {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+}
+

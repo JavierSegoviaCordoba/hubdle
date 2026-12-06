@@ -64,6 +64,7 @@ hubdle {
                     api(hubdle.plugins.javiersc.semver.artifact)
                     api(hubdle.plugins.jetbrains.changelog.artifact)
                     api(hubdle.plugins.jetbrains.dokka.artifact)
+                    api(hubdle.plugins.vyarus.mkdocs.artifact)
 
                     implementation(hubdle.eclipse.jgit)
                 }

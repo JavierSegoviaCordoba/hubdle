@@ -13,6 +13,7 @@ val hubdleCatalogVersions: TaskProvider<GenerateCatalogVersionsTask> =
     catalogVersions(
         "hubdle.declarative.kotlin.features",
         "androidx-activity-compose",
+        "cash-molecule",
         "javiersc-kotlin",
         "jetbrains-kotlinx-coroutines",
         "jetbrains-kotlinx-serialization",

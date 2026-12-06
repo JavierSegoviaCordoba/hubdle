@@ -701,6 +701,21 @@ plugins. `functions` are the generated copy functions, `:copy` and `:invoke` by 
 `visibility` is the visibility of the generated functions: `:auto` (default), `:public`,
 `:internal`, `:protected` or `:private`.
 
+```
+hubdle {
+  kotlin {
+    features {
+      molecule {
+      }
+    }
+  }
+}
+```
+
+`molecule` applies the Kotlin Compose compiler plugin and adds the
+[Molecule](https://github.com/cashapp/molecule) `molecule-runtime`, with the version of the Hubdle
+catalog, to the `main` and `commonMain` source sets.
+
 #### JVM
 
 ```

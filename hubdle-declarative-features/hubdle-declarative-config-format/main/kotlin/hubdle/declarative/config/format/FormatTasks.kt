@@ -1,5 +1,6 @@
 package hubdle.declarative.config.format
 
+import hubdle.platform.tasks.FixChecksTask
 import org.gradle.api.DefaultTask
 import org.gradle.api.Project
 import org.gradle.api.Task
@@ -89,6 +90,9 @@ internal object FormatTasks {
             }
         }
         val applyFormat: TaskProvider<ApplyFormatTask> = ApplyFormatTask.register(project)
+        project.tasks.withType(FixChecksTask::class.java).configureEach { task: FixChecksTask ->
+            task.dependsOn(applyFormat)
+        }
         project.withKotlin {
             val checkKotlinFormat: TaskProvider<CheckKotlinFormatTask> =
                 CheckKotlinFormatTask.register(project)

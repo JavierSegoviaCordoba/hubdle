@@ -46,6 +46,8 @@ internal class HubdleConfigFormatTest {
             )
             shouldContainInOrder(":spotlessApply SKIPPED", ":applyFormat SKIPPED")
         }
+        build(projectDir, "fixChecks", "--dry-run")
+            .shouldContainInOrder(":applyFormat SKIPPED", ":fixChecks SKIPPED")
     }
 
     @Test

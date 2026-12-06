@@ -3,6 +3,9 @@ package hubdle.declarative
 import hubdle.platform.dsl.Hubdle
 import hubdle.platform.isEffectivelyEnabled
 import hubdle.platform.logLifecycle
+import hubdle.platform.tasks.FixChecksTask
+import hubdle.platform.tasks.GenerateTask
+import hubdle.platform.tasks.TestsTask
 import org.gradle.api.Project
 import org.gradle.api.plugins.BasePlugin
 import org.gradle.api.xdl.Reaction
@@ -14,6 +17,9 @@ internal class HubdleReaction : Reaction<Hubdle, Project> {
         if (data.isEffectivelyEnabled(project)) {
             project.logLifecycle(data, NAME) { "Feature '$NAME' enabled on '${project.path}'" }
             project.pluginManager.apply(BasePlugin::class.java)
+            FixChecksTask.register(project)
+            GenerateTask.register(project)
+            TestsTask.register(project)
         }
     }
 

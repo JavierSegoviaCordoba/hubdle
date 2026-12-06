@@ -1,0 +1,21 @@
+hubdle {
+  kotlin {
+    multiplatform {
+      js {
+        main {
+          dependencies {
+            api ["org.example:js-api:1.0.0"]
+            implementation ["org.example:js-implementation:1.0.0"]
+            compileOnly ["org.example:js-compile-only:1.0.0"]
+            runtimeOnly ["org.example:js-runtime-only:1.0.0"]
+          }
+        }
+        test {
+          dependencies {
+            implementation ["org.example:js-test:1.0.0"]
+          }
+        }
+      }
+    }
+  }
+}

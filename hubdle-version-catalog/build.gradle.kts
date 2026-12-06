@@ -1,11 +1,8 @@
 import com.javiersc.gradle.properties.extensions.getStringProperty
 import com.javiersc.gradle.version.GradleVersion
+import com.javiersc.hubdle.logic.kotlinVersion
 import com.javiersc.hubdle.logic.mapIfKotlinVersionIsProvided
 import com.javiersc.hubdle.logic.semverStage
-import com.javiersc.kotlin.stdlib.isNotNullNorBlank
-
-val kotlinVersion: String? =
-    getStringProperty("kotlinVersion").orNull.takeIf(String?::isNotNullNorBlank)
 
 val isPublishToMavenLocalTest: Boolean =
     gradle.startParameter.taskNames.contains("publishToMavenLocalTest")
@@ -29,9 +26,9 @@ hubdle {
                 tagPrefix.set(if (!isPublishToMavenLocalTest) "c" else "")
                 val hasSameTagPrefix =
                     getStringProperty("semver.tagPrefix").orNull == tagPrefix.get()
-                val mappedKotlinVersion: String = kotlinVersion.orEmpty()
-                val stage: String = semverStage
+                val mappedKotlinVersion: String = kotlinVersion.get()
                 if (mappedKotlinVersion.isNotBlank() && hasSameTagPrefix) {
+                    val stage: String = semverStage.get()
                     mapVersion { gradleVersion: GradleVersion ->
                         gradleVersion.mapIfKotlinVersionIsProvided(mappedKotlinVersion, stage)
                     }
@@ -44,8 +41,8 @@ hubdle {
         versionCatalogs {
             catalog {
                 toml(rootDir.resolve("gradle/hubdle.libs.versions.toml"))
-                if (kotlinVersion.isNotNullNorBlank()) {
-                    version("jetbrains-kotlin", kotlinVersion)
+                if (kotlinVersion.get().isNotBlank()) {
+                    version("jetbrains-kotlin", kotlinVersion.get())
                 }
             }
         }

@@ -21,9 +21,9 @@ hubdle {
             semver { //
                 tagPrefix.set("d")
                 val hasSameTagPrefix: Boolean = getSemverTagPrefixOrElse("d") == tagPrefix.get()
-                val mappedKotlinVersion: String = kotlinVersion.orEmpty()
-                val stage: String = semverStage
+                val mappedKotlinVersion: String = kotlinVersion.get()
                 if (mappedKotlinVersion.isNotBlank() && hasSameTagPrefix) {
+                    val stage: String = semverStage.get()
                     mapVersion { gradleVersion: GradleVersion ->
                         gradleVersion.mapIfKotlinVersionIsProvided(mappedKotlinVersion, stage)
                     }
@@ -32,7 +32,7 @@ hubdle {
         }
         testing {
             test { //
-                systemProperties["KOTLIN_VERSION"] = kotlinVersion.orEmpty()
+                systemProperties["KOTLIN_VERSION"] = kotlinVersion.get()
             }
         }
     }

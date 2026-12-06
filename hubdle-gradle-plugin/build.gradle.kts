@@ -3,14 +3,13 @@ import com.javiersc.gradle.properties.extensions.getStringProperty
 import com.javiersc.gradle.version.GradleVersion
 import com.javiersc.hubdle.logic.GenerateHubdleTask
 import com.javiersc.hubdle.logic.GenerateHubdleTask.HubdleDependency
+import com.javiersc.hubdle.logic.kotlinVersion
 import com.javiersc.hubdle.logic.mapIfKotlinVersionIsProvided
 import com.javiersc.hubdle.logic.semverStage
-import com.javiersc.kotlin.stdlib.isNotNullNorBlank
 import kotlin.jvm.optionals.getOrNull
+import org.gradle.api.provider.Provider
 import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 
-val kotlinVersion: String? =
-    getStringProperty("kotlinVersion").orNull.takeIf(String?::isNotNullNorBlank)
 val semverTagPrefix: String =
     getStringProperty("semver.tagPrefix").orNull.takeIf { it != "null" } ?: "p"
 
@@ -37,9 +36,9 @@ hubdle {
             semver { //
                 tagPrefix.set("p")
                 val hasSameTagPrefix: Boolean = semverTagPrefix == tagPrefix.get()
-                val mappedKotlinVersion: String = kotlinVersion.orEmpty()
-                val stage: String = semverStage
+                val mappedKotlinVersion: String = kotlinVersion.get()
                 if (mappedKotlinVersion.isNotBlank() && hasSameTagPrefix) {
+                    val stage: String = semverStage.get()
                     mapVersion { gradleVersion: GradleVersion ->
                         gradleVersion.mapIfKotlinVersionIsProvided(mappedKotlinVersion, stage)
                     }
@@ -48,7 +47,7 @@ hubdle {
         }
         testing {
             test { //
-                systemProperties["KOTLIN_VERSION"] = kotlinVersion.orEmpty()
+                systemProperties["KOTLIN_VERSION"] = kotlinVersion.get()
             }
         }
     }

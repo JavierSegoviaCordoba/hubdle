@@ -596,6 +596,21 @@ framework of the first test task (`kotlin-test-junit`, `kotlin-test-junit5` or
 `kotlin-test-testng`) to the `test`, `testFixtures`, `testIntegration` and `testFunctional` source
 sets, with the version of the Hubdle catalog. It is enabled by default in every `features`.
 
+```
+hubdle {
+  kotlin {
+    features {
+      kotest {
+      }
+    }
+  }
+}
+```
+
+`kotest` adds the [Kotest](https://kotest.io) `kotest-assertions-core` to the `test`, `commonTest`,
+`testFixtures`, `testIntegration` and `testFunctional` source sets, with the version of the Hubdle
+catalog.
+
 #### JVM
 
 ```

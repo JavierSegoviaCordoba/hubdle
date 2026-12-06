@@ -38,3 +38,12 @@ public final class hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesEx
 	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
 }
 
+public abstract interface class hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesKotest : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesKotest;
+}
+
+public final class hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesKotest$Impl$ : hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesKotest {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+}
+

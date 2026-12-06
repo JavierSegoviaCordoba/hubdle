@@ -1,3 +1,4 @@
+import com.javiersc.gradle.extensions.version.catalogs.artifact
 import com.javiersc.hubdle.logic.GenerateCatalogVersionsTask
 import com.javiersc.hubdle.logic.catalogVersions
 import com.javiersc.hubdle.logic.getSemverTagPrefixOrElse
@@ -13,7 +14,9 @@ val hubdleCatalogVersions: TaskProvider<GenerateCatalogVersionsTask> =
         "hubdle.declarative.kotlin.features",
         "javiersc-kotlin",
         "jetbrains-kotlinx-coroutines",
+        "jetbrains-kotlinx-serialization",
         "kotest-assertions-core",
+        "softwork-kotlinx-serialization",
     )
 
 hubdle {
@@ -71,6 +74,7 @@ hubdle {
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeKotlin)
 
                     api(hubdle.jetbrains.kotlin.gradle.plugin.asProvider())
+                    api(hubdle.plugins.jetbrains.kotlin.plugin.serialization.artifact)
                 }
             }
         }

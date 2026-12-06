@@ -611,6 +611,25 @@ hubdle {
 `testFixtures`, `testIntegration` and `testFunctional` source sets, with the version of the Hubdle
 catalog.
 
+```
+hubdle {
+  kotlin {
+    features {
+      serialization {
+        csv false
+        flf false
+        json true
+      }
+    }
+  }
+}
+```
+
+`serialization` applies the Kotlin serialization plugin and adds `kotlinx-serialization-core` to the
+`main` and `commonMain` source sets, with `kotlinx-serialization-json` when `json` is `true`
+(default), and the [softwork](https://github.com/hfhbd/kotlinx-serialization-csv) CSV and FLF formats
+when `csv` and `flf` are `true` (both `false` by default), with the versions of the Hubdle catalog.
+
 #### JVM
 
 ```

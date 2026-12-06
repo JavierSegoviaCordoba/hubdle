@@ -22,3 +22,11 @@ extension HubdleKotlinFeaturesKotest with HubdleFeature for HubdleKotlinFeatures
   kotest {
   }
 }
+
+extension HubdleKotlinFeaturesSerialization with HubdleFeature for HubdleKotlinFeatures {
+  serialization {
+    csv: Bool = false
+    flf: Bool = false
+    json: Bool = true
+  }
+}

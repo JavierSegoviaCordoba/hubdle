@@ -100,6 +100,7 @@ private val PUBLISHABLE_PLUGIN_IDS: List<String> =
         "com.android.library",
         "org.jetbrains.kotlin.jvm",
         "org.jetbrains.kotlin.multiplatform",
+        "version-catalog",
     )
 private const val MAVEN_PUBLISH_PLUGIN_ID: String = "maven-publish"
 private const val VANNIKTECH_MAVEN_PUBLISH_PLUGIN_ID: String = "com.vanniktech.maven.publish"

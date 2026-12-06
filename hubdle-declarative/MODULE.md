@@ -528,6 +528,33 @@ hubdle {
 plugin with `tagPrefix`, which defaults to the `semver.tagPrefix` property in the root project and
 to an empty string in the rest.
 
+### Gradle
+
+```
+hubdle {
+  gradle {
+  }
+}
+```
+
+`gradle` is the parent of the Gradle features. Gradle plugins and the libraries they depend on are
+Kotlin projects: `kotlin { gradlePlugin { } }` and `kotlin { gradleLibrary { } }`.
+
+#### Version catalogs
+
+```
+hubdle {
+  gradle {
+    versionCatalogs {
+      toml "gradle/libs.versions.toml"
+    }
+  }
+}
+```
+
+`versionCatalogs` applies the `version-catalog` plugin with the catalog from `toml`, a path relative
+to the project, and `publishing` publishes it.
+
 ### Kotlin
 
 ```

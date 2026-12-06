@@ -62,6 +62,7 @@ hubdle {
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeConfigVersioning)
 
                     api(hubdle.jetbrains.kotlin.gradle.plugin.asProvider())
+                    api(hubdle.plugins.gradle.plugin.publish.artifact)
                     api(hubdle.plugins.vanniktech.maven.publish.artifact)
                 }
             }

@@ -461,6 +461,22 @@ properties, when the build runs a publish task that is not a Maven local one and
 semantic version that is not a snapshot, or when `shouldSign`, which defaults to the
 `publishing.sign` property, is `true`. The plugin defaults activate it in every `publishing`.
 
+```
+hubdle {
+  config {
+    publishing {
+      gradlePortal {
+      }
+    }
+  }
+}
+```
+
+`gradlePortal` applies the [Plugin Publish](https://plugins.gradle.org/docs/publish-plugin) plugin
+to the projects with `java-gradle-plugin`, and `publishPlugins` depends on `checkIsSemver` and runs
+only in the projects whose semver tag prefix is the `semver.tagPrefix` property, or in every
+project without semver. The plugin defaults activate it in every `publishing`.
+
 #### Testing
 
 ```

@@ -22,6 +22,15 @@ public final class hubdle/declarative/config/publishing/dsl/HubdleConfigPublishi
 	public fun publishNonSemver ()Lorg/gradle/api/provider/Provider;
 }
 
+public abstract interface class hubdle/declarative/config/publishing/dsl/HubdleConfigPublishingGradlePortal : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/config/publishing/dsl/HubdleConfigPublishingGradlePortal;
+}
+
+public final class hubdle/declarative/config/publishing/dsl/HubdleConfigPublishingGradlePortal$Impl$ : hubdle/declarative/config/publishing/dsl/HubdleConfigPublishingGradlePortal {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+}
+
 public abstract interface class hubdle/declarative/config/publishing/dsl/HubdleConfigPublishingMaven : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
 	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/config/publishing/dsl/HubdleConfigPublishingMaven;
 	public abstract fun repositories ()Lorg/gradle/api/provider/Provider;

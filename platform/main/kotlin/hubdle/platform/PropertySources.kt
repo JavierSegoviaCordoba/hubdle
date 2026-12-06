@@ -8,12 +8,31 @@ import org.gradle.api.Project
 
 private const val GRADLE_PROPERTIES_FILE_NAME: String = "gradle.properties"
 private const val LOCAL_PROPERTIES_FILE_NAME: String = "local.properties"
+private const val DOT_ENV_FILE_NAME: String = ".env"
 private const val GRADLE_PROJECT_ENVIRONMENT_VARIABLE_PREFIX: String = "ORG_GRADLE_PROJECT_"
 
 public fun Project.findGradleProperty(name: String): String? =
     gradlePropertySources.firstNotNullOfOrNull { source: PropertySource ->
         source.find(name)
     }
+
+internal fun Project.findPropertyOrEnvironmentVariable(
+    property: String,
+    variable: String,
+): String? {
+    val lookups: List<Pair<PropertySource, String>> = buildList {
+        add(commandLineSource to property)
+        add(gradleProjectEnvironmentVariablesSource to property)
+        add(environmentVariablesSource to variable)
+        addAll(localPropertiesSources.map { source: PropertySource -> source to property })
+        addAll(dotEnvSources.map { source: PropertySource -> source to variable })
+        add(userGradlePropertiesSource to property)
+        addAll(gradlePropertiesSources.map { source: PropertySource -> source to property })
+    }
+    return lookups.firstNotNullOfOrNull { (source: PropertySource, name: String) ->
+        source.find(name)
+    }
+}
 
 internal fun String.toBooleanValue(name: String): Boolean =
     trim().lowercase().toBooleanStrictOrNull()
@@ -68,6 +87,12 @@ private val Project.gradleProjectEnvironmentVariablesSource: PropertySource
             providers.environmentVariable("$GRADLE_PROJECT_ENVIRONMENT_VARIABLE_PREFIX$name").orNull
         }
 
+private val Project.environmentVariablesSource: PropertySource
+    get() =
+        PropertySource("the environment variables") { name: String ->
+            providers.environmentVariable(name).orNull
+        }
+
 private val Project.localPropertiesSources: List<PropertySource>
     get() = directories.map { directory: File ->
         propertiesSource(directory.resolve(LOCAL_PROPERTIES_FILE_NAME))
@@ -79,6 +104,11 @@ private val Project.userGradlePropertiesSource: PropertySource
 private val Project.gradlePropertiesSources: List<PropertySource>
     get() = directories.map { directory: File ->
         propertiesSource(directory.resolve(GRADLE_PROPERTIES_FILE_NAME))
+    }
+
+private val Project.dotEnvSources: List<PropertySource>
+    get() = directories.map { directory: File ->
+        dotEnvSource(directory.resolve(DOT_ENV_FILE_NAME))
     }
 
 private val Project.directories: List<File>
@@ -102,3 +132,27 @@ private fun Project.propertiesSource(file: File): PropertySource {
 
 private fun Project.fileText(file: File): String? =
     providers.fileContents(objects.fileProperty().fileValue(file)).asText.orNull
+
+private fun Project.dotEnvSource(file: File): PropertySource {
+    val variables: Map<String, String> by lazy { fileText(file)?.parseDotEnv().orEmpty() }
+    return PropertySource("'${file.path}'") { name: String -> variables[name] }
+}
+
+private fun String.parseDotEnv(): Map<String, String> =
+    lineSequence()
+        .map(String::trim)
+        .filter { line: String -> line.isNotEmpty() && !line.startsWith("#") }
+        .map { line: String -> line.removePrefix("export ").trim() }
+        .mapNotNull { line: String ->
+            val separatorIndex: Int = line.indexOf('=')
+            if (separatorIndex <= 0) null
+            else
+                line.substring(0, separatorIndex).trim() to
+                    line.substring(separatorIndex + 1).trim().unquoted()
+        }
+        .toMap()
+
+private fun String.unquoted(): String {
+    val isQuoted: Boolean = length >= 2 && first() == last() && (first() == '"' || first() == '\'')
+    return if (isQuoted) substring(1, length - 1) else this
+}

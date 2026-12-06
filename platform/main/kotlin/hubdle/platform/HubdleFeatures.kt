@@ -17,7 +17,8 @@ public fun Project.isFeatureEnabled(
     parentEnabled: Boolean,
 ): Boolean {
     val name: String = "$path.enabled"
-    val enabledOverride: Boolean? = findGradleProperty(name)?.toBooleanValue(name)
+    val enabledOverride: Boolean? =
+        findPropertyOrEnvironmentVariable(name, name)?.toBooleanValue(name)
     return parentEnabled && (enabledOverride ?: feature.enabled().get())
 }
 
@@ -35,7 +36,8 @@ public fun Project.logLifecycle(
     message: () -> String,
 ) {
     val name: String = HubdleProperties.Logging.Enabled
-    val loggingOverride: Boolean? = findGradleProperty(name)?.toBooleanValue(name)
+    val loggingOverride: Boolean? =
+        findPropertyOrEnvironmentVariable(name, name)?.toBooleanValue(name)
     if (loggingOverride ?: feature.loggingEnabled().get()) {
         val label: String = "[HUBDLE|$featureName]".ansiColor(Cyan)
         val content: String = message().ansiColor(Yellow)

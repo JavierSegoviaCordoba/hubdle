@@ -82,18 +82,23 @@ hubdle {
 hubdle {
   config {
     analysis {
-      ignoreFailures false
-      includes ["**/*.kt"]
-      excludes ["**/generated/**"]
+      detekt {
+        ignoreFailures false
+        includes ["**/*.kt"]
+        excludes ["**/generated/**"]
+      }
     }
   }
 }
 ```
 
-`analysis` applies [detekt](https://detekt.dev) on top of its default config, with the Hubdle
-config that allows underscores in package names. Its sources are the Kotlin source directories,
-without the build directory, once a Kotlin plugin is applied. `ignoreFailures` defaults to `true`,
-`includes` replaces the default `**/*.kt` and `**/*.kts` patterns, and `excludes` adds patterns to
+`analysis` is the parent of the analysis tools, `detekt` and `sonar`, and it does not apply any of
+them.
+
+`detekt` applies [detekt](https://detekt.dev) on top of its default config, with the Hubdle config
+that allows underscores in package names. Its sources are the Kotlin source directories, without
+the build directory, once a Kotlin plugin is applied. `ignoreFailures` defaults to `true`,
+`includes` adds patterns to the default `**/*.kt` and `**/*.kts`, and `excludes` adds patterns to
 `**/build/**`.
 
 ```

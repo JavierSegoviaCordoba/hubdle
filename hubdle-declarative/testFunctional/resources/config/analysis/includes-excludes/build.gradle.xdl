@@ -1,8 +1,10 @@
 hubdle {
   config {
     analysis {
-      includes ["**/Included.kt", "**/Excluded.kt"]
-      excludes ["**/Excluded.kt"]
+      detekt {
+        includes ["**/Included.kt"]
+        excludes ["**/Excluded.kt"]
+      }
     }
   }
   kotlin {

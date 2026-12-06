@@ -12,13 +12,22 @@ public final class com/javiersc/hubdle/hubdle/declarative/config/analysis/Hubdle
 }
 
 public abstract interface class hubdle/declarative/config/analysis/dsl/HubdleConfigAnalysis : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
-	public abstract fun excludes ()Lorg/gradle/api/provider/Provider;
 	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/config/analysis/dsl/HubdleConfigAnalysis;
+}
+
+public final class hubdle/declarative/config/analysis/dsl/HubdleConfigAnalysis$Impl$ : hubdle/declarative/config/analysis/dsl/HubdleConfigAnalysis {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract interface class hubdle/declarative/config/analysis/dsl/HubdleConfigAnalysisDetekt : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public abstract fun excludes ()Lorg/gradle/api/provider/Provider;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/config/analysis/dsl/HubdleConfigAnalysisDetekt;
 	public abstract fun ignoreFailures ()Lorg/gradle/api/provider/Provider;
 	public abstract fun includes ()Lorg/gradle/api/provider/Provider;
 }
 
-public final class hubdle/declarative/config/analysis/dsl/HubdleConfigAnalysis$Impl$ : hubdle/declarative/config/analysis/dsl/HubdleConfigAnalysis {
+public final class hubdle/declarative/config/analysis/dsl/HubdleConfigAnalysisDetekt$Impl$ : hubdle/declarative/config/analysis/dsl/HubdleConfigAnalysisDetekt {
 	public fun enabled ()Lorg/gradle/api/provider/Provider;
 	public fun excludes ()Lorg/gradle/api/provider/Provider;
 	public fun ignoreFailures ()Lorg/gradle/api/provider/Provider;

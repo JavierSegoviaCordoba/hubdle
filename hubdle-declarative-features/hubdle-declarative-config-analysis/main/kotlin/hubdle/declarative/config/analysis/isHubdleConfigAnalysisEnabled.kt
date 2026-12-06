@@ -1,6 +1,7 @@
 package hubdle.declarative.config.analysis
 
 import hubdle.declarative.config.analysis.dsl.HubdleConfigAnalysis
+import hubdle.declarative.config.analysis.dsl.HubdleConfigAnalysisDetekt
 import hubdle.declarative.config.analysis.dsl.HubdleConfigAnalysisReports
 import hubdle.declarative.config.analysis.dsl.HubdleConfigAnalysisSonar
 import hubdle.declarative.config.isHubdleConfigEnabled
@@ -16,6 +17,16 @@ internal fun HubdleConfigAnalysis.isEffectivelyEnabled(
         feature = this,
         path = HubdleConfigAnalysisReaction.PATH,
         parentEnabled = scope.isHubdleConfigEnabled(project),
+    )
+
+internal fun HubdleConfigAnalysisDetekt.isEffectivelyEnabled(
+    project: Project,
+    scope: ReactionScope,
+): Boolean =
+    project.isFeatureEnabled(
+        feature = this,
+        path = HubdleConfigAnalysisDetektReaction.PATH,
+        parentEnabled = scope.isHubdleConfigAnalysisEnabled(project),
     )
 
 internal fun HubdleConfigAnalysisReports.isEffectivelyEnabled(

@@ -9,7 +9,8 @@
 - `sonar { hostUrl, token, organization, projectKey, projectName }` to the Hubdle Declarative
   `config.analysis` feature
 - `reports { md, html, sarif, xml }` to the Hubdle Declarative `config.analysis` feature
-- `analysis { ignoreFailures, includes, excludes }` to the Hubdle Declarative `config` feature
+- `analysis { detekt { ignoreFailures, includes, excludes } }` to the Hubdle Declarative `config`
+  feature
 - `prepareKotlinIdeaImport` lifecycle task to Hubdle Declarative
 - `testIntegration { }` and `testFunctional { }` to the Hubdle Declarative `kotlin.jvm` feature
 - `testFixtures { }` to the Hubdle Declarative `kotlin.jvm` feature

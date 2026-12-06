@@ -15,9 +15,11 @@ import kotlin.test.Test
 internal class HubdleConfigAnalysisTest {
 
     @Test
-    fun `GIVEN analysis WHEN building THEN detekt generates the reports with the Hubdle config`() {
+    fun `GIVEN detekt WHEN building THEN detekt generates the reports with the Hubdle config`() {
         val projectDir: File = xdlSandbox("config/analysis/analysis")
-        build(projectDir, "build").shouldContain(ANALYSIS_ENABLED_LOG)
+        val output: String = build(projectDir, "build")
+        output.shouldContain(ANALYSIS_ENABLED_LOG)
+        output.shouldContain(DETEKT_ENABLED_LOG)
         val detektDir: File = projectDir.resolve("build/reports/detekt")
         detektDir.shouldBeADirectory()
         detektDir.resolve("detekt.md").shouldBeAFile()
@@ -29,7 +31,7 @@ internal class HubdleConfigAnalysisTest {
     }
 
     @Test
-    fun `GIVEN analysis without ignoring failures WHEN building THEN the build fails`() {
+    fun `GIVEN detekt without ignoring failures WHEN building THEN the build fails`() {
         GradleBuilder.buildAndFail(
                 xdlGradleVersion,
                 xdlSandbox("config/analysis/ignore-failures"),
@@ -40,13 +42,13 @@ internal class HubdleConfigAnalysisTest {
     }
 
     @Test
-    fun `GIVEN includes and excludes WHEN building THEN detekt analyzes only the included files`() {
+    fun `GIVEN includes and excludes WHEN building THEN they are added to the detekt patterns`() {
         val projectDir: File = xdlSandbox("config/analysis/includes-excludes")
         build(projectDir, "build")
         val report: String = projectDir.resolve("build/reports/detekt/detekt.md").readText()
         report.shouldContain("Included.kt")
+        report.shouldContain("Other.kt")
         report.shouldNotContain("Excluded.kt")
-        report.shouldNotContain("Other.kt")
     }
 
     @Test
@@ -72,12 +74,30 @@ internal class HubdleConfigAnalysisTest {
     }
 
     @Test
-    fun `GIVEN analysis disabled WHEN building THEN detekt is not applied`() {
+    fun `GIVEN detekt disabled WHEN building THEN detekt is not applied`() {
+        val output: String = build(xdlSandbox("config/analysis/detekt-disabled"), "tasks", "--all")
+        output.shouldContain(ANALYSIS_ENABLED_LOG)
+        output.shouldNotContain(DETEKT_ENABLED_LOG)
+        output.shouldNotContain("detekt - ")
+    }
+
+    @Test
+    fun `GIVEN analysis without tools WHEN building THEN detekt and Sonar are not applied`() {
+        val output: String =
+            build(xdlSandbox("config/analysis/analysis-without-tools"), "tasks", "--all")
+        output.shouldContain(ANALYSIS_ENABLED_LOG)
+        output.shouldNotContain("detekt")
+        output.shouldNotContain("sonar")
+    }
+
+    @Test
+    fun `GIVEN analysis disabled WHEN building THEN detekt and Sonar are not applied`() {
         val output: String =
             build(xdlSandbox("config/analysis/analysis-disabled"), "tasks", "--all")
         output.shouldContain(CONFIG_ENABLED_LOG)
         output.shouldNotContain(ANALYSIS_ENABLED_LOG)
         output.shouldNotContain("detekt")
+        output.shouldNotContain("sonar")
     }
 }
 
@@ -85,6 +105,8 @@ private val CONFIG_ENABLED_LOG: String = lifecycle("config") { "Feature 'config'
 
 private val ANALYSIS_ENABLED_LOG: String =
     lifecycle("analysis") { "Feature 'analysis' enabled on ':'" }
+
+private val DETEKT_ENABLED_LOG: String = lifecycle("detekt") { "Feature 'detekt' enabled on ':'" }
 
 private val REPORTS_ENABLED_LOG: String =
     lifecycle("reports") { "Feature 'reports' enabled on ':'" }

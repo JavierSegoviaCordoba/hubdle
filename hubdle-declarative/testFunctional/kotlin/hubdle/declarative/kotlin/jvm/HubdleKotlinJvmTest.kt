@@ -52,6 +52,25 @@ internal class HubdleKotlinJvmTest {
     }
 
     @Test
+    fun `GIVEN testFixtures WHEN building THEN the fixtures see main AND test sees the fixtures`() {
+        val projectDir: File = xdlSandbox("kotlin/jvm/test-fixtures")
+        build(projectDir, "build")
+        val buildDir: File = projectDir.resolve("build")
+        buildDir
+            .resolve("classes/kotlin/testFixtures/com/kotlin/jvm/KotlinJvmFixture.class")
+            .shouldExist()
+        buildDir.resolve("test-results/test/TEST-com.kotlin.jvm.KotlinJvmTest.xml").shouldExist()
+        build(projectDir, "dependencies", "--configuration", "testFixturesRuntimeClasspath")
+            .shouldContain("org.jetbrains.kotlin:kotlin-reflect")
+    }
+
+    @Test
+    fun `GIVEN jvm without testFixtures WHEN building THEN there are no fixtures`() {
+        build(xdlSandbox("kotlin/jvm/source-sets"), "tasks", "--all")
+            .shouldNotContain("compileTestFixturesKotlin")
+    }
+
+    @Test
     fun `GIVEN jvm disabled WHEN building THEN the Kotlin JVM plugin is not applied`() {
         val output: String = build(xdlSandbox("kotlin/jvm/jvm-disabled"), "tasks", "--all")
         output.shouldContain(KOTLIN_ENABLED_LOG)

@@ -1,0 +1,16 @@
+hubdle {
+  kotlin {
+    compilerPlugin {
+      cliVersions {
+        min "2.4.20"
+        max "2.4.20"
+        betaAndRc :latest
+      }
+      testAgainst ["2.4.10"]
+      defaultTestVersion "2.4.21"
+      generateTests false
+      componentRegistrar "com.kotlin.devkit.DevKitPluginRegistrar"
+      commandLineProcessor "com.kotlin.devkit.DevKitPluginCLP"
+    }
+  }
+}

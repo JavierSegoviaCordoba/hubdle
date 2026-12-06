@@ -1,0 +1,12 @@
+hubdle {
+  config {
+    publishing {
+    }
+  }
+  kotlin {
+    compilerPlugin {
+      componentRegistrar "com.kotlin.devkit.DevKitPluginRegistrar"
+      commandLineProcessor "com.kotlin.devkit.DevKitPluginCLP"
+    }
+  }
+}

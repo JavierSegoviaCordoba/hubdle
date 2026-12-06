@@ -629,6 +629,73 @@ The `config` features (`analysis`, `coverage`, `explicitApi`, `format`, `languag
 which only supports the Kotlin JVM and Multiplatform plugins. The Android SDK is found with
 `ANDROID_HOME` or the `sdk.dir` property in `local.properties`.
 
+#### Compiler plugin and compiler library
+
+```
+settings {
+  plugins [
+    { id "com.javiersc.hubdle.declarative", version "..." },
+    { id "org.jetbrains.kotlin.compiler.plugin.devkit", version "0.2.0" }
+  ]
+}
+```
+
+```
+hubdle {
+  kotlin {
+    compilerPlugin {
+      componentRegistrar "com.example.ExampleRegistrar"
+      commandLineProcessor "com.example.ExampleCLP"
+      classLoaderId "com.example.loader"
+      pluginId "com.example"
+      generatedClassesPackage "com.example.generated"
+      cliVersions {
+        min "2.4.0"
+        max "2.5.0"
+        betaAndRc :latest
+      }
+      ideaVersions {
+        min "263"
+        max 263
+        includeRc false
+        includeEap false
+      }
+      testAgainst ["2.4.10"]
+      useLatestDev false
+      useLatestBootstrap false
+      defaultTestVersion "2.4.21"
+      companionLibraries [":annotations"]
+      generateTests true
+      generateTestsClass "com.example.GenerateTestsKt"
+      versionHierarchy {
+        splitDev ["2.4.20"]
+      }
+      main {
+      }
+      test {
+      }
+    }
+  }
+}
+```
+
+`compilerPlugin` and `compilerLibrary` build a Kotlin compiler plugin, or a library for compiler
+plugins, with the [Kotlin Compiler Plugin DevKit](https://github.com/Kotlin/compiler-plugin-dev-kit),
+so the settings must apply its settings plugin. They apply the DevKit `compiler-plugin` or
+`compiler-library` plugin, which applies the Kotlin Multiplatform plugin with one target per Kotlin
+compiler version. `compilerLibrary` has the same options as `compilerPlugin`, except
+`componentRegistrar`, `commandLineProcessor` and `classLoaderId`.
+
+The DevKit source sets use the Hubdle layout: `commonMain` is `common/main`, `commonTestFixtures`
+is `common/testFixtures`, `generateTests` is `common/generateTests`, `generateTestsCli` is
+`cli/generateTests`, and the test data of a test source set lives in `data` instead of `resources`,
+for example `common/test/data`. `versionHierarchy` groups the Kotlin versions in source sets:
+`splitDev ["2.4.20"]` creates `pre2420Dev/main` and `post2420Dev/main`. The versions of `preDev`,
+`postDev`, `splitDev` and `splitDevCli` are `major.minor.patch` Kotlin versions.
+
+The `deleteCompilerTextTestFiles` task deletes the dumps of the compiler tests (`.txt` and `.patch`
+files of the test data), except the ones with `TODO` or `DISABLED` in their path.
+
 #### Compiler options
 
 ```

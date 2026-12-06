@@ -1,0 +1,11 @@
+hubdle {
+  kotlin {
+    compilerPlugin {
+      pluginId "com.kotlin.devkit.plugin"
+      classLoaderId "com.kotlin.devkit.loader"
+      generatedClassesPackage "com.kotlin.devkit.generated"
+      componentRegistrar "com.kotlin.devkit.DevKitPluginRegistrar"
+      commandLineProcessor "com.kotlin.devkit.DevKitPluginCLP"
+    }
+  }
+}

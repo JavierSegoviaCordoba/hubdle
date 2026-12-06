@@ -58,6 +58,17 @@ public final class hubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvmFeatures$Imp
 	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
 }
 
+public abstract interface class hubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvmFeaturesApplication : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvmFeaturesApplication;
+	public abstract fun mainClass ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvmFeaturesApplication$Impl$ : hubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvmFeaturesApplication {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun mainClass ()Lorg/gradle/api/provider/Provider;
+}
+
 public abstract interface class hubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvmSourceSet : hubdle/platform/dsl/HasDependencies {
 	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvmSourceSet;
 }

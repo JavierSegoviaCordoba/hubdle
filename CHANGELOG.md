@@ -4,6 +4,8 @@
 
 ### Added
 
+- `android { namespace, minSdk, compileSdk, library { main, test } }` to the Hubdle Declarative
+  `kotlin` feature, published by the `publishing` feature
 - `minimumTargetPerOs` to the Hubdle Declarative `kotlin.multiplatform` feature
 - `android { namespace, minSdk, compileSdk, main, test }` and `jvmAndAndroid { }` to the Hubdle
   Declarative `kotlin.multiplatform` feature; Hubdle Declarative depends on the Android Gradle Plugin,

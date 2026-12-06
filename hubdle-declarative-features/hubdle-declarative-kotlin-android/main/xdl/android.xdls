@@ -1,0 +1,22 @@
+package hubdle.declarative.kotlin.android.dsl
+
+import hubdle.platform.dsl
+import hubdle.declarative.kotlin.dsl
+
+record HubdleKotlinAndroidSourceSet with HasDependencies {
+}
+
+extension HubdleKotlinAndroid with HubdleFeature for HubdleKotlin {
+  android {
+    namespace: String?
+    minSdk: Int = 23
+    compileSdk: Int = 35
+  }
+}
+
+extension HubdleKotlinAndroidLibrary with HubdleFeature for HubdleKotlinAndroid {
+  library {
+    main: HubdleKotlinAndroidSourceSet?
+    test: HubdleKotlinAndroidSourceSet?
+  }
+}

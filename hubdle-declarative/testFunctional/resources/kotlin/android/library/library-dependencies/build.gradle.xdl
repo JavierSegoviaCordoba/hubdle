@@ -1,0 +1,21 @@
+hubdle {
+  kotlin {
+    android {
+      library {
+        main {
+          dependencies {
+            api ["org.example:library-api:1.0.0"]
+            implementation ["org.example:library-implementation:1.0.0"]
+            compileOnly ["org.example:library-compile-only:1.0.0"]
+            runtimeOnly ["org.example:library-runtime-only:1.0.0"]
+          }
+        }
+        test {
+          dependencies {
+            implementation ["org.example:library-test:1.0.0"]
+          }
+        }
+      }
+    }
+  }
+}

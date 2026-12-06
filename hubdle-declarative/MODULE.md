@@ -538,6 +538,41 @@ hubdle {
 
 `kotlin` is the parent of the Kotlin features and it does not apply any Kotlin plugin.
 
+#### Android
+
+```
+hubdle {
+  kotlin {
+    android {
+      namespace "com.example"
+      minSdk 23
+      compileSdk 35
+      library {
+        main {
+          dependencies {
+            implementation ["org.example:implementation:1.0.0"]
+          }
+        }
+        test {
+          dependencies {
+            implementation ["org.example:test:1.0.0"]
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+`android` holds the Android options: `namespace` defaults to the project group and name, `minSdk`
+to `23` and `compileSdk` to `35`. `library` applies the Android Library plugin, which compiles
+Kotlin with its built-in Kotlin support. The sources of each source set are in `<name>/kotlin`,
+`<name>/java`, `<name>/res`, `<name>/resources`, `<name>/assets` and `<name>/AndroidManifest.xml`,
+for example `main/kotlin` or `test/kotlin`, and `main` and `test` add the dependencies of their
+`dependencies` block to the `main` and `test` source sets, `test` also gets `kotlin-test-junit`.
+With `publishing`, the `release` variant is published with its sources and javadoc jars. The
+Android SDK is found with `ANDROID_HOME` or the `sdk.dir` property in `local.properties`.
+
 #### Compiler options
 
 ```

@@ -693,6 +693,24 @@ hubdle {
 `<sourceSet>/java` and its resources in `<sourceSet>/resources`, plus `build/generated/<sourceSet>`.
 With `gradle { plugin { } }`, it builds a Gradle plugin written in Java.
 
+```
+hubdle {
+  java {
+    features {
+      jvmVersion 17
+      jvmToolchain {
+        javaVersion 21
+        vendor :adoptium
+        implementation :vendorSpecific
+      }
+    }
+  }
+}
+```
+
+`features` is enabled by default. `jvmVersion`, `8` by default, sets the Java source and target
+compatibility. When `jvmToolchain` is written and enabled, the Java toolchain is used instead.
+
 ### Kotlin
 
 ```

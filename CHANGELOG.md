@@ -4,6 +4,7 @@
 
 ### Added
 
+- `features { jvmVersion, jvmToolchain }` to the Hubdle Declarative `java` feature
 - `versionCatalog { version, replaceVersions, replaceStrictVersions }` to the Hubdle Declarative
   `settings` feature
 - `buildScan { publishAlways }` to the Hubdle Declarative `settings` feature

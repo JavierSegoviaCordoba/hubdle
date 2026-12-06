@@ -6,3 +6,10 @@ extension HubdleJava with HubdleFeature for Hubdle {
   java {
   }
 }
+
+extension HubdleJavaFeatures with HubdleFeature for HubdleJava {
+  features {
+    jvmVersion: Int = 8
+    jvmToolchain: HubdleJvmToolchain?
+  }
+}

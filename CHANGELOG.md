@@ -4,6 +4,8 @@
 
 ### Added
 
+- `apple { allEnabled, main, test, ios { }, macos { }, tvos { }, watchos { } }` to the Hubdle
+  Declarative `kotlin.multiplatform` feature
 - `wasm { main, test, js { browser, d8, nodejs, main, test }, wasi { wasmtime, main, test } }` to the
   Hubdle Declarative `kotlin.multiplatform` feature
 - `js { browser, nodejs, main, test }` to the Hubdle Declarative `kotlin.multiplatform` feature

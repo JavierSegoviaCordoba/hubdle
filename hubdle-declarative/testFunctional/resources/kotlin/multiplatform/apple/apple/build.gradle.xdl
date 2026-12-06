@@ -1,0 +1,53 @@
+hubdle {
+  kotlin {
+    multiplatform {
+      apple {
+        main {
+          dependencies {
+            implementation ["org.example:apple-implementation:1.0.0"]
+          }
+        }
+        test {
+          dependencies {
+            implementation ["org.example:apple-test:1.0.0"]
+          }
+        }
+        ios {
+          main {
+            dependencies {
+              implementation ["org.example:ios-implementation:1.0.0"]
+            }
+          }
+          iosArm64 {
+            main {
+              dependencies {
+                implementation ["org.example:ios-arm64-implementation:1.0.0"]
+              }
+            }
+            test {
+              dependencies {
+                implementation ["org.example:ios-arm64-test:1.0.0"]
+              }
+            }
+          }
+          iosSimulatorArm64 {
+          }
+        }
+        macos {
+          macosArm64 {
+          }
+        }
+        tvos {
+          allEnabled true
+        }
+        watchos {
+          watchosArm64 {
+          }
+          watchosDeviceArm64 {
+            enabled false
+          }
+        }
+      }
+    }
+  }
+}

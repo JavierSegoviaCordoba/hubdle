@@ -15,7 +15,10 @@ internal class HubdleKotlinMultiplatformNativeReaction :
             project.logLifecycle(data, NAME) { "Feature '$NAME' enabled on '${project.path}'" }
             project.withKotlinMultiplatform { kotlin: KotlinMultiplatformExtension ->
                 if (data.allEnabled().get()) {
-                    for (target: NativeTarget in NATIVE_TARGETS) target.create(kotlin)
+                    val minimumTargetPerOs: Boolean = scope.isMinimumTargetPerOs()
+                    for (target: NativeTarget in NATIVE_TARGETS) {
+                        project.createNativeTarget(kotlin, target, minimumTargetPerOs)
+                    }
                 }
                 kotlin.configureSourceSetDependencies(NAME, data.main(), data.test())
             }

@@ -36,8 +36,13 @@ internal fun HubdleConfigAnalysisReports.isEffectivelyEnabled(
     project.isFeatureEnabled(
         feature = this,
         path = HubdleConfigAnalysisReportsReaction.PATH,
-        parentEnabled = scope.isHubdleConfigAnalysisEnabled(project),
+        parentEnabled = scope.isHubdleConfigAnalysisDetektEnabled(project),
     )
+
+internal fun ReactionScope.isHubdleConfigAnalysisDetektEnabled(project: Project): Boolean =
+    ancestor(HubdleConfigAnalysisDetekt::class.java)
+        .map { feature: HubdleConfigAnalysisDetekt -> feature.isEffectivelyEnabled(project, this) }
+        .orElse(false)
 
 internal fun ReactionScope.isHubdleConfigAnalysisEnabled(project: Project): Boolean =
     ancestor(HubdleConfigAnalysis::class.java)

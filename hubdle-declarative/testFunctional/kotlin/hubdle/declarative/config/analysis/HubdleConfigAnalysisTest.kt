@@ -74,17 +74,42 @@ internal class HubdleConfigAnalysisTest {
     }
 
     @Test
+    fun `GIVEN reports disabled by property WHEN building THEN the reports are not configured`() {
+        val output: String =
+            build(
+                xdlSandbox("config/analysis/analysis"),
+                "tasks",
+                "--all",
+                "-Phubdle.config.analysis.detekt.reports.enabled=false",
+            )
+        output.shouldContain(DETEKT_ENABLED_LOG)
+        output.shouldNotContain(REPORTS_ENABLED_LOG)
+    }
+
+    @Test
     fun `GIVEN detekt disabled WHEN building THEN detekt is not applied`() {
         val output: String = build(xdlSandbox("config/analysis/detekt-disabled"), "tasks", "--all")
         output.shouldContain(ANALYSIS_ENABLED_LOG)
         output.shouldNotContain(DETEKT_ENABLED_LOG)
-        output.shouldNotContain("detekt - ")
+        output.shouldNotContain(REPORTS_ENABLED_LOG)
+        output.shouldNotContain("detektBaseline - ")
     }
 
     @Test
-    fun `GIVEN analysis without tools WHEN building THEN detekt and Sonar are not applied`() {
+    fun `GIVEN analysis WHEN building THEN detekt with its reports and Sonar are applied`() {
+        val output: String = build(xdlSandbox("config/analysis/analysis-default"), "tasks", "--all")
+        output.shouldContain(ANALYSIS_ENABLED_LOG)
+        output.shouldContain(DETEKT_ENABLED_LOG)
+        output.shouldContain(REPORTS_ENABLED_LOG)
+        output.shouldContain(SONAR_ENABLED_LOG)
+        output.shouldContain("detektBaseline - ")
+        output.shouldContain("sonar - ")
+    }
+
+    @Test
+    fun `GIVEN analysis tools disabled WHEN building THEN detekt and Sonar are not applied`() {
         val output: String =
-            build(xdlSandbox("config/analysis/analysis-without-tools"), "tasks", "--all")
+            build(xdlSandbox("config/analysis/analysis-tools-disabled"), "tasks", "--all")
         output.shouldContain(ANALYSIS_ENABLED_LOG)
         output.shouldNotContain("detekt")
         output.shouldNotContain("sonar")
@@ -110,6 +135,8 @@ private val DETEKT_ENABLED_LOG: String = lifecycle("detekt") { "Feature 'detekt'
 
 private val REPORTS_ENABLED_LOG: String =
     lifecycle("reports") { "Feature 'reports' enabled on ':'" }
+
+private val SONAR_ENABLED_LOG: String = lifecycle("sonar") { "Feature 'sonar' enabled on ':'" }
 
 private fun build(projectDir: File, vararg arguments: String): String =
     GradleBuilder.build(

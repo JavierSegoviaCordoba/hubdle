@@ -1,4 +1,4 @@
-package hubdle.declarative.config.documentation
+package hubdle.declarative.config.documentation.api
 
 import com.autonomousapps.kit.GradleBuilder
 import hubdle.platform.LogFixture.lifecycle

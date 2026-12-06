@@ -24,9 +24,11 @@ internal class HubdleKotlinJvmFeaturesTest {
     }
 
     @Test
-    fun `GIVEN features WHEN building THEN Kotlin and Java target Java 8 by default`() {
+    fun `GIVEN jvm without features WHEN building THEN Kotlin and Java target Java 8`() {
         val projectDir: File = xdlSandbox("kotlin/jvm/features/jvm-version-default")
-        build(projectDir, "build").shouldContain(jvmVersionLog("1.8"))
+        val output: String = build(projectDir, "build")
+        output.shouldContain(FEATURES_ENABLED_LOG)
+        output.shouldContain(jvmVersionLog("1.8"))
         projectDir.kotlinJvmClass.majorVersion.shouldBe(JAVA_8)
         projectDir.javaJvmClass.majorVersion.shouldBe(JAVA_8)
     }

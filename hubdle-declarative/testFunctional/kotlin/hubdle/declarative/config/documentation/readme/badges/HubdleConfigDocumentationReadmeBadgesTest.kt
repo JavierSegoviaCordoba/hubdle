@@ -26,6 +26,18 @@ internal class HubdleConfigDocumentationReadmeBadgesTest {
     }
 
     @Test
+    fun `readme badges with the pom scm url and the sonar project key`() {
+        val projectDir: File = xdlSandbox("$BASE_PATH/readme-badges-dsl")
+        build(projectDir, WRITE_README_BADGES).shouldContain(BADGES_ENABLED_LOG)
+        val actual: String = projectDir.readme
+        projectDir
+            .resolve("README.expect.md")
+            .readText()
+            .replace("{VERSION}", actual.kotlinVersion)
+            .shouldBe(actual)
+    }
+
+    @Test
     fun `readme badges without maven central and quality`() {
         val projectDir: File = xdlSandbox("$BASE_PATH/without-maven-central-and-quality")
         build(projectDir, WRITE_README_BADGES)

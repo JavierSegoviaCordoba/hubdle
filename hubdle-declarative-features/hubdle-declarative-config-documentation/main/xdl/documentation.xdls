@@ -1,0 +1,14 @@
+package hubdle.declarative.config.documentation.dsl
+
+import hubdle.platform.dsl
+import hubdle.declarative.config.dsl
+
+extension HubdleConfigDocumentation with HubdleFeature for HubdleConfig {
+  documentation {
+  }
+}
+
+extension HubdleConfigDocumentationApi with HubdleFeature for HubdleConfigDocumentation {
+  api {
+  }
+}

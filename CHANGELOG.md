@@ -4,6 +4,7 @@
 
 ### Added
 
+- `documentation { api { } }` to the Hubdle Declarative `config` feature
 - `features { jvmVersion, jvmToolchain { javaVersion, vendor, implementation } }` to the Hubdle
   Declarative `kotlin.jvm` feature
 - `binaryCompatibilityValidator { }` to the Hubdle Declarative `config` feature

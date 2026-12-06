@@ -1,0 +1,31 @@
+public final class com/javiersc/hubdle/hubdle/declarative/config/documentation/HubdleDeclarativeConfigDocumentationProjectData {
+	public static final field Group Ljava/lang/String;
+	public static final field INSTANCE Lcom/javiersc/hubdle/hubdle/declarative/config/documentation/HubdleDeclarativeConfigDocumentationProjectData;
+	public static final field Library Ljava/lang/String;
+	public static final field Name Ljava/lang/String;
+	public static final field ProjectDirAbsolutePath Ljava/lang/String;
+	public static final field ProjectDirPath Ljava/lang/String;
+	public static final field RelativeDirPath Ljava/lang/String;
+	public static final field RootDirAbsolutePath Ljava/lang/String;
+	public static final field RootDirPath Ljava/lang/String;
+	public static final field Version Ljava/lang/String;
+}
+
+public abstract interface class hubdle/declarative/config/documentation/dsl/HubdleConfigDocumentation : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/config/documentation/dsl/HubdleConfigDocumentation;
+}
+
+public final class hubdle/declarative/config/documentation/dsl/HubdleConfigDocumentation$Impl$ : hubdle/declarative/config/documentation/dsl/HubdleConfigDocumentation {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract interface class hubdle/declarative/config/documentation/dsl/HubdleConfigDocumentationApi : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/config/documentation/dsl/HubdleConfigDocumentationApi;
+}
+
+public final class hubdle/declarative/config/documentation/dsl/HubdleConfigDocumentationApi$Impl$ : hubdle/declarative/config/documentation/dsl/HubdleConfigDocumentationApi {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+}
+

@@ -179,6 +179,24 @@ and writes the total HTML report to `build/reports/kover/html` and the XML one t
 `tests` depends on it. The root project report merges the projects with `coverage`. `jacoco` sets
 the JaCoCo version to measure the coverage with JaCoCo instead of the Kover engine.
 
+#### Documentation
+
+```
+hubdle {
+  config {
+    documentation {
+      api {
+      }
+    }
+  }
+}
+```
+
+`documentation` is the parent of the documentation features and it does not configure anything.
+
+`api` applies [Dokka](https://github.com/Kotlin/dokka) and includes the `MODULE.md` and
+`README.md` files of the project, when they exist, in every Dokka source set.
+
 #### Explicit API
 
 ```

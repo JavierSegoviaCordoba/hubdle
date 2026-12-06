@@ -62,6 +62,7 @@ hubdle {
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeConfigAnalysis)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeConfigBinaryCompatibilityValidator)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeConfigCoverage)
+                    api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeConfigDocumentation)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeConfigExplicitApi)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeConfigFormat)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeConfigLanguageSettings)

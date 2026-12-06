@@ -384,6 +384,36 @@ accepts annotation names and these shortcuts: `:experimentalCompilerApi`,
 `:experimentalSerializationApi`, `:experimentalStdlibApi`, `:experimentalTime`, `:flowPreview`,
 `:ktorInternalAPI` and `:requiresOptIn`.
 
+#### Publishing
+
+```
+hubdle {
+  config {
+    publishing {
+      publishNonSemver false
+      maven {
+        repositories [
+          { name "mavenLocalBuildTest", url "build/mavenLocalBuildTest/repository" }
+        ]
+      }
+    }
+  }
+}
+```
+
+`publishing` registers `checkIsSemver`, which fails when the version is not a semantic version,
+unless `publishNonSemver`, which defaults to the `publishing.nonSemver` property, is `true` or the
+build runs `publishToMavenLocalTest`.
+
+`maven` applies `maven-publish` and the [Maven Publish](https://github.com/vanniktech/gradle-maven-publish-plugin)
+plugin to the Kotlin projects, publishing to Maven Central, with the POM from the `pom.*`
+properties. The plugin defaults activate it in every `publishing`. `repositories` adds Maven
+repositories, with the URL relative to the project directory, and the `mavenLocalTest` and
+`mavenLocalBuildTest` repositories get the `publishToMavenLocalTest` and
+`publishToMavenLocalBuildTest` tasks. The publish tasks depend on `checkIsSemver` and run only in
+the projects whose semver tag prefix is the `semver.tagPrefix` property, or in every project
+without semver.
+
 #### Testing
 
 ```

@@ -39,6 +39,11 @@ public fun Project.findPropertyOrEnvironmentVariable(
     }
 }
 
+public fun Project.findBooleanPropertyOrEnvironmentVariable(
+    property: String,
+    variable: String,
+): Boolean? = findPropertyOrEnvironmentVariable(property, variable)?.toBooleanValue(property)
+
 internal fun String.toBooleanValue(name: String): Boolean =
     trim().lowercase().toBooleanStrictOrNull()
         ?: throw GradleException("'$name' must be 'true' or 'false', but it is '$this'")

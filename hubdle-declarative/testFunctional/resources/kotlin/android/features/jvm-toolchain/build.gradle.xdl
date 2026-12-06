@@ -1,0 +1,17 @@
+hubdle {
+  kotlin {
+    android {
+      namespace "com.kotlin.android"
+      features {
+        jvmVersion 17
+        jvmToolchain {
+          javaVersion 8
+          vendor "hubdle-missing-vendor"
+          implementation :j9
+        }
+      }
+      library {
+      }
+    }
+  }
+}

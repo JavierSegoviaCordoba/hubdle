@@ -4,6 +4,7 @@
 
 ### Added
 
+- `molecule { }` to the Hubdle Declarative `kotlin.features` feature
 - `kopy { functions, visibility }` to the Hubdle Declarative `kotlin.features` feature
 - `compose { }` to the Hubdle Declarative `kotlin.features` feature
 - `buildKonfig { packageName, objectName, fields }` to the Hubdle Declarative `kotlin.features`

@@ -124,6 +124,15 @@ public final class hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesKo
 	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
 }
 
+public abstract interface class hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesMolecule : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesMolecule;
+}
+
+public final class hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesMolecule$Impl$ : hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesMolecule {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+}
+
 public abstract interface class hubdle/declarative/kotlin/features/dsl/HubdleKotlinFeaturesSerialization : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
 	public abstract fun csv ()Lorg/gradle/api/provider/Provider;
 	public abstract fun flf ()Lorg/gradle/api/provider/Provider;

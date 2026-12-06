@@ -4,6 +4,7 @@
 
 ### Added
 
+- `fixChecks`, `generate` and `tests` lifecycle tasks to Hubdle Declarative
 - `kotlin { jvm { } }` to Hubdle Declarative
 - `format { includes, excludes, ktfmtVersion }` to the Hubdle Declarative `config` feature
 - `explicitApi { mode }` to the Hubdle Declarative `config` feature

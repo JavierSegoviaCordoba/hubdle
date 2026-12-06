@@ -55,6 +55,12 @@ variables, the environment, `local.properties`, `.env`, `~/.gradle/gradle.proper
 and camel case words are separated by underscores in uppercase names (`mavenCentral` is
 `MAVEN_CENTRAL`). The exact name wins within a source; different values for its variants fail.
 
+### Lifecycle tasks
+
+When `hubdle` is enabled, the `fixChecks`, `generate` and `tests` tasks are registered. `assemble`
+depends on `generate`, `tests` depends on every test task and `check` depends on `tests`. Features
+add the tasks that fix the checks to `fixChecks`, and the ones that generate code to `generate`.
+
 ## Features
 
 ### Config
@@ -100,10 +106,10 @@ hubdle {
 
 `format` applies [Spotless](https://github.com/diffplug/spotless) to format Kotlin files with ktfmt
 and registers the `checkFormat` and `applyFormat` tasks, plus `checkKotlinFormat` and
-`applyKotlinFormat` once a Kotlin plugin is applied. `check` depends on `checkFormat`. The Kotlin
-source directories are included and the build, `.gradle` and Kotlin resource directories are
-excluded by default; `includes` and `excludes` add patterns to them. `ktfmtVersion` defaults to the
-ktfmt version of the Hubdle catalog.
+`applyKotlinFormat` once a Kotlin plugin is applied. `check` depends on `checkFormat` and
+`fixChecks` depends on `applyFormat`. The Kotlin source directories are included and the build,
+`.gradle` and Kotlin resource directories are excluded by default; `includes` and `excludes` add
+patterns to them. `ktfmtVersion` defaults to the ktfmt version of the Hubdle catalog.
 
 #### Language settings
 

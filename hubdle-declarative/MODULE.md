@@ -977,3 +977,26 @@ hubdle {
 
 `jvm` adds the JVM target, with its sources in `jvm/main` and `jvm/test`, and its `main` and `test`
 add the dependencies of their `dependencies` block to the `jvmMain` and `jvmTest` source sets.
+
+```
+hubdle {
+  kotlin {
+    multiplatform {
+      js {
+        browser true
+        nodejs true
+        main {
+          dependencies {
+            implementation ["org.example:implementation:1.0.0"]
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+`js` adds the JS target, with its sources in `js/main` and `js/test`. `browser` and `nodejs`, both
+`false` by default, add the browser and Node.js environments with their `jsBrowserTest` and
+`jsNodeTest` tasks, and `main` and `test` add the dependencies of their `dependencies` block to the
+`jsMain` and `jsTest` source sets.

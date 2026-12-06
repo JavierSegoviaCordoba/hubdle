@@ -3,6 +3,7 @@ package hubdle.declarative.kotlin.multiplatform
 import hubdle.declarative.kotlin.isHubdleKotlinEnabled
 import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatform
 import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatformCommon
+import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatformJs
 import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatformJvm
 import hubdle.platform.isFeatureEnabled
 import org.gradle.api.Project
@@ -40,5 +41,15 @@ internal fun HubdleKotlinMultiplatformJvm.isEffectivelyEnabled(
     project.isFeatureEnabled(
         feature = this,
         path = HubdleKotlinMultiplatformJvmReaction.PATH,
+        parentEnabled = scope.isHubdleKotlinMultiplatformEnabled(project),
+    )
+
+internal fun HubdleKotlinMultiplatformJs.isEffectivelyEnabled(
+    project: Project,
+    scope: ReactionScope,
+): Boolean =
+    project.isFeatureEnabled(
+        feature = this,
+        path = HubdleKotlinMultiplatformJsReaction.PATH,
         parentEnabled = scope.isHubdleKotlinMultiplatformEnabled(project),
     )

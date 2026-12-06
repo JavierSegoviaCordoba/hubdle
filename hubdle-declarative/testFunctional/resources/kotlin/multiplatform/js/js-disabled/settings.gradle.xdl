@@ -1,0 +1,14 @@
+settings {
+  pluginManagement {
+    repositories ["MAVEN_LOCAL_TEST", :gradlePluginPortal, :mavenCentral]
+  }
+  plugins [
+    { id "com.javiersc.hubdle.declarative", version "HUBDLE_VERSION" }
+  ]
+  dependencyResolutionManagement {
+    repositories [:mavenCentral]
+  }
+  rootProject {
+    name "js-disabled"
+  }
+}

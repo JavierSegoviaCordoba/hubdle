@@ -24,3 +24,12 @@ extension HubdleKotlinMultiplatformJvm with HubdleFeature for HubdleKotlinMultip
     test: HubdleKotlinMultiplatformSourceSet?
   }
 }
+
+extension HubdleKotlinMultiplatformJs with HubdleFeature for HubdleKotlinMultiplatform {
+  js {
+    browser: Bool = false
+    nodejs: Bool = false
+    main: HubdleKotlinMultiplatformSourceSet?
+    test: HubdleKotlinMultiplatformSourceSet?
+  }
+}

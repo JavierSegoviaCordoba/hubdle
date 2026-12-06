@@ -29,12 +29,18 @@ internal class HubdleKotlinJvmReaction : Reaction<HubdleKotlinJvm, Project> {
                 data = data.testIntegration(),
                 hasTestFixtures = data.testFixtures().isPresent,
             )
-            project.configureTestSourceSet(
-                name = TEST_FUNCTIONAL,
-                taskName = FUNCTIONAL_TEST,
+            project.configureTestKitFunctionalTest(
                 data = data.testFunctional(),
                 hasTestFixtures = data.testFixtures().isPresent,
             )
+            if (!project.pluginManager.hasPlugin(TEST_KIT_PLUGIN_ID)) {
+                project.configureTestSourceSet(
+                    name = TEST_FUNCTIONAL,
+                    taskName = FUNCTIONAL_TEST,
+                    data = data.testFunctional(),
+                    hasTestFixtures = data.testFixtures().isPresent,
+                )
+            }
         }
     }
 
@@ -52,11 +58,13 @@ internal class HubdleKotlinJvmReaction : Reaction<HubdleKotlinJvm, Project> {
         }
     }
 
-    private fun Project.sourceDirectories(name: String, type: String): List<Provider<Directory>> =
-        listOf(
-            provider { layout.projectDirectory.dir("$name/$type") },
-            layout.buildDirectory.dir("$GENERATED/$name/$type"),
+    private fun Project.sourceDirectories(name: String, type: String): List<Provider<Directory>> {
+        val directory: String = if (name == FUNCTIONAL_TEST) TEST_FUNCTIONAL else name
+        return listOf(
+            provider { layout.projectDirectory.dir("$directory/$type") },
+            layout.buildDirectory.dir("$GENERATED/$directory/$type"),
         )
+    }
 
     private fun Project.configureTestDependencies() {
         val kotlin: KotlinJvmProjectExtension =
@@ -88,7 +96,6 @@ internal class HubdleKotlinJvmReaction : Reaction<HubdleKotlinJvm, Project> {
         private const val TEST_INTEGRATION: String = "testIntegration"
         private const val INTEGRATION_TEST: String = "integrationTest"
         private const val TEST_FUNCTIONAL: String = "testFunctional"
-        private const val FUNCTIONAL_TEST: String = "functionalTest"
         private const val GENERATED: String = "generated"
         private const val JAVA: String = "java"
         private const val KOTLIN: String = "kotlin"

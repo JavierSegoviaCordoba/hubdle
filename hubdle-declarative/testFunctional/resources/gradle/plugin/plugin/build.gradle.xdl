@@ -1,0 +1,25 @@
+hubdle {
+  config {
+    group "random.gradle.test"
+    publishing {
+    }
+  }
+  gradle {
+    plugin {
+      plugins [
+        {
+          name "sandbox"
+          id "com.javiersc.sandbox"
+          implementationClass "com.javiersc.sandbox.SandboxPlugin"
+          displayName "Sandbox"
+          description "Sandbox plugin"
+          tags ["sandbox"]
+        }
+      ]
+    }
+  }
+  kotlin {
+    jvm {
+    }
+  }
+}

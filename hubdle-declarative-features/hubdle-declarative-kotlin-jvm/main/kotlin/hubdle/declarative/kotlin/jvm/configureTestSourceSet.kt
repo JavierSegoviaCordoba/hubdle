@@ -38,6 +38,28 @@ internal fun Project.configureTestSourceSet(
                 tasks.named { testTaskName: String -> testTaskName == TEST_SOURCE_SET_NAME }
             )
         }
+    configureTestCompilation(name, testTask, data, hasTestFixtures)
+}
+
+internal fun Project.configureTestKitFunctionalTest(
+    data: Provider<HubdleKotlinJvmSourceSet>,
+    hasTestFixtures: Boolean,
+) {
+    val java: JavaPluginExtension = extensions.getByType(JavaPluginExtension::class.java)
+    java.sourceSets
+        .named { name: String -> name == FUNCTIONAL_TEST }
+        .configureEach { _: SourceSet ->
+            val testTask: TaskProvider<Test> = tasks.named(FUNCTIONAL_TEST, Test::class.java)
+            configureTestCompilation(FUNCTIONAL_TEST, testTask, data, hasTestFixtures)
+        }
+}
+
+private fun Project.configureTestCompilation(
+    name: String,
+    testTask: TaskProvider<Test>,
+    data: Provider<HubdleKotlinJvmSourceSet>,
+    hasTestFixtures: Boolean,
+) {
     val kotlin: KotlinJvmProjectExtension =
         extensions.getByType(KotlinJvmProjectExtension::class.java)
     kotlin.target.compilations.named(name).configure { compilation: KotlinCompilation<*> ->
@@ -61,6 +83,10 @@ internal fun Project.configureTestSourceSet(
         kotlinSourceSet.configureDependencies(data)
     }
 }
+
+internal const val FUNCTIONAL_TEST: String = "functionalTest"
+
+internal const val TEST_KIT_PLUGIN_ID: String = "com.autonomousapps.testkit"
 
 private val TestFrameworkOptions.kotlinTestFramework: String
     get() =

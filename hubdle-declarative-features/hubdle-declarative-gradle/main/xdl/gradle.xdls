@@ -1,0 +1,29 @@
+package hubdle.declarative.gradle.dsl
+
+import hubdle.platform.dsl
+
+extension HubdleGradle with HubdleFeature for Hubdle {
+  gradle {
+  }
+}
+
+record HubdleGradlePluginDeclaration {
+  name: String
+  id: String
+  implementationClass: String
+  displayName: String?
+  description: String?
+  tags: [String]?
+}
+
+extension HubdleGradlePlugin with HubdleFeature for HubdleGradle {
+  plugin {
+    extendedGradle: Bool = true
+    plugins: [HubdleGradlePluginDeclaration]?
+  }
+}
+
+extension HubdleGradleTestKit with HubdleFeature for HubdleGradle {
+  testKit {
+  }
+}

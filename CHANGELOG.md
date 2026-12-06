@@ -4,6 +4,8 @@
 
 ### Added
 
+- `gradle { plugin { extendedGradle, plugins }, testKit { } }` to Hubdle Declarative, with the
+  Gradle TestKit plugin for the functional tests
 - `compilerPlugin { }` and `compilerLibrary { }` to the Hubdle Declarative `kotlin` feature, built
   with the Kotlin Compiler Plugin DevKit, and the `deleteCompilerTextTestFiles` task
 - `features { jvmVersion, jvmToolchain, buildFeatures { aidl, buildConfig, compose, resValues,

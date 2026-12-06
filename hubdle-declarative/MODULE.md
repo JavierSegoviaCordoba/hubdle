@@ -528,6 +528,71 @@ hubdle {
 plugin with `tagPrefix`, which defaults to the `semver.tagPrefix` property in the root project and
 to an empty string in the rest.
 
+### Gradle
+
+```
+hubdle {
+  gradle {
+  }
+}
+```
+
+`gradle` is the parent of the Gradle features.
+
+#### Plugin
+
+```
+hubdle {
+  gradle {
+    plugin {
+      extendedGradle true
+      plugins [
+        {
+          name "example"
+          id "com.example"
+          implementationClass "com.example.ExamplePlugin"
+          displayName "Example"
+          description "Example plugin"
+          tags ["example"]
+        }
+      ]
+    }
+  }
+  kotlin {
+    jvm {
+    }
+  }
+}
+```
+
+`plugin` applies the `java-gradle-plugin`, `maven-publish` and
+[Gradle TestKit](https://github.com/autonomousapps/dependency-analysis-gradle-plugin/tree/main/testkit)
+plugins, declares the `plugins`, sets the website and the VCS URL to the `pom.url` and `pom.scm.url`
+values, and validates the plugins with the stricter validation. `extendedGradle`, enabled by default,
+adds the Gradle API, the Gradle Kotlin DSL and the `gradle-extensions` library to `main`, and the
+Gradle TestKit and the `gradle-test-extensions` library to the test source sets.
+
+The TestKit plugin publishes the plugin and its project dependencies to `build/functionalTestRepo`
+before the `functionalTest` task runs. The functional tests live in `testFunctional/kotlin`, and
+`kotlin { jvm { testFunctional { } } }` configures their dependencies. The tests get the repository
+and the version from the `com.autonomousapps.plugin-under-test.repo` and
+`com.autonomousapps.plugin-under-test.version` system properties. With `publishing`, the plugin is
+published to Maven repositories and, with `gradlePortal`, to the Gradle Plugin Portal.
+
+#### TestKit
+
+```
+hubdle {
+  gradle {
+    testKit {
+    }
+  }
+}
+```
+
+`testKit` applies the Gradle TestKit plugin to the projects a Gradle plugin depends on, so they are
+published to the functional tests repository too.
+
 ### Kotlin
 
 ```

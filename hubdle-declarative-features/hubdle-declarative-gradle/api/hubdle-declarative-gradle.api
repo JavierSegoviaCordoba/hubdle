@@ -1,0 +1,68 @@
+public final class com/javiersc/hubdle/hubdle/declarative/gradle/HubdleDeclarativeGradleProjectData {
+	public static final field Group Ljava/lang/String;
+	public static final field INSTANCE Lcom/javiersc/hubdle/hubdle/declarative/gradle/HubdleDeclarativeGradleProjectData;
+	public static final field Library Ljava/lang/String;
+	public static final field Name Ljava/lang/String;
+	public static final field ProjectDirAbsolutePath Ljava/lang/String;
+	public static final field ProjectDirPath Ljava/lang/String;
+	public static final field RelativeDirPath Ljava/lang/String;
+	public static final field RootDirAbsolutePath Ljava/lang/String;
+	public static final field RootDirPath Ljava/lang/String;
+	public static final field Version Ljava/lang/String;
+}
+
+public final class hubdle/declarative/gradle/IsHubdleGradleEnabledKt {
+	public static final fun isHubdleGradleEnabled (Lorg/gradle/api/xdl/ReactionScope;Lorg/gradle/api/Project;)Z
+	public static final fun isHubdleGradlePluginEnabled (Lorg/gradle/api/xdl/ReactionScope;Lorg/gradle/api/Project;)Z
+}
+
+public abstract interface class hubdle/declarative/gradle/dsl/HubdleGradle : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/gradle/dsl/HubdleGradle;
+}
+
+public final class hubdle/declarative/gradle/dsl/HubdleGradle$Impl$ : hubdle/declarative/gradle/dsl/HubdleGradle {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract interface class hubdle/declarative/gradle/dsl/HubdleGradlePlugin : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public abstract fun extendedGradle ()Lorg/gradle/api/provider/Provider;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/gradle/dsl/HubdleGradlePlugin;
+	public abstract fun plugins ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/gradle/dsl/HubdleGradlePlugin$Impl$ : hubdle/declarative/gradle/dsl/HubdleGradlePlugin {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun extendedGradle ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun plugins ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract interface class hubdle/declarative/gradle/dsl/HubdleGradlePluginDeclaration : org/gradle/api/xdl/Facade {
+	public abstract fun description ()Lorg/gradle/api/provider/Provider;
+	public abstract fun displayName ()Lorg/gradle/api/provider/Provider;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/gradle/dsl/HubdleGradlePluginDeclaration;
+	public abstract fun id ()Lorg/gradle/api/provider/Provider;
+	public abstract fun implementationClass ()Lorg/gradle/api/provider/Provider;
+	public abstract fun name ()Lorg/gradle/api/provider/Provider;
+	public abstract fun tags ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/gradle/dsl/HubdleGradlePluginDeclaration$Impl$ : hubdle/declarative/gradle/dsl/HubdleGradlePluginDeclaration {
+	public fun description ()Lorg/gradle/api/provider/Provider;
+	public fun displayName ()Lorg/gradle/api/provider/Provider;
+	public fun id ()Lorg/gradle/api/provider/Provider;
+	public fun implementationClass ()Lorg/gradle/api/provider/Provider;
+	public fun name ()Lorg/gradle/api/provider/Provider;
+	public fun tags ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract interface class hubdle/declarative/gradle/dsl/HubdleGradleTestKit : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/gradle/dsl/HubdleGradleTestKit;
+}
+
+public final class hubdle/declarative/gradle/dsl/HubdleGradleTestKit$Impl$ : hubdle/declarative/gradle/dsl/HubdleGradleTestKit {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+}
+

@@ -70,6 +70,7 @@ hubdle {
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeConfigPublishing)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeConfigTesting)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeConfigVersioning)
+                    api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeGradle)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeKotlin)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeKotlinCompilerDevkit)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeKotlinCompilerOptions)

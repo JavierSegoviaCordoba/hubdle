@@ -1,4 +1,6 @@
 import com.javiersc.gradle.extensions.version.catalogs.artifact
+import com.javiersc.hubdle.logic.GenerateCatalogVersionsTask
+import com.javiersc.hubdle.logic.catalogVersions
 import com.javiersc.hubdle.logic.getSemverTagPrefixOrElse
 import com.javiersc.hubdle.logic.kotlinVersion
 import com.javiersc.hubdle.logic.mapIfKotlinVersionIsProvided
@@ -6,6 +8,9 @@ import com.javiersc.hubdle.logic.xdl
 import com.javiersc.kotlin.stdlib.isNotNullNorBlank
 
 xdl()
+
+val hubdleCatalogVersions: TaskProvider<GenerateCatalogVersionsTask> =
+    catalogVersions("hubdle.declarative.config.format", "facebook-ktfmt")
 
 hubdle {
     config {
@@ -56,6 +61,7 @@ hubdle {
 
             main {
                 kotlin.srcDir(layout.buildDirectory.dir("generated/main/java"))
+                kotlin.srcDir(hubdleCatalogVersions)
                 dependencies {
                     api(projects.platform)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeConfig)

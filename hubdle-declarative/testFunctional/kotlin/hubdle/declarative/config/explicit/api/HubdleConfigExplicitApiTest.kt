@@ -30,7 +30,36 @@ internal class HubdleConfigExplicitApiTest {
         output.shouldNotContain(EXPLICIT_API_ENABLED_LOG)
         output.shouldNotContain(modeLog("strict"))
     }
+
+    @Test
+    fun `GIVEN explicit API and Kotlin WHEN building THEN the compilation fails`() {
+        GradleBuilder.buildAndFail(
+                xdlGradleVersion,
+                xdlSandbox("config/explicit-api/kotlin-strict"),
+                "build",
+            )
+            .output
+            .shouldContainInOrder(E_PREFIX, VISIBILITY_MESSAGE)
+    }
+
+    @Test
+    fun `GIVEN the warning mode and Kotlin WHEN building THEN there is a warning`() {
+        build("config/explicit-api/kotlin-warning", "build")
+            .shouldContainInOrder(W_PREFIX, VISIBILITY_MESSAGE)
+    }
+
+    @Test
+    fun `GIVEN explicit API disabled and Kotlin WHEN building THEN visibility is not required`() {
+        build("config/explicit-api/kotlin-explicit-api-disabled", "build")
+            .shouldNotContain(VISIBILITY_MESSAGE)
+    }
 }
+
+private const val E_PREFIX: String = "e: "
+
+private const val W_PREFIX: String = "w: "
+
+private const val VISIBILITY_MESSAGE: String = "Visibility must be specified in explicit API mode"
 
 private val CONFIG_ENABLED_LOG: String = lifecycle("config") { "Feature 'config' enabled on ':'" }
 
@@ -40,11 +69,11 @@ private val EXPLICIT_API_ENABLED_LOG: String =
 private fun modeLog(mode: String): String =
     lifecycle("explicitApi") { "Project ':' has set the explicit API mode to '$mode'" }
 
-private fun build(sandboxPath: String): String =
+private fun build(sandboxPath: String, task: String = "assemble"): String =
     GradleBuilder.build(
             xdlGradleVersion,
             xdlSandbox(sandboxPath),
-            "assemble",
+            task,
             "-Phubdle.logging.enabled=true",
         )
         .output

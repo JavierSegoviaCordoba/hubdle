@@ -2,7 +2,6 @@ package hubdle.declarative.config.format
 
 import com.diffplug.gradle.spotless.KotlinExtension
 import com.diffplug.gradle.spotless.SpotlessExtension
-import com.diffplug.spotless.kotlin.KtfmtStep
 import com.diffplug.spotless.kotlin.KtfmtStep.KtfmtFormattingOptions
 import com.diffplug.spotless.kotlin.KtfmtStep.TrailingCommaManagementStrategy.ONLY_ADD
 import hubdle.declarative.config.format.dsl.HubdleConfigFormat
@@ -29,7 +28,8 @@ internal class HubdleConfigFormatReaction : Reaction<HubdleConfigFormat, Project
 
     private fun Project.configureFormat(data: HubdleConfigFormat) {
         pluginManager.apply(SPOTLESS_PLUGIN_ID)
-        val ktfmtVersion: String = data.ktfmtVersion().orNull ?: KtfmtStep.defaultVersion()
+        val ktfmtVersion: String =
+            data.ktfmtVersion().orNull ?: HubdleCatalogVersions.FACEBOOK_KTFMT
         logLifecycle(data, NAME) { "Project '$path' formats Kotlin with ktfmt '$ktfmtVersion'" }
         extensions.configure(SpotlessExtension::class.java) { spotless: SpotlessExtension ->
             spotless.kotlin { kotlin: KotlinExtension ->

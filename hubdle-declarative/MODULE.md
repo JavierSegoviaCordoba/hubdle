@@ -99,10 +99,11 @@ hubdle {
 ```
 
 `format` applies [Spotless](https://github.com/diffplug/spotless) to format Kotlin files with ktfmt
-and registers the `checkFormat`, `checkKotlinFormat`, `applyFormat` and `applyKotlinFormat` tasks.
-`check` depends on `checkFormat`. The Kotlin source directories are included and the build,
-`.gradle` and Kotlin resource directories are excluded by default; `includes` and `excludes` add
-patterns to them. `ktfmtVersion` defaults to the ktfmt version of Spotless.
+and registers the `checkFormat` and `applyFormat` tasks, plus `checkKotlinFormat` and
+`applyKotlinFormat` once a Kotlin plugin is applied. `check` depends on `checkFormat`. The Kotlin
+source directories are included and the build, `.gradle` and Kotlin resource directories are
+excluded by default; `includes` and `excludes` add patterns to them. `ktfmtVersion` defaults to the
+ktfmt version of the Hubdle catalog.
 
 #### Language settings
 

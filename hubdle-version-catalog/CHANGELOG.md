@@ -4,6 +4,8 @@
 
 ### Added
 
+- `com.autonomousapps:gradle-testkit-support`
+
 ### Changed
 
 ### Deprecated

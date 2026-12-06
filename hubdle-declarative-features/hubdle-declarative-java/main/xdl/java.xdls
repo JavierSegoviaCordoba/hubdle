@@ -13,3 +13,9 @@ extension HubdleJavaFeatures with HubdleFeature for HubdleJava {
     jvmToolchain: HubdleJvmToolchain?
   }
 }
+
+extension HubdleJavaFeaturesApplication with HubdleFeature for HubdleJavaFeatures {
+  application {
+    mainClass: String?
+  }
+}

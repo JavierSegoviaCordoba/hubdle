@@ -77,6 +77,8 @@ private fun EnabledLookup.isLoggingEnabled(feature: HubdleFeature): Boolean {
 
 internal fun Project.isEnabled(enabled: Enabled): Boolean = enabledLookup.isEnabled(enabled)
 
+public fun Settings.isEnabled(enabled: Enabled): Boolean = enabledLookup.isEnabled(enabled)
+
 public fun Project.isFeatureEnabled(
     feature: HubdleFeature,
     path: String,

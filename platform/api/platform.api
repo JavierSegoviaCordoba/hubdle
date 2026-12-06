@@ -11,6 +11,10 @@ public final class com/javiersc/hubdle/platform/PlatformProjectData {
 	public static final field Version Ljava/lang/String;
 }
 
+public final class hubdle/platform/ConfigureDependenciesKt {
+	public static final fun configureDependencies (Lorg/jetbrains/kotlin/gradle/plugin/KotlinSourceSet;Lorg/gradle/api/provider/Provider;)V
+}
+
 public final class hubdle/platform/HubdleFeaturesKt {
 	public static final fun isEffectivelyEnabled (Lhubdle/platform/dsl/Hubdle;Lorg/gradle/api/Project;)Z
 	public static final fun isFeatureEnabled (Lorg/gradle/api/Project;Lhubdle/platform/dsl/HubdleFeature;Ljava/lang/String;Z)Z
@@ -43,6 +47,34 @@ public final class hubdle/platform/PropertySourcesKt {
 
 public final class hubdle/platform/WithKotlinKt {
 	public static final fun withKotlin (Lorg/gradle/api/Project;Lkotlin/jvm/functions/Function1;)V
+}
+
+public abstract interface class hubdle/platform/dsl/Dependencies : org/gradle/api/xdl/Facade {
+	public abstract fun api ()Lorg/gradle/api/provider/Provider;
+	public abstract fun compileOnly ()Lorg/gradle/api/provider/Provider;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/platform/dsl/Dependencies;
+	public abstract fun implementation ()Lorg/gradle/api/provider/Provider;
+	public abstract fun runtimeOnly ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/platform/dsl/Dependencies$Impl$ : hubdle/platform/dsl/Dependencies {
+	public fun api ()Lorg/gradle/api/provider/Provider;
+	public fun compileOnly ()Lorg/gradle/api/provider/Provider;
+	public fun implementation ()Lorg/gradle/api/provider/Provider;
+	public fun runtimeOnly ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract interface class hubdle/platform/dsl/DependencyDeclaration {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/platform/dsl/DependencyDeclaration;
+}
+
+public final class hubdle/platform/dsl/DependencyDeclaration$StringValue : java/lang/Record, hubdle/platform/dsl/DependencyDeclaration {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun equals (Ljava/lang/Object;)Z
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;)Lhubdle/platform/dsl/DependencyDeclaration$StringValue;
+	public final fun hashCode ()I
+	public final fun toString ()Ljava/lang/String;
+	public fun value ()Ljava/lang/String;
 }
 
 public abstract interface class hubdle/platform/dsl/Enabled {
@@ -80,6 +112,10 @@ public final class hubdle/platform/dsl/GradleProperty$Impl$ : hubdle/platform/ds
 	public fun value ()Lorg/gradle/api/provider/Provider;
 }
 
+public abstract interface class hubdle/platform/dsl/HasDependencies : org/gradle/api/xdl/Facade {
+	public abstract fun dependencies ()Lorg/gradle/api/provider/Provider;
+}
+
 public abstract interface class hubdle/platform/dsl/Hubdle : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/RootFacade {
 	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/platform/dsl/Hubdle;
 }
@@ -92,6 +128,15 @@ public final class hubdle/platform/dsl/Hubdle$Impl$ : hubdle/platform/dsl/Hubdle
 public abstract interface class hubdle/platform/dsl/HubdleFeature : org/gradle/api/xdl/Facade {
 	public abstract fun enabled ()Lorg/gradle/api/provider/Provider;
 	public abstract fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract interface class hubdle/platform/dsl/ProjectDependencyDeclaration : hubdle/platform/dsl/DependencyDeclaration, org/gradle/api/xdl/Facade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/platform/dsl/ProjectDependencyDeclaration;
+	public abstract fun project ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/platform/dsl/ProjectDependencyDeclaration$Impl$ : hubdle/platform/dsl/ProjectDependencyDeclaration {
+	public fun project ()Lorg/gradle/api/provider/Provider;
 }
 
 public abstract interface class hubdle/platform/dsl/PropertyOrEnvironmentVariable : hubdle/platform/dsl/Enabled, org/gradle/api/xdl/Facade {

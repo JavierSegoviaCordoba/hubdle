@@ -27,6 +27,31 @@ internal class HubdleKotlinJvmTest {
     }
 
     @Test
+    fun `GIVEN source set dependencies WHEN building THEN they are added to the source sets`() {
+        val projectDir: File = xdlSandbox("kotlin/jvm/dependencies")
+        build(projectDir, "build")
+        val buildDir: File = projectDir.resolve("build")
+        buildDir.resolve("classes/kotlin/main/com/kotlin/jvm/Dependencies.class").shouldExist()
+        buildDir.resolve("test-results/test/TEST-com.kotlin.jvm.DependenciesTest.xml").shouldExist()
+        build(projectDir, "dependencies", "--configuration", "compileClasspath").apply {
+            shouldContain("project :library")
+            shouldContain("org.jetbrains.kotlin:kotlin-script-runtime")
+            shouldContain("org.jetbrains.kotlin:kotlin-annotations-jvm")
+            shouldNotContain("org.jetbrains.kotlin:kotlin-scripting-common")
+            shouldNotContain("org.jetbrains.kotlin:kotlin-reflect")
+        }
+        build(projectDir, "dependencies", "--configuration", "runtimeClasspath").apply {
+            shouldContain("project :library")
+            shouldContain("org.jetbrains.kotlin:kotlin-script-runtime")
+            shouldNotContain("org.jetbrains.kotlin:kotlin-annotations-jvm")
+            shouldContain("org.jetbrains.kotlin:kotlin-scripting-common")
+            shouldNotContain("org.jetbrains.kotlin:kotlin-reflect")
+        }
+        build(projectDir, "dependencies", "--configuration", "testCompileClasspath")
+            .shouldContain("org.jetbrains.kotlin:kotlin-reflect")
+    }
+
+    @Test
     fun `GIVEN jvm disabled WHEN building THEN the Kotlin JVM plugin is not applied`() {
         val output: String = build(xdlSandbox("kotlin/jvm/jvm-disabled"), "tasks", "--all")
         output.shouldContain(KOTLIN_ENABLED_LOG)

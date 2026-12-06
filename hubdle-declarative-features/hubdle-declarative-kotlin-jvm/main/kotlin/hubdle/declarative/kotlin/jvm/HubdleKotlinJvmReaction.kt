@@ -1,6 +1,7 @@
 package hubdle.declarative.kotlin.jvm
 
 import hubdle.declarative.kotlin.jvm.dsl.HubdleKotlinJvm
+import hubdle.platform.configureDependencies
 import hubdle.platform.logLifecycle
 import org.gradle.api.Project
 import org.gradle.api.file.Directory
@@ -20,6 +21,7 @@ internal class HubdleKotlinJvmReaction : Reaction<HubdleKotlinJvm, Project> {
             project.pluginManager.apply(KOTLIN_JVM_PLUGIN_ID)
             project.configureSourceSets()
             project.configureTestDependencies()
+            project.configureSourceSetDependencies(data)
         }
     }
 
@@ -49,6 +51,19 @@ internal class HubdleKotlinJvmReaction : Reaction<HubdleKotlinJvm, Project> {
         kotlin.sourceSets.named(SourceSet.TEST_SOURCE_SET_NAME).configure {
             sourceSet: KotlinSourceSet ->
             dependencies.add(sourceSet.implementationConfigurationName, KOTLIN_TEST)
+        }
+    }
+
+    private fun Project.configureSourceSetDependencies(data: HubdleKotlinJvm) {
+        val kotlin: KotlinJvmProjectExtension =
+            extensions.getByType(KotlinJvmProjectExtension::class.java)
+        kotlin.sourceSets.named(SourceSet.MAIN_SOURCE_SET_NAME).configure {
+            sourceSet: KotlinSourceSet ->
+            sourceSet.configureDependencies(data.main())
+        }
+        kotlin.sourceSets.named(SourceSet.TEST_SOURCE_SET_NAME).configure {
+            sourceSet: KotlinSourceSet ->
+            sourceSet.configureDependencies(data.test())
         }
     }
 

@@ -3,7 +3,12 @@ package hubdle.declarative.kotlin.jvm.dsl
 import hubdle.platform.dsl
 import hubdle.declarative.kotlin.dsl
 
+record HubdleKotlinJvmSourceSet with HasDependencies {
+}
+
 extension HubdleKotlinJvm with HubdleFeature for HubdleKotlin {
   jvm {
+    main: HubdleKotlinJvmSourceSet?
+    test: HubdleKotlinJvmSourceSet?
   }
 }

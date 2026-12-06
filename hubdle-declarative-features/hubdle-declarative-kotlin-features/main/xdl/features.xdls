@@ -1,0 +1,14 @@
+package hubdle.declarative.kotlin.features.dsl
+
+import hubdle.platform.dsl
+import hubdle.declarative.kotlin.dsl
+
+extension HubdleKotlinFeatures with HubdleFeature for HubdleKotlin {
+  features {
+  }
+}
+
+extension HubdleKotlinFeaturesCoroutines with HubdleFeature for HubdleKotlinFeatures {
+  coroutines {
+  }
+}

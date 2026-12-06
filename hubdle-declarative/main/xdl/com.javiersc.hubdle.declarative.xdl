@@ -33,6 +33,8 @@ plugin {
     :hubdle.declarative.config.versioning.HubdleConfigVersioningSemverReaction
     :hubdle.declarative.kotlin.HubdleKotlinReaction
     :hubdle.declarative.kotlin.compiler.options.HubdleKotlinCompilerOptionsReaction
+    :hubdle.declarative.kotlin.features.HubdleKotlinFeaturesReaction
+    :hubdle.declarative.kotlin.features.coroutines.HubdleKotlinFeaturesCoroutinesReaction
     :hubdle.declarative.kotlin.jvm.HubdleKotlinJvmReaction
     :hubdle.declarative.kotlin.jvm.HubdleKotlinJvmFeaturesReaction
   ]
@@ -52,6 +54,10 @@ plugin {
       }
     }
     jvm {
+      features {
+      }
+    }
+    kotlin {
       features {
       }
     }

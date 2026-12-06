@@ -549,6 +549,36 @@ hubdle {
 Each version is a Kotlin version such as `"2.3"`, and the Kotlin Gradle Plugin default is kept when
 it is not written.
 
+#### Features
+
+```
+hubdle {
+  kotlin {
+    features {
+    }
+  }
+}
+```
+
+`features` is the parent of the Kotlin features shared by every Kotlin project, and it is enabled by
+default in every `kotlin`. Each feature is applied once a Kotlin plugin is applied.
+
+```
+hubdle {
+  kotlin {
+    features {
+      coroutines {
+      }
+    }
+  }
+}
+```
+
+`coroutines` adds `kotlinx-coroutines-core` to the `main` and `commonMain` source sets,
+`kotlinx-coroutines-test` to the `test`, `commonTest`, `testFixtures`, `testIntegration` and
+`testFunctional` source sets, and `kotlinx-coroutines-android` to the `main` and `androidMain`
+source sets of the Android projects, with the version of the Hubdle catalog.
+
 #### JVM
 
 ```

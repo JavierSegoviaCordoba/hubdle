@@ -4,6 +4,8 @@
 
 ### Added
 
+- `features { coroutines { } }` to the Hubdle Declarative `kotlin` feature, `features` enabled by
+  default
 - `compilerOptions { apiVersion, languageVersion }` to the Hubdle Declarative `kotlin` feature
 - `gradlePortal { }` to the Hubdle Declarative `config.publishing` feature
 - `signing { gnupgKey, gnupgPassphrase, shouldSign }` to the Hubdle Declarative

@@ -625,7 +625,7 @@ hubdle {
 hubdle {
   java {
     features {
-      jvmVersion 17
+      jvmVersion 21
       jvmToolchain {
         javaVersion 21
         vendor :adoptium
@@ -636,7 +636,7 @@ hubdle {
 }
 ```
 
-`features` is enabled by default. `jvmVersion`, `8` by default, sets the Java source and target
+`features` is enabled by default. `jvmVersion`, `17` by default, sets the Java source and target
 compatibility. When `jvmToolchain` is written and enabled, the Java toolchain is used instead.
 
 ```
@@ -743,7 +743,7 @@ hubdle {
   kotlin {
     android {
       features {
-        jvmVersion 17
+        jvmVersion 21
         jvmToolchain {
           javaVersion 17
         }
@@ -761,7 +761,7 @@ hubdle {
 }
 ```
 
-`features` is enabled by default and sets the Java `compileOptions` to `jvmVersion` (`8` by
+`features` is enabled by default and sets the Java `compileOptions` to `jvmVersion` (`17` by
 default), or the Kotlin JVM toolchain when `jvmToolchain` is enabled. `buildFeatures`, also enabled
 by default, configures the Android build features: `aidl`, `buildConfig` and `resValues` default to
 `true` in applications and `false` in libraries, and `compose`, `shaders` and `viewBinding` to
@@ -1083,7 +1083,7 @@ hubdle {
         }
       ]
       features {
-        jvmVersion 8
+        jvmVersion 21
         jvmToolchain {
           javaVersion 17
         }
@@ -1123,7 +1123,7 @@ hubdle {
   kotlin {
     gradleLibrary {
       features {
-        jvmVersion 8
+        jvmVersion 21
       }
       main {
       }
@@ -1141,7 +1141,7 @@ hubdle {
 `gradleLibrary` builds a Kotlin JVM library that a Gradle plugin depends on, and applies the Gradle
 TestKit plugin, so it is published to the functional tests repository too.
 
-`features` is enabled by default in both. `jvmVersion`, `8` by default, sets the Java source and
+`features` is enabled by default in both. `jvmVersion`, `17` by default, sets the Java source and
 target compatibility and the Kotlin JVM target, and `jvmToolchain` sets the JVM toolchain instead,
 like `jvm.features`. The `config` features and the `kotlin.features` apply to both.
 
@@ -1255,7 +1255,7 @@ hubdle {
   kotlin {
     jvm {
       features {
-        jvmVersion 17
+        jvmVersion 21
         jvmToolchain {
           javaVersion 21
           vendor :azul
@@ -1269,8 +1269,8 @@ hubdle {
 
 `features` is the parent of the Kotlin JVM features, and it is enabled by default in every `jvm`
 project. `jvmVersion` sets the Java source and target
-compatibility and the Kotlin JVM target, and it defaults to `8`. `jvmToolchain` sets the JVM
-toolchain of Kotlin and Java instead of `jvmVersion`: `javaVersion` defaults to `8`, `vendor` is a
+compatibility and the Kotlin JVM target, and it defaults to `17`. `jvmToolchain` sets the JVM
+toolchain of Kotlin and Java instead of `jvmVersion`: `javaVersion` defaults to `17`, `vendor` is a
 vendor name or one of `:adoptium`, `:amazon`, `:apple`, `:azul`, `:bellsoft`, `:graalVm`,
 `:hewlettPackard`, `:ibm`, `:jetbrains`, `:microsoft`, `:oracle`, `:sap` and `:tencent`, and
 `implementation` is `:vendorSpecific` or `:j9`.

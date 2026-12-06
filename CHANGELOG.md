@@ -27,6 +27,8 @@
 - `buildSite` writing the API docs into a directory named after the `projectVersion` property
   instead of its value
 - `addChangelogItem --renovateCommitTable` not finding the Git directory in Git worktrees
+- `checkIsSemver` reading the tasks of every project from the task graph, which is not compatible
+  with Gradle Isolated Projects
 
 ### Removed
 

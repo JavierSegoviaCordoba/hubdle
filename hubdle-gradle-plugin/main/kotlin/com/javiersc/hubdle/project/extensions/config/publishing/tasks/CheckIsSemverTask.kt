@@ -5,7 +5,6 @@ import com.javiersc.hubdle.project.extensions.config.publishing.HubdleConfigPubl
 import com.javiersc.hubdle.project.extensions.config.publishing.isSignificantSemver
 import org.gradle.api.DefaultTask
 import org.gradle.api.Project
-import org.gradle.api.Task
 import org.gradle.api.provider.Property
 import org.gradle.api.provider.Provider
 import org.gradle.api.tasks.CacheableTask
@@ -42,12 +41,10 @@ public abstract class CheckIsSemverTask : DefaultTask() {
         internal fun register(publishing: HubdleConfigPublishingExtension) {
             val project: Project = publishing.project
             project.tasks.register<CheckIsSemverTask>(NAME).configure { task ->
-                val taskGraphNames: Provider<List<String>> = project.provider {
-                    project.gradle.taskGraph.allTasks.map(Task::getName)
-                }
-
+                val publishToMavenLocalTestPath: String =
+                    project.absoluteProjectPath(PUBLISH_TO_MAVEN_LOCAL_TEST)
                 val hasPublishToMavenLocalTest: Provider<Boolean> = project.provider {
-                    taskGraphNames.get().any { it == PUBLISH_TO_MAVEN_LOCAL_TEST }
+                    project.gradle.taskGraph.hasTask(publishToMavenLocalTestPath)
                 }
 
                 task.hasPublishToMavenLocalTest.set(hasPublishToMavenLocalTest)

@@ -1,0 +1,11 @@
+package hubdle.platform.dsl
+
+trait HubdleFeature {
+  enabled: Bool = true
+  loggingEnabled: Bool = false
+}
+
+root Hubdle with HubdleFeature {
+  hubdle {
+  }
+}

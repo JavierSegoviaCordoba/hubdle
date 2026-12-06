@@ -11,3 +11,33 @@ public final class com/javiersc/hubdle/platform/PlatformProjectData {
 	public static final field Version Ljava/lang/String;
 }
 
+public final class hubdle/platform/HubdleFeaturesKt {
+	public static final fun isEffectivelyEnabled (Lhubdle/platform/dsl/Hubdle;)Z
+	public static final fun isFeatureEnabled (Lhubdle/platform/dsl/HubdleFeature;Z)Z
+	public static final fun isHubdleEnabled (Lorg/gradle/api/xdl/ReactionScope;)Z
+	public static final fun logLifecycle (Lorg/gradle/api/Project;Lhubdle/platform/dsl/HubdleFeature;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V
+}
+
+public final class hubdle/platform/HubdleProperties {
+	public static final field INSTANCE Lhubdle/platform/HubdleProperties;
+}
+
+public final class hubdle/platform/HubdleProperties$Logging {
+	public static final field Enabled Ljava/lang/String;
+	public static final field INSTANCE Lhubdle/platform/HubdleProperties$Logging;
+}
+
+public abstract interface class hubdle/platform/dsl/Hubdle : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/RootFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/platform/dsl/Hubdle;
+}
+
+public final class hubdle/platform/dsl/Hubdle$Impl$ : hubdle/platform/dsl/Hubdle {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract interface class hubdle/platform/dsl/HubdleFeature : org/gradle/api/xdl/Facade {
+	public abstract fun enabled ()Lorg/gradle/api/provider/Provider;
+	public abstract fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+}
+

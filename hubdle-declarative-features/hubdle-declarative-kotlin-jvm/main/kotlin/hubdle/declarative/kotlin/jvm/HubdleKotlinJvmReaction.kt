@@ -22,6 +22,7 @@ internal class HubdleKotlinJvmReaction : Reaction<HubdleKotlinJvm, Project> {
             project.configureSourceSets()
             project.configureTestDependencies()
             project.configureSourceSetDependencies(data)
+            project.configureTestFixtures(data)
         }
     }
 

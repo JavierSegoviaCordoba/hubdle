@@ -200,3 +200,18 @@ hubdle {
 `main` and `test` add the dependencies of their `dependencies` block to the source set. Each
 dependency is a module notation, `"group:name:version"`, or a project of the build,
 `{ project ":path" }`.
+
+```
+hubdle {
+  kotlin {
+    jvm {
+      testFixtures {
+      }
+    }
+  }
+}
+```
+
+`testFixtures` applies the Java test fixtures plugin, with its sources in `testFixtures/kotlin`,
+`testFixtures/java` and `testFixtures/resources`. The fixtures see the internal declarations of
+`main`, and `test` depends on them. It accepts a `dependencies` block like `main`.

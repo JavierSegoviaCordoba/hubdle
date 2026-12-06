@@ -4,6 +4,7 @@
 
 ### Added
 
+- `testFixtures { }` to the Hubdle Declarative `kotlin.jvm` feature
 - `main { dependencies { } }` and `test { dependencies { } }` to the Hubdle Declarative `kotlin.jvm`
   feature
 - `fixChecks`, `generate` and `tests` lifecycle tasks to Hubdle Declarative

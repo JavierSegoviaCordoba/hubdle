@@ -56,8 +56,9 @@ hubdle {
 
             main {
                 kotlin.srcDir(layout.buildDirectory.dir("generated/main/java"))
-                dependencies { //
+                dependencies {
                     api(projects.platform)
+                    api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeConfig)
                 }
             }
 

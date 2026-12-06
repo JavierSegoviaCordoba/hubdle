@@ -33,13 +33,17 @@ internal class HubdleKotlinJvmReaction : Reaction<HubdleKotlinJvm, Project> {
                 data = data.testFunctional(),
                 hasTestFixtures = data.testFixtures().isPresent,
             )
-            if (!project.pluginManager.hasPlugin(TEST_KIT_PLUGIN_ID)) {
-                project.configureTestSourceSet(
-                    name = TEST_FUNCTIONAL,
-                    taskName = FUNCTIONAL_TEST,
-                    data = data.testFunctional(),
-                    hasTestFixtures = data.testFixtures().isPresent,
-                )
+            project.afterEvaluate { evaluated: Project ->
+                val java: JavaPluginExtension =
+                    evaluated.extensions.getByType(JavaPluginExtension::class.java)
+                if (java.sourceSets.findByName(FUNCTIONAL_TEST) == null) {
+                    evaluated.configureTestSourceSet(
+                        name = TEST_FUNCTIONAL,
+                        taskName = FUNCTIONAL_TEST,
+                        data = data.testFunctional(),
+                        hasTestFixtures = data.testFixtures().isPresent,
+                    )
+                }
             }
         }
     }

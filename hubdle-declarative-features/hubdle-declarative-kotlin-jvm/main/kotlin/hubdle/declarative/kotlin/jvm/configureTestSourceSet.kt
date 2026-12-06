@@ -86,8 +86,6 @@ private fun Project.configureTestCompilation(
 
 internal const val FUNCTIONAL_TEST: String = "functionalTest"
 
-internal const val TEST_KIT_PLUGIN_ID: String = "com.autonomousapps.testkit"
-
 private val TestFrameworkOptions.kotlinTestFramework: String
     get() =
         when (this) {

@@ -108,6 +108,8 @@
 
 ### Changed
 
+- Hubdle Declarative `kotlin.jvm.testFunctional` decides between the TestKit and the plain
+  functional test source set after the project is evaluated, independently of the feature order
 - Hubdle Declarative `config` features and `kotlin.features`, except `buildKonfig`, to apply to the
   `kotlin.android.library` feature
 - Hubdle Declarative `testing` `options` to default to `:junit` in Android projects

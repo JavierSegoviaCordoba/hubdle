@@ -5,6 +5,7 @@ import hubdle.platform.LogFixture.lifecycle
 import hubdle.platform.xdlGradleVersion
 import hubdle.platform.xdlSandbox
 import io.kotest.matchers.collections.shouldNotBeEmpty
+import io.kotest.matchers.file.shouldExist
 import io.kotest.matchers.string.shouldContain
 import io.kotest.matchers.string.shouldNotContain
 import java.io.File
@@ -45,5 +46,18 @@ internal class HubdleGradleTestKitTest {
             }
             .toList()
             .shouldNotBeEmpty()
+    }
+
+    @Test
+    fun `GIVEN a TestKit library with testFunctional WHEN testing THEN the functional tests run`() {
+        val projectDir: File = xdlSandbox("gradle/testkit/testkit-library-test-functional")
+        val output: String =
+            GradleBuilder.build(xdlGradleVersion, projectDir, "functionalTest").output
+        output.shouldContain("Task :compileTestFunctionalKotlin")
+        output.shouldContain("Task :functionalTest")
+        projectDir
+            .resolve("build/test-results/functionalTest")
+            .resolve("TEST-com.example.testkit.GreetingFunctionalTest.xml")
+            .shouldExist()
     }
 }

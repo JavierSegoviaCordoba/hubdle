@@ -45,17 +45,13 @@ internal class HubdleGradlePluginTest {
 
     @Test
     fun `GIVEN testFunctional WHEN building THEN it configures the TestKit functional tests`() {
-        val projectDir: File = xdlSandbox("$BASE_PATH/test-functional")
-        build(projectDir, "tasks", "--all").apply {
-            shouldContain("compileFunctionalTestKotlin")
-            shouldNotContain("compileTestFunctionalKotlin")
-            shouldContain("installForFunctionalTest")
-        }
-        build(projectDir, "functionalTest").shouldContain("Task :installForFunctionalTest")
-        projectDir
-            .resolve("build/test-results/functionalTest")
-            .resolve("TEST-com.example.testkit.ExampleFunctionalTest.xml")
-            .shouldExist()
+        xdlSandbox("$BASE_PATH/test-functional").shouldConfigureTestKitFunctionalTests()
+    }
+
+    @Test
+    fun `GIVEN testFunctional written before gradle WHEN building THEN it configures the TestKit functional tests`() {
+        xdlSandbox("$BASE_PATH/test-functional-kotlin-first")
+            .shouldConfigureTestKitFunctionalTests()
     }
 
     @Test
@@ -102,3 +98,15 @@ private fun build(projectDir: File, vararg arguments: String): String =
             "-Phubdle.logging.enabled=true",
         )
         .output
+
+private fun File.shouldConfigureTestKitFunctionalTests() {
+    build(this, "tasks", "--all").apply {
+        shouldContain("compileFunctionalTestKotlin")
+        shouldNotContain("compileTestFunctionalKotlin")
+        shouldContain("installForFunctionalTest")
+    }
+    build(this, "functionalTest").shouldContain("Task :installForFunctionalTest")
+    resolve("build/test-results/functionalTest")
+        .resolve("TEST-com.example.testkit.ExampleFunctionalTest.xml")
+        .shouldExist()
+}

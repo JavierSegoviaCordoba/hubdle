@@ -676,7 +676,9 @@ hubdle {
 ```
 
 `testKit` applies the Gradle TestKit plugin to the projects a Gradle plugin depends on, so they are
-published to the functional tests repository too.
+published to the functional tests repository too. Without a Gradle plugin, the TestKit plugin
+creates no `functionalTest` source set, so `kotlin { jvm { testFunctional { } } }` creates the plain
+one.
 
 #### Version catalogs
 

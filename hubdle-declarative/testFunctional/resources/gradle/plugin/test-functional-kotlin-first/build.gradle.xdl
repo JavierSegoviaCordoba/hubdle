@@ -1,0 +1,21 @@
+hubdle {
+  kotlin {
+    jvm {
+      testFunctional {
+        dependencies {
+          implementation ["org.jetbrains.kotlin:kotlin-reflect"]
+        }
+      }
+    }
+  }
+  config {
+    group "com.example.testkit"
+  }
+  gradle {
+    plugin {
+      plugins [
+        { name "example", id "com.example.testkit", implementationClass "com.example.testkit.ExamplePlugin" }
+      ]
+    }
+  }
+}

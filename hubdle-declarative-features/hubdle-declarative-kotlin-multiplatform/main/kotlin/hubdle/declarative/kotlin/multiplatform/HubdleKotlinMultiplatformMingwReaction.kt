@@ -16,6 +16,7 @@ internal class HubdleKotlinMultiplatformMingwReaction :
                     name = NAME,
                     path = PATH,
                     allEnabled = data.allEnabled().get(),
+                    minimumTargetPerOs = scope.isMinimumTargetPerOs(),
                     main = data.main(),
                     test = data.test(),
                     targets =

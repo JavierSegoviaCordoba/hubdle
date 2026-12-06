@@ -4,6 +4,7 @@
 
 ### Added
 
+- `minimumTargetPerOs` to the Hubdle Declarative `kotlin.multiplatform` feature
 - `android { namespace, minSdk, compileSdk, main, test }` and `jvmAndAndroid { }` to the Hubdle
   Declarative `kotlin.multiplatform` feature; Hubdle Declarative depends on the Android Gradle Plugin,
   so the Google Maven repository must be in `pluginManagement`

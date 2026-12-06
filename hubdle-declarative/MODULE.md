@@ -1157,3 +1157,20 @@ adds every target of the group, and the groups and targets accept `main` and `te
 `main` and `test` for the `nativeMain` and `nativeTest` source sets, and its `allEnabled` adds every
 Apple, Linux and MinGW target. The Android Native targets are not supported because they are
 deprecated in Kotlin 2.5.
+
+```
+hubdle {
+  kotlin {
+    multiplatform {
+      minimumTargetPerOs true
+      native {
+        allEnabled true
+      }
+    }
+  }
+}
+```
+
+`minimumTargetPerOs`, `false` by default, only adds the native targets that are built on the current
+operating system: the Apple targets on macOS, the Linux targets on Linux and the MinGW targets on
+Windows.

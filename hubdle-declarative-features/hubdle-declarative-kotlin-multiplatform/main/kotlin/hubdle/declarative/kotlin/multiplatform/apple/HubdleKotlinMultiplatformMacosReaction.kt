@@ -4,6 +4,7 @@ import hubdle.declarative.kotlin.multiplatform.MACOS_ARM64
 import hubdle.declarative.kotlin.multiplatform.NativeGroup
 import hubdle.declarative.kotlin.multiplatform.configureNativeGroup
 import hubdle.declarative.kotlin.multiplatform.dsl.HubdleKotlinMultiplatformMacos
+import hubdle.declarative.kotlin.multiplatform.isMinimumTargetPerOs
 import org.gradle.api.Project
 import org.gradle.api.xdl.Reaction
 import org.gradle.api.xdl.ReactionScope
@@ -19,6 +20,7 @@ internal class HubdleKotlinMultiplatformMacosReaction :
                     name = NAME,
                     path = PATH,
                     allEnabled = data.allEnabled().get(),
+                    minimumTargetPerOs = scope.isMinimumTargetPerOs(),
                     main = data.main(),
                     test = data.test(),
                     targets =

@@ -13,11 +13,13 @@ public final class com/javiersc/hubdle/hubdle/declarative/kotlin/multiplatform/H
 
 public abstract interface class hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatform : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
 	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatform;
+	public abstract fun minimumTargetPerOs ()Lorg/gradle/api/provider/Provider;
 }
 
 public final class hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatform$Impl$ : hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatform {
 	public fun enabled ()Lorg/gradle/api/provider/Provider;
 	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun minimumTargetPerOs ()Lorg/gradle/api/provider/Provider;
 }
 
 public abstract interface class hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformAndroid : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {

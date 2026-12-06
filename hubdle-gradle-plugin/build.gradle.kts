@@ -2,7 +2,7 @@ import com.javiersc.gradle.extensions.version.catalogs.artifact
 import com.javiersc.hubdle.logic.GenerateHubdleTask
 import com.javiersc.hubdle.logic.GenerateHubdleTask.HubdleDependency
 import com.javiersc.hubdle.logic.kotlinVersion
-import com.javiersc.hubdle.logic.tagPrefixWithKotlinVersion
+import com.javiersc.hubdle.logic.mapKotlinVersion
 import kotlin.jvm.optionals.getOrNull
 import org.gradle.api.provider.Provider
 import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
@@ -27,7 +27,10 @@ hubdle {
             }
         }
         versioning {
-            semver { tagPrefixWithKotlinVersion("p") }
+            semver {
+                tagPrefix.set("p")
+                mapKotlinVersion("p", ::mapVersion)
+            }
         }
         testing {
             test { //

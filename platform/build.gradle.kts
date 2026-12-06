@@ -1,5 +1,5 @@
 import com.javiersc.hubdle.logic.kotlinVersion
-import com.javiersc.hubdle.logic.tagPrefixWithKotlinVersion
+import com.javiersc.hubdle.logic.mapKotlinVersion
 
 hubdle {
     config {
@@ -15,7 +15,10 @@ hubdle {
         projectConfig()
         publishing()
         versioning {
-            semver { tagPrefixWithKotlinVersion("d") }
+            semver {
+                tagPrefix.set("d")
+                mapKotlinVersion("d", ::mapVersion)
+            }
         }
         testing {
             test { //

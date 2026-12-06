@@ -1,5 +1,5 @@
 import com.javiersc.hubdle.logic.kotlinVersion
-import com.javiersc.hubdle.logic.tagPrefixWithKotlinVersion
+import com.javiersc.hubdle.logic.mapKotlinVersion
 
 val isPublishToMavenLocalTest: Boolean =
     gradle.startParameter.taskNames.contains("publishToMavenLocalTest")
@@ -21,7 +21,10 @@ hubdle {
         versioning {
             semver {
                 if (isPublishToMavenLocalTest) tagPrefix.set("")
-                else tagPrefixWithKotlinVersion("c", defaultTagPrefix = "")
+                else {
+                    tagPrefix.set("c")
+                    mapKotlinVersion("c", ::mapVersion, defaultTagPrefix = "")
+                }
             }
         }
     }

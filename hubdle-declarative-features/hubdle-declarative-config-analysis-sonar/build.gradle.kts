@@ -1,6 +1,6 @@
 import com.javiersc.gradle.extensions.version.catalogs.artifact
 import com.javiersc.hubdle.logic.kotlinVersion
-import com.javiersc.hubdle.logic.tagPrefixWithKotlinVersion
+import com.javiersc.hubdle.logic.mapKotlinVersion
 
 hubdle {
     config {
@@ -22,7 +22,10 @@ hubdle {
             }
         }
         versioning {
-            semver { tagPrefixWithKotlinVersion("d") }
+            semver {
+                tagPrefix.set("d")
+                mapKotlinVersion("d", ::mapVersion)
+            }
         }
         testing {
             test { //

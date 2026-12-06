@@ -4,6 +4,8 @@
 
 ### Added
 
+- `retry { maxRetries, maxFailures, failOnPassedAfterRetry, includeClasses, excludeClasses,
+  includeAnnotationClasses, excludeAnnotationClasses }` to the Hubdle Declarative `testing` feature
 - `intellij { plugin { ... } }` to the Hubdle Declarative `java.features` feature
 - `application { mainClass }` to the Hubdle Declarative `java.features` feature
 - `features { jvmVersion, jvmToolchain }` to the Hubdle Declarative `java` feature

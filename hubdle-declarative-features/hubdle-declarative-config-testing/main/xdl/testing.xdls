@@ -5,11 +5,22 @@ import hubdle.declarative.config.dsl
 
 type TestingOptions = Symbol where it in [:junit, :junitPlatform, :testNG]
 
+record HubdleTestingRetry {
+  maxRetries: Int
+  maxFailures: Int = 0
+  failOnPassedAfterRetry: Bool = false
+  includeClasses: [String]?
+  excludeClasses: [String]?
+  includeAnnotationClasses: [String]?
+  excludeAnnotationClasses: [String]?
+}
+
 extension HubdleConfigTesting with HubdleFeature for HubdleConfig {
   testing {
     options: TestingOptions?
     maxParallelForks: Int?
     showStandardStreams: Bool = true
     sharedTestKitDir: Bool = true
+    retry: HubdleTestingRetry?
   }
 }

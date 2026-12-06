@@ -61,6 +61,7 @@ hubdle {
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeConfig)
 
                     api(hubdle.plugins.adarshr.test.logger.artifact)
+                    compileOnly(hubdle.plugins.gradle.develocity.artifact)
                 }
             }
         }

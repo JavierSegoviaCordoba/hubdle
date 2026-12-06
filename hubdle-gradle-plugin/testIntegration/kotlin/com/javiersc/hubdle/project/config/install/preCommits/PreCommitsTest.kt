@@ -27,9 +27,9 @@ internal class PreCommitsTest : GradleProjectTest() {
                             preCommits.applyFormat.set(true)
                             preCommits.assemble.set(true)
                             preCommits.checkAnalysis.set(true)
-                            preCommits.checkApi.set(true)
                             preCommits.checkFormat.set(true)
-                            preCommits.dumpApi.set(true)
+                            preCommits.checkKotlinAbi.set(true)
+                            preCommits.updateKotlinAbi.set(true)
                         }
                     }
                     config.versioning { versioning -> versioning.isEnabled.set(false) }
@@ -46,9 +46,9 @@ internal class PreCommitsTest : GradleProjectTest() {
                     "installApplyFormatPreCommit",
                     "installAssemblePreCommit",
                     "installCheckAnalysisPreCommit",
-                    "installCheckApiPreCommit",
                     "installCheckFormatPreCommit",
-                    "installDumpApiPreCommit",
+                    "installCheckKotlinAbiPreCommit",
+                    "installUpdateKotlinAbiPreCommit",
                 )
             installPreCommitTasks.shouldBeFinalizedByWriteFilePreCommit()
 
@@ -62,15 +62,15 @@ internal class PreCommitsTest : GradleProjectTest() {
                 "./gradlew applyFormat",
                 "./gradlew assemble",
                 "./gradlew checkAnalysis",
-                "./gradlew checkApi",
                 "./gradlew checkFormat",
-                "./gradlew dumpApi",
+                "./gradlew checkKotlinAbi",
+                "./gradlew updateKotlinAbi",
             )
         }
     }
 
     @Test
-    fun `all projects all pre-commits enabled except checkApi 1`() {
+    fun `all projects all pre-commits enabled except checkKotlinAbi 1`() {
         gradleProjectTest(name = "sandbox-project") {
             pluginManager.apply("com.javiersc.hubdle")
             hubdle { hubdle ->
@@ -81,7 +81,7 @@ internal class PreCommitsTest : GradleProjectTest() {
                             preCommits.applyFormat.set(true)
                             preCommits.assemble.set(true)
                             preCommits.checkAnalysis.set(true)
-                            preCommits.checkApi.set(false)
+                            preCommits.checkKotlinAbi.set(false)
                         }
                     }
                     config.versioning { versioning -> versioning.isEnabled.set(false) }

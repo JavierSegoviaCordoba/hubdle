@@ -12,7 +12,7 @@ hubdle {
                 applyFormat.set(true)
                 assemble.set(true)
                 checkAnalysis.set(true)
-                checkApi.set(true)
+                checkKotlinAbi.set(true)
             }
         }
 

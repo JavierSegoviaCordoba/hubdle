@@ -18,7 +18,7 @@ class PreCommitsTests : GradleTestKitTest() {
             preCommitFileLines.shouldContain("./gradlew applyFormat")
             preCommitFileLines.shouldContain("./gradlew assemble")
             preCommitFileLines.shouldContain("./gradlew checkAnalysis")
-            preCommitFileLines.shouldContain("./gradlew checkApi")
+            preCommitFileLines.shouldContain("./gradlew checkKotlinAbi")
             cleanBuildDirectory()
             testConfigurationCache()
         }

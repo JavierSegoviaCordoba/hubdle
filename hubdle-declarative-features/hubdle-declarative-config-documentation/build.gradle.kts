@@ -84,7 +84,6 @@ hubdle {
                     api(hubdle.plugins.jetbrains.kotlin.plugin.atomicfu.artifact)
                     api(hubdle.plugins.jetbrains.kotlin.plugin.compose.artifact)
                     api(hubdle.plugins.jetbrains.kotlin.plugin.serialization.artifact)
-                    api(hubdle.plugins.jetbrains.kotlinx.binary.compatibility.validator.artifact)
                     api(hubdle.plugins.jetbrains.kotlinx.kover.artifact)
                     api(hubdle.plugins.sonarqube.artifact)
                     api(hubdle.plugins.vyarus.mkdocs.artifact)

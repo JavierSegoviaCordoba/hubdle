@@ -41,7 +41,6 @@ public enum class PluginId(public val id: String) {
     JetbrainsKotlinAtomicfu("org.jetbrains.kotlin.plugin.atomicfu"),
     JetbrainsKotlinPluginPowerAssert("org.jetbrains.kotlin.plugin.power-assert"),
     JetbrainsKotlinPluginSerialization("org.jetbrains.kotlin.plugin.serialization"),
-    JetbrainsKotlinxBinaryCompatibilityValidator(KotlinBinaryCompatibilityValidator),
     JetbrainsKotlinxKover("org.jetbrains.kotlinx.kover"),
     MavenPublish("org.gradle.maven-publish"),
     Sonarqube("org.sonarqube"),
@@ -51,6 +50,3 @@ public enum class PluginId(public val id: String) {
 
     override fun toString(): String = id
 }
-
-private const val KotlinBinaryCompatibilityValidator =
-    "org.jetbrains.kotlinx.binary-compatibility-validator"

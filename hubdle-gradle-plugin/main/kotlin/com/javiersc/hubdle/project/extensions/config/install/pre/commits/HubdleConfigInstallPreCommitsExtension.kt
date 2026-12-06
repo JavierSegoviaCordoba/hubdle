@@ -7,11 +7,11 @@ import com.javiersc.hubdle.project.extensions.config.install.hubdleInstall
 import com.javiersc.hubdle.project.extensions.config.install.pre.commits.tasks.InstallApplyFormatPreCommitTask
 import com.javiersc.hubdle.project.extensions.config.install.pre.commits.tasks.InstallAssemblePreCommitTask
 import com.javiersc.hubdle.project.extensions.config.install.pre.commits.tasks.InstallCheckAnalysisPreCommitTask
-import com.javiersc.hubdle.project.extensions.config.install.pre.commits.tasks.InstallCheckApiPreCommitTask
 import com.javiersc.hubdle.project.extensions.config.install.pre.commits.tasks.InstallCheckFormatPreCommitTask
-import com.javiersc.hubdle.project.extensions.config.install.pre.commits.tasks.InstallDumpApiPreCommitTask
+import com.javiersc.hubdle.project.extensions.config.install.pre.commits.tasks.InstallCheckKotlinAbiPreCommitTask
 import com.javiersc.hubdle.project.extensions.config.install.pre.commits.tasks.InstallPreCommitTask
 import com.javiersc.hubdle.project.extensions.config.install.pre.commits.tasks.InstallTestsPreCommitTask
+import com.javiersc.hubdle.project.extensions.config.install.pre.commits.tasks.InstallUpdateKotlinAbiPreCommitTask
 import com.javiersc.hubdle.project.extensions.config.install.pre.commits.tasks.WriteFilePreCommitTask
 import javax.inject.Inject
 import org.gradle.api.Project
@@ -29,9 +29,9 @@ public open class HubdleConfigInstallPreCommitsExtension @Inject constructor(pro
     public val applyFormat: Property<Boolean> = property { false }
     public val assemble: Property<Boolean> = property { false }
     public val checkAnalysis: Property<Boolean> = property { false }
-    public val checkApi: Property<Boolean> = property { false }
     public val checkFormat: Property<Boolean> = property { false }
-    public val dumpApi: Property<Boolean> = property { false }
+    public val checkKotlinAbi: Property<Boolean> = property { false }
+    public val updateKotlinAbi: Property<Boolean> = property { false }
 
     override fun Project.defaultConfiguration() {
         lazyConfigurable {
@@ -44,9 +44,9 @@ public open class HubdleConfigInstallPreCommitsExtension @Inject constructor(pro
             if (applyFormat.get()) InstallApplyFormatPreCommitTask.register(project)
             if (assemble.get()) InstallAssemblePreCommitTask.register(project)
             if (checkAnalysis.get()) InstallCheckAnalysisPreCommitTask.register(project)
-            if (checkApi.get()) InstallCheckApiPreCommitTask.register(project)
             if (checkFormat.get()) InstallCheckFormatPreCommitTask.register(project)
-            if (dumpApi.get()) InstallDumpApiPreCommitTask.register(project)
+            if (checkKotlinAbi.get()) InstallCheckKotlinAbiPreCommitTask.register(project)
+            if (updateKotlinAbi.get()) InstallUpdateKotlinAbiPreCommitTask.register(project)
         }
     }
 }

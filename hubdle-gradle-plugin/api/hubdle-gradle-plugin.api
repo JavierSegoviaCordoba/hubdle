@@ -315,7 +315,7 @@ public final class com/javiersc/hubdle/project/extensions/config/analysis/tools/
 
 public class com/javiersc/hubdle/project/extensions/config/binary/compatibility/validator/HubdleConfigBinaryCompatibilityValidatorExtension : com/javiersc/hubdle/project/extensions/apis/HubdleConfigurableExtension {
 	public fun <init> (Lorg/gradle/api/Project;)V
-	public final fun apiValidation (Lorg/gradle/api/Action;)V
+	public final fun abiValidation (Lorg/gradle/api/Action;)V
 	public fun isEnabled ()Lorg/gradle/api/provider/Property;
 }
 
@@ -557,10 +557,10 @@ public class com/javiersc/hubdle/project/extensions/config/install/pre/commits/H
 	public final fun getApplyFormat ()Lorg/gradle/api/provider/Property;
 	public final fun getAssemble ()Lorg/gradle/api/provider/Property;
 	public final fun getCheckAnalysis ()Lorg/gradle/api/provider/Property;
-	public final fun getCheckApi ()Lorg/gradle/api/provider/Property;
 	public final fun getCheckFormat ()Lorg/gradle/api/provider/Property;
-	public final fun getDumpApi ()Lorg/gradle/api/provider/Property;
+	public final fun getCheckKotlinAbi ()Lorg/gradle/api/provider/Property;
 	public final fun getTests ()Lorg/gradle/api/provider/Property;
+	public final fun getUpdateKotlinAbi ()Lorg/gradle/api/provider/Property;
 	public fun isEnabled ()Lorg/gradle/api/provider/Property;
 }
 
@@ -597,17 +597,6 @@ public abstract class com/javiersc/hubdle/project/extensions/config/install/pre/
 public final class com/javiersc/hubdle/project/extensions/config/install/pre/commits/tasks/InstallCheckAnalysisPreCommitTask$Companion {
 }
 
-public abstract class com/javiersc/hubdle/project/extensions/config/install/pre/commits/tasks/InstallCheckApiPreCommitTask : com/javiersc/hubdle/project/extensions/config/install/pre/commits/tasks/InstallPreCommitTask {
-	public static final field Companion Lcom/javiersc/hubdle/project/extensions/config/install/pre/commits/tasks/InstallCheckApiPreCommitTask$Companion;
-	public static final field NAME Ljava/lang/String;
-	public fun <init> (Lorg/gradle/api/model/ObjectFactory;Lorg/gradle/api/file/ProjectLayout;)V
-	public fun getPreCommitName ()Lorg/gradle/api/provider/Property;
-	public fun install ()V
-}
-
-public final class com/javiersc/hubdle/project/extensions/config/install/pre/commits/tasks/InstallCheckApiPreCommitTask$Companion {
-}
-
 public abstract class com/javiersc/hubdle/project/extensions/config/install/pre/commits/tasks/InstallCheckFormatPreCommitTask : com/javiersc/hubdle/project/extensions/config/install/pre/commits/tasks/InstallPreCommitTask {
 	public static final field Companion Lcom/javiersc/hubdle/project/extensions/config/install/pre/commits/tasks/InstallCheckFormatPreCommitTask$Companion;
 	public static final field NAME Ljava/lang/String;
@@ -619,15 +608,15 @@ public abstract class com/javiersc/hubdle/project/extensions/config/install/pre/
 public final class com/javiersc/hubdle/project/extensions/config/install/pre/commits/tasks/InstallCheckFormatPreCommitTask$Companion {
 }
 
-public abstract class com/javiersc/hubdle/project/extensions/config/install/pre/commits/tasks/InstallDumpApiPreCommitTask : com/javiersc/hubdle/project/extensions/config/install/pre/commits/tasks/InstallPreCommitTask {
-	public static final field Companion Lcom/javiersc/hubdle/project/extensions/config/install/pre/commits/tasks/InstallDumpApiPreCommitTask$Companion;
+public abstract class com/javiersc/hubdle/project/extensions/config/install/pre/commits/tasks/InstallCheckKotlinAbiPreCommitTask : com/javiersc/hubdle/project/extensions/config/install/pre/commits/tasks/InstallPreCommitTask {
+	public static final field Companion Lcom/javiersc/hubdle/project/extensions/config/install/pre/commits/tasks/InstallCheckKotlinAbiPreCommitTask$Companion;
 	public static final field NAME Ljava/lang/String;
 	public fun <init> (Lorg/gradle/api/model/ObjectFactory;Lorg/gradle/api/file/ProjectLayout;)V
 	public fun getPreCommitName ()Lorg/gradle/api/provider/Property;
 	public fun install ()V
 }
 
-public final class com/javiersc/hubdle/project/extensions/config/install/pre/commits/tasks/InstallDumpApiPreCommitTask$Companion {
+public final class com/javiersc/hubdle/project/extensions/config/install/pre/commits/tasks/InstallCheckKotlinAbiPreCommitTask$Companion {
 }
 
 public abstract class com/javiersc/hubdle/project/extensions/config/install/pre/commits/tasks/InstallPreCommitTask : org/gradle/api/DefaultTask, com/javiersc/hubdle/project/extensions/config/install/InstallTask {
@@ -652,6 +641,17 @@ public abstract class com/javiersc/hubdle/project/extensions/config/install/pre/
 }
 
 public final class com/javiersc/hubdle/project/extensions/config/install/pre/commits/tasks/InstallTestsPreCommitTask$Companion {
+}
+
+public abstract class com/javiersc/hubdle/project/extensions/config/install/pre/commits/tasks/InstallUpdateKotlinAbiPreCommitTask : com/javiersc/hubdle/project/extensions/config/install/pre/commits/tasks/InstallPreCommitTask {
+	public static final field Companion Lcom/javiersc/hubdle/project/extensions/config/install/pre/commits/tasks/InstallUpdateKotlinAbiPreCommitTask$Companion;
+	public static final field NAME Ljava/lang/String;
+	public fun <init> (Lorg/gradle/api/model/ObjectFactory;Lorg/gradle/api/file/ProjectLayout;)V
+	public fun getPreCommitName ()Lorg/gradle/api/provider/Property;
+	public fun install ()V
+}
+
+public final class com/javiersc/hubdle/project/extensions/config/install/pre/commits/tasks/InstallUpdateKotlinAbiPreCommitTask$Companion {
 }
 
 public abstract class com/javiersc/hubdle/project/extensions/config/install/pre/commits/tasks/WriteFilePreCommitTask : org/gradle/api/DefaultTask {
@@ -2293,7 +2293,6 @@ public final class com/javiersc/hubdle/project/extensions/shared/PluginId : java
 	public static final field JetbrainsKotlinPluginCompose Lcom/javiersc/hubdle/project/extensions/shared/PluginId;
 	public static final field JetbrainsKotlinPluginPowerAssert Lcom/javiersc/hubdle/project/extensions/shared/PluginId;
 	public static final field JetbrainsKotlinPluginSerialization Lcom/javiersc/hubdle/project/extensions/shared/PluginId;
-	public static final field JetbrainsKotlinxBinaryCompatibilityValidator Lcom/javiersc/hubdle/project/extensions/shared/PluginId;
 	public static final field JetbrainsKotlinxKover Lcom/javiersc/hubdle/project/extensions/shared/PluginId;
 	public static final field MavenPublish Lcom/javiersc/hubdle/project/extensions/shared/PluginId;
 	public static final field Sonarqube Lcom/javiersc/hubdle/project/extensions/shared/PluginId;

@@ -912,3 +912,44 @@ property:
 | `jetbrainsMarketplaceKeyPassphrase`    | `jetbrains.marketplace.keyPassphrase`    |
 
 `token` is used by `publishPlugin`, and the JetBrains Marketplace values by `signPlugin`.
+
+#### Multiplatform
+
+```
+hubdle {
+  kotlin {
+    multiplatform {
+    }
+  }
+}
+```
+
+`multiplatform` applies the Kotlin Multiplatform plugin with the default hierarchy template and adds
+`kotlin-test` and `kotlin-test-annotations-common` to the `commonTest` source set. The sources of
+each source set are in `<target>/<compilation>/kotlin` and `<target>/<compilation>/resources`, for
+example `common/main/kotlin` for `commonMain` and `jvm/test/resources` for `jvmTest`, and in the same
+directories inside `build/generated`.
+
+```
+hubdle {
+  kotlin {
+    multiplatform {
+      common {
+        main {
+          dependencies {
+            implementation ["org.example:implementation:1.0.0"]
+          }
+        }
+        test {
+          dependencies {
+            implementation ["org.example:test:1.0.0"]
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+`common` is enabled by default in every `multiplatform` project, and its `main` and `test` add the
+dependencies of their `dependencies` block to the `commonMain` and `commonTest` source sets.

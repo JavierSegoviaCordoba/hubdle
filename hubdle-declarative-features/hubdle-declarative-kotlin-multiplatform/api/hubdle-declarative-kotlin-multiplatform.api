@@ -1,0 +1,43 @@
+public final class com/javiersc/hubdle/hubdle/declarative/kotlin/multiplatform/HubdleDeclarativeKotlinMultiplatformProjectData {
+	public static final field Group Ljava/lang/String;
+	public static final field INSTANCE Lcom/javiersc/hubdle/hubdle/declarative/kotlin/multiplatform/HubdleDeclarativeKotlinMultiplatformProjectData;
+	public static final field Library Ljava/lang/String;
+	public static final field Name Ljava/lang/String;
+	public static final field ProjectDirAbsolutePath Ljava/lang/String;
+	public static final field ProjectDirPath Ljava/lang/String;
+	public static final field RelativeDirPath Ljava/lang/String;
+	public static final field RootDirAbsolutePath Ljava/lang/String;
+	public static final field RootDirPath Ljava/lang/String;
+	public static final field Version Ljava/lang/String;
+}
+
+public abstract interface class hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatform : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatform;
+}
+
+public final class hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatform$Impl$ : hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatform {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract interface class hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformCommon : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformCommon;
+	public abstract fun main ()Lorg/gradle/api/provider/Provider;
+	public abstract fun test ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformCommon$Impl$ : hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformCommon {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun main ()Lorg/gradle/api/provider/Provider;
+	public fun test ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract interface class hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformSourceSet : hubdle/platform/dsl/HasDependencies {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformSourceSet;
+}
+
+public final class hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformSourceSet$Impl$ : hubdle/declarative/kotlin/multiplatform/dsl/HubdleKotlinMultiplatformSourceSet {
+	public fun dependencies ()Lorg/gradle/api/provider/Provider;
+}
+

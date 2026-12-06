@@ -1,0 +1,21 @@
+hubdle {
+  kotlin {
+    multiplatform {
+      common {
+        main {
+          dependencies {
+            api ["org.example:common-api:1.0.0"]
+            implementation ["org.example:common-implementation:1.0.0"]
+            compileOnly ["org.example:common-compile-only:1.0.0"]
+            runtimeOnly ["org.example:common-runtime-only:1.0.0"]
+          }
+        }
+        test {
+          dependencies {
+            implementation ["org.example:common-test:1.0.0"]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+package hubdle.declarative.kotlin.multiplatform.dsl
+
+import hubdle.platform.dsl
+import hubdle.declarative.kotlin.dsl
+
+record HubdleKotlinMultiplatformSourceSet with HasDependencies {
+}
+
+extension HubdleKotlinMultiplatform with HubdleFeature for HubdleKotlin {
+  multiplatform {
+  }
+}
+
+extension HubdleKotlinMultiplatformCommon with HubdleFeature for HubdleKotlinMultiplatform {
+  common {
+    main: HubdleKotlinMultiplatformSourceSet?
+    test: HubdleKotlinMultiplatformSourceSet?
+  }
+}

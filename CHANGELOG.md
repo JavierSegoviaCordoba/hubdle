@@ -4,6 +4,9 @@
 
 ### Added
 
+- `compilerPluginDevKit { compilerPlugin, cliVersions, testAgainst, useLatestDev,
+  useLatestBootstrap, defaultTestVersion, companionLibraries, pluginId, generatedClassesPackage }`
+  to the Hubdle Declarative `gradle.plugin` feature, built with the Kotlin Compiler Plugin DevKit
 - `gradle { plugin { extendedGradle, plugins }, testKit { } }` to Hubdle Declarative, with the
   Gradle TestKit plugin for the functional tests
 - `compilerPlugin { }` and `compilerLibrary { }` to the Hubdle Declarative `kotlin` feature, built

@@ -2,6 +2,7 @@ package hubdle.declarative.kotlin.compiler.devkit.dsl
 
 import hubdle.platform.dsl
 import hubdle.declarative.kotlin.dsl
+import hubdle.declarative.gradle.dsl
 
 type BetaAndRc = Symbol where it in [:latest, :none, :all]
 
@@ -69,5 +70,19 @@ extension HubdleKotlinCompilerPlugin with HubdleFeature for HubdleKotlin {
     componentRegistrar: String?
     commandLineProcessor: String?
     classLoaderId: String?
+  }
+}
+
+extension HubdleGradlePluginCompilerPluginDevKit with HubdleFeature for HubdleGradlePlugin {
+  compilerPluginDevKit {
+    compilerPlugin: String?
+    cliVersions: HubdleKotlinCompilerCliVersions?
+    testAgainst: [String]?
+    useLatestDev: Bool = false
+    useLatestBootstrap: Bool = false
+    defaultTestVersion: String?
+    companionLibraries: [String]?
+    pluginId: String?
+    generatedClassesPackage: String?
   }
 }

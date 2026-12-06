@@ -33,6 +33,33 @@ public final class hubdle/declarative/kotlin/compiler/devkit/dsl/BetaAndRc : jav
 	public static fun values ()[Lhubdle/declarative/kotlin/compiler/devkit/dsl/BetaAndRc;
 }
 
+public abstract interface class hubdle/declarative/kotlin/compiler/devkit/dsl/HubdleGradlePluginCompilerPluginDevKit : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public abstract fun cliVersions ()Lorg/gradle/api/provider/Provider;
+	public abstract fun companionLibraries ()Lorg/gradle/api/provider/Provider;
+	public abstract fun compilerPlugin ()Lorg/gradle/api/provider/Provider;
+	public abstract fun defaultTestVersion ()Lorg/gradle/api/provider/Provider;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/compiler/devkit/dsl/HubdleGradlePluginCompilerPluginDevKit;
+	public abstract fun generatedClassesPackage ()Lorg/gradle/api/provider/Provider;
+	public abstract fun pluginId ()Lorg/gradle/api/provider/Provider;
+	public abstract fun testAgainst ()Lorg/gradle/api/provider/Provider;
+	public abstract fun useLatestBootstrap ()Lorg/gradle/api/provider/Provider;
+	public abstract fun useLatestDev ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/kotlin/compiler/devkit/dsl/HubdleGradlePluginCompilerPluginDevKit$Impl$ : hubdle/declarative/kotlin/compiler/devkit/dsl/HubdleGradlePluginCompilerPluginDevKit {
+	public fun cliVersions ()Lorg/gradle/api/provider/Provider;
+	public fun companionLibraries ()Lorg/gradle/api/provider/Provider;
+	public fun compilerPlugin ()Lorg/gradle/api/provider/Provider;
+	public fun defaultTestVersion ()Lorg/gradle/api/provider/Provider;
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun generatedClassesPackage ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun pluginId ()Lorg/gradle/api/provider/Provider;
+	public fun testAgainst ()Lorg/gradle/api/provider/Provider;
+	public fun useLatestBootstrap ()Lorg/gradle/api/provider/Provider;
+	public fun useLatestDev ()Lorg/gradle/api/provider/Provider;
+}
+
 public abstract interface class hubdle/declarative/kotlin/compiler/devkit/dsl/HubdleKotlinCompilerCliVersions : org/gradle/api/xdl/Facade {
 	public abstract fun betaAndRc ()Lorg/gradle/api/provider/Provider;
 	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/compiler/devkit/dsl/HubdleKotlinCompilerCliVersions;

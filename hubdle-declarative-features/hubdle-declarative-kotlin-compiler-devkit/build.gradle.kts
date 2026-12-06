@@ -58,10 +58,12 @@ hubdle {
                 kotlin.srcDir(layout.buildDirectory.dir("generated/main/java"))
                 dependencies {
                     api(projects.platform)
+                    api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeGradle)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeKotlin)
 
                     api(hubdle.plugins.jetbrains.kotlin.compiler.plugin.devkit.compiler.library.artifact)
                     api(hubdle.plugins.jetbrains.kotlin.compiler.plugin.devkit.compiler.plugin.artifact)
+                    api(hubdle.plugins.jetbrains.kotlin.compiler.plugin.devkit.gradle.plugin.artifact)
                     api(hubdle.jetbrains.kotlin.gradle.plugin.asProvider())
                 }
             }

@@ -579,6 +579,23 @@ hubdle {
 `testFunctional` source sets, and `kotlinx-coroutines-android` to the `main` and `androidMain`
 source sets of the Android projects, with the version of the Hubdle catalog.
 
+```
+hubdle {
+  kotlin {
+    features {
+      extendedStdlib {
+      }
+    }
+  }
+}
+```
+
+`extendedStdlib` adds the [extended stdlib](https://github.com/JavierSegoviaCordoba/kotlin-stdlib)
+`kotlin-stdlib` to the main and test source sets, and `kotlin-test` with the artifact of the test
+framework of the first test task (`kotlin-test-junit`, `kotlin-test-junit5` or
+`kotlin-test-testng`) to the `test`, `testFixtures`, `testIntegration` and `testFunctional` source
+sets, with the version of the Hubdle catalog. It is enabled by default in every `features`.
+
 #### JVM
 
 ```

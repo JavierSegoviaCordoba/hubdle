@@ -35,6 +35,7 @@ plugin {
     :hubdle.declarative.kotlin.compiler.options.HubdleKotlinCompilerOptionsReaction
     :hubdle.declarative.kotlin.features.HubdleKotlinFeaturesReaction
     :hubdle.declarative.kotlin.features.coroutines.HubdleKotlinFeaturesCoroutinesReaction
+    :hubdle.declarative.kotlin.features.extended.stdlib.HubdleKotlinFeaturesExtendedStdlibReaction
     :hubdle.declarative.kotlin.jvm.HubdleKotlinJvmReaction
     :hubdle.declarative.kotlin.jvm.HubdleKotlinJvmFeaturesReaction
   ]
@@ -59,6 +60,10 @@ plugin {
     }
     kotlin {
       features {
+      }
+    }
+    hubdle.declarative.kotlin.features.dsl.HubdleKotlinFeatures {
+      extendedStdlib {
       }
     }
     publishing {

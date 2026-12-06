@@ -9,7 +9,11 @@ import com.javiersc.kotlin.stdlib.isNotNullNorBlank
 xdl()
 
 val hubdleCatalogVersions: TaskProvider<GenerateCatalogVersionsTask> =
-    catalogVersions("hubdle.declarative.kotlin.features", "jetbrains-kotlinx-coroutines")
+    catalogVersions(
+        "hubdle.declarative.kotlin.features",
+        "javiersc-kotlin",
+        "jetbrains-kotlinx-coroutines",
+    )
 
 hubdle {
     config {

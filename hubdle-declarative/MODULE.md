@@ -141,3 +141,29 @@ hubdle {
 `semver` applies the [semver](https://github.com/JavierSegoviaCordoba/semver-gradle-plugin)
 plugin with `tagPrefix`, which defaults to the `semver.tagPrefix` property in the root project and
 to an empty string in the rest.
+
+### Kotlin
+
+```
+hubdle {
+  kotlin {
+  }
+}
+```
+
+`kotlin` is the parent of the Kotlin features and it does not apply any Kotlin plugin.
+
+#### JVM
+
+```
+hubdle {
+  kotlin {
+    jvm {
+    }
+  }
+}
+```
+
+`jvm` applies the Kotlin JVM plugin and adds `kotlin-test` to the `test` source set. The sources of
+each source set are in `<sourceSet>/kotlin`, `<sourceSet>/java` and `<sourceSet>/resources`, for
+example `main/kotlin` and `test/resources`, and in the same directories inside `build/generated`.

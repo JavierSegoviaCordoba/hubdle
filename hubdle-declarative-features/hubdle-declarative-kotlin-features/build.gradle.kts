@@ -13,6 +13,7 @@ val hubdleCatalogVersions: TaskProvider<GenerateCatalogVersionsTask> =
         "hubdle.declarative.kotlin.features",
         "javiersc-kotlin",
         "jetbrains-kotlinx-coroutines",
+        "kotest-assertions-core",
     )
 
 hubdle {

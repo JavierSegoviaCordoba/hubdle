@@ -59,6 +59,7 @@ hubdle {
                 dependencies {
                     api(projects.platform)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeConfig)
+                    api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeConfigVersioning)
                 }
             }
 

@@ -1,0 +1,15 @@
+package hubdle.declarative.config.versioning.dsl
+
+import hubdle.platform.dsl
+import hubdle.declarative.config.dsl
+
+extension HubdleConfigVersioning with HubdleFeature for HubdleConfig {
+  versioning {
+  }
+}
+
+extension HubdleConfigVersioningSemver with HubdleFeature for HubdleConfigVersioning {
+  semver {
+    tagPrefix: String?
+  }
+}

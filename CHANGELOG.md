@@ -4,6 +4,8 @@
 
 ### Added
 
+- `versioning { semver { tagPrefix } }` to the Hubdle Declarative `config` feature
+
 ### Changed
 
 ### Deprecated

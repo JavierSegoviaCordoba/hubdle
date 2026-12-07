@@ -7,6 +7,9 @@
 - `com.autonomousapps.testkit` plugin to `gradle { plugin() }`, which publishes the plugin and its
   project dependencies to a local repository before the functional tests run
 - `gradle { testKit() }` for the projects that a Gradle plugin depends on
+- `fixChecks` depends on the Kotlin JS and Wasm `kotlinUpgradeYarnLock` and
+  `kotlinWasmUpgradeYarnLock` tasks, or on `kotlinUpgradePackageLock` and
+  `kotlinWasmUpgradePackageLock` if npm is the package manager
 
 ### Changed
 

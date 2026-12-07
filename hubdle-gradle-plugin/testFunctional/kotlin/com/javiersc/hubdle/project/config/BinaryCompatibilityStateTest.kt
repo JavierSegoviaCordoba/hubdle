@@ -50,7 +50,7 @@ internal class BinaryCompatibilityStateTest : GradleTestKitTest() {
                 .output
                 .shouldContain("Task :library:checkKotlinAbi FAILED")
 
-            withArguments("fixChecks", "--no-scan").build()
+            withArguments("updateKotlinAbi", "--no-scan").build()
             libraryApiFile
                 .readText()
                 .shouldContain("public final class com/kotlin/jvm/sandbox/project/library/Other {")
@@ -91,7 +91,7 @@ internal class BinaryCompatibilityStateTest : GradleTestKitTest() {
                 .output
                 .shouldContain("Task :checkKotlinAbi FAILED")
 
-            withArguments("fixChecks", "--no-scan").build()
+            withArguments("updateKotlinAbi", "--no-scan").build()
             jvmApiFile
                 .readText()
                 .shouldContain(

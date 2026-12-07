@@ -1,0 +1,73 @@
+package hubdle.declarative.kotlin.compiler.devkit.dsl
+
+import hubdle.platform.dsl
+import hubdle.declarative.kotlin.dsl
+
+type BetaAndRc = Symbol where it in [:latest, :none, :all]
+
+record HubdleKotlinCompilerCliVersions {
+  min: String
+  max: String?
+  betaAndRc: BetaAndRc = :latest
+}
+
+record HubdleKotlinCompilerIdeaVersions {
+  min: String
+  max: Int?
+  includeRc: Bool = false
+  includeEap: Bool = false
+}
+
+record HubdleKotlinCompilerVersionHierarchy {
+  pre: [String]?
+  preDev: [String]?
+  post: [String]?
+  postDev: [String]?
+  split: [String]?
+  splitDev: [String]?
+  splitDevCli: [String]?
+}
+
+record HubdleKotlinCompilerSourceSet with HasDependencies {
+}
+
+extension HubdleKotlinCompilerLibrary with HubdleFeature for HubdleKotlin {
+  compilerLibrary {
+    cliVersions: HubdleKotlinCompilerCliVersions?
+    ideaVersions: HubdleKotlinCompilerIdeaVersions?
+    testAgainst: [String]?
+    useLatestDev: Bool = false
+    useLatestBootstrap: Bool = false
+    defaultTestVersion: String?
+    companionLibraries: [String]?
+    pluginId: String?
+    generatedClassesPackage: String?
+    generateTests: Bool?
+    generateTestsClass: String?
+    versionHierarchy: HubdleKotlinCompilerVersionHierarchy?
+    main: HubdleKotlinCompilerSourceSet?
+    test: HubdleKotlinCompilerSourceSet?
+  }
+}
+
+extension HubdleKotlinCompilerPlugin with HubdleFeature for HubdleKotlin {
+  compilerPlugin {
+    cliVersions: HubdleKotlinCompilerCliVersions?
+    ideaVersions: HubdleKotlinCompilerIdeaVersions?
+    testAgainst: [String]?
+    useLatestDev: Bool = false
+    useLatestBootstrap: Bool = false
+    defaultTestVersion: String?
+    companionLibraries: [String]?
+    pluginId: String?
+    generatedClassesPackage: String?
+    generateTests: Bool?
+    generateTestsClass: String?
+    versionHierarchy: HubdleKotlinCompilerVersionHierarchy?
+    main: HubdleKotlinCompilerSourceSet?
+    test: HubdleKotlinCompilerSourceSet?
+    componentRegistrar: String?
+    commandLineProcessor: String?
+    classLoaderId: String?
+  }
+}

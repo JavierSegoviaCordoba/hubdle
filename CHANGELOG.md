@@ -4,6 +4,8 @@
 
 ### Added
 
+- `compilerPlugin { }` and `compilerLibrary { }` to the Hubdle Declarative `kotlin` feature, built
+  with the Kotlin Compiler Plugin DevKit, and the `deleteCompilerTextTestFiles` task
 - `features { jvmVersion, jvmToolchain, buildFeatures { aidl, buildConfig, compose, resValues,
   shaders, viewBinding } }` to the Hubdle Declarative `kotlin.android` feature, enabled by default
 - `application { applicationId, versionCode, versionName, main, test }` to the Hubdle Declarative

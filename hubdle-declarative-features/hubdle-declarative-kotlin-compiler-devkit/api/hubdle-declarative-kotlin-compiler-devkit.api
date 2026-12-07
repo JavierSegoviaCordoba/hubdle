@@ -1,0 +1,172 @@
+public final class com/javiersc/hubdle/hubdle/declarative/kotlin/compiler/devkit/HubdleDeclarativeKotlinCompilerDevkitProjectData {
+	public static final field Group Ljava/lang/String;
+	public static final field INSTANCE Lcom/javiersc/hubdle/hubdle/declarative/kotlin/compiler/devkit/HubdleDeclarativeKotlinCompilerDevkitProjectData;
+	public static final field Library Ljava/lang/String;
+	public static final field Name Ljava/lang/String;
+	public static final field ProjectDirAbsolutePath Ljava/lang/String;
+	public static final field ProjectDirPath Ljava/lang/String;
+	public static final field RelativeDirPath Ljava/lang/String;
+	public static final field RootDirAbsolutePath Ljava/lang/String;
+	public static final field RootDirPath Ljava/lang/String;
+	public static final field Version Ljava/lang/String;
+}
+
+public abstract class hubdle/declarative/kotlin/compiler/devkit/DeleteCompilerTextTestFiles : org/gradle/api/DefaultTask {
+	public static final field Companion Lhubdle/declarative/kotlin/compiler/devkit/DeleteCompilerTextTestFiles$Companion;
+	public static final field NAME Ljava/lang/String;
+	public fun <init> (Lorg/gradle/api/model/ObjectFactory;)V
+	public final fun deleteFiles ()V
+	public final fun getTestDataDirectories ()Lorg/gradle/api/file/ConfigurableFileCollection;
+}
+
+public final class hubdle/declarative/kotlin/compiler/devkit/DeleteCompilerTextTestFiles$Companion {
+	public final fun register (Lorg/gradle/api/Project;)Lorg/gradle/api/tasks/TaskProvider;
+}
+
+public final class hubdle/declarative/kotlin/compiler/devkit/dsl/BetaAndRc : java/lang/Enum {
+	public static final field all Lhubdle/declarative/kotlin/compiler/devkit/dsl/BetaAndRc;
+	public static final field latest Lhubdle/declarative/kotlin/compiler/devkit/dsl/BetaAndRc;
+	public static final field none Lhubdle/declarative/kotlin/compiler/devkit/dsl/BetaAndRc;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;)Lhubdle/declarative/kotlin/compiler/devkit/dsl/BetaAndRc;
+	public fun toString ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lhubdle/declarative/kotlin/compiler/devkit/dsl/BetaAndRc;
+	public static fun values ()[Lhubdle/declarative/kotlin/compiler/devkit/dsl/BetaAndRc;
+}
+
+public abstract interface class hubdle/declarative/kotlin/compiler/devkit/dsl/HubdleKotlinCompilerCliVersions : org/gradle/api/xdl/Facade {
+	public abstract fun betaAndRc ()Lorg/gradle/api/provider/Provider;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/compiler/devkit/dsl/HubdleKotlinCompilerCliVersions;
+	public abstract fun max ()Lorg/gradle/api/provider/Provider;
+	public abstract fun min ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/kotlin/compiler/devkit/dsl/HubdleKotlinCompilerCliVersions$Impl$ : hubdle/declarative/kotlin/compiler/devkit/dsl/HubdleKotlinCompilerCliVersions {
+	public fun betaAndRc ()Lorg/gradle/api/provider/Provider;
+	public fun max ()Lorg/gradle/api/provider/Provider;
+	public fun min ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract interface class hubdle/declarative/kotlin/compiler/devkit/dsl/HubdleKotlinCompilerIdeaVersions : org/gradle/api/xdl/Facade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/compiler/devkit/dsl/HubdleKotlinCompilerIdeaVersions;
+	public abstract fun includeEap ()Lorg/gradle/api/provider/Provider;
+	public abstract fun includeRc ()Lorg/gradle/api/provider/Provider;
+	public abstract fun max ()Lorg/gradle/api/provider/Provider;
+	public abstract fun min ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/kotlin/compiler/devkit/dsl/HubdleKotlinCompilerIdeaVersions$Impl$ : hubdle/declarative/kotlin/compiler/devkit/dsl/HubdleKotlinCompilerIdeaVersions {
+	public fun includeEap ()Lorg/gradle/api/provider/Provider;
+	public fun includeRc ()Lorg/gradle/api/provider/Provider;
+	public fun max ()Lorg/gradle/api/provider/Provider;
+	public fun min ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract interface class hubdle/declarative/kotlin/compiler/devkit/dsl/HubdleKotlinCompilerLibrary : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public abstract fun cliVersions ()Lorg/gradle/api/provider/Provider;
+	public abstract fun companionLibraries ()Lorg/gradle/api/provider/Provider;
+	public abstract fun defaultTestVersion ()Lorg/gradle/api/provider/Provider;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/compiler/devkit/dsl/HubdleKotlinCompilerLibrary;
+	public abstract fun generateTests ()Lorg/gradle/api/provider/Provider;
+	public abstract fun generateTestsClass ()Lorg/gradle/api/provider/Provider;
+	public abstract fun generatedClassesPackage ()Lorg/gradle/api/provider/Provider;
+	public abstract fun ideaVersions ()Lorg/gradle/api/provider/Provider;
+	public abstract fun main ()Lorg/gradle/api/provider/Provider;
+	public abstract fun pluginId ()Lorg/gradle/api/provider/Provider;
+	public abstract fun test ()Lorg/gradle/api/provider/Provider;
+	public abstract fun testAgainst ()Lorg/gradle/api/provider/Provider;
+	public abstract fun useLatestBootstrap ()Lorg/gradle/api/provider/Provider;
+	public abstract fun useLatestDev ()Lorg/gradle/api/provider/Provider;
+	public abstract fun versionHierarchy ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/kotlin/compiler/devkit/dsl/HubdleKotlinCompilerLibrary$Impl$ : hubdle/declarative/kotlin/compiler/devkit/dsl/HubdleKotlinCompilerLibrary {
+	public fun cliVersions ()Lorg/gradle/api/provider/Provider;
+	public fun companionLibraries ()Lorg/gradle/api/provider/Provider;
+	public fun defaultTestVersion ()Lorg/gradle/api/provider/Provider;
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun generateTests ()Lorg/gradle/api/provider/Provider;
+	public fun generateTestsClass ()Lorg/gradle/api/provider/Provider;
+	public fun generatedClassesPackage ()Lorg/gradle/api/provider/Provider;
+	public fun ideaVersions ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun main ()Lorg/gradle/api/provider/Provider;
+	public fun pluginId ()Lorg/gradle/api/provider/Provider;
+	public fun test ()Lorg/gradle/api/provider/Provider;
+	public fun testAgainst ()Lorg/gradle/api/provider/Provider;
+	public fun useLatestBootstrap ()Lorg/gradle/api/provider/Provider;
+	public fun useLatestDev ()Lorg/gradle/api/provider/Provider;
+	public fun versionHierarchy ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract interface class hubdle/declarative/kotlin/compiler/devkit/dsl/HubdleKotlinCompilerPlugin : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public abstract fun classLoaderId ()Lorg/gradle/api/provider/Provider;
+	public abstract fun cliVersions ()Lorg/gradle/api/provider/Provider;
+	public abstract fun commandLineProcessor ()Lorg/gradle/api/provider/Provider;
+	public abstract fun companionLibraries ()Lorg/gradle/api/provider/Provider;
+	public abstract fun componentRegistrar ()Lorg/gradle/api/provider/Provider;
+	public abstract fun defaultTestVersion ()Lorg/gradle/api/provider/Provider;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/compiler/devkit/dsl/HubdleKotlinCompilerPlugin;
+	public abstract fun generateTests ()Lorg/gradle/api/provider/Provider;
+	public abstract fun generateTestsClass ()Lorg/gradle/api/provider/Provider;
+	public abstract fun generatedClassesPackage ()Lorg/gradle/api/provider/Provider;
+	public abstract fun ideaVersions ()Lorg/gradle/api/provider/Provider;
+	public abstract fun main ()Lorg/gradle/api/provider/Provider;
+	public abstract fun pluginId ()Lorg/gradle/api/provider/Provider;
+	public abstract fun test ()Lorg/gradle/api/provider/Provider;
+	public abstract fun testAgainst ()Lorg/gradle/api/provider/Provider;
+	public abstract fun useLatestBootstrap ()Lorg/gradle/api/provider/Provider;
+	public abstract fun useLatestDev ()Lorg/gradle/api/provider/Provider;
+	public abstract fun versionHierarchy ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/kotlin/compiler/devkit/dsl/HubdleKotlinCompilerPlugin$Impl$ : hubdle/declarative/kotlin/compiler/devkit/dsl/HubdleKotlinCompilerPlugin {
+	public fun classLoaderId ()Lorg/gradle/api/provider/Provider;
+	public fun cliVersions ()Lorg/gradle/api/provider/Provider;
+	public fun commandLineProcessor ()Lorg/gradle/api/provider/Provider;
+	public fun companionLibraries ()Lorg/gradle/api/provider/Provider;
+	public fun componentRegistrar ()Lorg/gradle/api/provider/Provider;
+	public fun defaultTestVersion ()Lorg/gradle/api/provider/Provider;
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun generateTests ()Lorg/gradle/api/provider/Provider;
+	public fun generateTestsClass ()Lorg/gradle/api/provider/Provider;
+	public fun generatedClassesPackage ()Lorg/gradle/api/provider/Provider;
+	public fun ideaVersions ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun main ()Lorg/gradle/api/provider/Provider;
+	public fun pluginId ()Lorg/gradle/api/provider/Provider;
+	public fun test ()Lorg/gradle/api/provider/Provider;
+	public fun testAgainst ()Lorg/gradle/api/provider/Provider;
+	public fun useLatestBootstrap ()Lorg/gradle/api/provider/Provider;
+	public fun useLatestDev ()Lorg/gradle/api/provider/Provider;
+	public fun versionHierarchy ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract interface class hubdle/declarative/kotlin/compiler/devkit/dsl/HubdleKotlinCompilerSourceSet : hubdle/platform/dsl/HasDependencies {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/compiler/devkit/dsl/HubdleKotlinCompilerSourceSet;
+}
+
+public final class hubdle/declarative/kotlin/compiler/devkit/dsl/HubdleKotlinCompilerSourceSet$Impl$ : hubdle/declarative/kotlin/compiler/devkit/dsl/HubdleKotlinCompilerSourceSet {
+	public fun dependencies ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract interface class hubdle/declarative/kotlin/compiler/devkit/dsl/HubdleKotlinCompilerVersionHierarchy : org/gradle/api/xdl/Facade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/compiler/devkit/dsl/HubdleKotlinCompilerVersionHierarchy;
+	public abstract fun post ()Lorg/gradle/api/provider/Provider;
+	public abstract fun postDev ()Lorg/gradle/api/provider/Provider;
+	public abstract fun pre ()Lorg/gradle/api/provider/Provider;
+	public abstract fun preDev ()Lorg/gradle/api/provider/Provider;
+	public abstract fun split ()Lorg/gradle/api/provider/Provider;
+	public abstract fun splitDev ()Lorg/gradle/api/provider/Provider;
+	public abstract fun splitDevCli ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/kotlin/compiler/devkit/dsl/HubdleKotlinCompilerVersionHierarchy$Impl$ : hubdle/declarative/kotlin/compiler/devkit/dsl/HubdleKotlinCompilerVersionHierarchy {
+	public fun post ()Lorg/gradle/api/provider/Provider;
+	public fun postDev ()Lorg/gradle/api/provider/Provider;
+	public fun pre ()Lorg/gradle/api/provider/Provider;
+	public fun preDev ()Lorg/gradle/api/provider/Provider;
+	public fun split ()Lorg/gradle/api/provider/Provider;
+	public fun splitDev ()Lorg/gradle/api/provider/Provider;
+	public fun splitDevCli ()Lorg/gradle/api/provider/Provider;
+}
+

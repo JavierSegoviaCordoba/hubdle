@@ -124,6 +124,16 @@ internal class HubdleConfigAnalysisTest {
         output.shouldNotContain("detekt")
         output.shouldNotContain("sonar")
     }
+
+    @Test
+    fun `GIVEN detekt and android library WHEN building THEN detekt analyzes the Kotlin sources`() {
+        val projectDir: File = xdlSandbox("config/analysis/analysis-android-library")
+        val output: String = build(projectDir, "build")
+        output.shouldContain(DETEKT_ENABLED_LOG)
+        val report: String = projectDir.resolve("build/reports/detekt/detekt.md").readText()
+        report.shouldContain("ClassNaming")
+        report.shouldNotContain("PackageNaming")
+    }
 }
 
 private val CONFIG_ENABLED_LOG: String = lifecycle("config") { "Feature 'config' enabled on ':'" }

@@ -49,6 +49,15 @@ internal class HubdleConfigLanguageSettingsTest {
             .output
             .shouldContain("This declaration needs opt-in")
     }
+
+    @Test
+    fun `GIVEN an opt-in annotation and android library WHEN building THEN it opts in`() {
+        build("config/language-settings/kotlin-android-library", "build")
+            .shouldContainInOrder(
+                LANGUAGE_SETTINGS_ENABLED_LOG,
+                optInLog("com.kotlin.jvm.SandboxApi"),
+            )
+    }
 }
 
 private val CONFIG_ENABLED_LOG: String = lifecycle("config") { "Feature 'config' enabled on ':'" }

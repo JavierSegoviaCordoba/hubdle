@@ -28,6 +28,16 @@ internal class HubdleKotlinFeaturesSqlDelightTest {
         output.shouldNotContain(SQLDELIGHT_ENABLED_LOG)
         output.shouldNotContain("generateSqlDelightInterface")
     }
+
+    @Test
+    fun `GIVEN sqlDelight and android library WHEN building THEN the databases are generated`() {
+        val projectDir: File = xdlSandbox("$BASE_PATH/sqldelight-android-library")
+        val output: String = build(projectDir, "build")
+        output.shouldContain(SQLDELIGHT_ENABLED_LOG)
+        output.shouldContain(":generateDebugDatabaseInterface")
+        projectDir.androidClass("com/kotlin/jvm/db/Database.class").shouldContain("Database")
+        projectDir.androidClass("com/kotlin/jvm/db/PlayerQueries.class").shouldContain("Player")
+    }
 }
 
 private const val BASE_PATH: String = "kotlin/features/sqldelight"
@@ -45,3 +55,10 @@ private fun build(projectDir: File, vararg arguments: String): String =
             "-Phubdle.logging.enabled=true",
         )
         .output
+
+private fun File.androidClass(path: String): String =
+    resolve("build/intermediates")
+        .walkTopDown()
+        .first { file: File -> file.invariantSeparatorsPath.endsWith(path) }
+        .readBytes()
+        .toString(Charsets.ISO_8859_1)

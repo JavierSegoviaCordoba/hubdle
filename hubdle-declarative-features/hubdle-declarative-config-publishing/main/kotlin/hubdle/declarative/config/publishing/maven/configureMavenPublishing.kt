@@ -11,7 +11,6 @@ import org.gradle.api.Project
 import org.gradle.api.Task
 import org.gradle.api.artifacts.repositories.ArtifactRepository
 import org.gradle.api.artifacts.repositories.MavenArtifactRepository
-import org.gradle.api.plugins.AppliedPlugin
 import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.publish.maven.MavenPom
 import org.gradle.api.publish.maven.MavenPomDeveloper
@@ -23,9 +22,6 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 
 internal fun Project.configureMavenPublishing(repositories: List<MavenRepository>) {
     withKotlin { _: KotlinProjectExtension -> applyMavenPublishing(repositories) }
-    pluginManager.withPlugin(ANDROID_LIBRARY_PLUGIN_ID) { _: AppliedPlugin ->
-        applyMavenPublishing(repositories)
-    }
 }
 
 private fun Project.applyMavenPublishing(repositories: List<MavenRepository>) {
@@ -96,7 +92,6 @@ private fun Project.configurePublishOnlySemver() {
         }
 }
 
-private const val ANDROID_LIBRARY_PLUGIN_ID: String = "com.android.library"
 private const val MAVEN_PUBLISH_PLUGIN_ID: String = "maven-publish"
 private const val VANNIKTECH_MAVEN_PUBLISH_PLUGIN_ID: String = "com.vanniktech.maven.publish"
 private const val PUBLISH: String = "publish"

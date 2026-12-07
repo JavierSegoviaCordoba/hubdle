@@ -84,6 +84,11 @@
 
 ### Changed
 
+- Hubdle Declarative `config` features and `kotlin.features`, except `buildKonfig`, to apply to the
+  `kotlin.android.library` feature
+- Hubdle Declarative `testing` `options` to default to `:junit` in Android projects
+- Hubdle Declarative `powerAssert` to add `kotlin-power-assert-runtime` with the Kotlin core
+  libraries version
 - Hubdle Declarative `reports` to be a child of `config.analysis.detekt`
 - Hubdle Declarative `analysis` to enable `detekt`, its `reports` and `sonar` by default
 - Hubdle Declarative `kotlin.jvm.features` to be enabled by default, so `jvmVersion` defaults to `8`

@@ -3,6 +3,7 @@ package hubdle.declarative.config.analysis
 import dev.detekt.gradle.Detekt
 import dev.detekt.gradle.extensions.DetektExtension
 import hubdle.declarative.config.analysis.dsl.HubdleConfigAnalysisDetekt
+import hubdle.platform.kotlinSourceDirectories
 import hubdle.platform.logLifecycle
 import hubdle.platform.withKotlin
 import java.io.File
@@ -12,7 +13,6 @@ import org.gradle.api.tasks.TaskProvider
 import org.gradle.api.xdl.Reaction
 import org.gradle.api.xdl.ReactionScope
 import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
-import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet
 
 internal class HubdleConfigAnalysisDetektReaction : Reaction<HubdleConfigAnalysisDetekt, Project> {
 
@@ -34,9 +34,9 @@ internal class HubdleConfigAnalysisDetektReaction : Reaction<HubdleConfigAnalysi
             detekt.config.from(generateConfig.flatMap(GenerateHubdleDetektConfigTask::configFile))
             detekt.basePath.set(layout.projectDirectory)
         }
-        withKotlin { kotlin: KotlinProjectExtension ->
+        withKotlin { _: KotlinProjectExtension ->
             extensions.configure(DetektExtension::class.java) { detekt: DetektExtension ->
-                detekt.source.setFrom(kotlinDirectories(kotlin))
+                detekt.source.setFrom(kotlinDirectories())
             }
         }
         tasks.withType(Detekt::class.java).configureEach { detekt: Detekt ->
@@ -45,14 +45,12 @@ internal class HubdleConfigAnalysisDetektReaction : Reaction<HubdleConfigAnalysi
         }
     }
 
-    private fun Project.kotlinDirectories(kotlin: KotlinProjectExtension): Provider<List<File>> =
-        provider {
-            val buildDir: File = layout.buildDirectory.asFile.get()
-            kotlin.sourceSets
-                .flatMap { sourceSet: KotlinSourceSet -> sourceSet.kotlin.srcDirs }
-                .filter { directory: File -> directory.isDirectory }
-                .filterNot { directory: File -> directory.startsWith(buildDir) }
-        }
+    private fun Project.kotlinDirectories(): Provider<List<File>> = provider {
+        val buildDir: File = layout.buildDirectory.asFile.get()
+        kotlinSourceDirectories()
+            .filter { directory: File -> directory.isDirectory }
+            .filterNot { directory: File -> directory.startsWith(buildDir) }
+    }
 
     companion object {
         const val NAME: String = "detekt"

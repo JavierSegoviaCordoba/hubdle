@@ -26,6 +26,14 @@ internal class HubdleKotlinFeaturesMoleculeTest {
         output.shouldNotContain(MOLECULE_ENABLED_LOG)
         output.shouldNotContain(MOLECULE_RUNTIME)
     }
+
+    @Test
+    fun `GIVEN molecule and android library WHEN building THEN molecule is added`() {
+        val projectDir: File = xdlSandbox("$BASE_PATH/molecule-android-library")
+        build(projectDir, "assembleDebug", "compileDebugUnitTestKotlin")
+            .shouldContain(MOLECULE_ENABLED_LOG)
+        build(projectDir, *ANDROID_RUNTIME_CLASSPATH).shouldContain("$MOLECULE_RUNTIME:")
+    }
 }
 
 private const val BASE_PATH: String = "kotlin/features/molecule"
@@ -49,3 +57,6 @@ private fun build(projectDir: File, vararg arguments: String): String =
             "-Phubdle.logging.enabled=true",
         )
         .output
+
+private val ANDROID_RUNTIME_CLASSPATH: Array<String> =
+    arrayOf("dependencies", "--configuration", "debugRuntimeClasspath")

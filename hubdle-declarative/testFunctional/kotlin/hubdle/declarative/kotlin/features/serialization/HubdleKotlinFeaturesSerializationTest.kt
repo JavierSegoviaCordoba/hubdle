@@ -41,6 +41,16 @@ internal class HubdleKotlinFeaturesSerializationTest {
         output.shouldNotContain(SERIALIZATION_ENABLED_LOG)
         output.shouldNotContain(SERIALIZATION_CORE)
     }
+
+    @Test
+    fun `GIVEN serialization and android library WHEN building THEN core and JSON are applied`() {
+        val projectDir: File = xdlSandbox("$BASE_PATH/serialization-android-library")
+        build(projectDir, "build").shouldContain(SERIALIZATION_ENABLED_LOG)
+        projectDir.resolve(ANDROID_TEST_RESULT).isFile.shouldBeTrue()
+        val dependencies: String = build(projectDir, *ANDROID_RUNTIME_CLASSPATH)
+        dependencies.shouldContain("$SERIALIZATION_CORE:")
+        dependencies.shouldContain("$SERIALIZATION_JSON:")
+    }
 }
 
 private const val BASE_PATH: String = "kotlin/features/serialization"
@@ -70,3 +80,9 @@ private fun build(projectDir: File, vararg arguments: String): String =
             "-Phubdle.logging.enabled=true",
         )
         .output
+
+private const val ANDROID_TEST_RESULT: String =
+    "build/test-results/testDebugUnitTest/TEST-com.kotlin.jvm.KotlinJvmTest.xml"
+
+private val ANDROID_RUNTIME_CLASSPATH: Array<String> =
+    arrayOf("dependencies", "--configuration", "debugRuntimeClasspath")

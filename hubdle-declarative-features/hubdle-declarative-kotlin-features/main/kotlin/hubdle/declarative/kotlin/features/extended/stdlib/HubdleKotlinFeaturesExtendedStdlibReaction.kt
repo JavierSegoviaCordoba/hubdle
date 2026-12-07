@@ -1,6 +1,7 @@
 package hubdle.declarative.kotlin.features.extended.stdlib
 
 import hubdle.declarative.kotlin.features.HubdleCatalogVersions.JAVIERSC_KOTLIN
+import hubdle.declarative.kotlin.features.addImplementationDependency
 import hubdle.declarative.kotlin.features.dsl.HubdleKotlinFeaturesExtendedStdlib
 import hubdle.platform.KotlinSourceSetNames.CommonMain
 import hubdle.platform.KotlinSourceSetNames.CommonTest
@@ -10,7 +11,6 @@ import hubdle.platform.KotlinSourceSetNames.TestFixtures
 import hubdle.platform.KotlinSourceSetNames.TestFunctional
 import hubdle.platform.KotlinSourceSetNames.TestIntegration
 import hubdle.platform.logLifecycle
-import hubdle.platform.withKotlinSourceSets
 import org.gradle.api.Project
 import org.gradle.api.provider.Provider
 import org.gradle.api.tasks.TaskCollection
@@ -20,8 +20,6 @@ import org.gradle.api.tasks.testing.junitplatform.JUnitPlatformOptions
 import org.gradle.api.tasks.testing.testng.TestNGOptions
 import org.gradle.api.xdl.Reaction
 import org.gradle.api.xdl.ReactionScope
-import org.jetbrains.kotlin.gradle.plugin.KotlinDependencyHandler
-import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet
 
 internal class HubdleKotlinFeaturesExtendedStdlibReaction :
     Reaction<HubdleKotlinFeaturesExtendedStdlib, Project> {
@@ -33,7 +31,7 @@ internal class HubdleKotlinFeaturesExtendedStdlibReaction :
     ) {
         if (data.isEffectivelyEnabled(project, scope)) {
             project.logLifecycle(data, NAME) { "Feature '$NAME' enabled on '${project.path}'" }
-            project.addDependency(
+            project.addImplementationDependency(
                 STDLIB,
                 CommonMain,
                 CommonTest,
@@ -43,7 +41,7 @@ internal class HubdleKotlinFeaturesExtendedStdlibReaction :
                 TestFunctional,
                 TestIntegration,
             )
-            project.addDependency(
+            project.addImplementationDependency(
                 TEST,
                 CommonTest,
                 Test,
@@ -51,21 +49,13 @@ internal class HubdleKotlinFeaturesExtendedStdlibReaction :
                 TestFunctional,
                 TestIntegration,
             )
-            project.addDependency(
+            project.addImplementationDependency(
                 project.testFrameworkDependency(),
                 Test,
                 TestFixtures,
                 TestFunctional,
                 TestIntegration,
             )
-        }
-    }
-
-    private fun Project.addDependency(notation: Any, vararg sourceSets: String) {
-        withKotlinSourceSets(*sourceSets) { sourceSet: KotlinSourceSet ->
-            sourceSet.dependencies { handler: KotlinDependencyHandler ->
-                handler.implementation(notation)
-            }
         }
     }
 

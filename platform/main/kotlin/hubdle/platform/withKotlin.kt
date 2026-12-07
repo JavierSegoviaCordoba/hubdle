@@ -6,6 +6,7 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 
 private val KOTLIN_PLUGIN_IDS: List<String> =
     listOf(
+        "com.android.library",
         "org.jetbrains.kotlin.android",
         "org.jetbrains.kotlin.jvm",
         "org.jetbrains.kotlin.multiplatform",

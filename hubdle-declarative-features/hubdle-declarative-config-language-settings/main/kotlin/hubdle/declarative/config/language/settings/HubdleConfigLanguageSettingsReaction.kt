@@ -8,6 +8,7 @@ import hubdle.platform.withKotlin
 import org.gradle.api.Project
 import org.gradle.api.xdl.Reaction
 import org.gradle.api.xdl.ReactionScope
+import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet
 
@@ -31,6 +32,9 @@ internal class HubdleConfigLanguageSettingsReaction :
                 for (annotationName: String in annotationNames) {
                     sourceSet.languageSettings.optIn(annotationName)
                 }
+            }
+            if (kotlin is KotlinAndroidProjectExtension) {
+                kotlin.compilerOptions.optIn.addAll(annotationNames)
             }
         }
     }

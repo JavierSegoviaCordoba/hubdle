@@ -33,6 +33,14 @@ internal class HubdleKotlinFeaturesKopyTest {
         output.shouldNotContain(KOPY_ENABLED_LOG)
         output.shouldNotContain(KOPY_COMPILER_PLUGIN)
     }
+
+    @Test
+    fun `GIVEN kopy and android library WHEN building THEN the Kopy plugin is applied`() {
+        val output: String =
+            build(xdlSandbox("$BASE_PATH/kopy-android-library"), *ANDROID_COMPILER_PLUGIN_CLASSPATH)
+        output.shouldContain(kopyLog(functions = "copy,invoke", visibility = "auto"))
+        output.shouldContain(KOPY_COMPILER_PLUGIN)
+    }
 }
 
 private const val BASE_PATH: String = "kotlin/features/kopy"
@@ -57,3 +65,6 @@ private fun build(projectDir: File, vararg arguments: String): String =
             "-Phubdle.logging.enabled=true",
         )
         .output
+
+private val ANDROID_COMPILER_PLUGIN_CLASSPATH: Array<String> =
+    arrayOf("dependencies", "--configuration", "kotlinCompilerPluginClasspathDebug")

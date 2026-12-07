@@ -503,7 +503,8 @@ hubdle {
 ```
 
 `testing` applies the [test logger](https://github.com/radarsh/gradle-test-logger-plugin) plugin
-and configures every `Test` task with the test framework (`:junit`, `:junitPlatform` or `:testNG`),
+and configures every `Test` task with the test framework (`:junit`, `:junitPlatform` or `:testNG`,
+which defaults to `:junit` in Android projects and to `:junitPlatform` in the rest),
 the max parallel forks, which defaults to a value computed from the processors and the memory, the
 standard streams and a TestKit directory shared through the Gradle user home. The plugin defaults
 activate it in every `config`, so a project with `config` and without `testing` gets the defaults,
@@ -571,7 +572,10 @@ Kotlin with its built-in Kotlin support. The sources of each source set are in `
 for example `main/kotlin` or `test/kotlin`, and `main` and `test` add the dependencies of their
 `dependencies` block to the `main` and `test` source sets, `test` also gets `kotlin-test-junit`.
 With `publishing`, the `release` variant is published with its sources and javadoc jars. The
-Android SDK is found with `ANDROID_HOME` or the `sdk.dir` property in `local.properties`.
+`config` features (`analysis`, `coverage`, `explicitApi`, `format`, `languageSettings`, `testing`)
+and the `kotlin.features` apply to the library too, except `buildKonfig`, which only supports the
+Kotlin JVM and Multiplatform plugins. The Android SDK is found with `ANDROID_HOME` or the `sdk.dir`
+property in `local.properties`.
 
 #### Compiler options
 

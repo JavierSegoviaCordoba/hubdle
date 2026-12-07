@@ -39,6 +39,20 @@ internal class HubdleKotlinFeaturesExtendedStdlibTest {
         output.shouldNotContain(STDLIB)
         output.shouldNotContain(TEST)
     }
+
+    @Test
+    fun `GIVEN android library WHEN building THEN the extended stdlib is added by default`() {
+        val projectDir: File = xdlSandbox("$BASE_PATH/extended-stdlib-android-library")
+        build(projectDir, "build").shouldContain(EXTENDED_STDLIB_ENABLED_LOG)
+        val dependencies: String = build(projectDir, *ANDROID_TEST_RUNTIME_CLASSPATH)
+        dependencies.shouldContain("$STDLIB:")
+        dependencies.shouldContain("$TEST:")
+        dependencies.shouldContain("$TEST-junit:")
+        projectDir
+            .resolve("build/test-results/testDebugUnitTest/TEST-com.kotlin.jvm.KotlinJvmTest.xml")
+            .isFile
+            .shouldBeTrue()
+    }
 }
 
 private const val BASE_PATH: String = "kotlin/features/extended-stdlib"
@@ -64,3 +78,6 @@ private fun build(projectDir: File, vararg arguments: String): String =
             "-Phubdle.logging.enabled=true",
         )
         .output
+
+private val ANDROID_TEST_RUNTIME_CLASSPATH: Array<String> =
+    arrayOf("dependencies", "--configuration", "debugUnitTestRuntimeClasspath")

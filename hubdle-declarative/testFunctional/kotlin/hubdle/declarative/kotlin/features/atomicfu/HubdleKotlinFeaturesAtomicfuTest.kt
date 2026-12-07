@@ -33,6 +33,13 @@ internal class HubdleKotlinFeaturesAtomicfuTest {
         build(projectDir).shouldNotContain(ATOMICFU_ENABLED_LOG)
         projectDir.counterClass.shouldNotContain(FIELD_UPDATER)
     }
+
+    @Test
+    fun `GIVEN jvmIrTransformation and android library WHEN building THEN atomics are transformed`() {
+        val projectDir: File = xdlSandbox("$BASE_PATH/atomicfu-android-library")
+        build(projectDir).shouldContain(transformationsLog(jvm = true))
+        projectDir.androidClass("com/kotlin/jvm/Counter.class").shouldContain(FIELD_UPDATER)
+    }
 }
 
 private const val BASE_PATH: String = "kotlin/features/atomicfu"
@@ -62,3 +69,10 @@ private fun build(projectDir: File): String =
             "-Phubdle.logging.enabled=true",
         )
         .output
+
+private fun File.androidClass(path: String): String =
+    resolve("build/intermediates")
+        .walkTopDown()
+        .first { file: File -> file.invariantSeparatorsPath.endsWith(path) }
+        .readBytes()
+        .toString(Charsets.ISO_8859_1)

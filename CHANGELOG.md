@@ -10,6 +10,9 @@
 
 ### Changed
 
+- Dokka is applied to every project, with its source sets suppressed unless `api()` is enabled, so
+  the root project aggregates every subproject without accessing them, to be compatible with Gradle
+  Isolated Projects
 - The Kotlin format line endings to `LF` (`LineEnding.UNIX`) instead of the ones from the Git
   attributes
 - `binaryCompatibilityValidator` uses the Kotlin Gradle plugin ABI validation instead of the

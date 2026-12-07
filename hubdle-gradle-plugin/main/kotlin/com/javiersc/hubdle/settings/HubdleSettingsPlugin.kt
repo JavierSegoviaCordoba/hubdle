@@ -28,6 +28,7 @@ import org.gradle.api.Project
 import org.gradle.api.artifacts.MinimalExternalModuleDependency
 import org.gradle.api.artifacts.ModuleIdentifier
 import org.gradle.api.artifacts.dsl.RepositoryHandler
+import org.gradle.api.initialization.ProjectDescriptor
 import org.gradle.api.initialization.Settings
 import org.gradle.api.model.ObjectFactory
 import org.gradle.api.plugins.BasePlugin
@@ -43,6 +44,8 @@ import org.gradle.kotlin.dsl.project
 import org.gradle.kotlin.dsl.register
 import org.gradle.kotlin.dsl.the
 import org.gradle.language.base.plugins.LifecycleBasePlugin.ASSEMBLE_TASK_NAME
+import org.jetbrains.dokka.gradle.DokkaExtension
+import org.jetbrains.dokka.gradle.engine.parameters.DokkaSourceSetSpec
 
 public open class HubdleSettingsPlugin @Inject constructor(private val objects: ObjectFactory) :
     Plugin<Settings> {
@@ -57,7 +60,6 @@ public open class HubdleSettingsPlugin @Inject constructor(private val objects: 
         target.configureCompilerPluginDevKit()
         target.configureGradleDevelocity()
         target.configureKoverMergeReports()
-        target.configureDokkaMerge()
 
         target.gradle.settingsEvaluated { settings ->
             target.createHubdleVersionCatalog()
@@ -65,6 +67,7 @@ public open class HubdleSettingsPlugin @Inject constructor(private val objects: 
             target.useHubdleOnAllProjects()
             settings.configureAutoInclude()
             settings.configureAutoIncludeVersionCatalogs(objects)
+            settings.configureDokkaAggregation()
         }
     }
 
@@ -106,16 +109,31 @@ public open class HubdleSettingsPlugin @Inject constructor(private val objects: 
         }
     }
 
-    private fun Settings.configureDokkaMerge() {
-        gradle.lifecycle.beforeProject { project ->
-            val rootProject: Project = project.rootProject
-            rootProject.pluginManager.withPlugin(JetbrainsDokka.id) {
-                project.pluginManager.withPlugin(JetbrainsDokka.id) {
-                    rootProject.dependencies { "dokka"(project(project.path)) }
+    private fun Settings.configureDokkaAggregation() {
+        val projectPaths: List<String> =
+            rootProject
+                .descendants()
+                .filter { descriptor: ProjectDescriptor -> descriptor.buildFile.exists() }
+                .map(ProjectDescriptor::getPath)
+        gradle.lifecycle.beforeProject { project: Project ->
+            project.pluginManager.apply(JetbrainsDokka.id)
+            project.configure<DokkaExtension> {
+                dokkaSourceSets.configureEach { set: DokkaSourceSetSpec ->
+                    set.suppress.set(true)
+                }
+            }
+            if (project.path == project.isolated.rootProject.path) {
+                project.dependencies {
+                    for (path: String in projectPaths) "dokka"(project(path))
                 }
             }
         }
     }
+
+    private fun ProjectDescriptor.descendants(): List<ProjectDescriptor> =
+        children.flatMap { child: ProjectDescriptor ->
+            listOf(child) + child.descendants()
+        }
 }
 
 @DslMarker public annotation class HubdleSettingsDslMarker

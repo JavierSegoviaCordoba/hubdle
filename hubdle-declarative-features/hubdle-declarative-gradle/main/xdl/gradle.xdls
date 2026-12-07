@@ -1,0 +1,14 @@
+package hubdle.declarative.gradle.dsl
+
+import hubdle.platform.dsl
+
+extension HubdleGradle with HubdleFeature for Hubdle {
+  gradle {
+  }
+}
+
+extension HubdleGradleVersionCatalogs with HubdleFeature for HubdleGradle {
+  versionCatalogs {
+    toml: String?
+  }
+}

@@ -1,0 +1,33 @@
+public final class com/javiersc/hubdle/hubdle/declarative/gradle/HubdleDeclarativeGradleProjectData {
+	public static final field Group Ljava/lang/String;
+	public static final field INSTANCE Lcom/javiersc/hubdle/hubdle/declarative/gradle/HubdleDeclarativeGradleProjectData;
+	public static final field Library Ljava/lang/String;
+	public static final field Name Ljava/lang/String;
+	public static final field ProjectDirAbsolutePath Ljava/lang/String;
+	public static final field ProjectDirPath Ljava/lang/String;
+	public static final field RelativeDirPath Ljava/lang/String;
+	public static final field RootDirAbsolutePath Ljava/lang/String;
+	public static final field RootDirPath Ljava/lang/String;
+	public static final field Version Ljava/lang/String;
+}
+
+public abstract interface class hubdle/declarative/gradle/dsl/HubdleGradle : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/gradle/dsl/HubdleGradle;
+}
+
+public final class hubdle/declarative/gradle/dsl/HubdleGradle$Impl$ : hubdle/declarative/gradle/dsl/HubdleGradle {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract interface class hubdle/declarative/gradle/dsl/HubdleGradleVersionCatalogs : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/gradle/dsl/HubdleGradleVersionCatalogs;
+	public abstract fun toml ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/gradle/dsl/HubdleGradleVersionCatalogs$Impl$ : hubdle/declarative/gradle/dsl/HubdleGradleVersionCatalogs {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun toml ()Lorg/gradle/api/provider/Provider;
+}
+

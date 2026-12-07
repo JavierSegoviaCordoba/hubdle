@@ -4,6 +4,8 @@
 
 ### Added
 
+- `gradle { versionCatalogs { toml } }` to Hubdle Declarative, published by the
+  `publishing` feature
 - `compilerPluginDevKit { compilerPlugin, cliVersions, testAgainst, useLatestDev,
   useLatestBootstrap, defaultTestVersion, companionLibraries, pluginId, generatedClassesPackage }`
   to the Hubdle Declarative `kotlin.gradlePlugin` feature, built with the Kotlin Compiler Plugin

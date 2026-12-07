@@ -19,19 +19,19 @@ internal class HubdleKotlinAndroidFeaturesTest {
         val projectDir: File = xdlSandbox("$BASE_PATH/jvm-version")
         val output: String = build(projectDir, "assembleDebug")
         output.shouldContain(FEATURES_ENABLED_LOG)
-        output.shouldContain(jvmVersionLog("17"))
-        projectDir.androidClass(KOTLIN_JVM_CLASS).majorVersion.shouldBe(JAVA_17)
-        projectDir.androidClass(JAVA_JVM_CLASS).majorVersion.shouldBe(JAVA_17)
+        output.shouldContain(jvmVersionLog("21"))
+        projectDir.androidClass(KOTLIN_JVM_CLASS).majorVersion.shouldBe(JAVA_21)
+        projectDir.androidClass(JAVA_JVM_CLASS).majorVersion.shouldBe(JAVA_21)
     }
 
     @Test
-    fun `GIVEN android without features WHEN building THEN Kotlin and Java target Java 8`() {
+    fun `GIVEN android without features WHEN building THEN Kotlin and Java target Java 17`() {
         val projectDir: File = xdlSandbox("$BASE_PATH/jvm-version-default")
         val output: String = build(projectDir, "assembleDebug")
         output.shouldContain(FEATURES_ENABLED_LOG)
-        output.shouldContain(jvmVersionLog("1.8"))
-        projectDir.androidClass(KOTLIN_JVM_CLASS).majorVersion.shouldBe(JAVA_8)
-        projectDir.androidClass(JAVA_JVM_CLASS).majorVersion.shouldBe(JAVA_8)
+        output.shouldContain(jvmVersionLog("17"))
+        projectDir.androidClass(KOTLIN_JVM_CLASS).majorVersion.shouldBe(JAVA_17)
+        projectDir.androidClass(JAVA_JVM_CLASS).majorVersion.shouldBe(JAVA_17)
     }
 
     @Test
@@ -45,7 +45,7 @@ internal class HubdleKotlinAndroidFeaturesTest {
                 )
                 .output
         output.shouldContain(lifecycle("jvmToolchain") { "Project ':' uses the JVM toolchain '8'" })
-        output.shouldNotContain(jvmVersionLog("17"))
+        output.shouldNotContain(jvmVersionLog("21"))
         output.shouldContain("languageVersion=8")
         output.shouldContain("vendor matching('hubdle-missing-vendor')")
         output.shouldContain("implementation=J9")
@@ -56,8 +56,8 @@ internal class HubdleKotlinAndroidFeaturesTest {
         val projectDir: File = xdlSandbox("$BASE_PATH/features-disabled")
         val output: String = build(projectDir, "assembleDebug")
         output.shouldNotContain(FEATURES_ENABLED_LOG)
-        output.shouldNotContain(jvmVersionLog("17"))
-        projectDir.androidClass(KOTLIN_JVM_CLASS).majorVersion.shouldNotBe(JAVA_17)
+        output.shouldNotContain(jvmVersionLog("21"))
+        projectDir.androidClass(KOTLIN_JVM_CLASS).majorVersion.shouldNotBe(JAVA_21)
     }
 
     @Test
@@ -94,9 +94,9 @@ private const val KOTLIN_JVM_CLASS: String = "com/kotlin/jvm/KotlinJvm.class"
 
 private const val JAVA_JVM_CLASS: String = "com/kotlin/jvm/JavaJvm.class"
 
-private const val JAVA_8: Int = 52
-
 private const val JAVA_17: Int = 61
+
+private const val JAVA_21: Int = 65
 
 private val FEATURES_ENABLED_LOG: String =
     lifecycle("features") { "Feature 'features' enabled on ':'" }

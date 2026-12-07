@@ -69,12 +69,12 @@ internal class HubdleKotlinGradlePluginTest {
             shouldContain(lifecycle("testing") { "Feature 'testing' enabled on ':'" })
             shouldContain(lifecycle("coroutines") { "Feature 'coroutines' enabled on ':'" })
             shouldContain(lifecycle("features") { "Feature 'features' enabled on ':'" })
-            shouldContain(lifecycle("features") { "Project ':' targets the JVM version '17'" })
+            shouldContain(lifecycle("features") { "Project ':' targets the JVM version '21'" })
         }
         projectDir
             .resolve("build/classes/kotlin/main/com/example/features/ExamplePlugin.class")
             .majorVersion
-            .shouldBe(JAVA_17)
+            .shouldBe(JAVA_21)
         build(projectDir, "dependencies", "--configuration", "functionalTestRuntimeClasspath")
             .shouldContain("org.jetbrains.kotlinx:kotlinx-coroutines-test")
     }
@@ -108,7 +108,7 @@ private const val BASE_PATH: String = "kotlin/gradle/plugin"
 
 private const val NAME: String = "gradlePlugin"
 
-private const val JAVA_17: Int = 61
+private const val JAVA_21: Int = 65
 
 private val ENABLED_LOG: String = lifecycle(NAME) { "Feature '$NAME' enabled on ':'" }
 

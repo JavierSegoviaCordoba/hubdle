@@ -110,6 +110,9 @@
 
 ### Changed
 
+- Hubdle Declarative `jvmVersion` of `kotlin.jvm.features`, `kotlin.gradlePlugin.features`,
+  `kotlin.gradleLibrary.features`, `java.features` and `kotlin.android.features`, and
+  `jvmToolchain.javaVersion`, default to `17` instead of `8`
 - Hubdle Declarative `config` features and `kotlin.features`, except `buildKonfig`, to apply to the
   `kotlin.android.library` feature
 - Hubdle Declarative `testing` `options` to default to `:junit` in Android projects

@@ -66,7 +66,7 @@ type KnownJvmVendor = Symbol where it in [
 type JvmImplementation = Symbol where it in [:vendorSpecific, :j9]
 
 record HubdleJvmToolchain with HubdleFeature {
-  javaVersion: Int = 8
+  javaVersion: Int = 17
   vendor: JvmVendor?
   implementation: JvmImplementation?
 }

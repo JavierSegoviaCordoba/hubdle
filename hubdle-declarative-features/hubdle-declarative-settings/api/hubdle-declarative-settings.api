@@ -48,3 +48,18 @@ public final class hubdle/declarative/settings/dsl/HubdleSettingsBuildScan$Impl$
 	public fun publishAlways ()Lorg/gradle/api/provider/Provider;
 }
 
+public abstract interface class hubdle/declarative/settings/dsl/HubdleSettingsVersionCatalog : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/settings/dsl/HubdleSettingsVersionCatalog;
+	public abstract fun replaceStrictVersions ()Lorg/gradle/api/provider/Provider;
+	public abstract fun replaceVersions ()Lorg/gradle/api/provider/Provider;
+	public abstract fun version ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/settings/dsl/HubdleSettingsVersionCatalog$Impl$ : hubdle/declarative/settings/dsl/HubdleSettingsVersionCatalog {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun replaceStrictVersions ()Lorg/gradle/api/provider/Provider;
+	public fun replaceVersions ()Lorg/gradle/api/provider/Provider;
+	public fun version ()Lorg/gradle/api/provider/Provider;
+}
+

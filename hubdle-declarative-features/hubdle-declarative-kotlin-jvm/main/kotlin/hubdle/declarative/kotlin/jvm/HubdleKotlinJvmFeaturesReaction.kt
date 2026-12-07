@@ -1,10 +1,8 @@
 package hubdle.declarative.kotlin.jvm
 
-import hubdle.declarative.kotlin.jvm.dsl.HubdleJvmToolchain
 import hubdle.declarative.kotlin.jvm.dsl.HubdleKotlinJvmFeatures
-import hubdle.declarative.kotlin.jvm.dsl.JvmImplementation
-import hubdle.declarative.kotlin.jvm.dsl.JvmVendor
-import hubdle.declarative.kotlin.jvm.dsl.KnownJvmVendor
+import hubdle.platform.configureJvmToolchain
+import hubdle.platform.dsl.HubdleJvmToolchain
 import hubdle.platform.logLifecycle
 import org.gradle.api.JavaVersion
 import org.gradle.api.Project
@@ -12,10 +10,6 @@ import org.gradle.api.plugins.AppliedPlugin
 import org.gradle.api.plugins.JavaPluginExtension
 import org.gradle.api.xdl.Reaction
 import org.gradle.api.xdl.ReactionScope
-import org.gradle.jvm.toolchain.JavaLanguageVersion
-import org.gradle.jvm.toolchain.JavaToolchainSpec
-import org.gradle.jvm.toolchain.JvmImplementation as GradleJvmImplementation
-import org.gradle.jvm.toolchain.JvmVendorSpec
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
 
@@ -49,22 +43,13 @@ internal class HubdleKotlinJvmFeaturesReaction : Reaction<HubdleKotlinJvmFeature
     }
 
     private fun Project.configureJvmToolchain(data: HubdleJvmToolchain) {
-        val javaVersion: Int = data.javaVersion().get()
-        val vendor: JvmVendor? = data.vendor().orNull
-        val implementation: JvmImplementation? = data.implementation().orNull
         logLifecycle(data, JVM_TOOLCHAIN) {
-            "Project '$path' uses the JVM toolchain '$javaVersion'"
+            "Project '$path' uses the JVM toolchain '${data.javaVersion().get()}'"
         }
         pluginManager.withPlugin(KOTLIN_JVM_PLUGIN_ID) { _: AppliedPlugin ->
             extensions.configure(KotlinJvmProjectExtension::class.java) {
                 kotlin: KotlinJvmProjectExtension ->
-                kotlin.jvmToolchain { spec: JavaToolchainSpec ->
-                    spec.languageVersion.set(JavaLanguageVersion.of(javaVersion))
-                    if (vendor != null) spec.vendor.set(vendor.toJvmVendorSpec())
-                    if (implementation != null) {
-                        spec.implementation.set(implementation.toGradleJvmImplementation())
-                    }
-                }
+                kotlin.configureJvmToolchain(data)
             }
         }
     }
@@ -77,32 +62,3 @@ internal class HubdleKotlinJvmFeaturesReaction : Reaction<HubdleKotlinJvmFeature
         private const val KOTLIN_JVM_PLUGIN_ID: String = "org.jetbrains.kotlin.jvm"
     }
 }
-
-private fun JvmVendor.toJvmVendorSpec(): JvmVendorSpec =
-    when (this) {
-        is JvmVendor.StringValue -> JvmVendorSpec.matching(value())
-        is KnownJvmVendor -> toJvmVendorSpec()
-    }
-
-private fun KnownJvmVendor.toJvmVendorSpec(): JvmVendorSpec =
-    when (this) {
-        KnownJvmVendor.adoptium -> JvmVendorSpec.ADOPTIUM
-        KnownJvmVendor.amazon -> JvmVendorSpec.AMAZON
-        KnownJvmVendor.apple -> JvmVendorSpec.APPLE
-        KnownJvmVendor.azul -> JvmVendorSpec.AZUL
-        KnownJvmVendor.bellsoft -> JvmVendorSpec.BELLSOFT
-        KnownJvmVendor.graalVm -> JvmVendorSpec.GRAAL_VM
-        KnownJvmVendor.hewlettPackard -> JvmVendorSpec.HEWLETT_PACKARD
-        KnownJvmVendor.ibm -> JvmVendorSpec.IBM
-        KnownJvmVendor.jetbrains -> JvmVendorSpec.JETBRAINS
-        KnownJvmVendor.microsoft -> JvmVendorSpec.MICROSOFT
-        KnownJvmVendor.oracle -> JvmVendorSpec.ORACLE
-        KnownJvmVendor.sap -> JvmVendorSpec.SAP
-        KnownJvmVendor.tencent -> JvmVendorSpec.TENCENT
-    }
-
-private fun JvmImplementation.toGradleJvmImplementation(): GradleJvmImplementation =
-    when (this) {
-        JvmImplementation.vendorSpecific -> GradleJvmImplementation.VENDOR_SPECIFIC
-        JvmImplementation.j9 -> GradleJvmImplementation.J9
-    }

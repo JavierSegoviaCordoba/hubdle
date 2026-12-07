@@ -4,6 +4,8 @@
 
 ### Added
 
+- `features { jvmVersion, jvmToolchain, buildFeatures { aidl, buildConfig, compose, resValues,
+  shaders, viewBinding } }` to the Hubdle Declarative `kotlin.android` feature, enabled by default
 - `application { applicationId, versionCode, versionName, main, test }` to the Hubdle Declarative
   `kotlin.android` feature
 - `android { namespace, minSdk, compileSdk, library { main, test } }` to the Hubdle Declarative

@@ -595,6 +595,35 @@ hubdle {
 features as `library`, `applicationId` defaults to the `namespace`, `versionCode` to `1` and
 `versionName` to `0.1.0`. Applications are never published.
 
+```
+hubdle {
+  kotlin {
+    android {
+      features {
+        jvmVersion 17
+        jvmToolchain {
+          javaVersion 17
+        }
+        buildFeatures {
+          aidl false
+          buildConfig true
+          compose false
+          resValues false
+          shaders false
+          viewBinding false
+        }
+      }
+    }
+  }
+}
+```
+
+`features` is enabled by default and sets the Java `compileOptions` to `jvmVersion` (`8` by
+default), or the Kotlin JVM toolchain when `jvmToolchain` is enabled. `buildFeatures`, also enabled
+by default, configures the Android build features: `aidl`, `buildConfig` and `resValues` default to
+`true` in applications and `false` in libraries, and `compose`, `shaders` and `viewBinding` to
+`false`.
+
 The `config` features (`analysis`, `coverage`, `explicitApi`, `format`, `languageSettings`,
 `testing`) and the `kotlin.features` apply to libraries and applications too, except `buildKonfig`,
 which only supports the Kotlin JVM and Multiplatform plugins. The Android SDK is found with

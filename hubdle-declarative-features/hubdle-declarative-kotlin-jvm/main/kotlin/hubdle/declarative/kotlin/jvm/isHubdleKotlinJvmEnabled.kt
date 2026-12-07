@@ -1,9 +1,9 @@
 package hubdle.declarative.kotlin.jvm
 
 import hubdle.declarative.kotlin.isHubdleKotlinEnabled
-import hubdle.declarative.kotlin.jvm.dsl.HubdleJvmToolchain
 import hubdle.declarative.kotlin.jvm.dsl.HubdleKotlinJvm
 import hubdle.declarative.kotlin.jvm.dsl.HubdleKotlinJvmFeatures
+import hubdle.platform.dsl.HubdleJvmToolchain
 import hubdle.platform.isFeatureEnabled
 import org.gradle.api.Project
 import org.gradle.api.xdl.ReactionScope

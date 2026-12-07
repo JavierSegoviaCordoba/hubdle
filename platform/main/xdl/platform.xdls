@@ -44,3 +44,29 @@ record Dependencies {
 trait HasDependencies {
   dependencies: Dependencies?
 }
+
+type JvmVendor = KnownJvmVendor | String
+
+type KnownJvmVendor = Symbol where it in [
+  :adoptium,
+  :amazon,
+  :apple,
+  :azul,
+  :bellsoft,
+  :graalVm,
+  :hewlettPackard,
+  :ibm,
+  :jetbrains,
+  :microsoft,
+  :oracle,
+  :sap,
+  :tencent
+]
+
+type JvmImplementation = Symbol where it in [:vendorSpecific, :j9]
+
+record HubdleJvmToolchain with HubdleFeature {
+  javaVersion: Int = 8
+  vendor: JvmVendor?
+  implementation: JvmImplementation?
+}

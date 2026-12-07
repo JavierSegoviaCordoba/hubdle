@@ -30,3 +30,21 @@ extension HubdleKotlinAndroidLibrary with HubdleFeature for HubdleKotlinAndroid 
     test: HubdleKotlinAndroidSourceSet?
   }
 }
+
+extension HubdleKotlinAndroidFeatures with HubdleFeature for HubdleKotlinAndroid {
+  features {
+    jvmVersion: Int = 8
+    jvmToolchain: HubdleJvmToolchain?
+  }
+}
+
+extension HubdleKotlinAndroidBuildFeatures with HubdleFeature for HubdleKotlinAndroidFeatures {
+  buildFeatures {
+    aidl: Bool?
+    buildConfig: Bool?
+    compose: Bool = false
+    resValues: Bool?
+    shaders: Bool = false
+    viewBinding: Bool = false
+  }
+}

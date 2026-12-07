@@ -11,21 +11,6 @@ public final class com/javiersc/hubdle/hubdle/declarative/kotlin/jvm/HubdleDecla
 	public static final field Version Ljava/lang/String;
 }
 
-public abstract interface class hubdle/declarative/kotlin/jvm/dsl/HubdleJvmToolchain : hubdle/platform/dsl/HubdleFeature {
-	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/jvm/dsl/HubdleJvmToolchain;
-	public abstract fun implementation ()Lorg/gradle/api/provider/Provider;
-	public abstract fun javaVersion ()Lorg/gradle/api/provider/Provider;
-	public abstract fun vendor ()Lorg/gradle/api/provider/Provider;
-}
-
-public final class hubdle/declarative/kotlin/jvm/dsl/HubdleJvmToolchain$Impl$ : hubdle/declarative/kotlin/jvm/dsl/HubdleJvmToolchain {
-	public fun enabled ()Lorg/gradle/api/provider/Provider;
-	public fun implementation ()Lorg/gradle/api/provider/Provider;
-	public fun javaVersion ()Lorg/gradle/api/provider/Provider;
-	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
-	public fun vendor ()Lorg/gradle/api/provider/Provider;
-}
-
 public abstract interface class hubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvm : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
 	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvm;
 	public abstract fun main ()Lorg/gradle/api/provider/Provider;
@@ -105,47 +90,5 @@ public abstract interface class hubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJv
 
 public final class hubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvmSourceSet$Impl$ : hubdle/declarative/kotlin/jvm/dsl/HubdleKotlinJvmSourceSet {
 	public fun dependencies ()Lorg/gradle/api/provider/Provider;
-}
-
-public final class hubdle/declarative/kotlin/jvm/dsl/JvmImplementation : java/lang/Enum {
-	public static final field j9 Lhubdle/declarative/kotlin/jvm/dsl/JvmImplementation;
-	public static final field vendorSpecific Lhubdle/declarative/kotlin/jvm/dsl/JvmImplementation;
-	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;)Lhubdle/declarative/kotlin/jvm/dsl/JvmImplementation;
-	public fun toString ()Ljava/lang/String;
-	public static fun valueOf (Ljava/lang/String;)Lhubdle/declarative/kotlin/jvm/dsl/JvmImplementation;
-	public static fun values ()[Lhubdle/declarative/kotlin/jvm/dsl/JvmImplementation;
-}
-
-public abstract interface class hubdle/declarative/kotlin/jvm/dsl/JvmVendor {
-	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;)Lhubdle/declarative/kotlin/jvm/dsl/JvmVendor;
-}
-
-public final class hubdle/declarative/kotlin/jvm/dsl/JvmVendor$StringValue : java/lang/Record, hubdle/declarative/kotlin/jvm/dsl/JvmVendor {
-	public fun <init> (Ljava/lang/String;)V
-	public final fun equals (Ljava/lang/Object;)Z
-	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;)Lhubdle/declarative/kotlin/jvm/dsl/JvmVendor$StringValue;
-	public final fun hashCode ()I
-	public final fun toString ()Ljava/lang/String;
-	public fun value ()Ljava/lang/String;
-}
-
-public final class hubdle/declarative/kotlin/jvm/dsl/KnownJvmVendor : java/lang/Enum, hubdle/declarative/kotlin/jvm/dsl/JvmVendor {
-	public static final field adoptium Lhubdle/declarative/kotlin/jvm/dsl/KnownJvmVendor;
-	public static final field amazon Lhubdle/declarative/kotlin/jvm/dsl/KnownJvmVendor;
-	public static final field apple Lhubdle/declarative/kotlin/jvm/dsl/KnownJvmVendor;
-	public static final field azul Lhubdle/declarative/kotlin/jvm/dsl/KnownJvmVendor;
-	public static final field bellsoft Lhubdle/declarative/kotlin/jvm/dsl/KnownJvmVendor;
-	public static final field graalVm Lhubdle/declarative/kotlin/jvm/dsl/KnownJvmVendor;
-	public static final field hewlettPackard Lhubdle/declarative/kotlin/jvm/dsl/KnownJvmVendor;
-	public static final field ibm Lhubdle/declarative/kotlin/jvm/dsl/KnownJvmVendor;
-	public static final field jetbrains Lhubdle/declarative/kotlin/jvm/dsl/KnownJvmVendor;
-	public static final field microsoft Lhubdle/declarative/kotlin/jvm/dsl/KnownJvmVendor;
-	public static final field oracle Lhubdle/declarative/kotlin/jvm/dsl/KnownJvmVendor;
-	public static final field sap Lhubdle/declarative/kotlin/jvm/dsl/KnownJvmVendor;
-	public static final field tencent Lhubdle/declarative/kotlin/jvm/dsl/KnownJvmVendor;
-	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;)Lhubdle/declarative/kotlin/jvm/dsl/KnownJvmVendor;
-	public fun toString ()Ljava/lang/String;
-	public static fun valueOf (Ljava/lang/String;)Lhubdle/declarative/kotlin/jvm/dsl/KnownJvmVendor;
-	public static fun values ()[Lhubdle/declarative/kotlin/jvm/dsl/KnownJvmVendor;
 }
 

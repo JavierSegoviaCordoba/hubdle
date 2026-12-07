@@ -52,6 +52,8 @@ plugin {
     :hubdle.declarative.kotlin.jvm.intellij.HubdleKotlinJvmFeaturesIntellijPluginReaction
     :hubdle.declarative.kotlin.android.HubdleKotlinAndroidReaction
     :hubdle.declarative.kotlin.android.HubdleKotlinAndroidApplicationReaction
+    :hubdle.declarative.kotlin.android.HubdleKotlinAndroidBuildFeaturesReaction
+    :hubdle.declarative.kotlin.android.HubdleKotlinAndroidFeaturesReaction
     :hubdle.declarative.kotlin.android.HubdleKotlinAndroidLibraryReaction
     :hubdle.declarative.kotlin.multiplatform.HubdleKotlinMultiplatformReaction
     :hubdle.declarative.kotlin.multiplatform.HubdleKotlinMultiplatformCommonReaction
@@ -84,6 +86,14 @@ plugin {
     }
     detekt {
       reports {
+      }
+    }
+    hubdle.declarative.kotlin.android.dsl.HubdleKotlinAndroid {
+      features {
+      }
+    }
+    hubdle.declarative.kotlin.android.dsl.HubdleKotlinAndroidFeatures {
+      buildFeatures {
       }
     }
     hubdle.declarative.kotlin.jvm.dsl.HubdleKotlinJvm {

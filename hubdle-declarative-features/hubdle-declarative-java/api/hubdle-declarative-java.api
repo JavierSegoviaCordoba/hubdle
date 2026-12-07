@@ -33,3 +33,14 @@ public final class hubdle/declarative/java/dsl/HubdleJavaFeatures$Impl$ : hubdle
 	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
 }
 
+public abstract interface class hubdle/declarative/java/dsl/HubdleJavaFeaturesApplication : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/java/dsl/HubdleJavaFeaturesApplication;
+	public abstract fun mainClass ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/java/dsl/HubdleJavaFeaturesApplication$Impl$ : hubdle/declarative/java/dsl/HubdleJavaFeaturesApplication {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun mainClass ()Lorg/gradle/api/provider/Provider;
+}
+

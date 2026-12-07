@@ -19,6 +19,11 @@ public final class hubdle/platform/ConfigureDependenciesKt {
 	public static final fun configureDependencies (Lorg/jetbrains/kotlin/gradle/plugin/KotlinSourceSet;Lorg/gradle/api/provider/Provider;)V
 }
 
+public final class hubdle/platform/ConfigureIntellijPluginKt {
+	public static final fun configureIntellijPlugin (Lorg/gradle/api/Project;Lhubdle/platform/IntellijPlugin;)V
+	public static final fun intellijPlugin (Lorg/gradle/api/Project;Lorg/gradle/api/provider/Provider;Lorg/gradle/api/provider/Provider;Lorg/gradle/api/provider/Provider;Lorg/gradle/api/provider/Provider;Lorg/gradle/api/provider/Provider;Lorg/gradle/api/provider/Provider;)Lhubdle/platform/IntellijPlugin;
+}
+
 public final class hubdle/platform/ConfigureJavaApplicationKt {
 	public static final fun configureJavaApplication (Lorg/gradle/api/Project;Lorg/gradle/api/provider/Provider;)V
 }
@@ -132,6 +137,16 @@ public final class hubdle/platform/HubdleProperties$Signing {
 public final class hubdle/platform/HubdleValuesKt {
 	public static final fun hubdleValue (Lorg/gradle/api/Project;Ljava/lang/String;)Lorg/gradle/api/provider/Provider;
 	public static final fun setHubdleValue (Lorg/gradle/api/Project;Ljava/lang/String;Ljava/lang/String;)V
+}
+
+public final class hubdle/platform/IntellijPlugin {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun getJetbrainsMarketplaceCertificateChain ()Ljava/lang/String;
+	public final fun getJetbrainsMarketplaceKey ()Ljava/lang/String;
+	public final fun getJetbrainsMarketplaceKeyPassphrase ()Ljava/lang/String;
+	public final fun getSinceBuild ()Ljava/lang/String;
+	public final fun getToken ()Ljava/lang/String;
+	public final fun getVersion ()Ljava/lang/String;
 }
 
 public final class hubdle/platform/KotlinSourceDirectoriesKt {

@@ -44,3 +44,33 @@ public final class hubdle/declarative/java/dsl/HubdleJavaFeaturesApplication$Imp
 	public fun mainClass ()Lorg/gradle/api/provider/Provider;
 }
 
+public abstract interface class hubdle/declarative/java/dsl/HubdleJavaFeaturesIntellij : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/java/dsl/HubdleJavaFeaturesIntellij;
+}
+
+public final class hubdle/declarative/java/dsl/HubdleJavaFeaturesIntellij$Impl$ : hubdle/declarative/java/dsl/HubdleJavaFeaturesIntellij {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract interface class hubdle/declarative/java/dsl/HubdleJavaFeaturesIntellijPlugin : hubdle/platform/dsl/HubdleFeature, org/gradle/api/xdl/ExtensionFacade {
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/java/dsl/HubdleJavaFeaturesIntellijPlugin;
+	public abstract fun jetbrainsMarketplaceCertificateChain ()Lorg/gradle/api/provider/Provider;
+	public abstract fun jetbrainsMarketplaceKey ()Lorg/gradle/api/provider/Provider;
+	public abstract fun jetbrainsMarketplaceKeyPassphrase ()Lorg/gradle/api/provider/Provider;
+	public abstract fun sinceBuild ()Lorg/gradle/api/provider/Provider;
+	public abstract fun token ()Lorg/gradle/api/provider/Provider;
+	public abstract fun version ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/java/dsl/HubdleJavaFeaturesIntellijPlugin$Impl$ : hubdle/declarative/java/dsl/HubdleJavaFeaturesIntellijPlugin {
+	public fun enabled ()Lorg/gradle/api/provider/Provider;
+	public fun jetbrainsMarketplaceCertificateChain ()Lorg/gradle/api/provider/Provider;
+	public fun jetbrainsMarketplaceKey ()Lorg/gradle/api/provider/Provider;
+	public fun jetbrainsMarketplaceKeyPassphrase ()Lorg/gradle/api/provider/Provider;
+	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
+	public fun sinceBuild ()Lorg/gradle/api/provider/Provider;
+	public fun token ()Lorg/gradle/api/provider/Provider;
+	public fun version ()Lorg/gradle/api/provider/Provider;
+}
+

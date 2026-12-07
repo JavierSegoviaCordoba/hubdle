@@ -922,6 +922,86 @@ hubdle {
 `databases`, each one with its name, package name, optional dialect and source directories, which
 default to `main/sqldelight`.
 
+#### Gradle plugin and Gradle library
+
+```
+hubdle {
+  kotlin {
+    gradlePlugin {
+      extendedGradle true
+      plugins [
+        {
+          name "example"
+          id "com.example"
+          implementationClass "com.example.ExamplePlugin"
+          displayName "Example"
+          description "Example plugin"
+          tags ["example"]
+        }
+      ]
+      features {
+        jvmVersion 8
+        jvmToolchain {
+          javaVersion 17
+        }
+      }
+      main {
+      }
+      test {
+      }
+      testFixtures {
+      }
+      testFunctional {
+      }
+      testIntegration {
+      }
+    }
+  }
+}
+```
+
+`gradlePlugin` builds a Gradle plugin written in Kotlin. It applies the Kotlin JVM plugin with the
+same layout and source sets as `jvm`, and the `java-gradle-plugin`, `maven-publish` and
+[Gradle TestKit](https://github.com/autonomousapps/dependency-analysis-gradle-plugin/tree/main/testkit)
+plugins, declares the `plugins`, sets the website and the VCS URL to the `pom.url` and `pom.scm.url`
+values, and validates the plugins with the stricter validation. `extendedGradle`, enabled by default,
+adds the Gradle API, the Gradle Kotlin DSL and the `gradle-extensions` library to `main`, and the
+Gradle TestKit and the `gradle-test-extensions` library to the test source sets.
+
+The TestKit plugin publishes the plugin and its project dependencies to `build/functionalTestRepo`
+before the `functionalTest` task runs. The functional tests live in `testFunctional/kotlin`, and
+`testFunctional` configures their dependencies. The tests get the repository and the version from
+the `com.autonomousapps.plugin-under-test.repo` and `com.autonomousapps.plugin-under-test.version`
+system properties. With `publishing`, the plugin is published to Maven repositories and, with
+`gradlePortal`, to the Gradle Plugin Portal.
+
+```
+hubdle {
+  kotlin {
+    gradleLibrary {
+      features {
+        jvmVersion 8
+      }
+      main {
+      }
+      test {
+      }
+      testFixtures {
+      }
+      testIntegration {
+      }
+    }
+  }
+}
+```
+
+`gradleLibrary` builds a Kotlin JVM library that a Gradle plugin depends on, and applies the Gradle
+TestKit plugin, so it is published to the functional tests repository too.
+
+`features` is enabled by default in both. `jvmVersion`, `8` by default, sets the Java source and
+target compatibility and the Kotlin JVM target, and `jvmToolchain` sets the JVM toolchain instead,
+like `jvm.features`. The `config` features and the `kotlin.features` apply to both.
+
 #### JVM
 
 ```

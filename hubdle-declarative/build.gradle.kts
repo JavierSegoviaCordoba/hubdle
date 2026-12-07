@@ -73,6 +73,7 @@ hubdle {
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeKotlin)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeKotlinCompilerDevkit)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeKotlinCompilerOptions)
+                    api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeKotlinGradle)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeKotlinFeatures)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeKotlinJvm)
                     api(projects.hubdleDeclarativeFeatures.hubdleDeclarativeKotlinAndroid)

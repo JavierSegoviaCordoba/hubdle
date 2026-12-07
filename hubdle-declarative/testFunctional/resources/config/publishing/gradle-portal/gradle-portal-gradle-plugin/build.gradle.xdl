@@ -1,0 +1,14 @@
+hubdle {
+  config {
+    group "com.kotlin.jvm"
+    publishing {
+    }
+  }
+  kotlin {
+    gradlePlugin {
+      plugins [
+        { name "sandbox", id "com.javiersc.sandbox", implementationClass "com.javiersc.sandbox.SandboxPlugin" }
+      ]
+    }
+  }
+}

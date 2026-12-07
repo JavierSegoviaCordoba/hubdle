@@ -35,6 +35,10 @@ plugin {
     :hubdle.declarative.kotlin.compiler.devkit.HubdleKotlinCompilerLibraryReaction
     :hubdle.declarative.kotlin.compiler.devkit.HubdleKotlinCompilerPluginReaction
     :hubdle.declarative.kotlin.compiler.options.HubdleKotlinCompilerOptionsReaction
+    :hubdle.declarative.kotlin.gradle.HubdleKotlinGradleLibraryReaction
+    :hubdle.declarative.kotlin.gradle.HubdleKotlinGradleLibraryFeaturesReaction
+    :hubdle.declarative.kotlin.gradle.HubdleKotlinGradlePluginReaction
+    :hubdle.declarative.kotlin.gradle.HubdleKotlinGradlePluginFeaturesReaction
     :hubdle.declarative.kotlin.features.HubdleKotlinFeaturesReaction
     :hubdle.declarative.kotlin.features.coroutines.HubdleKotlinFeaturesCoroutinesReaction
     :hubdle.declarative.kotlin.features.extended.stdlib.HubdleKotlinFeaturesExtendedStdlibReaction
@@ -96,6 +100,14 @@ plugin {
     }
     hubdle.declarative.kotlin.android.dsl.HubdleKotlinAndroidFeatures {
       buildFeatures {
+      }
+    }
+    hubdle.declarative.kotlin.gradle.dsl.HubdleKotlinGradleLibrary {
+      features {
+      }
+    }
+    hubdle.declarative.kotlin.gradle.dsl.HubdleKotlinGradlePlugin {
+      features {
       }
     }
     hubdle.declarative.kotlin.jvm.dsl.HubdleKotlinJvm {

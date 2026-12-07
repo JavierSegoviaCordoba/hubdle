@@ -3,7 +3,6 @@ package hubdle.declarative.kotlin.compiler.devkit
 import com.autonomousapps.kit.GradleBuilder
 import hubdle.platform.LogFixture.lifecycle
 import hubdle.platform.xdlGradleVersion
-import hubdle.platform.xdlSandbox
 import io.kotest.matchers.collections.shouldNotBeEmpty
 import io.kotest.matchers.string.shouldContain
 import io.kotest.matchers.string.shouldNotContain
@@ -14,7 +13,7 @@ internal class HubdleKotlinCompilerLibraryTest {
 
     @Test
     fun `GIVEN ideaVersions WHEN assembling THEN it compiles against the Kotlin and the IDE compilers`() {
-        val projectDir: File = xdlSandbox("$BASE_PATH/compiler-library-ide")
+        val projectDir: File = devKitSandbox("$BASE_PATH/compiler-library-ide")
         val output: String = build(projectDir, "assemble")
         output.shouldContain(lifecycle(NAME) { "Feature '$NAME' enabled on ':'" })
         projectDir
@@ -28,7 +27,7 @@ internal class HubdleKotlinCompilerLibraryTest {
 
     @Test
     fun `GIVEN compilerLibrary WHEN configuring THEN the DevKit source sets use the Hubdle layout`() {
-        val output: String = build(xdlSandbox("$BASE_PATH/compiler-library"), "tasks")
+        val output: String = build(devKitSandbox("$BASE_PATH/compiler-library"), "tasks")
         for ((sourceSet: String, directory: String) in SOURCE_SET_DIRECTORIES) {
             output.shouldContain(sourceSetLog(sourceSet, directory))
         }
@@ -42,7 +41,7 @@ internal class HubdleKotlinCompilerLibraryTest {
     fun `GIVEN no DevKit settings plugin WHEN configuring THEN the build fails`() {
         GradleBuilder.buildAndFail(
                 xdlGradleVersion,
-                xdlSandbox("$BASE_PATH/compiler-library-no-settings-plugin"),
+                devKitSandbox("$BASE_PATH/compiler-library-no-settings-plugin"),
                 "tasks",
             )
             .output
@@ -53,7 +52,7 @@ internal class HubdleKotlinCompilerLibraryTest {
     fun `GIVEN cliVersions without min WHEN configuring THEN the build fails`() {
         GradleBuilder.buildAndFail(
                 xdlGradleVersion,
-                xdlSandbox("$BASE_PATH/compiler-library-cli-max-version"),
+                devKitSandbox("$BASE_PATH/compiler-library-cli-max-version"),
                 "tasks",
             )
             .output

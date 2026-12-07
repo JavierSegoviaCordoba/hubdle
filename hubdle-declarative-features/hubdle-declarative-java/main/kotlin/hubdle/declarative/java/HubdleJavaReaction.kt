@@ -1,8 +1,6 @@
 package hubdle.declarative.java
 
 import hubdle.declarative.java.dsl.HubdleJava
-import hubdle.platform.isFeatureEnabled
-import hubdle.platform.isHubdleEnabled
 import hubdle.platform.logLifecycle
 import org.gradle.api.Project
 import org.gradle.api.file.Directory
@@ -15,13 +13,7 @@ import org.gradle.api.xdl.ReactionScope
 internal class HubdleJavaReaction : Reaction<HubdleJava, Project> {
 
     override fun on(data: HubdleJava, project: Project, scope: ReactionScope) {
-        val isEnabled: Boolean =
-            project.isFeatureEnabled(
-                feature = data,
-                path = PATH,
-                parentEnabled = scope.isHubdleEnabled(project),
-            )
-        if (isEnabled) {
+        if (data.isEffectivelyEnabled(project, scope)) {
             project.logLifecycle(data, NAME) { "Feature '$NAME' enabled on '${project.path}'" }
             project.pluginManager.apply(JAVA_PLUGIN_ID)
             project.configureSourceSets()

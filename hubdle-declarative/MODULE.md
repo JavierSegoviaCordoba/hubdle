@@ -608,6 +608,24 @@ hubdle {
 `java` applies the `java` plugin with the Hubdle layout: the Java sources of a source set live in
 `<sourceSet>/java` and its resources in `<sourceSet>/resources`, plus `build/generated/<sourceSet>`.
 
+```
+hubdle {
+  java {
+    features {
+      jvmVersion 17
+      jvmToolchain {
+        javaVersion 21
+        vendor :adoptium
+        implementation :vendorSpecific
+      }
+    }
+  }
+}
+```
+
+`features` is enabled by default. `jvmVersion`, `8` by default, sets the Java source and target
+compatibility. When `jvmToolchain` is written and enabled, the Java toolchain is used instead.
+
 ### Kotlin
 
 ```

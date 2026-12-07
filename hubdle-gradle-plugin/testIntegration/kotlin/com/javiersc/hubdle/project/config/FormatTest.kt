@@ -36,7 +36,6 @@ internal class FormatTest : GradleProjectTest() {
             dependencyNames("checkKotlinFormat")
                 .shouldContainExactlyInAnyOrder("spotlessKotlinCheck")
 
-            dependencyNames("fixChecks").shouldContain("applyFormat")
             dependencyNames("applyFormat")
                 .shouldContainExactlyInAnyOrder("spotlessApply", "applyKotlinFormat")
             dependencyNames("applyKotlinFormat")

@@ -1,6 +1,7 @@
 package hubdle.declarative.config.testing
 
 import hubdle.declarative.config.testing.dsl.HubdleConfigTesting
+import hubdle.declarative.config.testing.dsl.HubdleTestingRetry
 import hubdle.declarative.config.testing.dsl.TestingOptions as TestingOptionsData
 import hubdle.platform.logLifecycle
 import org.gradle.api.Project
@@ -27,6 +28,12 @@ internal class HubdleConfigTestingReaction : Reaction<HubdleConfigTesting, Proje
             }
             project.configureTesting(testing) { message: () -> String ->
                 project.logLifecycle(data, NAME, message)
+            }
+            val retry: HubdleTestingRetry? = data.retry().orNull
+            if (retry != null) {
+                project.configureTestingRetry(retry) { message: () -> String ->
+                    project.logLifecycle(data, NAME, message)
+                }
             }
         }
     }

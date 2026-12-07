@@ -15,6 +15,7 @@ public abstract interface class hubdle/declarative/config/testing/dsl/HubdleConf
 	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/config/testing/dsl/HubdleConfigTesting;
 	public abstract fun maxParallelForks ()Lorg/gradle/api/provider/Provider;
 	public abstract fun options ()Lorg/gradle/api/provider/Provider;
+	public abstract fun retry ()Lorg/gradle/api/provider/Provider;
 	public abstract fun sharedTestKitDir ()Lorg/gradle/api/provider/Provider;
 	public abstract fun showStandardStreams ()Lorg/gradle/api/provider/Provider;
 }
@@ -24,8 +25,30 @@ public final class hubdle/declarative/config/testing/dsl/HubdleConfigTesting$Imp
 	public fun loggingEnabled ()Lorg/gradle/api/provider/Provider;
 	public fun maxParallelForks ()Lorg/gradle/api/provider/Provider;
 	public fun options ()Lorg/gradle/api/provider/Provider;
+	public fun retry ()Lorg/gradle/api/provider/Provider;
 	public fun sharedTestKitDir ()Lorg/gradle/api/provider/Provider;
 	public fun showStandardStreams ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract interface class hubdle/declarative/config/testing/dsl/HubdleTestingRetry : org/gradle/api/xdl/Facade {
+	public abstract fun excludeAnnotationClasses ()Lorg/gradle/api/provider/Provider;
+	public abstract fun excludeClasses ()Lorg/gradle/api/provider/Provider;
+	public abstract fun failOnPassedAfterRetry ()Lorg/gradle/api/provider/Provider;
+	public static fun from (Lorg/gradle/api/xdl/ConfigurationNode;Lorg/gradle/api/provider/ProviderFactory;)Lhubdle/declarative/config/testing/dsl/HubdleTestingRetry;
+	public abstract fun includeAnnotationClasses ()Lorg/gradle/api/provider/Provider;
+	public abstract fun includeClasses ()Lorg/gradle/api/provider/Provider;
+	public abstract fun maxFailures ()Lorg/gradle/api/provider/Provider;
+	public abstract fun maxRetries ()Lorg/gradle/api/provider/Provider;
+}
+
+public final class hubdle/declarative/config/testing/dsl/HubdleTestingRetry$Impl$ : hubdle/declarative/config/testing/dsl/HubdleTestingRetry {
+	public fun excludeAnnotationClasses ()Lorg/gradle/api/provider/Provider;
+	public fun excludeClasses ()Lorg/gradle/api/provider/Provider;
+	public fun failOnPassedAfterRetry ()Lorg/gradle/api/provider/Provider;
+	public fun includeAnnotationClasses ()Lorg/gradle/api/provider/Provider;
+	public fun includeClasses ()Lorg/gradle/api/provider/Provider;
+	public fun maxFailures ()Lorg/gradle/api/provider/Provider;
+	public fun maxRetries ()Lorg/gradle/api/provider/Provider;
 }
 
 public final class hubdle/declarative/config/testing/dsl/TestingOptions : java/lang/Enum {

@@ -538,6 +538,15 @@ hubdle {
       maxParallelForks 2
       showStandardStreams true
       sharedTestKitDir true
+      retry {
+        maxRetries 2
+        maxFailures 10
+        failOnPassedAfterRetry false
+        includeClasses ["com.example.*"]
+        excludeClasses ["com.example.StableTest"]
+        includeAnnotationClasses ["com.example.Flaky"]
+        excludeAnnotationClasses ["com.example.Stable"]
+      }
     }
   }
 }
@@ -550,6 +559,10 @@ the max parallel forks, which defaults to a value computed from the processors a
 standard streams and a TestKit directory shared through the Gradle user home. The plugin defaults
 activate it in every `config`, so a project with `config` and without `testing` gets the defaults,
 unless `testing { enabled false }` or the `hubdle.config.testing.enabled` property is `false`.
+
+`retry` configures the Develocity test retry of every `Test` task, so it needs the Develocity plugin,
+which `settings { hubdle { buildScan { } } }` applies. The arbitrary `test { }` action of Hubdle
+cannot be written in XDL.
 
 #### Versioning
 

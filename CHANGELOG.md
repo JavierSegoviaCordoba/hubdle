@@ -37,6 +37,8 @@
 - `addChangelogItem --renovateCommitTable` not finding the Git directory in Git worktrees
 - `checkIsSemver` reading the tasks of every project from the task graph, which is not compatible
   with Gradle Isolated Projects
+- the properties files lookup accessing the parent projects, which is not compatible with Gradle
+  Isolated Projects
 
 ### Removed
 
@@ -49,6 +51,7 @@
 ### Updated
 
 - `com.autonomousapps.testkit` -> `0.21`
+- `com.javiersc.gradle:gradle-extensions` -> `1.0.0-alpha.36`
 
 ## [0.23.0] - 2026-12-05
 

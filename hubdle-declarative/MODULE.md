@@ -571,11 +571,34 @@ Kotlin with its built-in Kotlin support. The sources of each source set are in `
 `<name>/java`, `<name>/res`, `<name>/resources`, `<name>/assets` and `<name>/AndroidManifest.xml`,
 for example `main/kotlin` or `test/kotlin`, and `main` and `test` add the dependencies of their
 `dependencies` block to the `main` and `test` source sets, `test` also gets `kotlin-test-junit`.
-With `publishing`, the `release` variant is published with its sources and javadoc jars. The
-`config` features (`analysis`, `coverage`, `explicitApi`, `format`, `languageSettings`, `testing`)
-and the `kotlin.features` apply to the library too, except `buildKonfig`, which only supports the
-Kotlin JVM and Multiplatform plugins. The Android SDK is found with `ANDROID_HOME` or the `sdk.dir`
-property in `local.properties`.
+With `publishing`, the `release` variant is published with its sources and javadoc jars.
+
+```
+hubdle {
+  kotlin {
+    android {
+      application {
+        applicationId "com.example.app"
+        versionCode 1
+        versionName "0.1.0"
+        main {
+        }
+        test {
+        }
+      }
+    }
+  }
+}
+```
+
+`application` applies the Android Application plugin with the same sources, dependencies and
+features as `library`, `applicationId` defaults to the `namespace`, `versionCode` to `1` and
+`versionName` to `0.1.0`. Applications are never published.
+
+The `config` features (`analysis`, `coverage`, `explicitApi`, `format`, `languageSettings`,
+`testing`) and the `kotlin.features` apply to libraries and applications too, except `buildKonfig`,
+which only supports the Kotlin JVM and Multiplatform plugins. The Android SDK is found with
+`ANDROID_HOME` or the `sdk.dir` property in `local.properties`.
 
 #### Compiler options
 

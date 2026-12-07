@@ -1,6 +1,7 @@
 package hubdle.declarative.kotlin.android
 
 import hubdle.declarative.kotlin.android.dsl.HubdleKotlinAndroid
+import hubdle.declarative.kotlin.android.dsl.HubdleKotlinAndroidApplication
 import hubdle.declarative.kotlin.android.dsl.HubdleKotlinAndroidLibrary
 import hubdle.declarative.kotlin.isHubdleKotlinEnabled
 import hubdle.platform.isFeatureEnabled
@@ -21,6 +22,16 @@ internal fun ReactionScope.isHubdleKotlinAndroidEnabled(project: Project): Boole
     ancestor(HubdleKotlinAndroid::class.java)
         .map { feature: HubdleKotlinAndroid -> feature.isEffectivelyEnabled(project, this) }
         .orElse(false)
+
+internal fun HubdleKotlinAndroidApplication.isEffectivelyEnabled(
+    project: Project,
+    scope: ReactionScope,
+): Boolean =
+    project.isFeatureEnabled(
+        feature = this,
+        path = HubdleKotlinAndroidApplicationReaction.PATH,
+        parentEnabled = scope.isHubdleKotlinAndroidEnabled(project),
+    )
 
 internal fun HubdleKotlinAndroidLibrary.isEffectivelyEnabled(
     project: Project,

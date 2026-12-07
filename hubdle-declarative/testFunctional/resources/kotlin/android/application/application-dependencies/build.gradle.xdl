@@ -1,0 +1,20 @@
+hubdle {
+  kotlin {
+    android {
+      application {
+        main {
+          dependencies {
+            implementation ["org.example:application-implementation:1.0.0"]
+            compileOnly ["org.example:application-compile-only:1.0.0"]
+            runtimeOnly ["org.example:application-runtime-only:1.0.0"]
+          }
+        }
+        test {
+          dependencies {
+            implementation ["org.example:application-test:1.0.0"]
+          }
+        }
+      }
+    }
+  }
+}

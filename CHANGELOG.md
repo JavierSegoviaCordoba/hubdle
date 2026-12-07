@@ -4,6 +4,8 @@
 
 ### Added
 
+- `application { applicationId, versionCode, versionName, main, test }` to the Hubdle Declarative
+  `kotlin.android` feature
 - `android { namespace, minSdk, compileSdk, library { main, test } }` to the Hubdle Declarative
   `kotlin` feature, published by the `publishing` feature
 - `minimumTargetPerOs` to the Hubdle Declarative `kotlin.multiplatform` feature

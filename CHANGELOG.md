@@ -25,6 +25,8 @@
 
 ### Fixed
 
+- `integrationTest` and `functionalTest` realizing every task of the project when resolving that
+  they must run after `test`
 - test tasks realized during the configuration by the `kotlin-test` JVM dependency
 - `testIntegration` source set and `integrationTest` task depending on `testFunctional` being
   enabled

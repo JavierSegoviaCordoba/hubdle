@@ -23,6 +23,7 @@ import java.io.File
 import org.gradle.api.Project
 import org.gradle.api.file.SourceDirectorySet
 import org.gradle.api.plugins.ExtensionAware
+import org.gradle.api.plugins.JavaPlugin.TEST_TASK_NAME
 import org.gradle.api.plugins.JavaPluginExtension
 import org.gradle.api.provider.Property
 import org.gradle.api.provider.Provider
@@ -64,12 +65,13 @@ internal fun HubdleSrcSetConfExt<*>.configurableTestFixtures() {
 internal fun HubdleSrcSetConfExt<*>.configurableTestIntegrationSourceSets() =
     lazyConfigurable(isEnabled = isTestIntegrationFullEnabled) {
         val testIntegrationSourceSet = the<SourceSetContainer>().maybeCreate(TEST_INTEGRATION)
+        val existingTestTask: Provider<Set<String>> = project.existingTestTask()
 
         val integrationTestTask: TaskProvider<Test> =
             tasks.register<Test>("integrationTest") {
                 testClassesDirs = testIntegrationSourceSet.output.classesDirs
                 classpath = testIntegrationSourceSet.runtimeClasspath
-                mustRunAfter(tasks.named { it == "test" })
+                mustRunAfter(existingTestTask)
             }
 
         tasks.named(CHECK_TASK_NAME).dependsOn(integrationTestTask)
@@ -108,12 +110,13 @@ internal fun HubdleSrcSetConfExt<*>.configurableTestFunctionalSourceSets(
 ) {
     lazyConfigurable(isEnabled = isEnabled) {
         val testFunctionalSourceSet = the<SourceSetContainer>().maybeCreate(TEST_FUNCTIONAL)
+        val existingTestTask: Provider<Set<String>> = project.existingTestTask()
 
         val functionalTestTask: TaskProvider<Test> =
             tasks.register<Test>("functionalTest") {
                 testClassesDirs = testFunctionalSourceSet.output.classesDirs
                 classpath = testFunctionalSourceSet.runtimeClasspath
-                mustRunAfter(tasks.named { it == "test" })
+                mustRunAfter(existingTestTask)
             }
 
         tasks.named(CHECK_TASK_NAME).dependsOn(functionalTestTask)
@@ -258,3 +261,7 @@ private val KotlinProjectExtension.targets: Iterable<KotlinTarget>
             is KotlinMultiplatformExtension -> targets
             else -> error("Unexpected 'kotlin' extension $this")
         }
+
+private fun Project.existingTestTask(): Provider<Set<String>> = provider {
+    tasks.names.intersect(setOf(TEST_TASK_NAME))
+}

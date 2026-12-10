@@ -16,6 +16,8 @@
 
 ### Updated
 
+- `org.jetbrains.dokka:org.jetbrains.dokka.gradle.plugin -> 2.3.1`
+- `com.gradle.develocity:com.gradle.develocity.gradle.plugin -> 4.6.2`
 - `com.javiersc.hubdle:com.javiersc.hubdle.gradle.plugin -> 0.23.0`
 - `org.jetbrains.kotlin.compiler.plugin.devkit.gradle-plugin:org.jetbrains.kotlin.compiler.plugin.devkit.gradle-plugin.gradle.plugin -> 0.2.0`
 - `org.jetbrains.kotlin.compiler.plugin.devkit.compiler-plugin:org.jetbrains.kotlin.compiler.plugin.devkit.compiler-plugin.gradle.plugin -> 0.2.0`

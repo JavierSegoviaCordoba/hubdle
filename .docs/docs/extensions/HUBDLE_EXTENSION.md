@@ -6,7 +6,6 @@
         - `enabled(value: Boolean = true)`
         - `analysis`
         - `binaryCompatibilityValidator`
-        - `coverage`
         - `documentation`
         - `explicitApi`
         - `format`

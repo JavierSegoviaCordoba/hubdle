@@ -1,6 +1,11 @@
 package com.javiersc.hubdle.project.config
 
 import com.javiersc.gradle.testkit.test.extensions.GradleTestKitTest
+import io.kotest.matchers.file.shouldBeADirectory
+import io.kotest.matchers.file.shouldNotExist
+import io.kotest.matchers.string.shouldContain
+import io.kotest.matchers.string.shouldNotContain
+import java.io.File
 import kotlin.test.Test
 
 internal class CoverageTest : GradleTestKitTest() {
@@ -11,12 +16,51 @@ internal class CoverageTest : GradleTestKitTest() {
     fun `coverage 1`() {
         gradleTestKitTest("$basePath/1", name = "sandbox-project") {
             gradlewArgumentFromTXT()
-            val content: String =
-                projectDir.resolve("build/reports/kover/xml/report.xml").readText()
-            content.contains(
-                "name=\"com/kotlin/jvm/sandbox/project/library/BKt\" sourcefilename=\"b.kt\""
-            )
-            content.contains("name=\"com/kotlin/jvm/sandbox/project/AKt\" sourcefilename=\"a.kt\"")
+            projectDir.resolve("build/reports/kover/html").shouldBeADirectory()
+            val content: String = projectDir.koverXmlReport.readText()
+            content.shouldContain(libraryClass)
+            content.shouldContain(rootClass)
+            content.shouldNotContain("ATest")
+            content.shouldNotContain("BTest")
         }
     }
+
+    @Test
+    fun `coverage disabled by default 1`() {
+        gradleTestKitTest("$basePath/disabled-by-default-1", name = "sandbox-project") {
+            gradlewArgumentFromTXT()
+            projectDir.resolve("build/reports/kover").shouldNotExist()
+        }
+    }
+
+    @Test
+    fun `coverage kover 1`() {
+        gradleTestKitTest("$basePath/kover-1", name = "sandbox-project") {
+            gradlewArgumentFromTXT()
+            val content: String = projectDir.koverXmlReport.readText()
+            content.shouldNotContain(libraryClass)
+            content.shouldContain(rootClass)
+        }
+    }
+
+    @Test
+    fun `coverage configuration cache 1`() {
+        gradleTestKitTest("$basePath/configuration-cache-1", name = "sandbox-project") {
+            withArgumentsFromTXT()
+            build()
+            build().output.shouldContain("Reusing configuration cache")
+            val content: String = projectDir.koverXmlReport.readText()
+            content.shouldContain(libraryClass)
+            content.shouldContain(rootClass)
+        }
+    }
+
+    private val File.koverXmlReport: File
+        get() = resolve("build/reports/kover/report.xml")
+
+    private val libraryClass: String =
+        """name="com/kotlin/jvm/sandbox/project/library/BKt" sourcefilename="b.kt""""
+
+    private val rootClass: String =
+        """name="com/kotlin/jvm/sandbox/project/AKt" sourcefilename="a.kt""""
 }

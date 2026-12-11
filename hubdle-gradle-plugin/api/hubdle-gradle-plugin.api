@@ -198,8 +198,6 @@ public class com/javiersc/hubdle/project/extensions/config/HubdleConfigExtension
 	public static synthetic fun analysis$default (Lcom/javiersc/hubdle/project/extensions/config/HubdleConfigExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
 	public final fun binaryCompatibilityValidator (Lorg/gradle/api/Action;)V
 	public static synthetic fun binaryCompatibilityValidator$default (Lcom/javiersc/hubdle/project/extensions/config/HubdleConfigExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
-	public final fun coverage (Lorg/gradle/api/Action;)V
-	public static synthetic fun coverage$default (Lcom/javiersc/hubdle/project/extensions/config/HubdleConfigExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
 	public final fun documentation (Lorg/gradle/api/Action;)V
 	public static synthetic fun documentation$default (Lcom/javiersc/hubdle/project/extensions/config/HubdleConfigExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
 	public final fun explicitApi (Lorg/jetbrains/kotlin/gradle/dsl/ExplicitApiMode;)V
@@ -208,7 +206,6 @@ public class com/javiersc/hubdle/project/extensions/config/HubdleConfigExtension
 	public static synthetic fun format$default (Lcom/javiersc/hubdle/project/extensions/config/HubdleConfigExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
 	public final fun getAnalysis ()Lcom/javiersc/hubdle/project/extensions/config/analysis/HubdleConfigAnalysisExtension;
 	public final fun getBinaryCompatibilityValidator ()Lcom/javiersc/hubdle/project/extensions/config/binary/compatibility/validator/HubdleConfigBinaryCompatibilityValidatorExtension;
-	public final fun getCoverage ()Lcom/javiersc/hubdle/project/extensions/config/coverage/HubdleConfigCoverageExtension;
 	public final fun getDocumentation ()Lcom/javiersc/hubdle/project/extensions/config/documentation/HubdleConfigDocumentationExtension;
 	public final fun getFormat ()Lcom/javiersc/hubdle/project/extensions/config/format/HubdleConfigFormatExtension;
 	public final fun getGroup ()Lorg/gradle/api/provider/Property;
@@ -317,15 +314,6 @@ public class com/javiersc/hubdle/project/extensions/config/binary/compatibility/
 	public fun <init> (Lorg/gradle/api/Project;)V
 	public final fun abiValidation (Lorg/gradle/api/Action;)V
 	public fun isEnabled ()Lorg/gradle/api/provider/Property;
-}
-
-public class com/javiersc/hubdle/project/extensions/config/coverage/HubdleConfigCoverageExtension : com/javiersc/hubdle/project/extensions/apis/HubdleConfigurableExtension {
-	public fun <init> (Lorg/gradle/api/Project;)V
-	public final fun getJacoco ()Lorg/gradle/api/provider/Property;
-	public fun isEnabled ()Lorg/gradle/api/provider/Property;
-	public final fun jacoco (Ljava/lang/String;)V
-	public final fun kover (Lorg/gradle/api/Action;)V
-	public final fun koverReport (Lorg/gradle/api/Action;)V
 }
 
 public class com/javiersc/hubdle/project/extensions/config/documentation/HubdleConfigDocumentationExtension : com/javiersc/hubdle/project/extensions/apis/HubdleEnableableExtension {
@@ -2293,7 +2281,7 @@ public final class com/javiersc/hubdle/project/extensions/shared/PluginId : java
 	public static final field JetbrainsKotlinPluginCompose Lcom/javiersc/hubdle/project/extensions/shared/PluginId;
 	public static final field JetbrainsKotlinPluginPowerAssert Lcom/javiersc/hubdle/project/extensions/shared/PluginId;
 	public static final field JetbrainsKotlinPluginSerialization Lcom/javiersc/hubdle/project/extensions/shared/PluginId;
-	public static final field JetbrainsKotlinxKover Lcom/javiersc/hubdle/project/extensions/shared/PluginId;
+	public static final field JetbrainsKotlinxKoverAggregation Lcom/javiersc/hubdle/project/extensions/shared/PluginId;
 	public static final field MavenPublish Lcom/javiersc/hubdle/project/extensions/shared/PluginId;
 	public static final field Sonarqube Lcom/javiersc/hubdle/project/extensions/shared/PluginId;
 	public static final field SqlDelight Lcom/javiersc/hubdle/project/extensions/shared/PluginId;
@@ -2542,16 +2530,19 @@ public abstract interface annotation class com/javiersc/hubdle/settings/HubdleSe
 }
 
 public class com/javiersc/hubdle/settings/HubdleSettingsExtension {
-	public fun <init> (Lorg/gradle/api/model/ObjectFactory;Lorg/gradle/api/provider/ProviderFactory;)V
+	public fun <init> (Lorg/gradle/api/model/ObjectFactory;Lorg/gradle/api/provider/ProviderFactory;Lkotlinx/kover/gradle/aggregation/settings/dsl/KoverSettingsExtension;)V
 	public final fun autoInclude (Lorg/gradle/api/Action;)V
 	public static synthetic fun autoInclude$default (Lcom/javiersc/hubdle/settings/HubdleSettingsExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
 	public final fun buildScan (Lorg/gradle/api/Action;)V
 	public static synthetic fun buildScan$default (Lcom/javiersc/hubdle/settings/HubdleSettingsExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
 	public final fun catalog (Lorg/gradle/api/Action;)V
 	public static synthetic fun catalog$default (Lcom/javiersc/hubdle/settings/HubdleSettingsExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
+	public final fun coverage (Lorg/gradle/api/Action;)V
+	public static synthetic fun coverage$default (Lcom/javiersc/hubdle/settings/HubdleSettingsExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
 	public final fun getAutoInclude ()Lcom/javiersc/hubdle/settings/extensions/HubdleAutoIncludeExtension;
 	public final fun getBuildScan ()Lcom/javiersc/hubdle/settings/extensions/HubdleBuildScanExtension;
 	public final fun getCatalog ()Lcom/javiersc/hubdle/settings/extensions/HubdleVersionCatalogExtension;
+	public final fun getCoverage ()Lcom/javiersc/hubdle/settings/extensions/HubdleCoverageExtension;
 	public final fun getRootProjectName ()Lorg/gradle/api/provider/Property;
 	public final fun getUseOnAllProjects ()Lorg/gradle/api/provider/Property;
 }
@@ -2579,6 +2570,14 @@ public class com/javiersc/hubdle/settings/extensions/HubdleBuildScanExtension {
 	public static synthetic fun enabled$default (Lcom/javiersc/hubdle/settings/extensions/HubdleBuildScanExtension;ZILjava/lang/Object;)V
 	public final fun getPublishAlways ()Lorg/gradle/api/provider/Property;
 	public final fun isEnabled ()Lorg/gradle/api/provider/Property;
+}
+
+public class com/javiersc/hubdle/settings/extensions/HubdleCoverageExtension {
+	public fun <init> (Lorg/gradle/api/model/ObjectFactory;Lkotlinx/kover/gradle/aggregation/settings/dsl/KoverSettingsExtension;)V
+	public final fun enabled (Z)V
+	public static synthetic fun enabled$default (Lcom/javiersc/hubdle/settings/extensions/HubdleCoverageExtension;ZILjava/lang/Object;)V
+	public final fun isEnabled ()Lorg/gradle/api/provider/Property;
+	public final fun kover (Lorg/gradle/api/Action;)V
 }
 
 public class com/javiersc/hubdle/settings/extensions/HubdleVersionCatalogExtension {

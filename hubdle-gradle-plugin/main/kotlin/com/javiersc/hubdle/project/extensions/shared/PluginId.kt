@@ -41,7 +41,7 @@ public enum class PluginId(public val id: String) {
     JetbrainsKotlinAtomicfu("org.jetbrains.kotlin.plugin.atomicfu"),
     JetbrainsKotlinPluginPowerAssert("org.jetbrains.kotlin.plugin.power-assert"),
     JetbrainsKotlinPluginSerialization("org.jetbrains.kotlin.plugin.serialization"),
-    JetbrainsKotlinxKover("org.jetbrains.kotlinx.kover"),
+    JetbrainsKotlinxKoverAggregation("org.jetbrains.kotlinx.kover.aggregation"),
     MavenPublish("org.gradle.maven-publish"),
     Sonarqube("org.sonarqube"),
     SqlDelight("app.cash.sqldelight"),

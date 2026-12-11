@@ -10,6 +10,8 @@
 - `fixChecks` depends on the Kotlin JS and Wasm `kotlinUpgradeYarnLock` and
   `kotlinWasmUpgradeYarnLock` tasks, or on `kotlinUpgradePackageLock` and
   `kotlinWasmUpgradePackageLock` if npm is the package manager
+- `hubdleSettings { coverage() }`, which enables the coverage of all projects with the Kover
+  settings plugin `org.jetbrains.kotlinx.kover.aggregation`
 
 ### Changed
 
@@ -23,6 +25,8 @@
   project instead of only the root project, `fixChecks` depends on `updateKotlinAbi` and the
   `apiValidation` function is replaced by `abiValidation`
 - The `checkApi` and `dumpApi` pre-commits to `checkKotlinAbi` and `updateKotlinAbi`
+- The root `tests` task depends on the aggregated Kover reports, `build/reports/kover/html` and
+  `build/reports/kover/report.xml`, and Sonar uses that XML report
 
 ### Deprecated
 
@@ -48,6 +52,9 @@
 ### Removed
 
 - `pluginUnderTestDependencies`, `pluginUnderTestExternalDependencies` and `pluginUnderTestProjects`
+- `config { coverage() }`, the `org.jetbrains.kotlinx.kover` plugin per project, the `koverReport`
+  task, and the Kover reports merge in the root project, which was not compatible with the Gradle
+  Isolated Projects
 - The `build` and `.gradle` Kotlin format excludes, as the default includes only cover the source
   set directories
 - `checkApi` and `dumpApi` tasks, use `checkKotlinAbi` and `updateKotlinAbi` instead

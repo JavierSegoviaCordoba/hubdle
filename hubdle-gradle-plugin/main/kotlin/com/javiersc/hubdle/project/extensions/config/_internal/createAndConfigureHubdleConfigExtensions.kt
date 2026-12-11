@@ -7,7 +7,6 @@ import com.javiersc.hubdle.project.extensions.config.analysis.reports.HubdleConf
 import com.javiersc.hubdle.project.extensions.config.analysis.tools.HubdleConfigAnalysisDetektExtension
 import com.javiersc.hubdle.project.extensions.config.analysis.tools.HubdleConfigAnalysisSonarExtension
 import com.javiersc.hubdle.project.extensions.config.binary.compatibility.validator.HubdleConfigBinaryCompatibilityValidatorExtension
-import com.javiersc.hubdle.project.extensions.config.coverage.HubdleConfigCoverageExtension
 import com.javiersc.hubdle.project.extensions.config.documentation.HubdleConfigDocumentationExtension
 import com.javiersc.hubdle.project.extensions.config.documentation.api.HubdleConfigDocumentationApiExtension
 import com.javiersc.hubdle.project.extensions.config.documentation.changelog.HubdleConfigDocumentationChangelogExtension
@@ -33,7 +32,6 @@ internal fun HubdleState.createHubdleConfigExtensions() {
     createExtension<HubdleConfigExtension> {
         configureAnalysisExtensions()
         createExtension<HubdleConfigBinaryCompatibilityValidatorExtension>()
-        createExtension<HubdleConfigCoverageExtension>()
         configureDocumentationExtensions()
         createExtension<HubdleConfigFormatExtension>()
         createExtension<HubdleConfigInstallExtension> {

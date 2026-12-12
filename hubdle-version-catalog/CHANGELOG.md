@@ -16,6 +16,7 @@
 
 ### Updated
 
+- `dev.detekt:dev.detekt.gradle.plugin -> 2.0.0-alpha.8`
 - `gradle -> 9.9.4`
 - `org.eclipse.jgit:org.eclipse.jgit -> 8.0.0.202612020050-r`
 - `org.jetbrains.dokka:org.jetbrains.dokka.gradle.plugin -> 2.3.1`

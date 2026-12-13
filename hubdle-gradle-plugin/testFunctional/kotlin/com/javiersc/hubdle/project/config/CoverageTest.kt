@@ -1,9 +1,10 @@
 package com.javiersc.hubdle.project.config
 
 import com.javiersc.gradle.testkit.test.extensions.GradleTestKitTest
-import io.kotest.matchers.collections.shouldContainExactly
+import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.file.shouldBeADirectory
 import io.kotest.matchers.file.shouldNotExist
+import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
 import io.kotest.matchers.string.shouldNotContain
 import java.io.File
@@ -71,12 +72,14 @@ internal class CoverageTest : GradleTestKitTest() {
     @Test
     fun `coverage sonar 1`() {
         gradleTestKitTest("$basePath/sonar-1", name = "sandbox-project") {
-            val report: String = projectDir.koverXmlReport.path
-            gradlewArgumentFromTXT()
-                .output
-                .lines()
-                .filter { line -> "jacoco" in line }
-                .shouldContainExactly("sonar.coverage.jacoco.aggregateXmlReportPaths=$report")
+            val key = "sonar.coverage.jacoco.aggregateXmlReportPaths="
+            val jacocoLines: List<String> =
+                gradlewArgumentFromTXT().output.lines().filter { line -> "jacoco" in line }
+            jacocoLines.shouldHaveSize(1)
+            // The temporary directory can be a link (macOS) or a short name (Windows)
+            File(jacocoLines.single().removePrefix(key))
+                .canonicalFile
+                .shouldBe(projectDir.koverXmlReport.canonicalFile)
         }
     }
 

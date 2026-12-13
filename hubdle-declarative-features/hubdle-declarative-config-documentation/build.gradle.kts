@@ -1,7 +1,6 @@
 import com.javiersc.gradle.extensions.version.catalogs.artifact
 import com.javiersc.hubdle.logic.kotlinVersion
 import com.javiersc.hubdle.logic.mapKotlinVersion
-import com.javiersc.hubdle.logic.pluginUnderTestClasspath
 
 hubdle {
     config {
@@ -35,7 +34,15 @@ hubdle {
     }
 
     gradle {
-        plugin()
+        plugin {
+            pluginUnderTestProjects(projects.hubdleDeclarative)
+
+            // TODO: Fix when fixed
+            pluginUnderTestExternalDependencies(
+                hubdle.android.tools.build.gradle,
+                hubdle.jetbrains.kotlin.gradle.plugin.asProvider(),
+            )
+        }
     }
 
     kotlin {
@@ -89,6 +96,7 @@ hubdle {
             testFixtures()
             functionalTest {
                 dependencies { //
+                    implementation(projects.hubdleDeclarative)
                     implementation(testFixtures(projects.platform))
                 }
             }
@@ -96,10 +104,3 @@ hubdle {
         }
     }
 }
-
-pluginUnderTestClasspath(projects.hubdleDeclarative)
-
-pluginUnderTestClasspath(
-    hubdle.android.tools.build.gradle,
-    hubdle.jetbrains.kotlin.gradle.plugin.asProvider(),
-)

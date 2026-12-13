@@ -48,6 +48,19 @@ hubdleSettings {
     autoInclude {
         val sandboxEnabled = getBooleanProperty("sandbox.enabled").orNull == true
         if (!sandboxEnabled) excludedBuilds("sandbox")
+
+        // TODO: Hubdle Declarative is being migrated, and the current one will be removed
+        excludes(
+            "hubdle-declarative",
+            "hubdle-declarative-features:hubdle-declarative-config",
+            "hubdle-declarative-features:hubdle-declarative-config-analysis",
+            "hubdle-declarative-features:hubdle-declarative-config-analysis-sonar",
+            "hubdle-declarative-features:hubdle-declarative-config-documentation",
+            "hubdle-declarative-features:hubdle-declarative-config-documentation-readme",
+            "hubdle-declarative-features:hubdle-declarative-config-documentation-readme-badges",
+            "hubdle-declarative-features:hubdle-declarative-kotlin",
+            "platform",
+        )
     }
     catalog.isEnabled.set(false)
     coverage()

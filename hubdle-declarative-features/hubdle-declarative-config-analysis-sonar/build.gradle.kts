@@ -1,7 +1,6 @@
 import com.javiersc.gradle.extensions.version.catalogs.artifact
 import com.javiersc.hubdle.logic.kotlinVersion
 import com.javiersc.hubdle.logic.mapKotlinVersion
-import com.javiersc.hubdle.logic.pluginUnderTestClasspath
 
 hubdle {
     config {
@@ -35,7 +34,9 @@ hubdle {
     }
 
     gradle {
-        plugin()
+        plugin {
+            pluginUnderTestProjects(projects.hubdleDeclarative)
+        }
     }
 
     kotlin {
@@ -62,6 +63,7 @@ hubdle {
             testFixtures()
             functionalTest {
                 dependencies { //
+                    implementation(projects.hubdleDeclarative)
                     implementation(testFixtures(projects.platform))
                 }
             }
@@ -69,5 +71,3 @@ hubdle {
         }
     }
 }
-
-pluginUnderTestClasspath(projects.hubdleDeclarative)

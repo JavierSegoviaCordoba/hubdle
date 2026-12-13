@@ -6,7 +6,6 @@ import com.javiersc.hubdle.logic.mapKotlinVersion
 import kotlin.jvm.optionals.getOrNull
 import org.gradle.api.provider.Provider
 import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
-import com.javiersc.hubdle.logic.pluginUnderTestClasspath
 
 hubdle {
     config {
@@ -159,8 +158,3 @@ tasks {
         kotlin.srcDirs(hubdleCodegen)
     }
 }
-
-pluginUnderTestClasspath(
-    hubdle.android.tools.build.gradle,
-    hubdle.jetbrains.kotlin.gradle.plugin.asProvider(),
-)

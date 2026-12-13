@@ -26,10 +26,6 @@ hubdle {
         }
     }
 
-    gradle { //
-        testKit()
-    }
-
     kotlin {
         jvm {
             features {

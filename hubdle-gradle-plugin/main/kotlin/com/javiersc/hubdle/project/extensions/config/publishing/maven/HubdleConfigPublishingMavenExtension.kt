@@ -112,12 +112,19 @@ private fun HubdleConfigurableExtension.configurePom(extension: MavenPublishBase
 
 private fun HubdleConfigurableExtension.configurePublishOnlySemver() {
     tasks
-        .named { it.startsWith("publish") }
+        .named { name: String ->
+            // The functional tests publish every version, as `1.0.0.1+abc` or `1.0.0+DIRTY`
+            name.startsWith("publish") &&
+                !name.endsWith("To${FUNCTIONAL_TEST_REPOSITORY}Repository")
+        }
         .configureEach { task ->
             task.enabled = isTagPrefixProject
             task.dependsOn(CheckIsSemverTask.NAME)
         }
 }
+
+// The repository of the Gradle TestKit plugin, `com.autonomousapps.testkit`
+private const val FUNCTIONAL_TEST_REPOSITORY: String = "FunctionalTest"
 
 private fun HubdleConfigurableExtension.configureRepositories() {
     configure<PublishingExtension> {

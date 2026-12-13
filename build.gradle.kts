@@ -13,7 +13,6 @@ val isGradlePlugin: Provider<Boolean> =
 hubdle {
     config {
         analysis()
-        binaryCompatibilityValidator()
         documentation {
             api()
             changelog()

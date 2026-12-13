@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test
 internal class GradleTestKitPluginTest : GradleTestKitTest() {
 
     @Test
-    fun `functional tests run against the plugin and its project dependencies published to the functional test repository`() {
+    fun `functional tests run against the published plugin and its project dependencies, with any version`() {
         gradleTestKitTest(SANDBOX_PATH) {
             val output: String =
                 gradlew(":example-gradle-plugin:functionalTest", "--no-scan").output

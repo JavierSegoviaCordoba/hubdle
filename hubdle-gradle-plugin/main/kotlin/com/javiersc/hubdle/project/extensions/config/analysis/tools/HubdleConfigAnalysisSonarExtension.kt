@@ -15,6 +15,7 @@ import com.javiersc.hubdle.project.extensions.apis.HubdleConfigurableExtension
 import com.javiersc.hubdle.project.extensions.apis.HubdleEnableableExtension
 import com.javiersc.hubdle.project.extensions.config.analysis.hubdleAnalysis
 import com.javiersc.hubdle.project.extensions.shared.PluginId
+import com.javiersc.hubdle.project.extensions.shared._internal.KoverAggregation
 import com.javiersc.kotlin.stdlib.capitalize
 import java.io.File
 import javax.inject.Inject
@@ -70,14 +71,13 @@ public open class HubdleConfigAnalysisSonarExtension @Inject constructor(project
         project.configure<SonarExtension> {
             isSkipProject = !isFullEnabled.get()
             val buildDir = project.layout.buildDirectory.asFile.get()
-            val coverageReport: File = project.rootDir.resolve("build/reports/kover/report.xml")
             properties { properties ->
                 fun prop(key: String, value: Any) = properties.property("sonar.$key", value)
 
                 project.configureAndroidLintReportPaths(properties)
+                project.configureCoverageReportPath(properties)
 
                 prop("coverage.exclusions", KotlinGlob.allTests)
-                prop("coverage.jacoco.xmlReportPaths", coverageReport.path)
                 prop("exclusions", "$buildDir/**/*")
                 prop("host.url", hostUrl.get())
                 prop("kotlin.detekt.reportPaths", "$buildDir/reports/detekt/detekt.xml")
@@ -109,6 +109,17 @@ public open class HubdleConfigAnalysisSonarExtension @Inject constructor(project
                 .filter(File::exists)
                 .map(File::getPath)
                 .toSet()
+
+    /**
+     * The Kover settings plugin generates one report for all projects, in the root project, and
+     * only registers its task if the coverage is enabled.
+     */
+    private fun Project.configureCoverageReportPath(properties: SonarProperties) {
+        val isRootProject: Boolean = path == isolated.rootProject.path
+        if (!isRootProject || KoverAggregation.XmlReportTaskName !in tasks.names) return
+        val report: File = layout.buildDirectory.file(KoverAggregation.XmlReportPath).get().asFile
+        properties.property("sonar.coverage.jacoco.aggregateXmlReportPaths", report.path)
+    }
 
     private fun Project.configureAndroidLintReportPaths(properties: SonarProperties) {
         val reportsDir: File = layout.buildDirectory.asFile.get().resolve("reports")

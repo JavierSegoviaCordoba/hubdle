@@ -15,6 +15,7 @@ import com.javiersc.hubdle.project.extensions.config.HubdleConfigExtension.Proje
 import com.javiersc.hubdle.project.extensions.kotlin.compiler.devkit._internal.DevKitProperty
 import com.javiersc.hubdle.project.extensions.shared.PluginId
 import com.javiersc.hubdle.project.extensions.shared.PluginId.JetbrainsDokka
+import com.javiersc.hubdle.project.extensions.shared._internal.KoverAggregation
 import com.javiersc.hubdle.project.tasks._internal.lifecycle.TestsTask
 import com.javiersc.hubdle.settings.extensions.extractedBuildProjects
 import com.javiersc.hubdle.settings.extensions.extractedProjects
@@ -348,9 +349,6 @@ private fun Project.configureCoverageReports() {
     tasks
         .named { name: String -> name == TestsTask.NAME }
         .configureEach { task: Task ->
-            task.dependsOn(KoverHtmlReportTaskName, KoverXmlReportTaskName)
+            task.dependsOn(KoverAggregation.HtmlReportTaskName, KoverAggregation.XmlReportTaskName)
         }
 }
-
-private const val KoverHtmlReportTaskName: String = "koverHtmlReport"
-private const val KoverXmlReportTaskName: String = "koverXmlReport"

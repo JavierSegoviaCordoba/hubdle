@@ -30,7 +30,8 @@
   `apiValidation` function is replaced by `abiValidation`
 - The `checkApi` and `dumpApi` pre-commits to `checkKotlinAbi` and `updateKotlinAbi`
 - The root `tests` task depends on the aggregated Kover reports, `build/reports/kover/html` and
-  `build/reports/kover/report.xml`, and Sonar uses that XML report
+  `build/reports/kover/report.xml`, and Sonar imports that XML report with
+  `sonar.coverage.jacoco.aggregateXmlReportPaths` in the root project if the coverage is enabled
 
 ### Deprecated
 

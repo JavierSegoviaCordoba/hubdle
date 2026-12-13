@@ -8,8 +8,8 @@ import com.javiersc.hubdle.project.extensions.apis.HubdleConfigurableExtension
 import com.javiersc.hubdle.project.extensions.apis.HubdleEnableableExtension
 import com.javiersc.hubdle.project.extensions.config.documentation.hubdleDocumentation
 import com.javiersc.hubdle.project.extensions.config.publishing.maven.hubdlePublishingMavenPom
-import com.javiersc.hubdle.project.extensions.config.versioning.semver._internal.isTagPrefixProject
-import com.javiersc.hubdle.project.extensions.config.versioning.semver.hubdleSemver
+import com.javiersc.hubdle.project.extensions.config.versioning._internal.isTagPrefixProject
+import com.javiersc.hubdle.project.extensions.config.versioning._internal.versioningTagPrefix
 import com.javiersc.hubdle.project.extensions.shared.PluginId
 import javax.inject.Inject
 import org.gradle.api.Action
@@ -49,7 +49,7 @@ constructor(project: Project) : HubdleConfigurableExtension(project) {
                 groups.set(listOf("Added", "Changed", "Deprecated", "Fixed", "Removed", "Updated"))
                 combinePreReleases.set(false)
 
-                versionPrefix.set(hubdleSemver.tagPrefix)
+                versionPrefix.set(versioningTagPrefix)
             }
 
             tasks.register<ApplyFormatChangelogTask>(ApplyFormatChangelogTask.NAME)

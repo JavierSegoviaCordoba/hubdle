@@ -27,6 +27,7 @@ import com.javiersc.hubdle.project.extensions.config.publishing.maven.HubdleConf
 import com.javiersc.hubdle.project.extensions.config.publishing.signing.HubdleConfigPublishingSigningExtension
 import com.javiersc.hubdle.project.extensions.config.testing.HubdleConfigTestingExtension
 import com.javiersc.hubdle.project.extensions.config.versioning.HubdleConfigVersioningExtension
+import com.javiersc.hubdle.project.extensions.config.versioning.calver.HubdleConfigVersioningCalverExtension
 import com.javiersc.hubdle.project.extensions.config.versioning.semver.HubdleConfigVersioningSemverExtension
 
 internal fun HubdleState.createHubdleConfigExtensions() {
@@ -50,6 +51,7 @@ internal fun HubdleState.createHubdleConfigExtensions() {
         }
         createExtension<HubdleConfigTestingExtension>()
         createExtension<HubdleConfigVersioningExtension> {
+            createExtension<HubdleConfigVersioningCalverExtension>()
             createExtension<HubdleConfigVersioningSemverExtension>()
         }
     }

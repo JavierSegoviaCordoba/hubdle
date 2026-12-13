@@ -9,7 +9,7 @@ import com.javiersc.hubdle.project.extensions.apis.HubdleConfigurableExtension
 import com.javiersc.hubdle.project.extensions.apis.HubdleEnableableExtension
 import com.javiersc.hubdle.project.extensions.config.publishing.hubdlePublishing
 import com.javiersc.hubdle.project.extensions.config.publishing.tasks.CheckIsSemverTask
-import com.javiersc.hubdle.project.extensions.config.versioning.semver._internal.isTagPrefixProject
+import com.javiersc.hubdle.project.extensions.config.versioning._internal.isTagPrefixProject
 import com.javiersc.hubdle.project.extensions.shared.PluginId
 import javax.inject.Inject
 import org.gradle.api.Project

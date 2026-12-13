@@ -12,7 +12,7 @@ import com.javiersc.hubdle.project.extensions.apis.HubdleEnableableExtension
 import com.javiersc.hubdle.project.extensions.apis.enableAndExecute
 import com.javiersc.hubdle.project.extensions.config.publishing.hubdlePublishing
 import com.javiersc.hubdle.project.extensions.config.publishing.tasks.CheckIsSemverTask
-import com.javiersc.hubdle.project.extensions.config.versioning.semver._internal.isTagPrefixProject
+import com.javiersc.hubdle.project.extensions.config.versioning._internal.isTagPrefixProject
 import com.javiersc.hubdle.project.extensions.shared.PluginId
 import com.vanniktech.maven.publish.MavenPublishBaseExtension
 import javax.inject.Inject

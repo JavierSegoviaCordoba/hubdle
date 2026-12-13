@@ -6,11 +6,11 @@ import com.javiersc.hubdle.logic.mapKotlinVersion
 import kotlin.jvm.optionals.getOrNull
 import org.gradle.api.provider.Provider
 import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
+import com.javiersc.hubdle.logic.pluginUnderTestClasspath
 
 hubdle {
     config {
         analysis()
-        coverage()
         documentation { //
             api()
         }
@@ -67,11 +67,6 @@ hubdle {
                 }
             }
 
-            // TODO: Fix when fixed
-            pluginUnderTestExternalDependencies(
-                hubdle.android.tools.build.gradle,
-                hubdle.jetbrains.kotlin.gradle.plugin.asProvider(),
-            )
         }
     }
 
@@ -127,8 +122,8 @@ hubdle {
             }
 
             testFixtures()
-            testFunctional()
-            testIntegration {
+            functionalTest()
+            integrationTest {
                 dependencies { //
                     implementation(hubdle.eclipse.jgit)
                 }
@@ -164,3 +159,8 @@ tasks {
         kotlin.srcDirs(hubdleCodegen)
     }
 }
+
+pluginUnderTestClasspath(
+    hubdle.android.tools.build.gradle,
+    hubdle.jetbrains.kotlin.gradle.plugin.asProvider(),
+)

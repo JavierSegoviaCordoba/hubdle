@@ -4,7 +4,6 @@ import com.javiersc.hubdle.logic.mapKotlinVersion
 hubdle {
     config {
         analysis()
-        coverage()
         documentation { //
             api()
         }
@@ -27,6 +26,10 @@ hubdle {
         }
     }
 
+    gradle { //
+        testKit()
+    }
+
     kotlin {
         jvm {
             features {
@@ -42,8 +45,8 @@ hubdle {
             }
 
             testFixtures()
-            testFunctional()
-            testIntegration()
+            functionalTest()
+            integrationTest()
         }
     }
 }

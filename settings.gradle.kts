@@ -50,6 +50,7 @@ hubdleSettings {
         if (!sandboxEnabled) excludedBuilds("sandbox")
     }
     catalog.isEnabled.set(false)
+    coverage()
 }
 
 fun prop(name: String): String? = providers.gradleProperty(name).orNull?.takeIf(String::isNotBlank)

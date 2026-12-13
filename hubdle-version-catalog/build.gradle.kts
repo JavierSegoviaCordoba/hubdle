@@ -7,7 +7,6 @@ val isPublishToMavenLocalTest: Boolean =
 hubdle {
     config {
         analysis()
-        coverage()
         documentation { //
             changelog()
         }

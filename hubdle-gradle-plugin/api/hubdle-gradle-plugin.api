@@ -846,10 +846,22 @@ public final class com/javiersc/hubdle/project/extensions/config/testing/HubdleC
 
 public abstract class com/javiersc/hubdle/project/extensions/config/versioning/HubdleConfigVersioningExtension : com/javiersc/hubdle/project/extensions/apis/HubdleEnableableExtension {
 	public fun <init> (Lorg/gradle/api/Project;)V
+	public final fun calver (Lorg/gradle/api/Action;)V
+	public static synthetic fun calver$default (Lcom/javiersc/hubdle/project/extensions/config/versioning/HubdleConfigVersioningExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
+	public final fun getCalver ()Lcom/javiersc/hubdle/project/extensions/config/versioning/calver/HubdleConfigVersioningCalverExtension;
 	public final fun getSemver ()Lcom/javiersc/hubdle/project/extensions/config/versioning/semver/HubdleConfigVersioningSemverExtension;
 	public fun isEnabled ()Lorg/gradle/api/provider/Property;
 	public final fun semver (Lorg/gradle/api/Action;)V
 	public static synthetic fun semver$default (Lcom/javiersc/hubdle/project/extensions/config/versioning/HubdleConfigVersioningExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
+}
+
+public abstract class com/javiersc/hubdle/project/extensions/config/versioning/calver/HubdleConfigVersioningCalverExtension : com/javiersc/hubdle/project/extensions/apis/HubdleConfigurableExtension {
+	public fun <init> (Lorg/gradle/api/Project;)V
+	public final fun calver (Lorg/gradle/api/Action;)V
+	public static synthetic fun calver$default (Lcom/javiersc/hubdle/project/extensions/config/versioning/calver/HubdleConfigVersioningCalverExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
+	public final fun getTagPrefix ()Lorg/gradle/api/provider/Property;
+	public fun isEnabled ()Lorg/gradle/api/provider/Property;
+	public final fun mapVersion (Lcom/javiersc/semver/project/gradle/plugin/VersionMapper;)V
 }
 
 public abstract class com/javiersc/hubdle/project/extensions/config/versioning/semver/HubdleConfigVersioningSemverExtension : com/javiersc/hubdle/project/extensions/apis/HubdleConfigurableExtension {
@@ -2275,6 +2287,7 @@ public final class com/javiersc/hubdle/project/extensions/shared/PluginId : java
 	public static final field Java Lcom/javiersc/hubdle/project/extensions/shared/PluginId;
 	public static final field JavaGradlePlugin Lcom/javiersc/hubdle/project/extensions/shared/PluginId;
 	public static final field JavaTestFixtures Lcom/javiersc/hubdle/project/extensions/shared/PluginId;
+	public static final field JavierscCalverGradlePlugin Lcom/javiersc/hubdle/project/extensions/shared/PluginId;
 	public static final field JavierscHubdle Lcom/javiersc/hubdle/project/extensions/shared/PluginId;
 	public static final field JavierscKotlinKopyGradlePlugin Lcom/javiersc/hubdle/project/extensions/shared/PluginId;
 	public static final field JavierscSemverGradlePlugin Lcom/javiersc/hubdle/project/extensions/shared/PluginId;

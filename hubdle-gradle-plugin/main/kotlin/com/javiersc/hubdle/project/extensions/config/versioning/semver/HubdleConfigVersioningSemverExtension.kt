@@ -8,6 +8,7 @@ import com.javiersc.hubdle.project.extensions._internal.getHubdleExtension
 import com.javiersc.hubdle.project.extensions.apis.BaseHubdleEnableableExtension
 import com.javiersc.hubdle.project.extensions.apis.HubdleConfigurableExtension
 import com.javiersc.hubdle.project.extensions.apis.HubdleEnableableExtension
+import com.javiersc.hubdle.project.extensions.config.versioning.calver.hubdleCalver
 import com.javiersc.hubdle.project.extensions.config.versioning.hubdleVersioning
 import com.javiersc.hubdle.project.extensions.shared.PluginId
 import com.javiersc.semver.project.gradle.plugin.SemverExtension
@@ -27,6 +28,9 @@ public abstract class HubdleConfigVersioningSemverExtension @Inject constructor(
 
     override val requiredExtensions: Set<HubdleEnableableExtension>
         get() = setOf(hubdleVersioning)
+
+    override val noneOfExtensions: Set<HubdleEnableableExtension>
+        get() = setOf(hubdleCalver)
 
     public val tagPrefix: Property<String> = defaultTagPrefix()
 

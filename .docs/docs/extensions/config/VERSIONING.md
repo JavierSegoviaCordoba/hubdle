@@ -1,6 +1,6 @@
 # Versioning
 
-Enable semantic versioning for the current project.
+Enable semantic versioning, or calendar versioning, for the current project.
 
 More info [here](https://github.com/JavierSegoviaCordoba/semver-gradle-plugin)
 
@@ -8,10 +8,17 @@ More info [here](https://github.com/JavierSegoviaCordoba/semver-gradle-plugin)
 
 - versioning
     - semver
-        - `isEnabled: Property<Boolean>` // true
+        - `isEnabled: Property<Boolean>` // true, it is not applied if `calver` is enabled
         - `enabled(value: Boolean = true)`
         - `tagPrefix: Property<String>` // `""` (empty string)
+        - `mapVersion(action: VersionMapper)`
         - `semver(action: Action<SemverExtension>)`
+    - calver
+        - `isEnabled: Property<Boolean>` // false
+        - `enabled(value: Boolean = true)`
+        - `tagPrefix: Property<String>` // `""` (empty string)
+        - `mapVersion(action: VersionMapper)`
+        - `calver(action: Action<CalverExtension>)`
 
 ## Configuration
 
@@ -31,9 +38,30 @@ hubdle {
 hubdle {
     config {
         versioning {
-            isEnabled.set(true)
-            tagPrefix.set("v")
+            semver {
+                tagPrefix.set("v")
+            }
         }
     }
 }
 ```
+
+### Calendar versioning
+
+The version is `<year>.<month>.<micro>`, for example `2026.12.0`, with the year and the month of
+the HEAD commit. Semver is not applied when calver is enabled.
+
+```kotlin
+hubdle {
+    config {
+        versioning {
+            calver {
+                tagPrefix.set("v")
+            }
+        }
+    }
+}
+```
+
+The `calver.tagPrefix` property works as `semver.tagPrefix`: only the projects with that tag prefix
+are published, and it is the version prefix of the changelog.

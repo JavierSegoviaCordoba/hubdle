@@ -17,7 +17,7 @@ import com.javiersc.hubdle.project.extensions.config.project.HubdleProjectExtens
 import com.javiersc.hubdle.project.extensions.config.publishing.HubdleConfigPublishingExtension
 import com.javiersc.hubdle.project.extensions.config.testing.HubdleConfigTestingExtension
 import com.javiersc.hubdle.project.extensions.config.versioning.HubdleConfigVersioningExtension
-import com.javiersc.hubdle.project.extensions.config.versioning.semver._internal.isTagPrefixProject
+import com.javiersc.hubdle.project.extensions.config.versioning._internal.isTagPrefixProject
 import com.javiersc.hubdle.project.extensions.kotlin.hubdleKotlinAny
 import com.javiersc.hubdle.project.extensions.kotlin.hubdleKotlinCompilerDevKitAny
 import javax.inject.Inject

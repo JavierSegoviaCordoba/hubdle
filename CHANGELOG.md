@@ -10,6 +10,10 @@
 - `fixChecks` depends on the Kotlin JS and Wasm `kotlinUpgradeYarnLock` and
   `kotlinWasmUpgradeYarnLock` tasks, or on `kotlinUpgradePackageLock` and
   `kotlinWasmUpgradePackageLock` if npm is the package manager
+- `versioning { calver() }` for calendar versioning, `<year>.<month>.<micro>`, with the
+  `com.javiersc.calver` plugin, semver is not applied when it is enabled, and the
+  `calver.tagPrefix` property chooses the projects to publish and the changelog version prefix as
+  `semver.tagPrefix` does
 
 ### Changed
 

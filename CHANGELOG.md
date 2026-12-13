@@ -4,6 +4,20 @@
 
 ### Added
 
+### Changed
+
+### Deprecated
+
+### Fixed
+
+### Removed
+
+### Updated
+
+## [0.24.0] - 2026-12-13
+
+### Added
+
 - `com.autonomousapps.testkit` plugin to `gradle { plugin() }`, which publishes the plugin and its
   project dependencies to a local repository before the functional tests run
 - `gradle { testKit() }` for the projects that a Gradle plugin depends on
@@ -41,8 +55,6 @@
   coverage
 - `addChangelogItem --renovateCommitTable` reads the latest Renovate commit with the Git CLI instead
   of JGit, so Hubdle does not depend on JGit
-
-### Deprecated
 
 ### Fixed
 
@@ -615,7 +627,9 @@
 
 - `allTests` task
 
-[Unreleased]: https://github.com/JavierSegoviaCordoba/hubdle/compare/p0.23.0...HEAD
+[Unreleased]: https://github.com/JavierSegoviaCordoba/hubdle/compare/p0.24.0...HEAD
+
+[0.24.0]: https://github.com/JavierSegoviaCordoba/hubdle/compare/p0.23.0...p0.24.0
 
 [0.23.0]: https://github.com/JavierSegoviaCordoba/hubdle/compare/p0.22.0...p0.23.0
 

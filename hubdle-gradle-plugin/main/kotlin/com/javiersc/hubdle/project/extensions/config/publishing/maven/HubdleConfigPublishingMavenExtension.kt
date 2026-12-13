@@ -11,6 +11,7 @@ import com.javiersc.hubdle.project.extensions.apis.HubdleConfigurableExtension
 import com.javiersc.hubdle.project.extensions.apis.HubdleEnableableExtension
 import com.javiersc.hubdle.project.extensions.apis.enableAndExecute
 import com.javiersc.hubdle.project.extensions.config.publishing.hubdlePublishing
+import com.javiersc.hubdle.project.extensions.config.publishing.maven.central.hubdlePublishingMavenCentral
 import com.javiersc.hubdle.project.extensions.config.publishing.tasks.CheckIsSemverTask
 import com.javiersc.hubdle.project.extensions.config.versioning._internal.isTagPrefixProject
 import com.javiersc.hubdle.project.extensions.shared.PluginId
@@ -75,7 +76,8 @@ private fun HubdleConfigurableExtension.configurePublishingExtension(
     block: Action<MavenPublishBaseExtension>
 ) {
     configure<MavenPublishBaseExtension> {
-        runCatching { publishToMavenCentral() }
+        if (hubdlePublishingMavenCentral.isFullEnabled.get())
+            runCatching { publishToMavenCentral() }
         configurePom(extension = this)
         block.execute(this)
     }

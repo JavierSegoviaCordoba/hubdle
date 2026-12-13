@@ -1,6 +1,10 @@
 hubdle {
     config {
-        publishing()
+        publishing {
+            mavenCentral { //
+                isEnabled.set(false)
+            }
+        }
 
         versioning { //
             isEnabled.set(false)

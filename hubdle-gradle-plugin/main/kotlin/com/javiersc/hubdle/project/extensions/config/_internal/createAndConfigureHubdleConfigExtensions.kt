@@ -23,6 +23,7 @@ import com.javiersc.hubdle.project.extensions.config.publishing.HubdleConfigPubl
 import com.javiersc.hubdle.project.extensions.config.publishing.gradle.portal.HubdleConfigPublishingGradlePortalExtension
 import com.javiersc.hubdle.project.extensions.config.publishing.maven.HubdleConfigPublishingMavenExtension
 import com.javiersc.hubdle.project.extensions.config.publishing.maven.HubdleConfigPublishingMavenPomExtension
+import com.javiersc.hubdle.project.extensions.config.publishing.maven.central.HubdleConfigPublishingMavenCentralExtension
 import com.javiersc.hubdle.project.extensions.config.publishing.signing.HubdleConfigPublishingSigningExtension
 import com.javiersc.hubdle.project.extensions.config.testing.HubdleConfigTestingExtension
 import com.javiersc.hubdle.project.extensions.config.versioning.HubdleConfigVersioningExtension
@@ -45,6 +46,7 @@ internal fun HubdleState.createHubdleConfigExtensions() {
             createExtension<HubdleConfigPublishingMavenExtension> {
                 createExtension<HubdleConfigPublishingMavenPomExtension>()
             }
+            createExtension<HubdleConfigPublishingMavenCentralExtension>()
             createExtension<HubdleConfigPublishingSigningExtension>()
         }
         createExtension<HubdleConfigTestingExtension>()

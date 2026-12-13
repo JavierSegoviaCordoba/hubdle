@@ -10,6 +10,8 @@ Configure the project to be automatically published.
     - `repositories(action: Action<RepositoryHandler>)`
     - `publishing(action: Action<GradlePublishingExtension>)`
     - `signing(action: Action<SigningExtension>)`
+    - `gradlePortal(action: Action<HubdleConfigPublishingGradlePortalExtension>)`
+    - `mavenCentral(action: Action<HubdleConfigPublishingMavenCentralExtension>)`
 
 
 ## Configuration
@@ -20,6 +22,27 @@ Configure the project to be automatically published.
 hubdle {
     config {
         publishing()
+    }
+}
+```
+
+### Remote repositories
+
+`publishing()` publishes to the remote repositories, Maven Central and, for Gradle plugins, the
+Gradle Plugin Portal. Disabling one removes it, so nothing can be published there, for example
+from the sandboxes of the tests:
+
+```kotlin
+hubdle {
+    config {
+        publishing {
+            gradlePortal { //
+                isEnabled.set(false)
+            }
+            mavenCentral { //
+                isEnabled.set(false)
+            }
+        }
     }
 }
 ```

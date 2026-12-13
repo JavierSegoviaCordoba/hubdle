@@ -10,6 +10,7 @@ import com.javiersc.hubdle.project.extensions.apis.enableAndExecute
 import com.javiersc.hubdle.project.extensions.config.hubdleConfig
 import com.javiersc.hubdle.project.extensions.config.publishing.gradle.portal.HubdleConfigPublishingGradlePortalExtension
 import com.javiersc.hubdle.project.extensions.config.publishing.maven.HubdleConfigPublishingMavenExtension
+import com.javiersc.hubdle.project.extensions.config.publishing.maven.central.HubdleConfigPublishingMavenCentralExtension
 import com.javiersc.hubdle.project.extensions.config.publishing.signing.HubdleConfigPublishingSigningExtension
 import com.javiersc.hubdle.project.extensions.config.publishing.tasks.CheckIsSemverTask
 import javax.inject.Inject
@@ -43,6 +44,16 @@ public open class HubdleConfigPublishingExtension @Inject constructor(project: P
         action: Action<HubdleConfigPublishingGradlePortalExtension> = Action {}
     ) {
         gradlePortal.enableAndExecute(action)
+    }
+
+    public val mavenCentral: HubdleConfigPublishingMavenCentralExtension
+        get() = getHubdleExtension()
+
+    @HubdleDslMarker
+    public fun mavenCentral(
+        action: Action<HubdleConfigPublishingMavenCentralExtension> = Action {}
+    ) {
+        mavenCentral.enableAndExecute(action)
     }
 
     public val maven: HubdleConfigPublishingMavenExtension

@@ -4,6 +4,10 @@
 
 ### Added
 
+- `publishing { mavenCentral { isEnabled.set(false) } }` removes the Maven Central repository, so
+  nothing can be published there, as `gradlePortal { isEnabled.set(false) }` does with the Gradle
+  Plugin Portal; both extend `HubdleConfigPublishingRepositoryExtension`, the common one for the
+  remote repositories
 - `checkConventions` fails if a project has ABI dumps, as `api/library.api`, without
   `binaryCompatibilityValidator()`, so they are not checked
 

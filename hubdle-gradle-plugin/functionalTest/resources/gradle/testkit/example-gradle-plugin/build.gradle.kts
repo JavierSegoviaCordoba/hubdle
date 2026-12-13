@@ -3,7 +3,14 @@ hubdle {
         versioning { //
             isEnabled.set(false)
         }
-        publishing()
+        publishing {
+            gradlePortal { //
+                isEnabled.set(false)
+            }
+            mavenCentral { //
+                isEnabled.set(false)
+            }
+        }
     }
 
     kotlin {

@@ -30,6 +30,7 @@ import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.HubdleKotlinM
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.features.HubdleKotlinMultiplatformFeaturesExtension
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.features.HubdleKotlinMultiplatformMinimumTargetPerOsFeatureExtension
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.features.HubdleKotlinMultiplatformPenpotFeatureExtension
+import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.features.HubdleKotlinMultiplatformRoborazziFeatureExtension
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.HubdleKotlinMultiplatformAndroidExtension
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.HubdleKotlinMultiplatformAndroidNativeExtension
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.HubdleKotlinMultiplatformAppleExtension
@@ -116,6 +117,7 @@ private fun HubdleState.createKotlinMultiplatformAndroidExtensions() {
         createExtension<HubdleKotlinMultiplatformFeaturesExtension>()
         createExtension<HubdleKotlinMultiplatformMinimumTargetPerOsFeatureExtension>()
         createExtension<HubdleKotlinMultiplatformPenpotFeatureExtension>()
+        createExtension<HubdleKotlinMultiplatformRoborazziFeatureExtension>()
         createExtension<HubdleKotlinMultiplatformAndroidExtension>()
         createExtension<HubdleKotlinMultiplatformAndroidNativeExtension> {
             createExtension<HubdleKotlinMultiplatformAndroidNativeArm32Extension>()

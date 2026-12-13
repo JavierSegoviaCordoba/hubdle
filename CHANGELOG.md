@@ -12,6 +12,10 @@
   Penpot theme group, as `Mode` or `Density`, is a parameter of the theme composable. It needs
   `compose()` and adds the Compose libraries the theme uses, and `material3()` also provides
   `MaterialTheme`
+- `kotlin { multiplatform { features { roborazzi() } } }`, screenshot tests of the Compose UI with
+  Roborazzi on the desktop JVM target, with the reference images in `jvm/test/screenshots` and the
+  `recordRoborazziJvm`, `compareRoborazziJvm` and `verifyRoborazziJvm` tasks. It requires
+  `compose()` and `jvm()`
 - `gradle { testKit() }` in Kotlin Multiplatform and Kotlin Compiler DevKit projects, so the
   functional tests of a Gradle plugin can resolve a multiplatform runtime or a compiler plugin
   from the functional test repository

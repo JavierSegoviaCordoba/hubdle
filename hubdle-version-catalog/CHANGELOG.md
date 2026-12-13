@@ -8,6 +8,9 @@
 - `org.jetbrains.compose.material3:material3`
 - `org.jetbrains.compose.runtime:runtime`
 - `org.jetbrains.compose.ui:ui`
+- `io.github.takahirom.roborazzi:io.github.takahirom.roborazzi.gradle.plugin -> 1.82.0`
+- `io.github.takahirom.roborazzi:roborazzi-compose-desktop -> 1.82.0`
+- `org.jetbrains.compose.ui:ui-test -> 1.13.0`
 
 ### Changed
 

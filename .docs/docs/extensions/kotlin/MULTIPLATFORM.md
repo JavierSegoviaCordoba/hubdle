@@ -12,6 +12,7 @@
         - extendedStdlib
         - kotest
         - penpot
+        - roborazzi
         - serialization
         - toolchain
     - common
@@ -188,6 +189,78 @@ penpot {
     fileId("c6001e88-639f-8114-8008-4a9ffa926d72")
     material3 {
         color("color.danger", slot = "error")
+    }
+}
+```
+
+### Screenshot tests with Roborazzi
+
+`features { roborazzi() }` takes screenshot tests of the Compose UI with
+[Roborazzi](https://github.com/takahirom/roborazzi) on the desktop JVM target. It requires
+`compose()` and `jvm()`; without them it does nothing.
+
+- applies the `io.github.takahirom.roborazzi` plugin
+- adds `io.github.takahirom.roborazzi:roborazzi-compose-desktop` and
+  `org.jetbrains.compose.ui:ui-test` to `jvmTest`
+- keeps the reference images in `jvm/test/screenshots`, so they can be committed, and the
+  comparison images in `build/outputs/roborazzi`
+- resolves a relative path given to `captureRoboImage` from `jvm/test/screenshots`
+  (`roborazzi.record.filePathStrategy=relativePathFromRoborazziContextOutputDirectory`), instead of
+  from the project directory
+
+```kotlin
+hubdle {
+    kotlin {
+        multiplatform {
+            features {
+                compose()
+                roborazzi()
+            }
+
+            jvm()
+        }
+    }
+}
+```
+
+```kotlin
+// jvm/test/kotlin/com/example/HomeScreenshotTest.kt
+@OptIn(ExperimentalTestApi::class)
+class HomeScreenshotTest {
+
+    @Test
+    fun home() = runDesktopComposeUiTest {
+        setContent { Home() }
+        onRoot().captureRoboImage(filePath = "home/light.png") // jvm/test/screenshots/home/light.png
+    }
+}
+```
+
+| Task                  | What it does                                                      |
+|-----------------------|-------------------------------------------------------------------|
+| `recordRoborazziJvm`  | runs `jvmTest` and writes the reference images                    |
+| `compareRoborazziJvm` | runs `jvmTest` and writes the differences to `build`, never fails |
+| `verifyRoborazziJvm`  | runs `jvmTest` and fails if an image differs from its reference   |
+
+`jvmTest`, `check` and `build` run the tests without taking screenshots.
+
+The Roborazzi extension is configured with `roborazzi { }`:
+
+```kotlin
+hubdle {
+    kotlin {
+        multiplatform {
+            features {
+                compose()
+                roborazzi {
+                    roborazzi { //
+                        outputDir.set(layout.projectDirectory.dir("screenshots"))
+                    }
+                }
+            }
+
+            jvm()
+        }
     }
 }
 ```

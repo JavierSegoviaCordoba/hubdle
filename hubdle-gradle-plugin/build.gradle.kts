@@ -121,8 +121,6 @@ hubdle {
                     api(hubdle.plugins.vyarus.mkdocs.artifact)
 
                     compileOnly(hubdle.jetbrains.kotlin.compiler.internal.test.framework)
-
-                    implementation(hubdle.eclipse.jgit)
                 }
 
                 resources.srcDirs(file(rootDir.resolve("gradle/hubdle")))
@@ -130,7 +128,11 @@ hubdle {
 
             testFixtures()
             testFunctional()
-            testIntegration()
+            testIntegration {
+                dependencies { //
+                    implementation(hubdle.eclipse.jgit)
+                }
+            }
         }
     }
 }

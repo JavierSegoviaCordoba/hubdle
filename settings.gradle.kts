@@ -68,6 +68,27 @@ hubdleSettings {
 
 fun prop(name: String): String? = providers.gradleProperty(name).orNull?.takeIf(String::isNotBlank)
 
+// BuildFetch remote build cache: `cache:readonly` token locally (`~/.gradle/gradle.properties`),
+// `cache:readwrite` token in CI (secret), so only CI pushes
+val buildFetchToken: String? =
+    providers
+        .environmentVariable("BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN")
+        .orElse(providers.gradleProperty("BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN"))
+        .orNull
+        ?.takeIf(String::isNotBlank)
+
+buildCache {
+    remote<HttpBuildCache> {
+        url = uri("https://cache.eu-central-a.buildfetch.com/a39Ud9/gradle/")
+        credentials {
+            username = "token-auth"
+            password = buildFetchToken
+        }
+        isEnabled = buildFetchToken != null
+        isPush = providers.environmentVariable("CI").isPresent
+    }
+}
+
 val itselfVersion: String? = prop("itselfVersion")?.dropWhile { it.isLetter() }
 val kotlinVersion: String? = prop("kotlinVersion")
 

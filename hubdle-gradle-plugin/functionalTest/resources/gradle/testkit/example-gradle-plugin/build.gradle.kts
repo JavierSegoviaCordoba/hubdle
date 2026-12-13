@@ -3,6 +3,7 @@ hubdle {
         versioning { //
             isEnabled.set(false)
         }
+        publishing()
     }
 
     kotlin {

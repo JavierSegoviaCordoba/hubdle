@@ -1,6 +1,8 @@
 package com.javiersc.hubdle.project.tasks._internal.lifecycle
 
 import com.javiersc.gradle.properties.extensions.getBooleanProperty
+import com.javiersc.hubdle.project.extensions._internal.getHubdleExtension
+import com.javiersc.hubdle.project.extensions.config.binary.compatibility.validator.HubdleConfigBinaryCompatibilityValidatorExtension
 import com.javiersc.hubdle.project.tasks.HubdleTask
 import java.io.File
 import javax.inject.Inject
@@ -12,6 +14,7 @@ import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.ProjectLayout
 import org.gradle.api.model.ObjectFactory
 import org.gradle.api.plugins.JavaPluginExtension
+import org.gradle.api.provider.Property
 import org.gradle.api.provider.Provider
 import org.gradle.api.provider.SetProperty
 import org.gradle.api.tasks.Input
@@ -20,6 +23,7 @@ import org.gradle.api.tasks.SourceSet
 import org.gradle.api.tasks.TaskAction
 import org.gradle.api.tasks.TaskProvider
 import org.gradle.kotlin.dsl.findByType
+import org.gradle.kotlin.dsl.property
 import org.gradle.kotlin.dsl.register
 import org.gradle.kotlin.dsl.setProperty
 import org.gradle.language.base.plugins.LifecycleBasePlugin.CHECK_TASK_NAME
@@ -30,7 +34,8 @@ import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet
 
 /**
  * Checks the Hubdle conventions that stop working without any error, for example, the sources of a
- * directory that is not in any source set, which are not compiled or tested.
+ * directory that is not in any source set, which are not compiled or tested, or the ABI dumps of a
+ * project without the binary compatibility validator, which are not checked.
  *
  * It is registered only if the `hubdle.check.conventions` Gradle property is `true`, and the
  * `check` and `tests` tasks depend on it.
@@ -51,6 +56,10 @@ constructor(objects: ObjectFactory, layout: ProjectLayout) : DefaultTask(), Hubd
 
     @get:Input public val sourceDirectories: SetProperty<String> = objects.setProperty<String>()
 
+    @get:Input
+    public val binaryCompatibilityValidatorEnabled: Property<Boolean> =
+        objects.property<Boolean>().convention(false)
+
     @TaskAction
     public fun checkConventions() {
         val projectDir: File = projectDirectory.get().asFile
@@ -64,9 +73,19 @@ constructor(objects: ObjectFactory, layout: ProjectLayout) : DefaultTask(), Hubd
                 .map { dir: File -> dir.relativeTo(projectDir).invariantSeparatorsPath }
                 .sorted()
 
-        if (unusedSourceDirs.isNotEmpty()) {
-            throw GradleException(unusedSourceDirectoriesMessage(unusedSourceDirs))
-        }
+        val uncheckedAbiDumps: List<String> =
+            if (binaryCompatibilityValidatorEnabled.get()) emptyList()
+            else
+                projectDir.abiDumps().map { dump: File ->
+                    dump.relativeTo(projectDir).invariantSeparatorsPath
+                }
+
+        val messages: List<String> =
+            listOfNotNull(
+                unusedSourceDirs.ifEmpty { null }?.let(::unusedSourceDirectoriesMessage),
+                uncheckedAbiDumps.ifEmpty { null }?.let(::uncheckedAbiDumpsMessage),
+            )
+        if (messages.isNotEmpty()) throw GradleException(messages.joinToString("\n\n"))
     }
 
     public companion object {
@@ -81,6 +100,16 @@ constructor(objects: ObjectFactory, layout: ProjectLayout) : DefaultTask(), Hubd
             val checkConventions: TaskProvider<CheckConventionsTask> =
                 project.tasks.register<CheckConventionsTask>(NAME) {
                     sourceDirectories.set(project.sourceDirectories())
+                    binaryCompatibilityValidatorEnabled.set(
+                        project.provider {
+                            project
+                                .getHubdleExtension<
+                                    HubdleConfigBinaryCompatibilityValidatorExtension
+                                >()
+                                .isFullEnabled
+                                .get()
+                        }
+                    )
                 }
 
             project.tasks
@@ -124,6 +153,14 @@ private fun File.sourceSetDirectories(): List<File> =
         .filterNot { dir: File -> dir.name == "build" || dir.name.startsWith(".") }
         .filterNot { dir: File -> BuildFileNames.any { name: String -> dir.resolve(name).isFile } }
 
+/** The ABI dumps of the binary compatibility validator, as `api/library.api`. */
+private fun File.abiDumps(): List<File> =
+    resolve("api")
+        .walk()
+        .filter { file: File -> file.isFile && file.extension == "api" }
+        .sorted()
+        .toList()
+
 private val SourceDirectoryNames: List<String> = listOf("kotlin", "java")
 
 private val BuildFileNames: List<String> =
@@ -149,4 +186,12 @@ private fun unusedSourceDirectoriesMessage(unusedSourceDirs: List<String>): Stri
         appendLine()
     }
     append("Move them to the directory of a source set, or add them to one.")
+}
+
+private fun uncheckedAbiDumpsMessage(dumps: List<String>): String = buildString {
+    appendLine(
+        "These ABI dumps are not checked, the binary compatibility validator is not enabled:"
+    )
+    for (dump in dumps) appendLine("  - $dump")
+    append("Enable it with `hubdle { config { binaryCompatibilityValidator() } }` in this project.")
 }

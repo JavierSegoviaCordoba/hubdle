@@ -44,6 +44,26 @@ internal class CheckConventionsTest : GradleTestKitTest() {
     }
 
     @Test
+    fun `check conventions unchecked abi dumps 1`() {
+        gradleTestKitTest("$basePath/unchecked-abi-dumps-1", name = "sandbox-project") {
+            withArgumentsFromTXT()
+            val output: String = buildAndFail().output
+            output.shouldContain(
+                "These ABI dumps are not checked, the binary compatibility validator is not enabled:"
+            )
+            output.shouldContain("- api/sandbox-project.api")
+        }
+    }
+
+    @Test
+    fun `check conventions checked abi dumps 1`() {
+        gradleTestKitTest("$basePath/checked-abi-dumps-1", name = "sandbox-project") {
+            withArgumentsFromTXT()
+            build().output.shouldNotContain("These ABI dumps are not checked")
+        }
+    }
+
+    @Test
     fun `check conventions disabled by default 1`() {
         gradleTestKitTest("$basePath/disabled-by-default-1", name = "sandbox-project") {
             withArgumentsFromTXT()

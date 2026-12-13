@@ -10,6 +10,7 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 hubdle {
     config {
         analysis()
+        binaryCompatibilityValidator()
         documentation { //
             api()
         }

@@ -4,11 +4,17 @@
 
 ### Added
 
+- `checkConventions` fails if a project has ABI dumps, as `api/library.api`, without
+  `binaryCompatibilityValidator()`, so they are not checked
+
 ### Changed
 
 ### Deprecated
 
 ### Fixed
+
+- The publications to the functional test repository are not disabled in the projects without the
+  tag prefix, nor fail with versions that are not semantic, as `1.0.0.1+abc`
 
 ### Removed
 

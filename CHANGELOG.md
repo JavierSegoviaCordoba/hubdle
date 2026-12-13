@@ -12,7 +12,11 @@
 
 ### Removed
 
+- Hubdle Declarative build and publication, until its migration finishes
+
 ### Updated
+
+- `com.javiersc.hubdle` -> `0.24.0`
 
 ## [0.24.0] - 2026-12-13
 

@@ -4,12 +4,11 @@ import com.javiersc.hubdle.project.extensions.HubdleDslMarker
 import com.javiersc.hubdle.project.extensions._internal.ANDROID_MAIN
 import com.javiersc.hubdle.project.extensions._internal.COMMON_MAIN
 import com.javiersc.hubdle.project.extensions._internal.COMMON_TEST
+import com.javiersc.hubdle.project.extensions._internal.FUNCTIONAL_TEST
+import com.javiersc.hubdle.project.extensions._internal.INTEGRATION_TEST
 import com.javiersc.hubdle.project.extensions._internal.MAIN
 import com.javiersc.hubdle.project.extensions._internal.TEST
 import com.javiersc.hubdle.project.extensions._internal.TEST_FIXTURES
-import com.javiersc.hubdle.project.extensions._internal.TEST_FUNCTIONAL
-import com.javiersc.hubdle.project.extensions._internal.TEST_INTEGRATION
-import com.javiersc.hubdle.project.extensions._internal.TEST_KIT_FUNCTIONAL_TEST
 import com.javiersc.hubdle.project.extensions._internal.getHubdleExtension
 import com.javiersc.hubdle.project.extensions._internal.library
 import com.javiersc.hubdle.project.extensions.apis.BaseHubdleExtension
@@ -48,10 +47,8 @@ public open class HubdleKotlinCoroutinesFeatureExtension @Inject constructor(pro
                 forKotlinSetsDependencies(
                     TEST,
                     COMMON_TEST,
-                    TEST_FUNCTIONAL,
-                    TEST_KIT_FUNCTIONAL_TEST,
-                    TEST_KIT_FUNCTIONAL_TEST,
-                    TEST_INTEGRATION,
+                    FUNCTIONAL_TEST,
+                    INTEGRATION_TEST,
                     TEST_FIXTURES,
                 ) {
                     implementation(library(jetbrains_kotlinx_coroutines_test))

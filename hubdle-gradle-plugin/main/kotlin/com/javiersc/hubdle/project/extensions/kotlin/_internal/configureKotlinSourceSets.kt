@@ -6,12 +6,12 @@ import com.android.build.gradle.internal.tasks.factory.dependsOn
 import com.javiersc.gradle.properties.extensions.setProperty
 import com.javiersc.hubdle.project.extensions._internal.ApplicablePlugin.Scope
 import com.javiersc.hubdle.project.extensions._internal.COMMON_MAIN
+import com.javiersc.hubdle.project.extensions._internal.FUNCTIONAL_TEST
+import com.javiersc.hubdle.project.extensions._internal.FUNCTIONAL_TEST_IMPLEMENTATION
+import com.javiersc.hubdle.project.extensions._internal.INTEGRATION_TEST
+import com.javiersc.hubdle.project.extensions._internal.INTEGRATION_TEST_IMPLEMENTATION
 import com.javiersc.hubdle.project.extensions._internal.MAIN
 import com.javiersc.hubdle.project.extensions._internal.TEST_FIXTURES
-import com.javiersc.hubdle.project.extensions._internal.TEST_FUNCTIONAL
-import com.javiersc.hubdle.project.extensions._internal.TEST_FUNCTIONAL_IMPLEMENTATION
-import com.javiersc.hubdle.project.extensions._internal.TEST_INTEGRATION
-import com.javiersc.hubdle.project.extensions._internal.TEST_INTEGRATION_IMPLEMENTATION
 import com.javiersc.hubdle.project.extensions.android._internal.findAndroidCommonExtension
 import com.javiersc.hubdle.project.extensions.apis.HubdleConfigurableExtension
 import com.javiersc.hubdle.project.extensions.apis.HubdleSourceSetConfigurableExtension as HubdleSrcSetConfExt
@@ -62,15 +62,15 @@ internal fun HubdleSrcSetConfExt<*>.configurableTestFixtures() {
     }
 }
 
-internal fun HubdleSrcSetConfExt<*>.configurableTestIntegrationSourceSets() =
-    lazyConfigurable(isEnabled = isTestIntegrationFullEnabled) {
-        val testIntegrationSourceSet = the<SourceSetContainer>().maybeCreate(TEST_INTEGRATION)
+internal fun HubdleSrcSetConfExt<*>.configurableIntegrationTestSourceSets() =
+    lazyConfigurable(isEnabled = isIntegrationTestFullEnabled) {
+        val integrationTestSourceSet = the<SourceSetContainer>().maybeCreate(INTEGRATION_TEST)
         val existingTestTask: Provider<Set<String>> = project.existingTestTask()
 
         val integrationTestTask: TaskProvider<Test> =
             tasks.register<Test>("integrationTest") {
-                testClassesDirs = testIntegrationSourceSet.output.classesDirs
-                classpath = testIntegrationSourceSet.runtimeClasspath
+                testClassesDirs = integrationTestSourceSet.output.classesDirs
+                classpath = integrationTestSourceSet.runtimeClasspath
                 mustRunAfter(existingTestTask)
             }
 
@@ -79,22 +79,22 @@ internal fun HubdleSrcSetConfExt<*>.configurableTestIntegrationSourceSets() =
         tasks.named(TestsTask.NAME).dependsOn(integrationTestTask)
 
         project.dependencies {
-            add(TEST_INTEGRATION_IMPLEMENTATION, project)
+            add(INTEGRATION_TEST_IMPLEMENTATION, project)
             if (isTestFixturesFullEnabled.get()) {
-                add(TEST_INTEGRATION_IMPLEMENTATION, project.dependencies.testFixtures(project))
+                add(INTEGRATION_TEST_IMPLEMENTATION, project.dependencies.testFixtures(project))
             }
         }
     }
 
-internal fun HubdleSrcSetConfExt<KotlinSourceSet>.configurableKotlinTestIntegrationSourceSets() {
-    lazyConfigurable(isEnabled = isTestIntegrationFullEnabled) {
+internal fun HubdleSrcSetConfExt<KotlinSourceSet>.configurableKotlinIntegrationTestSourceSets() {
+    lazyConfigurable(isEnabled = isIntegrationTestFullEnabled) {
         configure<KotlinProjectExtension> {
-            sourceSets.maybeCreate(TEST_INTEGRATION)
+            sourceSets.maybeCreate(INTEGRATION_TEST)
             targets.forEach { target ->
-                target.configureAdditionalTestCompilations(TEST_INTEGRATION)
+                target.configureAdditionalTestCompilations(INTEGRATION_TEST)
             }
         }
-        testIntegration.configure {
+        integrationTest.configure {
             it.dependencies {
                 implementation(project)
                 if (isTestFixturesFullEnabled.get()) {
@@ -105,17 +105,17 @@ internal fun HubdleSrcSetConfExt<KotlinSourceSet>.configurableKotlinTestIntegrat
     }
 }
 
-internal fun HubdleSrcSetConfExt<*>.configurableTestFunctionalSourceSets(
-    isEnabled: Property<Boolean> = isTestFunctionalFullEnabled
+internal fun HubdleSrcSetConfExt<*>.configurableFunctionalTestSourceSets(
+    isEnabled: Property<Boolean> = isFunctionalTestFullEnabled
 ) {
     lazyConfigurable(isEnabled = isEnabled) {
-        val testFunctionalSourceSet = the<SourceSetContainer>().maybeCreate(TEST_FUNCTIONAL)
+        val functionalTestSourceSet = the<SourceSetContainer>().maybeCreate(FUNCTIONAL_TEST)
         val existingTestTask: Provider<Set<String>> = project.existingTestTask()
 
         val functionalTestTask: TaskProvider<Test> =
             tasks.register<Test>("functionalTest") {
-                testClassesDirs = testFunctionalSourceSet.output.classesDirs
-                classpath = testFunctionalSourceSet.runtimeClasspath
+                testClassesDirs = functionalTestSourceSet.output.classesDirs
+                classpath = functionalTestSourceSet.runtimeClasspath
                 mustRunAfter(existingTestTask)
             }
 
@@ -124,25 +124,25 @@ internal fun HubdleSrcSetConfExt<*>.configurableTestFunctionalSourceSets(
         tasks.named(TestsTask.NAME).dependsOn(functionalTestTask)
 
         project.dependencies {
-            add(TEST_FUNCTIONAL_IMPLEMENTATION, project)
+            add(FUNCTIONAL_TEST_IMPLEMENTATION, project)
             if (isTestFixturesFullEnabled.get()) {
-                add(TEST_FUNCTIONAL_IMPLEMENTATION, project.dependencies.testFixtures(project))
+                add(FUNCTIONAL_TEST_IMPLEMENTATION, project.dependencies.testFixtures(project))
             }
         }
     }
 }
 
-internal fun HubdleSrcSetConfExt<KotlinSourceSet>.configurableKotlinTestFunctionalSourceSets(
-    isEnabled: Property<Boolean> = isTestFunctionalFullEnabled
+internal fun HubdleSrcSetConfExt<KotlinSourceSet>.configurableKotlinFunctionalTestSourceSets(
+    isEnabled: Property<Boolean> = isFunctionalTestFullEnabled
 ) {
     lazyConfigurable(isEnabled = isEnabled) {
         configure<KotlinProjectExtension> {
-            sourceSets.maybeCreate(TEST_FUNCTIONAL)
+            sourceSets.maybeCreate(FUNCTIONAL_TEST)
             targets.forEach { target ->
-                target.configureAdditionalTestCompilations(TEST_FUNCTIONAL)
+                target.configureAdditionalTestCompilations(FUNCTIONAL_TEST)
             }
         }
-        testFunctional.configure {
+        functionalTest.configure {
             it.dependencies {
                 implementation(project)
                 if (isTestFixturesFullEnabled.get()) {

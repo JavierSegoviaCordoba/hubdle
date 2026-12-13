@@ -14,40 +14,40 @@ import org.gradle.kotlin.dsl.the
 internal class KotlinJvmTestSourceSetsTest : GradleProjectTest() {
 
     @Test
-    fun `testIntegration is configured without testFunctional`() {
+    fun `integrationTest is configured without functionalTest`() {
         gradleProjectTest(sandboxPath = SANDBOX_PATH, name = "sandbox-project") {
             pluginManager.apply("com.javiersc.hubdle")
             hubdle { hubdle ->
                 hubdle.config { config ->
                     config.versioning { versioning -> versioning.isEnabled.set(false) }
                 }
-                hubdle.kotlin { kotlin -> kotlin.jvm { jvm -> jvm.testIntegration() } }
+                hubdle.kotlin { kotlin -> kotlin.jvm { jvm -> jvm.integrationTest() } }
             }
 
             project.evaluate()
 
-            sourceSetNames.shouldContain("testIntegration")
-            sourceSetNames.shouldNotContain("testFunctional")
+            sourceSetNames.shouldContain("integrationTest")
+            sourceSetNames.shouldNotContain("functionalTest")
             taskNames.shouldContain("integrationTest")
             taskNames.shouldNotContain("functionalTest")
         }
     }
 
     @Test
-    fun `testFunctional is configured without testIntegration`() {
+    fun `functionalTest is configured without integrationTest`() {
         gradleProjectTest(sandboxPath = SANDBOX_PATH, name = "sandbox-project") {
             pluginManager.apply("com.javiersc.hubdle")
             hubdle { hubdle ->
                 hubdle.config { config ->
                     config.versioning { versioning -> versioning.isEnabled.set(false) }
                 }
-                hubdle.kotlin { kotlin -> kotlin.jvm { jvm -> jvm.testFunctional() } }
+                hubdle.kotlin { kotlin -> kotlin.jvm { jvm -> jvm.functionalTest() } }
             }
 
             project.evaluate()
 
-            sourceSetNames.shouldContain("testFunctional")
-            sourceSetNames.shouldNotContain("testIntegration")
+            sourceSetNames.shouldContain("functionalTest")
+            sourceSetNames.shouldNotContain("integrationTest")
             taskNames.shouldContain("functionalTest")
             taskNames.shouldNotContain("integrationTest")
         }
@@ -63,8 +63,8 @@ internal class KotlinJvmTestSourceSetsTest : GradleProjectTest() {
                 }
                 hubdle.kotlin { kotlin ->
                     kotlin.jvm { jvm ->
-                        jvm.testIntegration()
-                        jvm.testFunctional()
+                        jvm.integrationTest()
+                        jvm.functionalTest()
                     }
                 }
             }

@@ -2,7 +2,7 @@ package com.javiersc.hubdle.project.extensions.kotlin.jvm
 
 import com.javiersc.hubdle.project.extensions.HubdleDslMarker
 import com.javiersc.hubdle.project.extensions._internal.ApplicablePlugin.Scope
-import com.javiersc.hubdle.project.extensions._internal.TEST_KIT_FUNCTIONAL_TEST
+import com.javiersc.hubdle.project.extensions._internal.FUNCTIONAL_TEST
 import com.javiersc.hubdle.project.extensions._internal.configurableDependencies
 import com.javiersc.hubdle.project.extensions._internal.fallbackAction
 import com.javiersc.hubdle.project.extensions._internal.getHubdleExtension
@@ -10,12 +10,12 @@ import com.javiersc.hubdle.project.extensions.apis.HubdleEnableableExtension
 import com.javiersc.hubdle.project.extensions.apis.enableAndExecute
 import com.javiersc.hubdle.project.extensions.config.publishing.maven.configurableMavenPublishing
 import com.javiersc.hubdle.project.extensions.gradle.hubdleGradlePlugin
-import com.javiersc.hubdle.project.extensions.kotlin._internal.configurableKotlinTestFunctionalSourceSets
-import com.javiersc.hubdle.project.extensions.kotlin._internal.configurableKotlinTestIntegrationSourceSets
+import com.javiersc.hubdle.project.extensions.kotlin._internal.configurableFunctionalTestSourceSets
+import com.javiersc.hubdle.project.extensions.kotlin._internal.configurableIntegrationTestSourceSets
+import com.javiersc.hubdle.project.extensions.kotlin._internal.configurableKotlinFunctionalTestSourceSets
+import com.javiersc.hubdle.project.extensions.kotlin._internal.configurableKotlinIntegrationTestSourceSets
 import com.javiersc.hubdle.project.extensions.kotlin._internal.configurableSrcDirs
 import com.javiersc.hubdle.project.extensions.kotlin._internal.configurableTestFixtures
-import com.javiersc.hubdle.project.extensions.kotlin._internal.configurableTestFunctionalSourceSets
-import com.javiersc.hubdle.project.extensions.kotlin._internal.configurableTestIntegrationSourceSets
 import com.javiersc.hubdle.project.extensions.kotlin.hubdleKotlin
 import com.javiersc.hubdle.project.extensions.kotlin.jvm.features.HubdleKotlinJvmFeaturesExtension
 import com.javiersc.hubdle.project.extensions.kotlin.shared.HubdleKotlinSourceSetConfigurableExtension
@@ -52,26 +52,26 @@ public open class HubdleKotlinJvmExtension @Inject constructor(project: Project)
     @HubdleDslMarker
     public fun kotlin(action: Action<KotlinJvmProjectExtension>): Unit = fallbackAction(action)
 
-    override val testFunctional: NamedDomainObjectProvider<KotlinSourceSet>
+    override val functionalTest: NamedDomainObjectProvider<KotlinSourceSet>
         get() =
             if (hubdleGradlePlugin.isFullEnabled.get()) {
-                the<KotlinJvmProjectExtension>().sourceSets.named(TEST_KIT_FUNCTIONAL_TEST)
+                the<KotlinJvmProjectExtension>().sourceSets.named(FUNCTIONAL_TEST)
             } else {
-                super.testFunctional
+                super.functionalTest
             }
 
-    private val isHubdleTestFunctionalEnabled: Property<Boolean> = property {
-        isTestFunctionalFullEnabled.get() && !hubdleGradlePlugin.isFullEnabled.get()
+    private val isHubdleFunctionalTestEnabled: Property<Boolean> = property {
+        isFunctionalTestFullEnabled.get() && !hubdleGradlePlugin.isFullEnabled.get()
     }
 
     override fun Project.defaultConfiguration() {
         applicablePlugin(scope = Scope.CurrentProject, pluginId = PluginId.JetbrainsKotlinJvm)
         configurableTestFixtures()
         configurableSrcDirs()
-        configurableTestIntegrationSourceSets()
-        configurableKotlinTestIntegrationSourceSets()
-        configurableTestFunctionalSourceSets(isEnabled = isHubdleTestFunctionalEnabled)
-        configurableKotlinTestFunctionalSourceSets(isEnabled = isHubdleTestFunctionalEnabled)
+        configurableIntegrationTestSourceSets()
+        configurableKotlinIntegrationTestSourceSets()
+        configurableFunctionalTestSourceSets(isEnabled = isHubdleFunctionalTestEnabled)
+        configurableKotlinFunctionalTestSourceSets(isEnabled = isHubdleFunctionalTestEnabled)
         configurableDependencies()
         configurableMavenPublishing()
     }

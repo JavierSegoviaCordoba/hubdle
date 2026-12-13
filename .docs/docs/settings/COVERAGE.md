@@ -20,9 +20,9 @@ tasks, which generate the aggregated reports in:
 - `build/reports/kover/html`
 - `build/reports/kover/report.xml`
 
-The test compilations, `test` and the ones ending with `Test`, are not included in the reports. Use
-the Kover settings extension to exclude other classes, for example, the `testFunctional` or
-`testIntegration` ones.
+The test compilations, `test` and the ones ending with `Test`, like
+`integrationTest` and `functionalTest`, are not included in the reports. Use the Kover settings
+extension to exclude other classes.
 
 ```kotlin
 hubdleSettings {

@@ -3,7 +3,6 @@ package com.javiersc.hubdle.project.gradle
 import com.javiersc.gradle.project.test.extensions.GradleProjectTest
 import com.javiersc.hubdle.project.extensions.HubdleExtension
 import hubdle
-import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldContain
 import java.io.File
 import kotlin.test.Test
@@ -18,49 +17,43 @@ internal class GradleTestKitTest : GradleProjectTest() {
     fun `TestKit functional tests are in the Hubdle layout`() {
         gradleProjectTest(name = "example-gradle-plugin") {
             pluginManager.apply("com.javiersc.hubdle")
-            hubdle { hubdle -> hubdle.exampleGradlePlugin(withTestFunctional = false) }
+            hubdle { hubdle -> hubdle.exampleGradlePlugin(withFunctionalTest = false) }
 
             project.evaluate()
 
             val sourceSets: List<String> = kotlinSourceSets
             sourceSets.shouldContain(
                 "functionalTest " +
-                    "kotlin=[build/generated/testFunctional/kotlin, testFunctional/kotlin] " +
-                    "resources=[build/generated/testFunctional/resources, testFunctional/resources]"
+                    "kotlin=[build/generated/functionalTest/kotlin, functionalTest/kotlin] " +
+                    "resources=[build/generated/functionalTest/resources, functionalTest/resources]"
             )
-            sourceSets
-                .filter { sourceSet: String -> sourceSet.contains("functionalTest/") }
-                .shouldBeEmpty()
         }
     }
 
     @Test
-    fun `testFunctional configures the TestKit functional tests`() {
+    fun `functionalTest configures the TestKit functional tests`() {
         gradleProjectTest(name = "example-gradle-plugin") {
             pluginManager.apply("com.javiersc.hubdle")
-            hubdle { hubdle -> hubdle.exampleGradlePlugin(withTestFunctional = true) }
+            hubdle { hubdle -> hubdle.exampleGradlePlugin(withFunctionalTest = true) }
 
             project.evaluate()
 
             val sourceSets: List<String> = kotlinSourceSets
             sourceSets.shouldContain(
                 "functionalTest " +
-                    "kotlin=[build/generated/testFunctional/kotlin, testFunctional/kotlin] " +
-                    "resources=[build/generated/testFunctional/resources, testFunctional/extra, testFunctional/resources]"
+                    "kotlin=[build/generated/functionalTest/kotlin, functionalTest/kotlin] " +
+                    "resources=[build/generated/functionalTest/resources, functionalTest/extra, functionalTest/resources]"
             )
-            sourceSets
-                .filter { sourceSet: String -> sourceSet.startsWith("testFunctional ") }
-                .shouldBeEmpty()
         }
     }
 
-    private fun HubdleExtension.exampleGradlePlugin(withTestFunctional: Boolean) {
+    private fun HubdleExtension.exampleGradlePlugin(withFunctionalTest: Boolean) {
         config { config -> config.versioning { versioning -> versioning.isEnabled.set(false) } }
         kotlin { kotlin ->
             kotlin.jvm { jvm ->
-                if (withTestFunctional) {
-                    jvm.testFunctional { testFunctional ->
-                        testFunctional.resources.srcDir("testFunctional/extra")
+                if (withFunctionalTest) {
+                    jvm.functionalTest { functionalTest ->
+                        functionalTest.resources.srcDir("functionalTest/extra")
                     }
                 }
             }

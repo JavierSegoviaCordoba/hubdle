@@ -1,10 +1,10 @@
 package com.javiersc.hubdle.project.extensions.kotlin.shared
 
+import com.javiersc.hubdle.project.extensions._internal.FUNCTIONAL_TEST
+import com.javiersc.hubdle.project.extensions._internal.INTEGRATION_TEST
 import com.javiersc.hubdle.project.extensions._internal.MAIN
 import com.javiersc.hubdle.project.extensions._internal.TEST
 import com.javiersc.hubdle.project.extensions._internal.TEST_FIXTURES
-import com.javiersc.hubdle.project.extensions._internal.TEST_FUNCTIONAL
-import com.javiersc.hubdle.project.extensions._internal.TEST_INTEGRATION
 import com.javiersc.hubdle.project.extensions.apis.HubdleSourceSetConfigurableExtension
 import com.javiersc.hubdle.project.extensions.kotlin.shared.asString as originalAsString
 import com.javiersc.hubdle.project.extensions.kotlin.shared.moduleAsString as originalModuleAsString
@@ -31,16 +31,16 @@ public abstract class HubdleKotlinSourceSetConfigurableExtension(project: Projec
             return the<KotlinProjectExtension>().sourceSets.named(calculateName(TEST))
         }
 
-    override val testFunctional: NamedDomainObjectProvider<KotlinSourceSet>
+    override val functionalTest: NamedDomainObjectProvider<KotlinSourceSet>
         get() {
-            the<KotlinProjectExtension>().sourceSets.maybeCreate(calculateName(TEST_FUNCTIONAL))
-            return the<KotlinProjectExtension>().sourceSets.named(calculateName(TEST_FUNCTIONAL))
+            the<KotlinProjectExtension>().sourceSets.maybeCreate(calculateName(FUNCTIONAL_TEST))
+            return the<KotlinProjectExtension>().sourceSets.named(calculateName(FUNCTIONAL_TEST))
         }
 
-    override val testIntegration: NamedDomainObjectProvider<KotlinSourceSet>
+    override val integrationTest: NamedDomainObjectProvider<KotlinSourceSet>
         get() {
-            the<KotlinProjectExtension>().sourceSets.maybeCreate(calculateName(TEST_INTEGRATION))
-            return the<KotlinProjectExtension>().sourceSets.named(calculateName(TEST_INTEGRATION))
+            the<KotlinProjectExtension>().sourceSets.maybeCreate(calculateName(INTEGRATION_TEST))
+            return the<KotlinProjectExtension>().sourceSets.named(calculateName(INTEGRATION_TEST))
         }
 
     override val testFixtures: NamedDomainObjectProvider<KotlinSourceSet>

@@ -177,19 +177,19 @@ public abstract class com/javiersc/hubdle/project/extensions/apis/HubdleMinimalS
 
 public abstract class com/javiersc/hubdle/project/extensions/apis/HubdleSourceSetConfigurableExtension : com/javiersc/hubdle/project/extensions/apis/HubdleMinimalSourceSetConfigurableExtension {
 	public fun <init> (Lorg/gradle/api/Project;)V
+	public final fun functionalTest (Lorg/gradle/api/Action;)V
+	public static synthetic fun functionalTest$default (Lcom/javiersc/hubdle/project/extensions/apis/HubdleSourceSetConfigurableExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
+	public abstract fun getFunctionalTest ()Lorg/gradle/api/NamedDomainObjectProvider;
+	public abstract fun getIntegrationTest ()Lorg/gradle/api/NamedDomainObjectProvider;
 	public fun getProject ()Lorg/gradle/api/Project;
 	public abstract fun getTestFixtures ()Lorg/gradle/api/NamedDomainObjectProvider;
-	public abstract fun getTestFunctional ()Lorg/gradle/api/NamedDomainObjectProvider;
-	public abstract fun getTestIntegration ()Lorg/gradle/api/NamedDomainObjectProvider;
+	public final fun integrationTest (Lorg/gradle/api/Action;)V
+	public static synthetic fun integrationTest$default (Lcom/javiersc/hubdle/project/extensions/apis/HubdleSourceSetConfigurableExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
+	public final fun isFunctionalTestEnabled ()Lorg/gradle/api/provider/Property;
+	public final fun isIntegrationTestEnabled ()Lorg/gradle/api/provider/Property;
 	public final fun isTestFixturesEnabled ()Lorg/gradle/api/provider/Property;
-	public final fun isTestFunctionalEnabled ()Lorg/gradle/api/provider/Property;
-	public final fun isTestIntegrationEnabled ()Lorg/gradle/api/provider/Property;
 	public final fun testFixtures (Lorg/gradle/api/Action;)V
 	public static synthetic fun testFixtures$default (Lcom/javiersc/hubdle/project/extensions/apis/HubdleSourceSetConfigurableExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
-	public final fun testFunctional (Lorg/gradle/api/Action;)V
-	public static synthetic fun testFunctional$default (Lcom/javiersc/hubdle/project/extensions/apis/HubdleSourceSetConfigurableExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
-	public final fun testIntegration (Lorg/gradle/api/Action;)V
-	public static synthetic fun testIntegration$default (Lcom/javiersc/hubdle/project/extensions/apis/HubdleSourceSetConfigurableExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
 }
 
 public class com/javiersc/hubdle/project/extensions/config/HubdleConfigExtension : com/javiersc/hubdle/project/extensions/apis/HubdleConfigurableExtension {
@@ -1638,8 +1638,8 @@ public class com/javiersc/hubdle/project/extensions/kotlin/jvm/HubdleKotlinJvmEx
 	public fun <init> (Lorg/gradle/api/Project;)V
 	public final fun features (Lorg/gradle/api/Action;)V
 	public final fun getFeatures ()Lcom/javiersc/hubdle/project/extensions/kotlin/jvm/features/HubdleKotlinJvmFeaturesExtension;
+	public fun getFunctionalTest ()Lorg/gradle/api/NamedDomainObjectProvider;
 	public fun getProject ()Lorg/gradle/api/Project;
-	public fun getTestFunctional ()Lorg/gradle/api/NamedDomainObjectProvider;
 	public fun gradleApi (Lcom/javiersc/hubdle/project/extensions/apis/HubdleEnableableExtension;)Lorg/gradle/api/artifacts/Dependency;
 	public fun gradleApi (Lorg/gradle/api/Project;)Lorg/gradle/api/artifacts/Dependency;
 	public fun gradleKotlinDsl (Lcom/javiersc/hubdle/project/extensions/apis/HubdleEnableableExtension;)Lorg/gradle/api/artifacts/Dependency;
@@ -2219,11 +2219,11 @@ public abstract class com/javiersc/hubdle/project/extensions/kotlin/shared/Hubdl
 public abstract class com/javiersc/hubdle/project/extensions/kotlin/shared/HubdleKotlinSourceSetConfigurableExtension : com/javiersc/hubdle/project/extensions/apis/HubdleSourceSetConfigurableExtension {
 	public fun <init> (Lorg/gradle/api/Project;)V
 	public final fun asString (Lorg/gradle/api/provider/Provider;)Ljava/lang/String;
+	public fun getFunctionalTest ()Lorg/gradle/api/NamedDomainObjectProvider;
+	public fun getIntegrationTest ()Lorg/gradle/api/NamedDomainObjectProvider;
 	public fun getMain ()Lorg/gradle/api/NamedDomainObjectProvider;
 	public fun getTest ()Lorg/gradle/api/NamedDomainObjectProvider;
 	public fun getTestFixtures ()Lorg/gradle/api/NamedDomainObjectProvider;
-	public fun getTestFunctional ()Lorg/gradle/api/NamedDomainObjectProvider;
-	public fun getTestIntegration ()Lorg/gradle/api/NamedDomainObjectProvider;
 	public final fun moduleAsString (Lorg/gradle/api/provider/Provider;)Ljava/lang/String;
 	public final fun versionAsString (Lorg/gradle/api/provider/Provider;)Ljava/lang/String;
 }
@@ -2507,6 +2507,20 @@ public final class com/javiersc/hubdle/project/extensions/shared/features/tasks/
 }
 
 public abstract interface class com/javiersc/hubdle/project/tasks/HubdleTask {
+}
+
+public abstract class com/javiersc/hubdle/project/tasks/_internal/lifecycle/CheckConventionsTask : org/gradle/api/DefaultTask, com/javiersc/hubdle/project/tasks/HubdleTask {
+	public static final field Companion Lcom/javiersc/hubdle/project/tasks/_internal/lifecycle/CheckConventionsTask$Companion;
+	public static final field NAME Ljava/lang/String;
+	public static final field PROPERTY Ljava/lang/String;
+	public fun <init> ()V
+	public final fun checkConventions ()V
+	public abstract fun getProjectDirectory ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getSourceDirectories ()Lorg/gradle/api/provider/SetProperty;
+}
+
+public final class com/javiersc/hubdle/project/tasks/_internal/lifecycle/CheckConventionsTask$Companion {
+	public final fun register (Lorg/gradle/api/Project;)V
 }
 
 public class com/javiersc/hubdle/project/tasks/_internal/lifecycle/FixChecksTask : org/gradle/api/DefaultTask, com/javiersc/hubdle/project/tasks/HubdleTask {

@@ -3,7 +3,6 @@ package com.javiersc.hubdle.project.kotlin.compiler.devkit
 import com.javiersc.gradle.project.test.extensions.GradleProjectTest
 import com.javiersc.hubdle.project.extensions.HubdleExtension
 import hubdle
-import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldContain
 import java.io.File
 import kotlin.test.Test
@@ -26,13 +25,10 @@ internal class KotlinCompilerGradlePluginTest : GradleProjectTest() {
                 val sourceSets: List<String> = kotlinSourceSets
                 sourceSets.shouldContain(
                     "functionalTest " +
-                        "kotlin=[build/generated/sources/buildConfig/functionalTest, " +
-                        "build/generated/testFunctional/kotlin, testFunctional/kotlin] " +
-                        "resources=[build/generated/testFunctional/resources, testFunctional/resources]"
+                        "kotlin=[build/generated/functionalTest/kotlin, " +
+                        "build/generated/sources/buildConfig/functionalTest, functionalTest/kotlin] " +
+                        "resources=[build/generated/functionalTest/resources, functionalTest/resources]"
                 )
-                sourceSets
-                    .filter { sourceSet -> sourceSet.contains("functionalTest/") }
-                    .shouldBeEmpty()
             }
         }
     }

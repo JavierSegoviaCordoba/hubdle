@@ -18,9 +18,8 @@ internal fun HubdleConfigurableExtension.configurableDependencies() {
             TEST,
             COMMON_TEST,
             TEST_FIXTURES,
-            TEST_FUNCTIONAL,
-            TEST_KIT_FUNCTIONAL_TEST,
-            TEST_INTEGRATION,
+            FUNCTIONAL_TEST,
+            INTEGRATION_TEST,
         ) {
             implementation(library(jetbrains_kotlin_test))
             implementation(library(jetbrains_kotlin_test_annotations_common))
@@ -30,9 +29,8 @@ internal fun HubdleConfigurableExtension.configurableDependencies() {
             TEST,
             JVM_TEST,
             TEST_FIXTURES,
-            TEST_FUNCTIONAL,
-            TEST_KIT_FUNCTIONAL_TEST,
-            TEST_INTEGRATION,
+            FUNCTIONAL_TEST,
+            INTEGRATION_TEST,
         ) {
             if (hubdleTesting.isFullEnabled.get()) {
                 val testModuleFramework: Provider<MinimalExternalModuleDependency> = provider {

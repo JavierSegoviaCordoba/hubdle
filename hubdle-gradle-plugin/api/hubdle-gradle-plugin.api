@@ -712,13 +712,9 @@ public final class com/javiersc/hubdle/project/extensions/config/publishing/Hubd
 	public static final field sign Ljava/lang/String;
 }
 
-public abstract class com/javiersc/hubdle/project/extensions/config/publishing/HubdleConfigPublishingRepositoryExtension : com/javiersc/hubdle/project/extensions/apis/HubdleEnableableExtension {
+public class com/javiersc/hubdle/project/extensions/config/publishing/gradle/portal/HubdleConfigPublishingGradlePortalExtension : com/javiersc/hubdle/project/extensions/apis/HubdleEnableableExtension {
 	public fun <init> (Lorg/gradle/api/Project;)V
 	public fun isEnabled ()Lorg/gradle/api/provider/Property;
-}
-
-public class com/javiersc/hubdle/project/extensions/config/publishing/gradle/portal/HubdleConfigPublishingGradlePortalExtension : com/javiersc/hubdle/project/extensions/config/publishing/HubdleConfigPublishingRepositoryExtension {
-	public fun <init> (Lorg/gradle/api/Project;)V
 }
 
 public class com/javiersc/hubdle/project/extensions/config/publishing/maven/HubdleConfigPublishingMavenExtension : com/javiersc/hubdle/project/extensions/apis/HubdleEnableableExtension {
@@ -775,8 +771,9 @@ public final class com/javiersc/hubdle/project/extensions/config/publishing/mave
 	public static final field url Ljava/lang/String;
 }
 
-public class com/javiersc/hubdle/project/extensions/config/publishing/maven/central/HubdleConfigPublishingMavenCentralExtension : com/javiersc/hubdle/project/extensions/config/publishing/HubdleConfigPublishingRepositoryExtension {
+public class com/javiersc/hubdle/project/extensions/config/publishing/maven/central/HubdleConfigPublishingMavenCentralExtension : com/javiersc/hubdle/project/extensions/apis/HubdleEnableableExtension {
 	public fun <init> (Lorg/gradle/api/Project;)V
+	public fun isEnabled ()Lorg/gradle/api/provider/Property;
 }
 
 public class com/javiersc/hubdle/project/extensions/config/publishing/signing/HubdleConfigPublishingSigningExtension : com/javiersc/hubdle/project/extensions/apis/HubdleConfigurableExtension {

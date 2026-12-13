@@ -2,11 +2,10 @@ package com.javiersc.hubdle.project.extensions.kotlin.features.shared
 
 import com.javiersc.hubdle.project.extensions.HubdleDslMarker
 import com.javiersc.hubdle.project.extensions._internal.COMMON_TEST
+import com.javiersc.hubdle.project.extensions._internal.FUNCTIONAL_TEST
+import com.javiersc.hubdle.project.extensions._internal.INTEGRATION_TEST
 import com.javiersc.hubdle.project.extensions._internal.TEST
 import com.javiersc.hubdle.project.extensions._internal.TEST_FIXTURES
-import com.javiersc.hubdle.project.extensions._internal.TEST_FUNCTIONAL
-import com.javiersc.hubdle.project.extensions._internal.TEST_INTEGRATION
-import com.javiersc.hubdle.project.extensions._internal.TEST_KIT_FUNCTIONAL_TEST
 import com.javiersc.hubdle.project.extensions._internal.getHubdleExtension
 import com.javiersc.hubdle.project.extensions._internal.library
 import com.javiersc.hubdle.project.extensions.apis.BaseHubdleExtension
@@ -34,9 +33,8 @@ public open class HubdleKotlinKotestFeatureExtension @Inject constructor(project
             forKotlinSetsDependencies(
                 TEST,
                 COMMON_TEST,
-                TEST_FUNCTIONAL,
-                TEST_KIT_FUNCTIONAL_TEST,
-                TEST_INTEGRATION,
+                FUNCTIONAL_TEST,
+                INTEGRATION_TEST,
                 TEST_FIXTURES,
             ) {
                 implementation(library(kotest_assertions_core))

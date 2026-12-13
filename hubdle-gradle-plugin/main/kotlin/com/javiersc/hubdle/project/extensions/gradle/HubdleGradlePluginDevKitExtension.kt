@@ -25,7 +25,7 @@ import org.jetbrains.kotlin.compiler.plugin.devkit.GradlePluginConfigExtension
  *
  * The DevKit runs the functional tests against every registered Kotlin version, one
  * `<version>FunctionalTest` task each, and `allVersionedFunctionalTests` runs all of them. The
- * functional tests are in `testFunctional/kotlin`, as in any other Hubdle project. The settings
+ * functional tests are in `functionalTest/kotlin`, as in any other Hubdle project. The settings
  * must apply the DevKit settings plugin, with the Gradle property
  * `hubdle.kotlin.compiler.plugin.devkit=true`.
  */

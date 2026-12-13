@@ -2,13 +2,12 @@ package com.javiersc.hubdle.project.extensions.gradle
 
 import com.javiersc.hubdle.project.extensions.HubdleDslMarker
 import com.javiersc.hubdle.project.extensions._internal.ApplicablePlugin.Scope
+import com.javiersc.hubdle.project.extensions._internal.FUNCTIONAL_TEST
+import com.javiersc.hubdle.project.extensions._internal.FUNCTIONAL_TEST_IMPLEMENTATION
+import com.javiersc.hubdle.project.extensions._internal.INTEGRATION_TEST
 import com.javiersc.hubdle.project.extensions._internal.MAIN
 import com.javiersc.hubdle.project.extensions._internal.TEST
 import com.javiersc.hubdle.project.extensions._internal.TEST_FIXTURES
-import com.javiersc.hubdle.project.extensions._internal.TEST_FUNCTIONAL
-import com.javiersc.hubdle.project.extensions._internal.TEST_INTEGRATION
-import com.javiersc.hubdle.project.extensions._internal.TEST_KIT_FUNCTIONAL_TEST
-import com.javiersc.hubdle.project.extensions._internal.TEST_KIT_FUNCTIONAL_TEST_IMPLEMENTATION
 import com.javiersc.hubdle.project.extensions._internal.getHubdleExtension
 import com.javiersc.hubdle.project.extensions._internal.library
 import com.javiersc.hubdle.project.extensions.apis.BaseHubdleExtension
@@ -19,7 +18,6 @@ import com.javiersc.hubdle.project.extensions.config.publishing.gradle.portal.co
 import com.javiersc.hubdle.project.extensions.config.publishing.maven.hubdlePublishingMavenPom
 import com.javiersc.hubdle.project.extensions.dependencies._internal.aliases.javiersc_gradle_extensions
 import com.javiersc.hubdle.project.extensions.dependencies._internal.aliases.javiersc_gradle_test_extensions
-import com.javiersc.hubdle.project.extensions.gradle._internal.remapTestKitFunctionalTestDirs
 import com.javiersc.hubdle.project.extensions.gradle._internal.testKitFunctionalTestSourceSet
 import com.javiersc.hubdle.project.extensions.java.hubdleJava
 import com.javiersc.hubdle.project.extensions.kotlin._internal.configureAdditionalTestCompilations
@@ -79,11 +77,10 @@ public open class HubdleGradlePluginExtension @Inject constructor(project: Proje
         applicablePlugin(scope = Scope.CurrentProject, pluginId = PluginId.AutonomousappsTestkit)
 
         lazyConfigurable {
-            val functionalTest: SourceSet =
-                checkNotNull(testKitFunctionalTestSourceSet) {
-                    "The Gradle TestKit plugin has no `$TEST_KIT_FUNCTIONAL_TEST` source set"
-                }
-            configureFunctionalTest(functionalTest)
+            checkNotNull(testKitFunctionalTestSourceSet) {
+                "The Gradle TestKit plugin has no `$FUNCTIONAL_TEST` source set"
+            }
+            configureFunctionalTest()
         }
 
         lazyConfigurable {
@@ -99,10 +96,9 @@ public open class HubdleGradlePluginExtension @Inject constructor(project: Proje
                 }
                 forKotlinSetsDependencies(
                     TEST,
-                    TEST_FUNCTIONAL,
-                    TEST_INTEGRATION,
+                    FUNCTIONAL_TEST,
+                    INTEGRATION_TEST,
                     TEST_FIXTURES,
-                    TEST_KIT_FUNCTIONAL_TEST,
                 ) {
                     implementation(gradleTestKit())
                     implementation(library(javiersc_gradle_test_extensions))
@@ -114,7 +110,7 @@ public open class HubdleGradlePluginExtension @Inject constructor(project: Proje
             configure<GradlePluginDevelopmentExtension> {
                 configure<SourceSetContainer> {
                     val sets: List<SourceSet> =
-                        listOfNotNull(findByName(TEST_FUNCTIONAL), findByName(TEST_INTEGRATION))
+                        listOfNotNull(findByName(FUNCTIONAL_TEST), findByName(INTEGRATION_TEST))
                     testSourceSets.addAll(sets)
                 }
             }
@@ -133,19 +129,18 @@ public open class HubdleGradlePluginExtension @Inject constructor(project: Proje
         configurableGradlePortalPublishing()
     }
 
-    private fun Project.configureFunctionalTest(functionalTest: SourceSet) {
-        remapTestKitFunctionalTestDirs(functionalTest)
+    private fun Project.configureFunctionalTest() {
         configure<KotlinProjectExtension> {
-            configureAdditionalTestCompilations(TEST_KIT_FUNCTIONAL_TEST)
+            configureAdditionalTestCompilations(FUNCTIONAL_TEST)
         }
         dependencies {
-            add(TEST_KIT_FUNCTIONAL_TEST_IMPLEMENTATION, project)
+            add(FUNCTIONAL_TEST_IMPLEMENTATION, project)
             if (hubdleKotlinJvm.isTestFixturesFullEnabled.get()) {
-                add(TEST_KIT_FUNCTIONAL_TEST_IMPLEMENTATION, testFixtures(project))
+                add(FUNCTIONAL_TEST_IMPLEMENTATION, testFixtures(project))
             }
         }
         tasks.named(TestsTask.NAME).configure { task: Task ->
-            task.dependsOn(tasks.named(TEST_KIT_FUNCTIONAL_TEST))
+            task.dependsOn(tasks.named(FUNCTIONAL_TEST))
         }
     }
 }

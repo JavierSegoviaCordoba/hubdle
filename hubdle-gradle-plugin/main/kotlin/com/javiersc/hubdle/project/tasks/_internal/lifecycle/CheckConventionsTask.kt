@@ -1,0 +1,138 @@
+package com.javiersc.hubdle.project.tasks._internal.lifecycle
+
+import com.javiersc.gradle.properties.extensions.getBooleanProperty
+import com.javiersc.hubdle.project.tasks.HubdleTask
+import java.io.File
+import org.gradle.api.DefaultTask
+import org.gradle.api.GradleException
+import org.gradle.api.Project
+import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.plugins.JavaPluginExtension
+import org.gradle.api.provider.Provider
+import org.gradle.api.provider.SetProperty
+import org.gradle.api.tasks.Input
+import org.gradle.api.tasks.Internal
+import org.gradle.api.tasks.TaskAction
+import org.gradle.api.tasks.TaskProvider
+import org.gradle.kotlin.dsl.findByType
+import org.gradle.kotlin.dsl.register
+import org.gradle.language.base.plugins.LifecycleBasePlugin.CHECK_TASK_NAME
+import org.gradle.language.base.plugins.LifecycleBasePlugin.VERIFICATION_GROUP
+import org.gradle.work.DisableCachingByDefault
+import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
+
+/**
+ * Checks the Hubdle conventions that stop working without any error, for example, the sources of a
+ * directory that is not in any source set, which are not compiled or tested.
+ *
+ * It is registered only if the `hubdle.check.conventions` Gradle property is `true`, and the
+ * `check` and `tests` tasks depend on it.
+ */
+@DisableCachingByDefault(because = "It only reads the project directory")
+public abstract class CheckConventionsTask : DefaultTask(), HubdleTask {
+
+    init {
+        group = VERIFICATION_GROUP
+        description = "Checks the Hubdle conventions that stop working without any error"
+    }
+
+    @get:Internal public abstract val projectDirectory: DirectoryProperty
+
+    @get:Input public abstract val sourceDirectories: SetProperty<String>
+
+    @TaskAction
+    public fun checkConventions() {
+        val projectDir: File = projectDirectory.get().asFile
+        val sourceDirs: List<File> = sourceDirectories.get().map(::File)
+        val unusedSourceDirs: List<String> =
+            projectDir
+                .sourceDirectoryCandidates()
+                .filter { dir: File -> sourceDirs.none { sourceDir -> dir.startsWith(sourceDir) } }
+                .map { dir: File -> dir.relativeTo(projectDir).invariantSeparatorsPath }
+                .sorted()
+
+        if (unusedSourceDirs.isNotEmpty()) {
+            throw GradleException(unusedSourceDirectoriesMessage(unusedSourceDirs))
+        }
+    }
+
+    public companion object {
+
+        public const val NAME: String = "checkConventions"
+
+        public const val PROPERTY: String = "hubdle.check.conventions"
+
+        public fun register(project: Project) {
+            if (!project.getBooleanProperty(PROPERTY).orElse(false).get()) return
+
+            val checkConventions: TaskProvider<CheckConventionsTask> =
+                project.tasks.register<CheckConventionsTask>(NAME) {
+                    projectDirectory.set(project.layout.projectDirectory)
+                    sourceDirectories.set(project.sourceDirectories())
+                }
+
+            project.tasks
+                .named { name -> name == CHECK_TASK_NAME || name == TestsTask.NAME }
+                .configureEach { task -> task.dependsOn(checkConventions) }
+        }
+    }
+}
+
+private fun Project.sourceDirectories(): Provider<Set<String>> = provider {
+    val javaSourceDirs: List<File> =
+        extensions.findByType<JavaPluginExtension>()?.sourceSets.orEmpty().flatMap { set ->
+            set.allSource.srcDirs
+        }
+    val kotlinSourceDirs: List<File> =
+        extensions.findByType<KotlinProjectExtension>()?.sourceSets.orEmpty().flatMap { set ->
+            set.kotlin.srcDirs + set.resources.srcDirs
+        }
+    (javaSourceDirs + kotlinSourceDirs).map(File::getPath).toSet()
+}
+
+/**
+ * The `kotlin` and `java` directories with files in the directories of the source sets, as
+ * `main/kotlin`, or of the Kotlin Multiplatform source sets, as `jvm/main/kotlin`. The build
+ * directory, the hidden directories and the ones of other projects or builds are skipped.
+ */
+private fun File.sourceDirectoryCandidates(): List<File> =
+    sourceSetDirectories()
+        .flatMap { dir: File ->
+            listOf(dir) + dir.sourceSetDirectories()
+        }
+        .flatMap { dir: File -> SourceDirectoryNames.map(dir::resolve) }
+        .filter { dir: File -> dir.walk().any(File::isFile) }
+
+private fun File.sourceSetDirectories(): List<File> =
+    listFiles()
+        .orEmpty()
+        .filter { dir: File -> dir.isDirectory }
+        .filterNot { dir: File -> dir.name == "build" || dir.name.startsWith(".") }
+        .filterNot { dir: File -> BuildFileNames.any { name -> dir.resolve(name).isFile } }
+
+private val SourceDirectoryNames: List<String> = listOf("kotlin", "java")
+
+private val BuildFileNames: List<String> =
+    listOf(
+        "build.gradle",
+        "build.gradle.kts",
+        "build.gradle.dcl",
+        "settings.gradle",
+        "settings.gradle.kts",
+        "settings.gradle.dcl",
+    )
+
+private val RenamedSourceSets: Map<String, String> =
+    mapOf("testFunctional" to "functionalTest", "testIntegration" to "integrationTest")
+
+private fun unusedSourceDirectoriesMessage(unusedSourceDirs: List<String>): String = buildString {
+    appendLine("These directories are not in any source set, so their sources are not compiled:")
+    for (dir in unusedSourceDirs) {
+        val sourceSet: String = dir.substringBeforeLast("/").substringAfterLast("/")
+        val renamed: String? = RenamedSourceSets[sourceSet]
+        append("  - $dir")
+        if (renamed != null) append(" (the `$sourceSet` source set is `$renamed` now)")
+        appendLine()
+    }
+    append("Move them to the directory of a source set, or add them to one.")
+}

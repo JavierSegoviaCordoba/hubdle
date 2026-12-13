@@ -12,32 +12,32 @@ public abstract class HubdleSourceSetConfigurableExtension<T : Any>(project: Pro
     override val project: Project
         get() = super.project
 
-    public val isTestFunctionalEnabled: Property<Boolean> = property { false }
+    public val isFunctionalTestEnabled: Property<Boolean> = property { false }
 
-    internal val isTestFunctionalFullEnabled: Property<Boolean> = property {
-        isTestFunctionalEnabled.get() && isFullEnabled.get()
+    internal val isFunctionalTestFullEnabled: Property<Boolean> = property {
+        isFunctionalTestEnabled.get() && isFullEnabled.get()
     }
 
-    public abstract val testFunctional: NamedDomainObjectProvider<T>
+    public abstract val functionalTest: NamedDomainObjectProvider<T>
 
     @HubdleDslMarker
-    public fun testFunctional(action: Action<T> = Action {}) {
-        isTestFunctionalEnabled.set(true)
-        lazyConfigurable { testFunctional.configure(action) }
+    public fun functionalTest(action: Action<T> = Action {}) {
+        isFunctionalTestEnabled.set(true)
+        lazyConfigurable { functionalTest.configure(action) }
     }
 
-    public val isTestIntegrationEnabled: Property<Boolean> = property { false }
+    public val isIntegrationTestEnabled: Property<Boolean> = property { false }
 
-    internal val isTestIntegrationFullEnabled: Property<Boolean> = property {
-        isTestIntegrationEnabled.get() && isFullEnabled.get()
+    internal val isIntegrationTestFullEnabled: Property<Boolean> = property {
+        isIntegrationTestEnabled.get() && isFullEnabled.get()
     }
 
-    public abstract val testIntegration: NamedDomainObjectProvider<T>
+    public abstract val integrationTest: NamedDomainObjectProvider<T>
 
     @HubdleDslMarker
-    public fun testIntegration(action: Action<T> = Action {}) {
-        isTestIntegrationEnabled.set(true)
-        lazyConfigurable { testIntegration.configure(action) }
+    public fun integrationTest(action: Action<T> = Action {}) {
+        isIntegrationTestEnabled.set(true)
+        lazyConfigurable { integrationTest.configure(action) }
     }
 
     public val isTestFixturesEnabled: Property<Boolean> = property { false }

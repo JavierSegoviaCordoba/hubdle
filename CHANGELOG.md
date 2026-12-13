@@ -16,6 +16,9 @@
   `semver.tagPrefix` does
 - `hubdleSettings { coverage() }`, which enables the coverage of all projects with the Kover
   settings plugin `org.jetbrains.kotlinx.kover.aggregation`
+- `checkConventions` task, registered if the `hubdle.check.conventions` Gradle property is `true`,
+  which the `check` and `tests` tasks depend on, and fails if a `kotlin` or `java` directory with
+  files is not in any source set
 
 ### Changed
 
@@ -32,6 +35,10 @@
 - The root `tests` task depends on the aggregated Kover reports, `build/reports/kover/html` and
   `build/reports/kover/report.xml`, and Sonar imports that XML report with
   `sonar.coverage.jacoco.aggregateXmlReportPaths` in the root project if the coverage is enabled
+- The `testIntegration` and `testFunctional` source sets, their directories and their functions to
+  `integrationTest` and `functionalTest`, as the Gradle conventions, so the Gradle TestKit
+  `functionalTest` source set uses the `functionalTest` directory, and Kover excludes them from the
+  coverage
 
 ### Deprecated
 

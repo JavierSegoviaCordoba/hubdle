@@ -3,11 +3,15 @@ package com.javiersc.hubdle.project.kotlin.multiplatform.features
 import com.javiersc.gradle.project.test.extensions.GradleProjectTest
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.features.HubdleKotlinMultiplatformFeaturesExtension
 import hubdle
+import io.github.takahirom.roborazzi.RoborazziExtension
 import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.collections.shouldNotContain
+import io.kotest.matchers.shouldBe
 import kotlin.test.Test
 import org.gradle.api.Project
 import org.gradle.api.Task
+import org.gradle.api.tasks.testing.Test as TestTask
+import org.gradle.kotlin.dsl.the
 
 internal class KotlinMultiplatformRoborazziTest : GradleProjectTest() {
 
@@ -19,6 +23,26 @@ internal class KotlinMultiplatformRoborazziTest : GradleProjectTest() {
                 features.roborazzi()
             }
             checkDependencyNames().shouldContain("verifyRoborazziJvm")
+        }
+    }
+
+    @Test
+    fun `reference images are kept in the jvm test screenshots directory`() {
+        gradleProjectTest(name = "sandbox-project") {
+            configureRoborazziSandbox { features ->
+                features.compose()
+                features.roborazzi()
+            }
+            the<RoborazziExtension>()
+                .outputDir
+                .get()
+                .asFile
+                .shouldBe(projectDir.resolve("jvm/test/screenshots"))
+            tasks
+                .named("jvmTest", TestTask::class.java)
+                .get()
+                .systemProperties["roborazzi.record.filePathStrategy"]
+                .shouldBe("relativePathFromRoborazziContextOutputDirectory")
         }
     }
 

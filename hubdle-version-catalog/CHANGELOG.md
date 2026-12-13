@@ -4,8 +4,6 @@
 
 ### Added
 
-- `com.autonomousapps.testkit:com.autonomousapps.testkit.gradle.plugin -> 0.19`
-
 ### Changed
 
 ### Deprecated
@@ -13,6 +11,14 @@
 ### Fixed
 
 ### Removed
+
+### Updated
+
+## [0.16.1] - 2026-12-13
+
+### Added
+
+- `com.autonomousapps.testkit:com.autonomousapps.testkit.gradle.plugin -> 0.19`
 
 ### Updated
 
@@ -3048,7 +3054,9 @@
 - `com.jakewharton.retrofit:retrofit2-kotlinx-serialization-converter -> 1.0.0`
 - `io.kotest.extensions:kotest-assertions-konform -> 1.0.2`
 
-[Unreleased]: https://github.com/JavierSegoviaCordoba/hubdle/compare/c0.16.0...HEAD
+[Unreleased]: https://github.com/JavierSegoviaCordoba/hubdle/compare/c0.16.1...HEAD
+
+[0.16.1]: https://github.com/JavierSegoviaCordoba/hubdle/compare/c0.16.0...c0.16.1
 
 [0.16.0]: https://github.com/JavierSegoviaCordoba/hubdle/compare/c0.15.1...c0.16.0
 

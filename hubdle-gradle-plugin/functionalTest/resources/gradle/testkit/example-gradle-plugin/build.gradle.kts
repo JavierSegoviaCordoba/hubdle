@@ -20,6 +20,12 @@ hubdle {
                     implementation(projects.exampleLibrary)
                 }
             }
+
+            functionalTest {
+                dependencies { //
+                    runtimeOnly(projects.exampleRuntime)
+                }
+            }
         }
     }
 

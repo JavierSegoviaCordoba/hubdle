@@ -9,12 +9,13 @@ import org.junit.jupiter.api.Test
 internal class GradleTestKitPluginTest : GradleTestKitTest() {
 
     @Test
-    fun `functional tests run against the published plugin and its project dependencies, with any version`() {
+    fun `functional tests run against the published plugin and its jvm and multiplatform project dependencies, with any version`() {
         gradleTestKitTest(SANDBOX_PATH) {
             val output: String =
                 gradlew(":example-gradle-plugin:functionalTest", "--no-scan").output
 
             output.shouldContain("Task :example-library:installForFunctionalTest")
+            output.shouldContain("Task :example-runtime:installForFunctionalTest")
             output.shouldContain("Task :example-gradle-plugin:installForFunctionalTest")
             output.shouldContain("Task :example-gradle-plugin:functionalTest")
             projectDir
@@ -26,11 +27,11 @@ internal class GradleTestKitPluginTest : GradleTestKitTest() {
             projectDir
                 .resolve("example-gradle-plugin/build/test-results")
                 .walkTopDown()
-                .filter { file: File ->
+                .single { file: File ->
                     file.name == "TEST-com.example.testkit.ExampleFunctionalTest.xml"
                 }
-                .toList()
-                .shouldNotBeEmpty()
+                .readText()
+                .shouldContain("""tests="2" skipped="0" failures="0" errors="0"""")
         }
     }
 }

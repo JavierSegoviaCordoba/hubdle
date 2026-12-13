@@ -4,6 +4,9 @@
 
 ### Added
 
+- `gradle { testKit() }` in Kotlin Multiplatform and Kotlin Compiler DevKit projects, so the
+  functional tests of a Gradle plugin can resolve a multiplatform runtime or a compiler plugin
+  from the functional test repository
 - `publishing { mavenCentral { isEnabled.set(false) } }` removes the Maven Central repository, so
   nothing can be published there, as `gradlePortal { isEnabled.set(false) }` does with the Gradle
   Plugin Portal

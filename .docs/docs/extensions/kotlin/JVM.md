@@ -69,7 +69,21 @@ hubdle {
 
 `gradle { plugin { } }` applies the [Gradle TestKit plugin](https://github.com/autonomousapps/dependency-analysis-gradle-plugin/tree/main/testkit),
 which publishes the plugin and its project dependencies to `build/functionalTestRepo` before the
-functional tests run. Every project that the plugin depends on must enable `gradle { testKit() }`.
+functional tests run. Every project that the plugin or its functional tests depend on must enable
+`gradle { testKit() }`: a `kotlin { jvm() }`, `kotlin { multiplatform { } }` or Kotlin Compiler
+DevKit project. For example, a multiplatform runtime that the plugin adds to the projects that
+apply it:
+
+```kotlin
+// kopy-gradle-plugin/build.gradle.kts
+hubdle { kotlin { jvm { functionalTest { dependencies { runtimeOnly(projects.kopyRuntime) } } } } }
+
+// kopy-runtime/build.gradle.kts
+hubdle {
+    kotlin { multiplatform { jvm() } }
+    gradle { testKit() }
+}
+```
 
 ```kotlin
 hubdle {

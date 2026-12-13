@@ -3,6 +3,8 @@ package com.javiersc.hubdle.project.gradle
 import com.javiersc.gradle.project.test.extensions.GradleProjectTest
 import hubdle
 import io.kotest.matchers.booleans.shouldBeTrue
+import io.kotest.matchers.collections.shouldBeEmpty
+import io.kotest.matchers.collections.shouldContainAll
 import io.kotest.matchers.collections.shouldContainExactlyInAnyOrder
 import io.kotest.matchers.collections.shouldContainOnly
 import io.kotest.matchers.shouldBe
@@ -18,6 +20,72 @@ import org.gradle.plugin.devel.PluginDeclaration
 import org.gradle.plugin.devel.tasks.ValidatePlugins
 
 internal class GradleTest : GradleProjectTest() {
+
+    @Test
+    fun `gradle plugin without publishing 1`() {
+        gradleProjectTest(name = "sandbox") {
+            version = "9.8.3-alpha.4"
+
+            pluginManager.apply("com.javiersc.hubdle")
+            hubdle { hubdle ->
+                hubdle.config { config ->
+                    config.format { format -> format.isEnabled.set(false) }
+                    config.versioning { versioning -> versioning.isEnabled.set(false) }
+                }
+                hubdle.gradle { gradle -> gradle.plugin() }
+                hubdle.kotlin { kotlin -> kotlin.jvm() }
+            }
+
+            project.evaluate()
+
+            remotePublishingNames.shouldBeEmpty()
+        }
+    }
+
+    @Test
+    fun `gradle plugin without remote repositories 1`() {
+        gradleProjectTest(name = "sandbox") {
+            version = "9.8.3-alpha.4"
+
+            pluginManager.apply("com.javiersc.hubdle")
+            hubdle { hubdle ->
+                hubdle.config { config ->
+                    config.format { format -> format.isEnabled.set(false) }
+                    config.publishing { publishing ->
+                        publishing.gradlePortal { gradlePortal ->
+                            gradlePortal.isEnabled.set(false)
+                        }
+                        publishing.mavenCentral { mavenCentral ->
+                            mavenCentral.isEnabled.set(false)
+                        }
+                    }
+                    config.versioning { versioning -> versioning.isEnabled.set(false) }
+                }
+                hubdle.gradle { gradle -> gradle.plugin() }
+                hubdle.kotlin { kotlin -> kotlin.jvm() }
+            }
+
+            project.evaluate()
+
+            remotePublishingNames.shouldBeEmpty()
+        }
+    }
+
+    /** The Gradle Plugin Portal plugin and tasks, and the Maven Central repository and tasks. */
+    private val Project.remotePublishingNames: List<String>
+        get() {
+            val plugin: List<String> =
+                listOf("com.gradle.plugin-publish").filter(pluginManager::hasPlugin)
+            val repositories: List<String> =
+                the<PublishingExtension>().repositories.names.filter { name: String ->
+                    name.equals("mavenCentral", ignoreCase = true)
+                }
+            val tasks: List<String> =
+                tasks.names.filter { name: String ->
+                    name == "publishPlugins" || name.contains("MavenCentral")
+                }
+            return plugin + repositories + tasks
+        }
 
     @Test
     fun `gradle plugin 1`() {
@@ -52,6 +120,11 @@ internal class GradleTest : GradleProjectTest() {
 
             pluginManager.hasPlugin("org.gradle.java-gradle-plugin").shouldBeTrue()
             pluginManager.hasPlugin("org.gradle.maven-publish").shouldBeTrue()
+            remotePublishingNames.shouldContainAll(
+                "com.gradle.plugin-publish",
+                "mavenCentral",
+                "publishPlugins",
+            )
 
             val sandboxPlugin: PluginDeclaration =
                 the<GradlePluginDevelopmentExtension>().plugins.getByName("sandbox")

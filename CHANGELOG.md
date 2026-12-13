@@ -14,8 +14,9 @@
   `MaterialTheme`
 - `kotlin { multiplatform { features { roborazzi() } } }`, screenshot tests of the Compose UI with
   Roborazzi on the desktop JVM target, with the reference images in `jvm/test/screenshots` and the
-  `recordRoborazziJvm`, `compareRoborazziJvm` and `verifyRoborazziJvm` tasks. It requires
-  `compose()` and `jvm()`
+  `recordRoborazziJvm`, `compareRoborazziJvm` and `verifyRoborazziJvm` tasks. `check` depends on
+  `verifyRoborazziJvm` unless `roborazzi { verifyOnCheck(false) }`. It requires `compose()` and
+  `jvm()`
 - `gradle { testKit() }` in Kotlin Multiplatform and Kotlin Compiler DevKit projects, so the
   functional tests of a Gradle plugin can resolve a multiplatform runtime or a compiler plugin
   from the functional test repository

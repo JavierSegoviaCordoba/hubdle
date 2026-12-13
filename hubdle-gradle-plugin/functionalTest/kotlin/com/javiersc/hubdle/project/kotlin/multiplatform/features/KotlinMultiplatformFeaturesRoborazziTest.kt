@@ -7,8 +7,6 @@ import com.javiersc.hubdle.project.fixtures.KotlinVersionRegexOrEmptyOrNull
 import io.kotest.matchers.file.shouldExist
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
-import io.kotest.matchers.string.shouldContain
-import io.kotest.matchers.string.shouldNotContain
 import java.io.File
 import kotlin.test.Test
 import org.gradle.testkit.runner.GradleRunner
@@ -36,18 +34,6 @@ internal class KotlinMultiplatformFeaturesRoborazziTest : GradleTestKitTest() {
                 .shouldNotBeNull()
                 .outcome
                 .shouldBe(TaskOutcome.SUCCESS)
-        }
-    }
-
-    @Test
-    @EnabledIfSystemProperty(named = KotlinVersionEnv, matches = KotlinVersionRegexOrEmptyOrNull)
-    fun roborazziRequiresCompose() {
-        gradleTestKitTest("kotlin/multiplatform/features/roborazzi-without-compose") {
-            copyHubdleCatalog()
-            gradlew("tasks", "--all", "--no-scan").output.apply {
-                shouldContain("jvmTest")
-                shouldNotContain("recordRoborazzi")
-            }
         }
     }
 

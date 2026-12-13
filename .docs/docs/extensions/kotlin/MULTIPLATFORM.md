@@ -242,7 +242,25 @@ class HomeScreenshotTest {
 | `compareRoborazziJvm` | runs `jvmTest` and writes the differences to `build`, never fails |
 | `verifyRoborazziJvm`  | runs `jvmTest` and fails if an image differs from its reference   |
 
-`jvmTest`, `check` and `build` run the tests without taking screenshots.
+`check`, and so `build`, depends on `verifyRoborazziJvm`, so it fails when a screenshot differs
+from its reference image. To run the tests without verifying the screenshots in `check`:
+
+```kotlin
+hubdle {
+    kotlin {
+        multiplatform {
+            features {
+                compose()
+                roborazzi { //
+                    verifyOnCheck(false)
+                }
+            }
+
+            jvm()
+        }
+    }
+}
+```
 
 The Roborazzi extension is configured with `roborazzi { }`:
 

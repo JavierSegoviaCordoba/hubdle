@@ -23,6 +23,7 @@ import org.gradle.api.Action
 import org.gradle.api.Project
 import org.gradle.api.provider.Property
 import org.gradle.kotlin.dsl.withType
+import org.gradle.language.base.plugins.LifecycleBasePlugin.CHECK_TASK_NAME
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.targets.jvm.KotlinJvmTarget
 
@@ -47,6 +48,17 @@ constructor(project: Project) : HubdleConfigurableExtension(project) {
     override val requiredExtensions: Set<HubdleEnableableExtension>
         get() = setOf(hubdleKotlinMultiplatform, hubdleKotlinMultiplatformJvm, hubdleComposeFeature)
 
+    /**
+     * Whether `check` depends on `verifyRoborazzi<Target>` of every JVM target, so `check` and
+     * `build` fail when a screenshot differs from its reference image. `true` by default.
+     */
+    public val verifyOnCheck: Property<Boolean> = property { true }
+
+    @HubdleDslMarker
+    public fun verifyOnCheck(value: Boolean = true) {
+        verifyOnCheck.set(value)
+    }
+
     @HubdleDslMarker
     public fun roborazzi(action: Action<RoborazziExtension> = Action {}): Unit =
         fallbackAction(action)
@@ -64,6 +76,15 @@ constructor(project: Project) : HubdleConfigurableExtension(project) {
                         testRun.executionTask.configure { test ->
                             test.systemProperty(FILE_PATH_STRATEGY_PROPERTY, FILE_PATH_STRATEGY)
                         }
+                    }
+                    val verifyTaskName: String =
+                        "verifyRoborazzi${target.name.replaceFirstChar(Char::uppercaseChar)}"
+                    tasks.named(CHECK_TASK_NAME).configure { check ->
+                        check.dependsOn(
+                            verifyOnCheck.map { verify ->
+                                if (verify) listOf(verifyTaskName) else emptyList()
+                            }
+                        )
                     }
                 }
             }

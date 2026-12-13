@@ -9,8 +9,8 @@ Before creating new DCL tests, look for functional tests associated with the fea
 Search at least:
 
 ```text
-hubdle-gradle-plugin/testFunctional/kotlin
-hubdle-gradle-plugin/testFunctional/resources
+hubdle-gradle-plugin/functionalTest/kotlin
+hubdle-gradle-plugin/functionalTest/resources
 ```
 
 Use the existing imperative plugin functional tests as behavioral source material. Migrate their
@@ -22,7 +22,7 @@ feature-enabled log assertions.
 Create test class:
 
 ```text
-testFunctional/kotlin/hubdle/declarative/<feature>/HubdleDeclarativeFeatureNameTest.kt
+functionalTest/kotlin/hubdle/declarative/<feature>/HubdleDeclarativeFeatureNameTest.kt
 ```
 
 Use:
@@ -34,10 +34,10 @@ class HubdleDeclarativeConfigTest : GradleTestKitTest()
 Create fixtures:
 
 ```text
-testFunctional/resources/<fixture-group>/basic/settings.gradle.dcl
-testFunctional/resources/<fixture-group>/basic/build.gradle.dcl
-testFunctional/resources/<fixture-group>/hubdle-disabled/settings.gradle.dcl
-testFunctional/resources/<fixture-group>/hubdle-disabled/build.gradle.dcl
+functionalTest/resources/<fixture-group>/basic/settings.gradle.dcl
+functionalTest/resources/<fixture-group>/basic/build.gradle.dcl
+functionalTest/resources/<fixture-group>/hubdle-disabled/settings.gradle.dcl
+functionalTest/resources/<fixture-group>/hubdle-disabled/build.gradle.dcl
 ```
 
 `settings.gradle.dcl`:
@@ -101,7 +101,7 @@ When the original feature has output-based functional tests, copy the relevant o
 directories into the DCL feature resources under a feature-specific group, for example:
 
 ```text
-hubdle-declarative-features/<feature>/testFunctional/resources/<fixture-group>/snapshots/snapshot-1
+hubdle-declarative-features/<feature>/functionalTest/resources/<fixture-group>/snapshots/snapshot-1
 ```
 
 Convert only the Gradle entrypoint needed for the migrated feature to DCL:

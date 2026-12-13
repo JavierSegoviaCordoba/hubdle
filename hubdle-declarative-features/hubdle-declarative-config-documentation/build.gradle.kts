@@ -5,7 +5,6 @@ import com.javiersc.hubdle.logic.mapKotlinVersion
 hubdle {
     config {
         analysis()
-        coverage()
         documentation { //
             api()
         }
@@ -95,13 +94,13 @@ hubdle {
             }
 
             testFixtures()
-            testFunctional {
+            functionalTest {
                 dependencies { //
                     implementation(projects.hubdleDeclarative)
                     implementation(testFixtures(projects.platform))
                 }
             }
-            testIntegration()
+            integrationTest()
         }
     }
 }

@@ -11,7 +11,6 @@ on:
         options:
           - 'plugin'
           - 'catalog'
-          - 'declarative'
       stage:
         description: 'Stage'
         required: true
@@ -56,16 +55,4 @@ jobs:
       semver-output-field: 'SEMVER_HUBDLE_VERSION_CATALOG'
       stage: '${{ github.event.inputs.stage }}'
       tag-prefix: 'c'
-    secrets: inherit
-
-  declarative:
-    if: (github.event.inputs.publish_project == 'declarative') && (github.ref == 'refs/heads/main')
-    uses: JavierSegoviaCordoba/reusable-workflows/.github/workflows/generate-version-tag.yaml@main
-    with:
-      project-path: 'hubdle-declarative-gradle:'
-      restore-kotlin-native-cache: false
-      scope: '${{ github.event.inputs.scope }}'
-      semver-output-field: 'SEMVER_HUBDLE_DECLARATIVE_GRADLE'
-      stage: '${{ github.event.inputs.stage }}'
-      tag-prefix: 'd'
     secrets: inherit

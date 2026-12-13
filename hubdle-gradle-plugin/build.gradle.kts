@@ -10,7 +10,6 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 hubdle {
     config {
         analysis()
-        coverage()
         documentation { //
             api()
         }
@@ -67,11 +66,6 @@ hubdle {
                 }
             }
 
-            // TODO: Fix when fixed
-            pluginUnderTestExternalDependencies(
-                hubdle.android.tools.build.gradle,
-                hubdle.jetbrains.kotlin.gradle.plugin.asProvider(),
-            )
         }
     }
 
@@ -127,8 +121,8 @@ hubdle {
             }
 
             testFixtures()
-            testFunctional()
-            testIntegration {
+            functionalTest()
+            integrationTest {
                 dependencies { //
                     implementation(hubdle.eclipse.jgit)
                 }

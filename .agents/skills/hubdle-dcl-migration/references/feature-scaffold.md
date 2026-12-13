@@ -44,7 +44,7 @@ Keep the usual setup unless the feature needs less:
 - `api(projects.platform)` for shared DCL/platform APIs.
 - Third-party plugin artifacts as `api(...)` only when the `ApplyAction` applies or configures
   their public APIs.
-- `testFunctional` dependencies:
+- `functionalTest` dependencies:
 
 ```kotlin
 implementation(projects.hubdleDeclarative)

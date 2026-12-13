@@ -57,6 +57,7 @@
 
 - `com.autonomousapps.testkit` -> `0.21`
 - `com.javiersc.gradle:gradle-extensions` -> `1.0.0-alpha.36`
+- `com.javiersc.semver` -> `0.10.0`
 
 ## [0.23.0] - 2026-12-05
 

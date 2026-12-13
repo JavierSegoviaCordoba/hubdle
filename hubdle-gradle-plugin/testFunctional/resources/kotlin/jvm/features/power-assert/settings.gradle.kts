@@ -30,7 +30,4 @@ dependencyResolutionManagement {
             from(files("gradle/hubdle.libs.versions.toml"))
         }
     }
-    repositories { //
-        mavenLocalTest()
-    }
 }

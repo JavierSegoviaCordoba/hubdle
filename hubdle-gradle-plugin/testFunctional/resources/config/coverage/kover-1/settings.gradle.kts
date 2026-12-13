@@ -13,9 +13,3 @@ hubdleSettings {
         }
     }
 }
-
-dependencyResolutionManagement {
-    repositories { //
-        mavenLocalTest()
-    }
-}

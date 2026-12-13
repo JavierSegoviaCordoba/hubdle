@@ -47,7 +47,6 @@ jobs:
       deploy-docs: ${{ github.event.inputs.deploy_docs }}
       gradle-args: '${{ github.event.inputs.gradle_args }} -P kotlinVersion=${{ github.event.inputs.kotlin_dev_version }} -P semver.stage=${{ github.event.inputs.semver_stage }} -P semver.checkClean=${{ github.event.inputs.semver_checkClean }}'
       gradle-args-publish-snapshot: '-P semver.tagPrefix=${{ github.event.inputs.tag }}'
-      run_before_args: './gradlew assemble publishToMavenLocalTest ${{ github.event.inputs.gradle_args }} -P kotlinVersion=${{ github.event.inputs.kotlin_dev_version }} -P semver.tagPrefix=${{ github.event.inputs.publish_snapshot_tag_prefix }} -P semver.stage=${{ github.event.inputs.semver_stage }} -P semver.checkClean=${{ github.event.inputs.semver_checkClean }}'
       publish-all-docs: '${{ github.event.inputs.publish_all_docs }}'
       restore-kotlin-native-cache: false
     secrets: inherit

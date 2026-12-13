@@ -35,7 +35,6 @@ dependencyResolutionManagement {
         }
         mavenCentral()
         gradlePluginPortal()
-        mavenLocalTest()
     }
 
     versionCatalogs {

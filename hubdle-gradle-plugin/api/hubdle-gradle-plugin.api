@@ -2513,10 +2513,10 @@ public abstract class com/javiersc/hubdle/project/tasks/_internal/lifecycle/Chec
 	public static final field Companion Lcom/javiersc/hubdle/project/tasks/_internal/lifecycle/CheckConventionsTask$Companion;
 	public static final field NAME Ljava/lang/String;
 	public static final field PROPERTY Ljava/lang/String;
-	public fun <init> ()V
+	public fun <init> (Lorg/gradle/api/model/ObjectFactory;Lorg/gradle/api/file/ProjectLayout;)V
 	public final fun checkConventions ()V
-	public abstract fun getProjectDirectory ()Lorg/gradle/api/file/DirectoryProperty;
-	public abstract fun getSourceDirectories ()Lorg/gradle/api/provider/SetProperty;
+	public final fun getProjectDirectory ()Lorg/gradle/api/file/DirectoryProperty;
+	public final fun getSourceDirectories ()Lorg/gradle/api/provider/SetProperty;
 }
 
 public final class com/javiersc/hubdle/project/tasks/_internal/lifecycle/CheckConventionsTask$Companion {

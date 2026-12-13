@@ -57,6 +57,18 @@ internal class CoverageTest : GradleTestKitTest() {
     }
 
     @Test
+    fun `coverage isolated projects 1`() {
+        gradleTestKitTest("$basePath/isolated-projects-1", name = "sandbox-project") {
+            withArgumentsFromTXT()
+            build().output.shouldContain("Isolated Projects is an incubating feature")
+            build().output.shouldContain("Reusing configuration cache")
+            val content: String = projectDir.koverXmlReport.readText()
+            content.shouldContain(libraryClass)
+            content.shouldContain(rootClass)
+        }
+    }
+
+    @Test
     fun `coverage sonar 1`() {
         gradleTestKitTest("$basePath/sonar-1", name = "sandbox-project") {
             val report: String = projectDir.koverXmlReport.path

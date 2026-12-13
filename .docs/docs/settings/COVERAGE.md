@@ -42,4 +42,8 @@ hubdleSettings {
 }
 ```
 
-The JaCoCo engine is not available in the Kover settings plugin.
+Sonar imports the XML report with `sonar.coverage.jacoco.aggregateXmlReportPaths` in the root
+project.
+
+The JaCoCo engine is not available in the Kover settings plugin, and the
+`org.jetbrains.kotlinx.kover` plugin can't be applied to a project if the coverage is enabled.

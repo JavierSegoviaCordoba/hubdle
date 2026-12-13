@@ -3,23 +3,30 @@ package com.javiersc.hubdle.project.tasks._internal.lifecycle
 import com.javiersc.gradle.properties.extensions.getBooleanProperty
 import com.javiersc.hubdle.project.tasks.HubdleTask
 import java.io.File
+import javax.inject.Inject
 import org.gradle.api.DefaultTask
 import org.gradle.api.GradleException
 import org.gradle.api.Project
+import org.gradle.api.Task
 import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.file.ProjectLayout
+import org.gradle.api.model.ObjectFactory
 import org.gradle.api.plugins.JavaPluginExtension
 import org.gradle.api.provider.Provider
 import org.gradle.api.provider.SetProperty
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.Internal
+import org.gradle.api.tasks.SourceSet
 import org.gradle.api.tasks.TaskAction
 import org.gradle.api.tasks.TaskProvider
 import org.gradle.kotlin.dsl.findByType
 import org.gradle.kotlin.dsl.register
+import org.gradle.kotlin.dsl.setProperty
 import org.gradle.language.base.plugins.LifecycleBasePlugin.CHECK_TASK_NAME
 import org.gradle.language.base.plugins.LifecycleBasePlugin.VERIFICATION_GROUP
 import org.gradle.work.DisableCachingByDefault
 import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
+import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet
 
 /**
  * Checks the Hubdle conventions that stop working without any error, for example, the sources of a
@@ -29,16 +36,20 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
  * `check` and `tests` tasks depend on it.
  */
 @DisableCachingByDefault(because = "It only reads the project directory")
-public abstract class CheckConventionsTask : DefaultTask(), HubdleTask {
+public abstract class CheckConventionsTask
+@Inject
+constructor(objects: ObjectFactory, layout: ProjectLayout) : DefaultTask(), HubdleTask {
 
     init {
         group = VERIFICATION_GROUP
         description = "Checks the Hubdle conventions that stop working without any error"
     }
 
-    @get:Internal public abstract val projectDirectory: DirectoryProperty
+    @get:Internal
+    public val projectDirectory: DirectoryProperty =
+        objects.directoryProperty().convention(layout.projectDirectory)
 
-    @get:Input public abstract val sourceDirectories: SetProperty<String>
+    @get:Input public val sourceDirectories: SetProperty<String> = objects.setProperty<String>()
 
     @TaskAction
     public fun checkConventions() {
@@ -47,7 +58,9 @@ public abstract class CheckConventionsTask : DefaultTask(), HubdleTask {
         val unusedSourceDirs: List<String> =
             projectDir
                 .sourceDirectoryCandidates()
-                .filter { dir: File -> sourceDirs.none { sourceDir -> dir.startsWith(sourceDir) } }
+                .filter { dir: File ->
+                    sourceDirs.none { sourceDir: File -> dir.startsWith(sourceDir) }
+                }
                 .map { dir: File -> dir.relativeTo(projectDir).invariantSeparatorsPath }
                 .sorted()
 
@@ -67,24 +80,25 @@ public abstract class CheckConventionsTask : DefaultTask(), HubdleTask {
 
             val checkConventions: TaskProvider<CheckConventionsTask> =
                 project.tasks.register<CheckConventionsTask>(NAME) {
-                    projectDirectory.set(project.layout.projectDirectory)
                     sourceDirectories.set(project.sourceDirectories())
                 }
 
             project.tasks
-                .named { name -> name == CHECK_TASK_NAME || name == TestsTask.NAME }
-                .configureEach { task -> task.dependsOn(checkConventions) }
+                .named { name: String -> name == CHECK_TASK_NAME || name == TestsTask.NAME }
+                .configureEach { task: Task -> task.dependsOn(checkConventions) }
         }
     }
 }
 
 private fun Project.sourceDirectories(): Provider<Set<String>> = provider {
     val javaSourceDirs: List<File> =
-        extensions.findByType<JavaPluginExtension>()?.sourceSets.orEmpty().flatMap { set ->
+        extensions.findByType<JavaPluginExtension>()?.sourceSets.orEmpty().flatMap { set: SourceSet
+            ->
             set.allSource.srcDirs
         }
     val kotlinSourceDirs: List<File> =
-        extensions.findByType<KotlinProjectExtension>()?.sourceSets.orEmpty().flatMap { set ->
+        extensions.findByType<KotlinProjectExtension>()?.sourceSets.orEmpty().flatMap {
+            set: KotlinSourceSet ->
             set.kotlin.srcDirs + set.resources.srcDirs
         }
     (javaSourceDirs + kotlinSourceDirs).map(File::getPath).toSet()
@@ -108,7 +122,7 @@ private fun File.sourceSetDirectories(): List<File> =
         .orEmpty()
         .filter { dir: File -> dir.isDirectory }
         .filterNot { dir: File -> dir.name == "build" || dir.name.startsWith(".") }
-        .filterNot { dir: File -> BuildFileNames.any { name -> dir.resolve(name).isFile } }
+        .filterNot { dir: File -> BuildFileNames.any { name: String -> dir.resolve(name).isFile } }
 
 private val SourceDirectoryNames: List<String> = listOf("kotlin", "java")
 

@@ -4,6 +4,11 @@
 
 ### Added
 
+- `org.jetbrains.compose.foundation:foundation`
+- `org.jetbrains.compose.material3:material3`
+- `org.jetbrains.compose.runtime:runtime`
+- `org.jetbrains.compose.ui:ui`
+
 ### Changed
 
 ### Deprecated

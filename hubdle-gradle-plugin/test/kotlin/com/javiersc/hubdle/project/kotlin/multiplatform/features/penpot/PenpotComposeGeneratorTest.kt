@@ -121,12 +121,12 @@ internal class PenpotComposeGeneratorTest {
             shouldContain("package com.knorvic.design")
             shouldContain("public object KnorvicTheme {")
             shouldContain("    public val color: KnorvicColor\n")
-            shouldContain("public enum class KnorvicThemeVariant {\n    Light,\n    Dark,\n}")
+            shouldContain("public enum class KnorvicMode {\n    Light,\n    Dark,\n}")
             shouldContain("    manrope: FontFamily,\n")
             shouldContain("    spaceGrotesk: FontFamily,\n")
             shouldContain(
-                "    variant: KnorvicThemeVariant = " +
-                    "if (isSystemInDarkTheme()) KnorvicThemeVariant.Dark else KnorvicThemeVariant.Light,"
+                "    mode: KnorvicMode = " +
+                    "if (isSystemInDarkTheme()) KnorvicMode.Dark else KnorvicMode.Light,"
             )
             shouldContain("public class KnorvicColor internal constructor(")
             shouldContain("    public val onPrimary: Color,")
@@ -150,7 +150,21 @@ internal class PenpotComposeGeneratorTest {
             )
             shouldContain("    familyDisplay = fonts.spaceGrotesk,")
             shouldContain("private val LightKnorvicColor: KnorvicColor = KnorvicColor(")
-            shouldContain("private fun lightKnorvicType(fonts: KnorvicFontFamilies): KnorvicType")
+            shouldContain("private val DarkKnorvicColor: KnorvicColor = KnorvicColor(")
+            shouldContain("private fun defaultKnorvicType(fonts: KnorvicFontFamilies): KnorvicType")
+            shouldContain("private val DefaultKnorvicSpace: KnorvicSpace = KnorvicSpace(")
+            shouldContain(
+                "    val color: KnorvicColor = when (mode) {\n" +
+                    "        KnorvicMode.Light -> LightKnorvicColor\n" +
+                    "        KnorvicMode.Dark -> DarkKnorvicColor\n" +
+                    "    }"
+            )
+            shouldContain("    val space: KnorvicSpace = DefaultKnorvicSpace\n")
+            shouldContain(
+                "    val type: KnorvicType = remember(fontFamilies) {\n" +
+                    "        defaultKnorvicType(fontFamilies)\n" +
+                    "    }"
+            )
             shouldContain("        content()")
             shouldNotContain("MaterialTheme")
         }
@@ -174,21 +188,130 @@ internal class PenpotComposeGeneratorTest {
         val code: PenpotGeneratedCode = generate(knorvic, material3 = material3)
         with(code.content) {
             shouldContain("import androidx.compose.material3.MaterialTheme")
+            shouldContain("        val materialColorScheme = remember(mode, color) {")
             shouldContain(
-                "                KnorvicThemeVariant.Dark ->\n                    darkColorScheme("
+                "            if (mode == KnorvicMode.Dark) {\n                darkColorScheme(\n"
             )
-            shouldContain("                        primary = color.primary,")
-            shouldContain("                        error = color.danger,")
+            shouldContain("            } else {\n                lightColorScheme(\n")
+            shouldContain("                    primary = color.primary,")
+            shouldContain("                    error = color.danger,")
             shouldContain("                displayLarge = type.displayLg,")
             shouldContain("                headlineMedium = type.heading,")
             shouldContain("                small = RoundedCornerShape(radius.sm),")
             shouldContain("                extraLarge = RoundedCornerShape(radius.xl),")
             shouldContain(
-                "        MaterialTheme(colorScheme = colorScheme, typography = typography, " +
-                    "shapes = shapes) { content() }"
+                "        MaterialTheme(colorScheme = materialColorScheme, " +
+                    "typography = materialTypography, shapes = materialShapes) { content() }"
             )
         }
         code.warnings.any { it.contains("onBackground") }.shouldBe(true)
+    }
+
+    /**
+     * Mode (Light, Dark) × Density (Normal, Compact), and a `core` set that every theme enables.
+     */
+    private fun modeAndDensity(compact: String = ""): String =
+        """
+        {
+          "core": { "radius": { "sm": { "${'$'}type": "borderRadius", "${'$'}value": "4" } } },
+          "light": { "color": { "primary": { "${'$'}type": "color", "${'$'}value": "#FFFFFF" } } },
+          "dark": { "color": { "primary": { "${'$'}type": "color", "${'$'}value": "#000000" } } },
+          "normal": { "space": { "md": { "${'$'}type": "spacing", "${'$'}value": "8" } } },
+          "compact": { "space": { "md": { "${'$'}type": "spacing", "${'$'}value": "4" } }$compact },
+          "${'$'}themes": [
+            { "name": "Light", "group": "Mode", "selectedTokenSets": { "core": "enabled", "light": "enabled" } },
+            { "name": "Dark", "group": "Mode", "selectedTokenSets": { "core": "enabled", "dark": "enabled" } },
+            { "name": "Normal", "group": "Density", "selectedTokenSets": { "normal": "enabled" } },
+            { "name": "Compact", "group": "Density", "selectedTokenSets": { "compact": "enabled" } }
+          ],
+          "${'$'}metadata": { "tokenSetOrder": ["core", "light", "dark", "normal", "compact"] }
+        }
+        """
+            .trimIndent()
+
+    @Test
+    fun `several theme groups 1`() {
+        val code: PenpotGeneratedCode =
+            generate(modeAndDensity(), material3 = PenpotMaterial3Config())
+        with(code.content) {
+            shouldContain("public enum class KnorvicMode {\n    Light,\n    Dark,\n}")
+            shouldContain("public enum class KnorvicDensity {\n    Normal,\n    Compact,\n}")
+            shouldContain(
+                "    mode: KnorvicMode = " +
+                    "if (isSystemInDarkTheme()) KnorvicMode.Dark else KnorvicMode.Light,\n" +
+                    "    density: KnorvicDensity = KnorvicDensity.Normal,\n"
+            )
+            shouldContain("private val LightKnorvicColor: KnorvicColor = KnorvicColor(")
+            shouldContain("private val DarkKnorvicColor: KnorvicColor = KnorvicColor(")
+            shouldContain("private val NormalKnorvicSpace: KnorvicSpace = KnorvicSpace(")
+            shouldContain(
+                "private val CompactKnorvicSpace: KnorvicSpace = KnorvicSpace(\n" +
+                    "    md = CompactSpaceMd,\n)"
+            )
+            shouldContain("private val DefaultKnorvicRadius: KnorvicRadius = KnorvicRadius(")
+            shouldNotContain("LightNormalKnorvic")
+            shouldContain(
+                "    val space: KnorvicSpace = when (density) {\n" +
+                    "        KnorvicDensity.Normal -> NormalKnorvicSpace\n" +
+                    "        KnorvicDensity.Compact -> CompactKnorvicSpace\n" +
+                    "    }"
+            )
+            shouldContain("        val materialColorScheme = remember(mode, color) {")
+            shouldContain("            if (mode == KnorvicMode.Dark) {")
+        }
+    }
+
+    @Test
+    fun `a token that several groups set resolves by penpot set order 1`() {
+        val compactColor =
+            """, "color": { "primary": { "${'$'}type": "color", "${'$'}value": "#FF0000" } }"""
+        val code: PenpotGeneratedCode = generate(modeAndDensity(compact = compactColor))
+        with(code.content) {
+            shouldContain(
+                "private val LightNormalKnorvicColor: KnorvicColor = KnorvicColor(\n" +
+                    "    primary = LightColorPrimary,\n)"
+            )
+            shouldContain(
+                "private val DarkCompactKnorvicColor: KnorvicColor = KnorvicColor(\n" +
+                    "    primary = CompactColorPrimary,\n)"
+            )
+            shouldContain(
+                "    val color: KnorvicColor = when (mode) {\n" +
+                    "        KnorvicMode.Light -> when (density) {\n" +
+                    "            KnorvicDensity.Normal -> LightNormalKnorvicColor\n" +
+                    "            KnorvicDensity.Compact -> LightCompactKnorvicColor\n" +
+                    "        }\n" +
+                    "        KnorvicMode.Dark -> when (density) {\n" +
+                    "            KnorvicDensity.Normal -> DarkNormalKnorvicColor\n" +
+                    "            KnorvicDensity.Compact -> DarkCompactKnorvicColor\n" +
+                    "        }\n" +
+                    "    }"
+            )
+        }
+    }
+
+    @Test
+    fun `a token with another type in another group fails 1`() {
+        val compactColor =
+            """, "color": { "primary": { "${'$'}type": "spacing", "${'$'}value": "2" } }"""
+        shouldThrow<PenpotGenerationException> { generate(modeAndDensity(compact = compactColor)) }
+            .message
+            .shouldBe(
+                "The Penpot token `color.primary` is a `color` in `light` (theme `Light`) and a " +
+                    "`spacing` in `compact` (theme `Compact`), which are selected together " +
+                    "(`Light` + `Compact`): give both the same type, or different names"
+            )
+    }
+
+    @Test
+    fun `a theme group named as a token group fails 1`() {
+        val json = modeAndDensity().replace("\"group\": \"Density\"", "\"group\": \"Space\"")
+        shouldThrow<PenpotGenerationException> { generate(json) }
+            .message
+            .shouldBe(
+                "The `space` token class and the `Space` theme enum have the same Kotlin name " +
+                    "`KnorvicSpace`: rename one in Penpot"
+            )
     }
 
     @Test
@@ -280,7 +403,7 @@ internal class PenpotComposeGeneratorTest {
         shouldThrow<PenpotGenerationException> { generate(json) }
             .message
             .shouldBe(
-                "The Penpot theme `Dark` has no tokens for color.accent, which other themes have"
+                "The Penpot themes `Dark` have no tokens for color.accent, which other themes have"
             )
     }
 

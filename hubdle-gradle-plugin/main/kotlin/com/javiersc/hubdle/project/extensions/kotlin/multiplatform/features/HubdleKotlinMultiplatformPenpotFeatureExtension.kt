@@ -1,12 +1,19 @@
 package com.javiersc.hubdle.project.extensions.kotlin.multiplatform.features
 
 import com.javiersc.hubdle.project.extensions.HubdleDslMarker
+import com.javiersc.hubdle.project.extensions._internal.COMMON_MAIN
 import com.javiersc.hubdle.project.extensions._internal.getHubdleExtension
+import com.javiersc.hubdle.project.extensions._internal.library
 import com.javiersc.hubdle.project.extensions._internal.prepareKotlinIdeaImport
 import com.javiersc.hubdle.project.extensions.apis.BaseHubdleExtension
 import com.javiersc.hubdle.project.extensions.apis.HubdleConfigurableExtension
 import com.javiersc.hubdle.project.extensions.apis.HubdleEnableableExtension
 import com.javiersc.hubdle.project.extensions.apis.enableAndExecute
+import com.javiersc.hubdle.project.extensions.dependencies._internal.aliases.jetbrains_compose_foundation
+import com.javiersc.hubdle.project.extensions.dependencies._internal.aliases.jetbrains_compose_material3
+import com.javiersc.hubdle.project.extensions.dependencies._internal.aliases.jetbrains_compose_runtime
+import com.javiersc.hubdle.project.extensions.dependencies._internal.aliases.jetbrains_compose_ui
+import com.javiersc.hubdle.project.extensions.kotlin._internal.forKotlinSetsDependencies
 import com.javiersc.hubdle.project.extensions.kotlin.features.shared.hubdleComposeFeature
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.features.penpot._internal.PenpotAccessToken
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.features.penpot._internal.PenpotETagValueSource
@@ -164,7 +171,17 @@ constructor(project: Project) : HubdleConfigurableExtension(project) {
     }
 
     override fun Project.defaultConfiguration() {
-        lazyConfigurable { registerPenpotTasks() }
+        lazyConfigurable {
+            registerPenpotTasks()
+            addComposeDependencies()
+        }
+    }
+
+    private fun Project.addComposeDependencies() {
+        val aliases: List<String> = penpotComposeLibraries(material3 = material3.isEnabled.get())
+        forKotlinSetsDependencies(COMMON_MAIN) {
+            aliases.forEach { alias -> implementation(library(alias)) }
+        }
     }
 
     private fun registerPenpotTasks() {
@@ -240,6 +257,15 @@ constructor(project: Project) : HubdleConfigurableExtension(project) {
 
 private const val PenpotTokenSpec: String =
     "a Penpot access token is set in PENPOT_ACCESS_TOKEN, or the build runs in CI"
+
+/** The Hubdle catalog aliases of the Compose libraries that the generated theme uses. */
+internal fun penpotComposeLibraries(material3: Boolean): List<String> =
+    listOfNotNull(
+        jetbrains_compose_runtime,
+        jetbrains_compose_foundation,
+        jetbrains_compose_ui,
+        jetbrains_compose_material3.takeIf { material3 },
+    )
 
 /** Without a token, the Penpot tasks are skipped locally and fail in CI. */
 internal fun penpotTokenSpec(

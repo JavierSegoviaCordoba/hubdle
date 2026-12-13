@@ -8,8 +8,10 @@
   tokens of a Penpot file: the tokens are committed as DTCG JSON in
   `common/main/penpot/tokens.json`, `updatePenpotTokens` (run by `fixChecks`) downloads them,
   `checkPenpotTokens` (run by `check`, cached by the Penpot file ETag) fails if Penpot changed,
-  and `generatePenpotTokens` writes the theme to the build directory before Kotlin compiles. It
-  needs `compose()`, and `material3()` also provides `MaterialTheme`
+  and `generatePenpotTokens` writes the theme to the build directory before Kotlin compiles. Each
+  Penpot theme group, as `Mode` or `Density`, is a parameter of the theme composable. It needs
+  `compose()` and adds the Compose libraries the theme uses, and `material3()` also provides
+  `MaterialTheme`
 - `gradle { testKit() }` in Kotlin Multiplatform and Kotlin Compiler DevKit projects, so the
   functional tests of a Gradle plugin can resolve a multiplatform runtime or a compiler plugin
   from the functional test repository

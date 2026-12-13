@@ -157,12 +157,37 @@ private data class ThemeToken(
     val property: String,
 )
 
+/** A Penpot theme group, as `Mode` with `Light` and `Dark`: one parameter of the composable. */
+private data class ThemeGroup(val name: String, val themes: List<PenpotTheme>)
+
+/**
+ * One theme selected in each group, with the sets they enable in Penpot's set order, which is how
+ * Penpot resolves a token that several sets have: the last set wins.
+ */
+private data class Combination(
+    val themes: List<PenpotTheme>,
+    val sets: List<String>,
+    val sourceSets: List<String>,
+) {
+    val label: String = themes.joinToString(" + ") { "`${it.name}`" }
+}
+
+/** The instances of a token class: [relevant] are the indexes of the groups that change it. */
+private data class ClassInstances(
+    val relevant: List<Int>,
+    val dependsOnFonts: Boolean,
+    val arguments: Map<List<PenpotTheme>, String>,
+)
+
 /**
  * Generates one Kotlin file with the Compose theme of a Penpot file:
  * - the token values, `private` by default, named by set and token (`ColorLightColorPrimary`);
- * - one class per token group (`KnorvicColor`) and one instance per Penpot theme;
+ * - one class per token group (`KnorvicColor`), with one instance per combination of the themes
+ *   that change it;
+ * - one enum per Penpot theme group (`KnorvicMode`);
  * - a `KnorvicTheme` object to read them (`KnorvicTheme.color.primary`), and a `KnorvicTheme {}`
- *   composable that provides them, with one `FontFamily` parameter per font family;
+ *   composable that provides them, with one parameter per theme group and one `FontFamily`
+ *   parameter per font family;
  * - with Material 3, the composable also provides `MaterialTheme` from the matching tokens.
  */
 internal class PenpotComposeGenerator(
@@ -175,7 +200,6 @@ internal class PenpotComposeGenerator(
 
     private val name: String = config.name.toPascalName()
     private val fontsClass: String = "${name}FontFamilies"
-    private val variantEnum: String = "${name}ThemeVariant"
 
     private val allTokens: List<PenpotToken> = tokens.sets.values.flatten()
 
@@ -183,6 +207,27 @@ internal class PenpotComposeGenerator(
         tokens.themes.ifEmpty {
             listOf(PenpotTheme(name = "Default", group = "", sets = tokens.sets.keys.toList()))
         }
+
+    private val themeGroups: List<ThemeGroup> =
+        themes.groupBy { it.group }.map { (group, list) -> ThemeGroup(name = group, themes = list) }
+
+    private val combinations: List<Combination> =
+        themeGroups
+            .fold(listOf(emptyList<PenpotTheme>())) { selections, group ->
+                selections.flatMap { selected -> group.themes.map { selected + it } }
+            }
+            .map { selected ->
+                val sets: List<String> =
+                    tokens.sets.keys.filter { set -> selected.any { set in it.sets } }
+                Combination(
+                    themes = selected,
+                    sets = sets,
+                    sourceSets =
+                        tokens.sets.keys.filter { set ->
+                            set !in sets && selected.any { set in it.sourceSets }
+                        },
+                )
+            }
 
     private val families: Map<String, String> by lazy {
         val names: List<String> = allTokens.flatMap { token ->
@@ -201,24 +246,21 @@ internal class PenpotComposeGenerator(
     private val usedBases: MutableSet<PenpotToken> = linkedSetOf()
 
     fun generate(): PenpotGeneratedCode {
-        val groupThemes: Set<String> = themes.map { it.group }.filter(String::isNotEmpty).toSet()
-        if (groupThemes.size > 1) {
-            fail(
-                "The Penpot themes are in several groups (${groupThemes.joinToString()}), and " +
-                    "only one group of themes is supported"
-            )
-        }
-
-        val themeTokens: Map<PenpotTheme, List<ThemeToken>> = themes.associateWith(::themeTokens)
+        val themeTokens: Map<Combination, List<ThemeToken>> =
+            combinations.associateWith(::themeTokens)
         val groups: Map<String, Map<String, Kind>> = checkGroups(themeTokens)
         if (groups.isEmpty()) fail("The Penpot file has no tokens that Compose can use")
+        checkNames(groups)
 
         // Top-level values initialize in file order, so the token values go before the theme
         // instances that read them, and each token value after the ones it references.
-        val instances: String = buildString { appendInstances(themeTokens, groups) }
+        val classInstances: Map<String, ClassInstances> =
+            groups.keys.associateWith { group -> classInstances(group, themeTokens) }
+        val instances: String = buildString { appendInstances(classInstances) }
         val body: String = buildString {
             appendThemeObject(groups)
-            appendTheme(themeTokens, groups)
+            appendThemeEnums()
+            appendTheme(themeTokens, classInstances)
             appendGroupClasses(groups)
             appendLocals(groups)
             if (families.isNotEmpty()) appendFontsClass()
@@ -246,10 +288,14 @@ internal class PenpotComposeGenerator(
 
     // region themes
 
-    private fun themeTokens(theme: PenpotTheme): List<ThemeToken> {
+    private fun themeTokens(combination: Combination): List<ThemeToken> {
         val resolved: MutableMap<String, PenpotToken> = linkedMapOf()
-        for (set in theme.sets) {
-            for (token in tokens.sets[set].orEmpty()) resolved[token.name] = token
+        for (set in combination.sets) {
+            for (token in tokens.sets[set].orEmpty()) {
+                val previous: PenpotToken? = resolved[token.name]
+                if (previous != null) checkOverride(combination, previous, token)
+                resolved[token.name] = token
+            }
         }
         return resolved.values.mapNotNull { token ->
             val kind: Kind = kindOrWarn(token) ?: return@mapNotNull null
@@ -269,6 +315,22 @@ internal class PenpotComposeGenerator(
         }
     }
 
+    /**
+     * Penpot resolves a token that several active sets have by set order, whatever their types, but
+     * a Compose property has a single type.
+     */
+    private fun checkOverride(combination: Combination, previous: PenpotToken, token: PenpotToken) {
+        if (previous.type == token.type) return
+        fun themesOf(set: String): String =
+            combination.themes.filter { set in it.sets }.joinToString(" and ") { "`${it.name}`" }
+        fail(
+            "The Penpot token `${token.name}` is a `${previous.type}` in `${previous.set}` " +
+                "(theme ${themesOf(previous.set)}) and a `${token.type}` in `${token.set}` " +
+                "(theme ${themesOf(token.set)}), which are selected together " +
+                "(${combination.label}): give both the same type, or different names"
+        )
+    }
+
     private val warnedTypes: MutableSet<String> = mutableSetOf()
 
     private fun kindOrWarn(token: PenpotToken): Kind? {
@@ -283,17 +345,17 @@ internal class PenpotComposeGenerator(
 
     /** The properties of each group, which every theme must have, with the same kind. */
     private fun checkGroups(
-        themeTokens: Map<PenpotTheme, List<ThemeToken>>
+        themeTokens: Map<Combination, List<ThemeToken>>
     ): Map<String, Map<String, Kind>> {
         val groups: MutableMap<String, MutableMap<String, Kind>> = sortedMapOf()
-        themeTokens.forEach { (theme, list) ->
+        themeTokens.forEach { (combination, list) ->
             list
                 .groupBy { it.group to it.property }
                 .filterValues { it.size > 1 }
                 .forEach { (key, clashing) ->
                     fail(
                         "The Penpot tokens ${clashing.joinToString { "`${it.token.name}`" }} " +
-                            "of the theme `${theme.name}` have the same Kotlin name " +
+                            "of the themes ${combination.label} have the same Kotlin name " +
                             "`${key.first}.${key.second}`"
                     )
                 }
@@ -303,24 +365,88 @@ internal class PenpotComposeGenerator(
                 if (previous != null && previous != themeToken.kind) {
                     fail(
                         "The Penpot token `${themeToken.token.name}` is a `${previous.kotlinType}`" +
-                            " in a theme and a `${themeToken.kind.kotlinType}` in `${theme.name}`"
+                            " in some themes and a `${themeToken.kind.kotlinType}` in " +
+                            combination.label
                     )
                 }
             }
         }
-        themeTokens.forEach { (theme, list) ->
+        themeTokens.forEach { (combination, list) ->
             val present: Set<Pair<String, String>> = list.map { it.group to it.property }.toSet()
             val missing: List<String> = groups.flatMap { (group, properties) ->
                 properties.keys.filter { (group to it) !in present }.map { "$group.$it" }
             }
             if (missing.isNotEmpty()) {
                 fail(
-                    "The Penpot theme `${theme.name}` has no tokens for " +
+                    "The Penpot themes ${combination.label} have no tokens for " +
                         "${missing.joinToString()}, which other themes have"
                 )
             }
         }
         return groups
+    }
+
+    /** The generated names that must not clash, at the top level and in the composable. */
+    private fun checkNames(groups: Map<String, Map<String, Kind>>) {
+        val topLevel: List<Pair<String, String>> =
+            listOf("${name}Theme" to "the theme", fontsClass to "the font families class") +
+                groups.keys.map { groupClass(it) to "the `$it` token class" } +
+                themeGroups.map { enumName(it) to "the `${it.name}` theme enum" }
+        val composable: List<Pair<String, String>> =
+            listOf("content" to "the content", "fontFamilies" to "the font families") +
+                families.map { (family, parameter) -> parameter to "the `$family` font family" } +
+                themeGroups.map { parameter(it) to "the `${it.name}` theme group" } +
+                groups.keys.map { groupProperty(it).removeSurrounding("`") to "the `$it` tokens" }
+        listOf(topLevel, composable).forEach { names ->
+            names
+                .groupBy({ it.first }, { it.second })
+                .filterValues { it.size > 1 }
+                .forEach { (kotlinName, owners) ->
+                    fail(
+                        "${owners.joinToString(" and ").replaceFirstChar(Char::uppercaseChar)} " +
+                            "have the same Kotlin name `$kotlinName`: rename one in Penpot"
+                    )
+                }
+        }
+    }
+
+    /**
+     * Each token class has one instance per combination of the theme groups that change it, so a
+     * class that only the `Mode` group changes has a `Light` and a `Dark` instance, whatever the
+     * other groups are.
+     */
+    private fun classInstances(
+        group: String,
+        themeTokens: Map<Combination, List<ThemeToken>>,
+    ): ClassInstances {
+        val groupTokens: Map<Combination, List<ThemeToken>> = themeTokens.mapValues { (_, list) ->
+            list.filter { it.group == group }.sortedBy { it.property }
+        }
+        val arguments: Map<Combination, String> = groupTokens.mapValues { (_, list) ->
+            list.joinToString(separator = "") {
+                "    ${it.property} = ${reference(it.token, it.kind)},\n"
+            }
+        }
+        val relevant: List<Int> =
+            themeGroups.indices.filter { index ->
+                combinations.any { first ->
+                    combinations.any { second ->
+                        first.themes.indices.all {
+                            it == index || first.themes[it] == second.themes[it]
+                        } && arguments[first] != arguments[second]
+                    }
+                }
+            }
+        val byRelevantThemes: Map<List<PenpotTheme>, String> =
+            combinations
+                .groupBy { combination -> relevant.map { combination.themes[it] } }
+                .mapValues { (_, list) -> arguments.getValue(list.first()) }
+        return ClassInstances(
+            relevant = relevant,
+            dependsOnFonts =
+                groupTokens.values.any { list -> list.any { dependsOnFonts(it.token) } },
+            arguments = byRelevantThemes,
+        )
     }
 
     // endregion
@@ -333,10 +459,16 @@ internal class PenpotComposeGenerator(
 
     private fun local(group: String): String = "Local${groupClass(group)}"
 
+    private fun enumName(group: ThemeGroup): String =
+        if (group.name.isEmpty()) "${name}ThemeVariant" else "$name${group.name.toPascalName()}"
+
+    private fun parameter(group: ThemeGroup): String =
+        if (group.name.isEmpty()) "variant" else group.name.toCamelName().removeSurrounding("`")
+
     private fun themeEntry(theme: PenpotTheme): String = theme.name.toPascalName()
 
-    private fun instanceName(theme: PenpotTheme, group: String): String =
-        "${themeEntry(theme)}${groupClass(group)}"
+    private fun instanceName(selected: List<PenpotTheme>, group: String): String =
+        selected.joinToString("") { themeEntry(it) }.ifEmpty { "Default" } + groupClass(group)
 
     private fun StringBuilder.appendThemeObject(groups: Map<String, Map<String, Kind>>) {
         imports += listOf(Imports.Composable, Imports.ReadOnlyComposable)
@@ -352,33 +484,62 @@ internal class PenpotComposeGenerator(
         appendLine()
     }
 
-    private fun isLightDark(): Boolean =
+    private fun StringBuilder.appendThemeEnums() {
+        themeGroups.forEach { group ->
+            val what: String =
+                if (group.name.isEmpty()) "The $name themes" else "The $name `${group.name}` themes"
+            appendLine("/** $what, as Penpot names them. */")
+            appendLine("public enum class ${enumName(group)} {")
+            group.themes.forEach { appendLine("    ${themeEntry(it)},") }
+            appendLine("}")
+            appendLine()
+        }
+    }
+
+    private fun ThemeGroup.isLightDark(): Boolean =
         themes.map { it.name.lowercase() }.toSet() == setOf("light", "dark")
 
+    private fun defaultOf(group: ThemeGroup): String {
+        val enum: String = enumName(group)
+        return if (group.isLightDark()) {
+            imports += Imports.IsSystemInDarkTheme
+            val dark: String = themeEntry(group.themes.first { it.name.equals("dark", true) })
+            val light: String = themeEntry(group.themes.first { it.name.equals("light", true) })
+            "if (isSystemInDarkTheme()) $enum.$dark else $enum.$light"
+        } else {
+            "$enum.${themeEntry(group.themes.first())}"
+        }
+    }
+
+    /** A `when` on the [relevant] theme groups, nested, with [leaf] for each selection. */
+    private fun selection(
+        relevant: List<Int>,
+        indent: String,
+        selected: List<PenpotTheme> = emptyList(),
+        leaf: (List<PenpotTheme>) -> String,
+    ): String {
+        val index: Int = relevant.firstOrNull() ?: return leaf(selected)
+        val group: ThemeGroup = themeGroups[index]
+        return buildString {
+            appendLine("when (${parameter(group)}) {")
+            group.themes.forEach { theme ->
+                val branch: String =
+                    selection(relevant.drop(1), "$indent    ", selected + theme, leaf)
+                appendLine("$indent    ${enumName(group)}.${themeEntry(theme)} -> $branch")
+            }
+            append("$indent}")
+        }
+    }
+
     private fun StringBuilder.appendTheme(
-        themeTokens: Map<PenpotTheme, List<ThemeToken>>,
-        groups: Map<String, Map<String, Kind>>,
+        themeTokens: Map<Combination, List<ThemeToken>>,
+        classInstances: Map<String, ClassInstances>,
     ) {
         imports += listOf(Imports.Composable, Imports.CompositionLocalProvider)
-        appendLine("/** The $name themes, as Penpot names them. */")
-        appendLine("public enum class $variantEnum {")
-        themes.forEach { appendLine("    ${themeEntry(it)},") }
-        appendLine("}")
-        appendLine()
-
-        val defaultVariant: String =
-            if (isLightDark()) {
-                imports += Imports.IsSystemInDarkTheme
-                val dark: String = themeEntry(themes.first { it.name.equals("dark", true) })
-                val light: String = themeEntry(themes.first { it.name.equals("light", true) })
-                "if (isSystemInDarkTheme()) $variantEnum.$dark else $variantEnum.$light"
-            } else {
-                "$variantEnum.${themeEntry(themes.first())}"
-            }
-
+        val parameters: String = themeGroups.joinToString(" and ") { "[${parameter(it)}]" }
         appendLine("/**")
         appendLine(
-            " * Provides the $name tokens of [variant] to [content], read with `${name}Theme`."
+            " * Provides the $name tokens of $parameters to [content], read with `${name}Theme`."
         )
         if (families.isNotEmpty()) {
             appendLine(" *")
@@ -395,7 +556,9 @@ internal class PenpotComposeGenerator(
             imports += Imports.FontFamily
             appendLine("    $parameter: FontFamily,")
         }
-        appendLine("    variant: $variantEnum = $defaultVariant,")
+        themeGroups.forEach { group ->
+            appendLine("    ${parameter(group)}: ${enumName(group)} = ${defaultOf(group)},")
+        }
         appendLine("    content: @Composable () -> Unit,")
         appendLine(") {")
         if (families.isNotEmpty()) {
@@ -407,39 +570,31 @@ internal class PenpotComposeGenerator(
             appendLine("        $fontsClass($arguments)")
             appendLine("    }")
         }
-        groups.keys.forEach { group ->
-            val dependsOnFonts: Boolean =
-                themeTokens.values.any { list ->
-                    list.any { it.group == group && dependsOnFonts(it.token) }
-                }
+        classInstances.forEach { (group, instances) ->
             val local: String = groupProperty(group).removeSurrounding("`")
-            if (dependsOnFonts) {
+            val type: String = groupClass(group)
+            if (instances.dependsOnFonts) {
                 imports += Imports.Remember
-                appendLine(
-                    "    val $local: ${groupClass(group)} = remember(variant, fontFamilies) {"
-                )
-                appendLine("        when (variant) {")
-                themes.forEach { theme ->
-                    val instance: String =
-                        instanceName(theme, group).replaceFirstChar(Char::lowercaseChar)
-                    appendLine(
-                        "            $variantEnum.${themeEntry(theme)} -> $instance(fontFamilies)"
-                    )
-                }
-                appendLine("        }")
+                val keys: String =
+                    (instances.relevant.map { parameter(themeGroups[it]) } + "fontFamilies")
+                        .joinToString()
+                val value: String =
+                    selection(instances.relevant, indent = "        ") { selected ->
+                        val function: String =
+                            instanceName(selected, group).replaceFirstChar(Char::lowercaseChar)
+                        "$function(fontFamilies)"
+                    }
+                appendLine("    val $local: $type = remember($keys) {")
+                appendLine("        $value")
                 appendLine("    }")
             } else {
-                appendLine("    val $local: ${groupClass(group)} = when (variant) {")
-                themes.forEach { theme ->
-                    appendLine(
-                        "        $variantEnum.${themeEntry(theme)} -> ${instanceName(theme, group)}"
-                    )
-                }
-                appendLine("    }")
+                val value: String =
+                    selection(instances.relevant, indent = "    ") { instanceName(it, group) }
+                appendLine("    val $local: $type = $value")
             }
         }
         appendLine("    CompositionLocalProvider(")
-        groups.keys.forEach { group ->
+        classInstances.keys.forEach { group ->
             appendLine(
                 "        ${local(group)} provides ${groupProperty(group).removeSurrounding("`")},"
             )
@@ -468,30 +623,16 @@ internal class PenpotComposeGenerator(
         }
     }
 
-    private fun StringBuilder.appendInstances(
-        themeTokens: Map<PenpotTheme, List<ThemeToken>>,
-        groups: Map<String, Map<String, Kind>>,
-    ) {
-        themeTokens.forEach { (theme, list) ->
-            groups.keys.forEach { group ->
-                val groupTokens: List<ThemeToken> =
-                    list.filter { it.group == group }.sortedBy { it.property }
-                val dependsOnFonts: Boolean = groupTokens.any { dependsOnFonts(it.token) }
-                val instance: String = instanceName(theme, group)
-                val arguments: String =
-                    groupTokens.joinToString(separator = "") {
-                        "    ${it.property} = ${reference(it.token, it.kind)},\n"
-                    }
-                if (dependsOnFonts) {
+    private fun StringBuilder.appendInstances(classInstances: Map<String, ClassInstances>) {
+        classInstances.forEach { (group, instances) ->
+            instances.arguments.forEach { (selected, arguments) ->
+                val type: String = groupClass(group)
+                val instance: String = instanceName(selected, group)
+                if (instances.dependsOnFonts) {
                     val function: String = instance.replaceFirstChar(Char::lowercaseChar)
-                    appendLine(
-                        "private fun $function(fonts: $fontsClass): ${groupClass(group)} = " +
-                            "${groupClass(group)}("
-                    )
+                    appendLine("private fun $function(fonts: $fontsClass): $type = $type(")
                 } else {
-                    appendLine(
-                        "private val $instance: ${groupClass(group)} = ${groupClass(group)}("
-                    )
+                    appendLine("private val $instance: $type = $type(")
                 }
                 append(arguments)
                 appendLine(")")
@@ -627,11 +768,13 @@ internal class PenpotComposeGenerator(
                     "The Penpot token `${from.name}` of `${from.set}` has the expression " +
                         "`$text`, and only plain references, as `{color.primary}`, are supported"
                 )
-        val themesWithSet: List<PenpotTheme> = themes.filter { from.set in it.sets }
         val orders: List<List<String>> =
-            themesWithSet
-                .map { theme ->
-                    tokens.sets.keys.filter { it in theme.sourceSets || it in theme.sets }
+            combinations
+                .filter { from.set in it.sets }
+                .map { combination ->
+                    tokens.sets.keys.filter {
+                        it in combination.sourceSets || it in combination.sets
+                    }
                 }
                 .ifEmpty { listOf(tokens.sets.keys.toList()) }
         val candidates: Set<PenpotToken> =
@@ -861,10 +1004,10 @@ internal class PenpotComposeGenerator(
 
     private fun StringBuilder.appendMaterial3(
         material3: PenpotMaterial3Config,
-        themeTokens: Map<PenpotTheme, List<ThemeToken>>,
+        themeTokens: Map<Combination, List<ThemeToken>>,
     ) {
         imports += Imports.MaterialTheme
-        val reference: List<ThemeToken> = themeTokens.getValue(themes.first())
+        val reference: List<ThemeToken> = themeTokens.getValue(combinations.first())
         val colors: Map<String, Slot> =
             slots("color", Material3ColorSlots, material3.colors, reference) {
                 it.kind == Kind.Color
@@ -878,63 +1021,66 @@ internal class PenpotComposeGenerator(
                 it.kind == Kind.Dp && it.token.type == "borderRadius"
             }
         fun Slot.read(): String = "${group.toCamelName().removeSurrounding("`")}.$property"
+        fun Map<String, Slot>.keys(): String =
+            values.map { it.group.toCamelName().removeSurrounding("`") }.distinct().joinToString()
 
+        // The token groups can be `typography` or `shapes` too, so these names are prefixed.
         val arguments: MutableList<String> = mutableListOf()
         if (colors.isNotEmpty()) {
-            imports += listOf(Imports.LightColorScheme, Imports.DarkColorScheme, Imports.Remember)
-            val groups: String =
-                colors.values
-                    .map { it.group.toCamelName().removeSurrounding("`") }
-                    .distinct()
-                    .joinToString()
-            appendLine("        val colorScheme = remember(variant, $groups) {")
-            appendLine("            when (variant) {")
-            themes.forEach { theme ->
-                val scheme: String =
-                    if (theme.name.contains("dark", ignoreCase = true)) "darkColorScheme"
-                    else "lightColorScheme"
-                appendLine("                $variantEnum.${themeEntry(theme)} ->")
-                appendLine("                    $scheme(")
-                colors.forEach { (slot, source) ->
-                    appendLine("                        $slot = ${source.read()},")
-                }
-                appendLine("                    )")
+            imports += listOf(Imports.LightColorScheme, Imports.Remember)
+            val darkThemes: List<Pair<ThemeGroup, PenpotTheme>> = themeGroups.flatMap { group ->
+                group.themes
+                    .filter { it.name.contains("dark", ignoreCase = true) }
+                    .map { group to it }
             }
-            appendLine("            }")
+            val isDark: String =
+                darkThemes.joinToString(" || ") { (group, theme) ->
+                    "${parameter(group)} == ${enumName(group)}.${themeEntry(theme)}"
+                }
+            val keys: String =
+                (darkThemes.map { parameter(it.first) }.distinct() + colors.keys()).joinToString()
+            fun StringBuilder.appendScheme(scheme: String, indent: String) {
+                appendLine("$indent$scheme(")
+                colors.forEach { (slot, source) ->
+                    appendLine("$indent    $slot = ${source.read()},")
+                }
+                appendLine("$indent)")
+            }
+            appendLine("        val materialColorScheme = remember($keys) {")
+            if (darkThemes.isEmpty()) {
+                appendScheme("lightColorScheme", indent = "            ")
+            } else {
+                imports += Imports.DarkColorScheme
+                appendLine("            if ($isDark) {")
+                appendScheme("darkColorScheme", indent = "                ")
+                appendLine("            } else {")
+                appendScheme("lightColorScheme", indent = "                ")
+                appendLine("            }")
+            }
             appendLine("        }")
-            arguments += "colorScheme = colorScheme"
+            arguments += "colorScheme = materialColorScheme"
         }
         if (typography.isNotEmpty()) {
             imports += listOf(Imports.Typography, Imports.Remember)
-            val groups: String =
-                typography.values
-                    .map { it.group.toCamelName().removeSurrounding("`") }
-                    .distinct()
-                    .joinToString()
-            appendLine("        val typography = remember($groups) {")
+            appendLine("        val materialTypography = remember(${typography.keys()}) {")
             appendLine("            Typography(")
             typography.forEach { (slot, source) ->
                 appendLine("                $slot = ${source.read()},")
             }
             appendLine("            )")
             appendLine("        }")
-            arguments += "typography = typography"
+            arguments += "typography = materialTypography"
         }
         if (shapes.isNotEmpty()) {
             imports += listOf(Imports.Shapes, Imports.RoundedCornerShape, Imports.Remember)
-            val groups: String =
-                shapes.values
-                    .map { it.group.toCamelName().removeSurrounding("`") }
-                    .distinct()
-                    .joinToString()
-            appendLine("        val shapes = remember($groups) {")
+            appendLine("        val materialShapes = remember(${shapes.keys()}) {")
             appendLine("            Shapes(")
             shapes.forEach { (slot, source) ->
                 appendLine("                $slot = RoundedCornerShape(${source.read()}),")
             }
             appendLine("            )")
             appendLine("        }")
-            arguments += "shapes = shapes"
+            arguments += "shapes = materialShapes"
         }
         appendLine("        MaterialTheme(${arguments.joinToString()}) { content() }")
     }

@@ -30,17 +30,6 @@ hubdle {
                 }
             }
 
-            common {
-                main {
-                    dependencies {
-                        implementation(compose.runtime)
-                        implementation(compose.foundation)
-                        implementation(compose.ui)
-                        implementation(compose.material3)
-                    }
-                }
-            }
-
             jvm()
         }
     }

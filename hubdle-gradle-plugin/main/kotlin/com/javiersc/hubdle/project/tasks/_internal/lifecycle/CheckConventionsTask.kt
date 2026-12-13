@@ -1,8 +1,7 @@
 package com.javiersc.hubdle.project.tasks._internal.lifecycle
 
 import com.javiersc.gradle.properties.extensions.getBooleanProperty
-import com.javiersc.hubdle.project.extensions._internal.getHubdleExtension
-import com.javiersc.hubdle.project.extensions.config.binary.compatibility.validator.HubdleConfigBinaryCompatibilityValidatorExtension
+import com.javiersc.hubdle.project.extensions.config.binary.compatibility.validator.hubdleBinaryCompatibilityValidator
 import com.javiersc.hubdle.project.tasks.HubdleTask
 import java.io.File
 import javax.inject.Inject
@@ -101,14 +100,7 @@ constructor(objects: ObjectFactory, layout: ProjectLayout) : DefaultTask(), Hubd
                 project.tasks.register<CheckConventionsTask>(NAME) {
                     sourceDirectories.set(project.sourceDirectories())
                     binaryCompatibilityValidatorEnabled.set(
-                        project.provider {
-                            project
-                                .getHubdleExtension<
-                                    HubdleConfigBinaryCompatibilityValidatorExtension
-                                >()
-                                .isFullEnabled
-                                .get()
-                        }
+                        project.hubdleBinaryCompatibilityValidator.isFullEnabled
                     )
                 }
 

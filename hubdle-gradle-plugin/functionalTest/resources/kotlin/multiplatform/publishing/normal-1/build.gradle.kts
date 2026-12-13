@@ -8,7 +8,11 @@ version = "9.8.3-alpha.4"
 
 hubdle {
     config {
-        publishing()
+        publishing {
+            mavenCentral { //
+                isEnabled.set(false)
+            }
+        }
 
         versioning {
             isEnabled.set(false)

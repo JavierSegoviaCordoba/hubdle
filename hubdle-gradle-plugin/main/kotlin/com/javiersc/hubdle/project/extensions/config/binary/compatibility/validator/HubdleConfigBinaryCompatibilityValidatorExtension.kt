@@ -44,6 +44,10 @@ constructor(project: Project) : HubdleConfigurableExtension(project) {
     }
 }
 
+internal val Project.hubdleBinaryCompatibilityValidator:
+    HubdleConfigBinaryCompatibilityValidatorExtension
+    get() = getHubdleExtension()
+
 internal val HubdleEnableableExtension.hubdleBinaryCompatibilityValidator:
     HubdleConfigBinaryCompatibilityValidatorExtension
     get() = getHubdleExtension()

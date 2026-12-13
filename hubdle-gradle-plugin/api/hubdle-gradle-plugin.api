@@ -691,6 +691,7 @@ public class com/javiersc/hubdle/project/extensions/config/publishing/HubdleConf
 	public fun <init> (Lorg/gradle/api/Project;)V
 	public final fun getGradlePortal ()Lcom/javiersc/hubdle/project/extensions/config/publishing/gradle/portal/HubdleConfigPublishingGradlePortalExtension;
 	public final fun getMaven ()Lcom/javiersc/hubdle/project/extensions/config/publishing/maven/HubdleConfigPublishingMavenExtension;
+	public final fun getMavenCentral ()Lcom/javiersc/hubdle/project/extensions/config/publishing/maven/central/HubdleConfigPublishingMavenCentralExtension;
 	public final fun getPublishNonSemver ()Lorg/gradle/api/provider/Property;
 	public final fun getSigning ()Lcom/javiersc/hubdle/project/extensions/config/publishing/signing/HubdleConfigPublishingSigningExtension;
 	public final fun gradlePortal (Lorg/gradle/api/Action;)V
@@ -698,6 +699,8 @@ public class com/javiersc/hubdle/project/extensions/config/publishing/HubdleConf
 	public fun isEnabled ()Lorg/gradle/api/provider/Property;
 	public final fun maven (Lorg/gradle/api/Action;)V
 	public static synthetic fun maven$default (Lcom/javiersc/hubdle/project/extensions/config/publishing/HubdleConfigPublishingExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
+	public final fun mavenCentral (Lorg/gradle/api/Action;)V
+	public static synthetic fun mavenCentral$default (Lcom/javiersc/hubdle/project/extensions/config/publishing/HubdleConfigPublishingExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
 	public final fun publishNonSemver (Z)V
 	public final fun signing (Lorg/gradle/api/Action;)V
 	public static synthetic fun signing$default (Lcom/javiersc/hubdle/project/extensions/config/publishing/HubdleConfigPublishingExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
@@ -709,9 +712,13 @@ public final class com/javiersc/hubdle/project/extensions/config/publishing/Hubd
 	public static final field sign Ljava/lang/String;
 }
 
-public class com/javiersc/hubdle/project/extensions/config/publishing/gradle/portal/HubdleConfigPublishingGradlePortalExtension : com/javiersc/hubdle/project/extensions/apis/HubdleEnableableExtension {
+public abstract class com/javiersc/hubdle/project/extensions/config/publishing/HubdleConfigPublishingRepositoryExtension : com/javiersc/hubdle/project/extensions/apis/HubdleEnableableExtension {
 	public fun <init> (Lorg/gradle/api/Project;)V
 	public fun isEnabled ()Lorg/gradle/api/provider/Property;
+}
+
+public class com/javiersc/hubdle/project/extensions/config/publishing/gradle/portal/HubdleConfigPublishingGradlePortalExtension : com/javiersc/hubdle/project/extensions/config/publishing/HubdleConfigPublishingRepositoryExtension {
+	public fun <init> (Lorg/gradle/api/Project;)V
 }
 
 public class com/javiersc/hubdle/project/extensions/config/publishing/maven/HubdleConfigPublishingMavenExtension : com/javiersc/hubdle/project/extensions/apis/HubdleEnableableExtension {
@@ -766,6 +773,10 @@ public final class com/javiersc/hubdle/project/extensions/config/publishing/mave
 	public static final field scmDeveloperConnection Ljava/lang/String;
 	public static final field scmUrl Ljava/lang/String;
 	public static final field url Ljava/lang/String;
+}
+
+public class com/javiersc/hubdle/project/extensions/config/publishing/maven/central/HubdleConfigPublishingMavenCentralExtension : com/javiersc/hubdle/project/extensions/config/publishing/HubdleConfigPublishingRepositoryExtension {
+	public fun <init> (Lorg/gradle/api/Project;)V
 }
 
 public class com/javiersc/hubdle/project/extensions/config/publishing/signing/HubdleConfigPublishingSigningExtension : com/javiersc/hubdle/project/extensions/apis/HubdleConfigurableExtension {

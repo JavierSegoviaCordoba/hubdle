@@ -5,6 +5,7 @@ import hubdle
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.collections.shouldContainExactly
+import io.kotest.matchers.collections.shouldNotContain
 import io.kotest.matchers.shouldBe
 import java.net.URI
 import kotlin.test.Test
@@ -220,6 +221,51 @@ internal class KotlinJvmPublishingTest : GradleProjectTest() {
                 .getByName("publishMavenPublicationToMavenLocalRandomRepository")
                 .mustRunAfterNames
                 .shouldContain("signMavenPublication")
+        }
+    }
+
+    @Test
+    fun `publish to maven central 1`() {
+        gradleProjectTest(sandboxPath = SANDBOX_PATH, name = "sandbox-project") {
+            version = "9.8.3-alpha.4"
+
+            pluginManager.apply("com.javiersc.hubdle")
+            hubdle { hubdle ->
+                hubdle.config { config ->
+                    config.publishing()
+                    config.versioning { versioning -> versioning.isEnabled.set(false) }
+                }
+                hubdle.kotlin { kotlin -> kotlin.jvm() }
+            }
+
+            project.evaluate()
+
+            repositoryNames.shouldContain("mavenCentral")
+        }
+    }
+
+    @Test
+    fun `publish without maven central 1`() {
+        gradleProjectTest(sandboxPath = SANDBOX_PATH, name = "sandbox-project") {
+            version = "9.8.3-alpha.4"
+
+            pluginManager.apply("com.javiersc.hubdle")
+            hubdle { hubdle ->
+                hubdle.config { config ->
+                    config.publishing { publishing ->
+                        publishing.mavenCentral { mavenCentral ->
+                            mavenCentral.isEnabled.set(false)
+                        }
+                    }
+                    config.versioning { versioning -> versioning.isEnabled.set(false) }
+                }
+                hubdle.kotlin { kotlin -> kotlin.jvm() }
+            }
+
+            project.evaluate()
+
+            repositoryNames.shouldNotContain("mavenCentral")
+            tasks.names.filter { name: String -> name.contains("MavenCentral") }.shouldBeEmpty()
         }
     }
 

@@ -9,6 +9,9 @@ version = "1.0.0.1+abc"
 hubdle {
     config {
         publishing {
+            mavenCentral { //
+                isEnabled.set(false)
+            }
             maven {
                 repositories { //
                     mavenLocalTest()

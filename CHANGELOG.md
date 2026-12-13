@@ -39,6 +39,8 @@
   `integrationTest` and `functionalTest`, as the Gradle conventions, so the Gradle TestKit
   `functionalTest` source set uses the `functionalTest` directory, and Kover excludes them from the
   coverage
+- `addChangelogItem --renovateCommitTable` reads the latest Renovate commit with the Git CLI instead
+  of JGit, so Hubdle does not depend on JGit
 
 ### Deprecated
 

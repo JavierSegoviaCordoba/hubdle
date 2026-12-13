@@ -4,13 +4,9 @@ import com.javiersc.hubdle.project.extensions.config.documentation.changelog._in
 import com.javiersc.hubdle.project.extensions.config.documentation.changelog._internal.fromString
 import com.javiersc.kotlin.stdlib.isNotNullNorEmpty
 import com.javiersc.kotlin.stdlib.or
+import java.io.ByteArrayOutputStream
 import java.io.File
 import javax.inject.Inject
-import org.eclipse.jgit.api.Git
-import org.eclipse.jgit.lib.Constants
-import org.eclipse.jgit.lib.Repository
-import org.eclipse.jgit.revwalk.RevCommit
-import org.eclipse.jgit.storage.file.FileRepositoryBuilder
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.ProjectLayout
 import org.gradle.api.file.RegularFileProperty
@@ -27,11 +23,18 @@ import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
 import org.gradle.api.tasks.options.Option
 import org.gradle.kotlin.dsl.property
+import org.gradle.process.ExecOperations
+import org.gradle.process.ExecSpec
 
 @CacheableTask
 public open class AddChangelogItemTask
 @Inject
-constructor(rootDir: File, objects: ObjectFactory, layout: ProjectLayout) : DefaultTask() {
+constructor(
+    rootDir: File,
+    objects: ObjectFactory,
+    layout: ProjectLayout,
+    private val execOperations: ExecOperations,
+) : DefaultTask() {
 
     @Input
     @Option(option = "added", description = "Add an item to the `added` section")
@@ -113,7 +116,7 @@ constructor(rootDir: File, objects: ObjectFactory, layout: ProjectLayout) : Defa
         setupSection("### Removed", removed.orNull)
         setupSection("### Fixed", fixed.orNull)
         setupSection("### Updated", updated.orNull)
-        setupRenovate()
+        setupRenovate(execOperations)
     }
 
     public companion object {
@@ -129,14 +132,15 @@ private fun AddChangelogItemTask.setupSection(header: String, item: String?) {
     }
 }
 
-private fun AddChangelogItemTask.setupRenovate() {
+private fun AddChangelogItemTask.setupRenovate(execOperations: ExecOperations) {
     val rootDir: File = rootDir.get().asFile
 
     val dependenciesFromPullRequest: List<String> =
         dependenciesFromRenovatePullRequestBody(rootDir, renovate.orNull, renovatePath.orNull)
 
     val dependenciesFromCommit: List<String> =
-        if (renovateCommitTable.get()) dependenciesFromRenovateCommit(rootDir) else emptyList()
+        if (renovateCommitTable.get()) dependenciesFromRenovateCommit(rootDir, execOperations)
+        else emptyList()
 
     val updatedLabel = "### Updated"
 
@@ -246,22 +250,13 @@ private fun dependenciesFromRenovatePullRequestBody(
         .toList()
 }
 
-private fun dependenciesFromRenovateCommit(rootDir: File): List<String> {
-    val repository: Repository =
-        FileRepositoryBuilder().readEnvironment().findGitDir(rootDir).setMustExist(true).build()
+private fun dependenciesFromRenovateCommit(
+    rootDir: File,
+    execOperations: ExecOperations,
+): List<String> {
+    val latestCommitMessage: String = latestRenovateCommitMessage(rootDir, execOperations)
 
-    val head = repository.resolve(Constants.HEAD).name
-
-    val commits: List<RevCommit> =
-        Git(repository).log().add(repository.resolve(head)).call().toList()
-
-    val latestCommit: RevCommit = commits.first { commit ->
-        listOf("datasource", "package", "from", "to").all { keyword ->
-            keyword in commit.fullMessage
-        }
-    }
-
-    return latestCommit.fullMessage
+    return latestCommitMessage
         .lines()
         .dropWhile { it.startsWith("| ----").not() }
         .drop(1)
@@ -272,6 +267,30 @@ private fun dependenciesFromRenovateCommit(rootDir: File): List<String> {
         }
         .distinct()
 }
+
+/**
+ * The message of the latest commit with the Renovate dependencies table, the one with every
+ * [RenovateCommitKeywords], read with the Git CLI.
+ */
+private fun latestRenovateCommitMessage(rootDir: File, execOperations: ExecOperations): String {
+    val output = ByteArrayOutputStream()
+    execOperations.exec { spec: ExecSpec ->
+        spec.workingDir = rootDir
+        spec.commandLine(
+            listOf("git", "log", "-1", "--format=%B", "--all-match") +
+                RenovateCommitKeywords.map { keyword: String -> "--grep=$keyword" }
+        )
+        spec.standardOutput = output
+    }
+    val message: String = output.toString(Charsets.UTF_8)
+    check(message.isNotBlank()) {
+        "There is no commit with the Renovate dependencies table, the one with " +
+            RenovateCommitKeywords.joinToString { keyword: String -> "`$keyword`" }
+    }
+    return message
+}
+
+private val RenovateCommitKeywords: List<String> = listOf("datasource", "package", "from", "to")
 
 private val String.module: String
     get() =

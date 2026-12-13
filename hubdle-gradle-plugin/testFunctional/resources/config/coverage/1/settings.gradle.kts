@@ -7,9 +7,3 @@ plugins { //
 hubdleSettings { //
     coverage()
 }
-
-dependencyResolutionManagement {
-    repositories { //
-        mavenLocalTest()
-    }
-}

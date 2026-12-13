@@ -71,6 +71,8 @@
   set directories
 - `checkApi` and `dumpApi` tasks, use `checkKotlinAbi` and `updateKotlinAbi` instead
 - `org.jetbrains.kotlinx.binary-compatibility-validator` plugin from the version catalog
+- `testDependsOnPublishToMavenLocalTestFrom`, which was not compatible with the Gradle Isolated
+  Projects, use `gradle { testKit() }` in the projects that a Gradle plugin depends on instead
 
 ### Updated
 

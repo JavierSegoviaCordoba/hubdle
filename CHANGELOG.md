@@ -16,6 +16,11 @@
   target
 - The `hubdle.catalog.file` Gradle property, the path of a `hubdle` version catalog TOML file that
   the settings plugin uses instead of downloading `com.javiersc.hubdle:hubdle-version-catalog`
+- `gradle { plugin { } }` applies the Gradle Plugin Compatibility plugin, so each plugin declares
+  its compatibility with the configuration cache and Isolated Projects in `gradlePlugin { }`, as
+  `compatibility { features { configurationCache = true } }`
+- The Hubdle plugins declare that they are compatible with the configuration cache and Isolated
+  Projects
 
 ### Changed
 

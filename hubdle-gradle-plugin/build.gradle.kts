@@ -5,7 +5,13 @@ import com.javiersc.hubdle.logic.kotlinVersion
 import com.javiersc.hubdle.logic.mapKotlinVersion
 import kotlin.jvm.optionals.getOrNull
 import org.gradle.api.provider.Provider
+import org.gradle.plugin.compatibility.compatibility
 import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
+
+// TODO: remove when Hubdle builds itself with a version whose `gradle { plugin { } }` applies it
+plugins { //
+    id("org.gradle.plugin-compatibility")
+}
 
 hubdle {
     config {
@@ -49,6 +55,12 @@ hubdle {
                         description = "Easy setup for projects or settings"
                         implementationClass = "com.javiersc.hubdle.HubdlePlugin"
                         tags.set(listOf("hubdle"))
+                        compatibility {
+                            features {
+                                configurationCache = true
+                                isolatedProjects = true
+                            }
+                        }
                     }
                     create("hubdle project") {
                         id = "com.javiersc.hubdle.project"
@@ -56,6 +68,12 @@ hubdle {
                         description = "Easy setup for each kind of project"
                         implementationClass = "com.javiersc.hubdle.project.HubdleProjectPlugin"
                         tags.set(listOf("hubdle-project"))
+                        compatibility {
+                            features {
+                                configurationCache = true
+                                isolatedProjects = true
+                            }
+                        }
                     }
                     create("hubdle settings") {
                         id = "com.javiersc.hubdle.settings"
@@ -63,6 +81,12 @@ hubdle {
                         description = "Easy settings setup"
                         implementationClass = "com.javiersc.hubdle.settings.HubdleSettingsPlugin"
                         tags.set(listOf("hubdle-settings"))
+                        compatibility {
+                            features {
+                                configurationCache = true
+                                isolatedProjects = true
+                            }
+                        }
                     }
                 }
             }

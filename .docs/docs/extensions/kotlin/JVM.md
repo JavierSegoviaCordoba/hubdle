@@ -110,3 +110,33 @@ hubdle {
   `functionalTest { }` configures them.
 - The tests get the repository and the version from the `com.autonomousapps.plugin-under-test.repo`
   and `com.autonomousapps.plugin-under-test.version` system properties.
+
+`gradle { plugin { } }` also applies the
+[Gradle Plugin Compatibility plugin](https://github.com/gradle/gradle-plugin-compatibility-plugin),
+so each plugin can declare which Gradle features it supports. The Gradle Plugin Portal shows them,
+and publishing a plugin without them is deprecated:
+
+```kotlin
+import org.gradle.plugin.compatibility.compatibility
+
+hubdle {
+    gradle {
+        plugin {
+            gradlePlugin {
+                plugins {
+                    create("example") {
+                        id = "com.example"
+                        implementationClass = "com.example.ExampleGradlePlugin"
+                        compatibility {
+                            features {
+                                configurationCache = true
+                                isolatedProjects = true
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+```

@@ -15,6 +15,7 @@ import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.publish.maven.MavenPublication
 import org.gradle.kotlin.dsl.the
 import org.gradle.kotlin.dsl.withType
+import org.gradle.plugin.compatibility.compatibility
 import org.gradle.plugin.devel.GradlePluginDevelopmentExtension
 import org.gradle.plugin.devel.PluginDeclaration
 import org.gradle.plugin.devel.tasks.ValidatePlugins
@@ -39,6 +40,47 @@ internal class GradleTest : GradleProjectTest() {
             project.evaluate()
 
             remotePublishingNames.shouldBeEmpty()
+        }
+    }
+
+    @Test
+    fun `gradle plugin compatibility 1`() {
+        gradleProjectTest(name = "sandbox") {
+            pluginManager.apply("com.javiersc.hubdle")
+            hubdle { hubdle ->
+                hubdle.config { config ->
+                    config.format { format -> format.isEnabled.set(false) }
+                    config.versioning { versioning -> versioning.isEnabled.set(false) }
+                }
+                hubdle.gradle { gradle ->
+                    gradle.plugin { plugin ->
+                        plugin.gradlePlugin { gradlePlugin ->
+                            gradlePlugin.plugins.create("sandbox") { declaration ->
+                                declaration.id = "com.example.sandbox"
+                                declaration.implementationClass = "com.example.SandboxPlugin"
+                                declaration.compatibility { compatibility ->
+                                    compatibility.features { features ->
+                                        features.configurationCache.set(true)
+                                        features.isolatedProjects.set(true)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                hubdle.kotlin { kotlin -> kotlin.jvm() }
+            }
+
+            project.evaluate()
+
+            pluginManager.hasPlugin("org.gradle.plugin-compatibility").shouldBeTrue()
+            the<GradlePluginDevelopmentExtension>().plugins.getByName("sandbox").compatibility {
+                compatibility ->
+                compatibility.features { features ->
+                    features.configurationCache.get().shouldBeTrue()
+                    features.isolatedProjects.get().shouldBeTrue()
+                }
+            }
         }
     }
 

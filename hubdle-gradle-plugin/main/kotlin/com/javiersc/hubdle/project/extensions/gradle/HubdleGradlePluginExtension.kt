@@ -73,6 +73,10 @@ public open class HubdleGradlePluginExtension @Inject constructor(project: Proje
 
     override fun Project.defaultConfiguration() {
         applicablePlugin(scope = Scope.CurrentProject, pluginId = PluginId.JavaGradlePlugin)
+        applicablePlugin(
+            scope = Scope.CurrentProject,
+            pluginId = PluginId.GradlePluginCompatibility,
+        )
         applicablePlugin(scope = Scope.CurrentProject, pluginId = PluginId.MavenPublish)
         applicablePlugin(scope = Scope.CurrentProject, pluginId = PluginId.AutonomousappsTestkit)
 

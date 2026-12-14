@@ -14,6 +14,10 @@ hubdle {
 
     gradle {
         plugin {
+            compatibility {
+                configurationCache()
+                isolatedProjects()
+            }
             gradlePlugin {
                 plugins {
                     create("example") {

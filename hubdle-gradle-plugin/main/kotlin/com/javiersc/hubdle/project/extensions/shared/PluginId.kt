@@ -11,6 +11,7 @@ public enum class PluginId(public val id: String) {
     DiffplugSpotless("com.diffplug.spotless"),
     GradleApplication("org.gradle.application"),
     GradleJava("org.gradle.java"),
+    GradlePluginCompatibility("org.gradle.plugin-compatibility"),
     GradlePluginPublish("com.gradle.plugin-publish"),
     GradleSigning("org.gradle.signing"),
     GradleVersionCatalog("version-catalog"),

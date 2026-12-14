@@ -30,11 +30,15 @@ import javax.inject.Inject
 import org.gradle.api.Action
 import org.gradle.api.Project
 import org.gradle.api.Task
+import org.gradle.api.model.ObjectFactory
 import org.gradle.api.provider.Property
 import org.gradle.api.tasks.SourceSet
 import org.gradle.api.tasks.SourceSetContainer
 import org.gradle.kotlin.dsl.dependencies
+import org.gradle.kotlin.dsl.newInstance
+import org.gradle.kotlin.dsl.property
 import org.gradle.kotlin.dsl.withType
+import org.gradle.plugin.compatibility.compatibility
 import org.gradle.plugin.devel.GradlePluginDevelopmentExtension
 import org.gradle.plugin.devel.tasks.ValidatePlugins
 import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
@@ -52,6 +56,37 @@ public open class HubdleGradlePluginExtension @Inject constructor(project: Proje
     @HubdleDslMarker
     public fun extendedGradle(extendedGradle: Boolean) {
         this.extendedGradle.set(extendedGradle)
+    }
+
+    /**
+     * The Gradle features every plugin of this project declares its compatibility with, shown in
+     * the Gradle Plugin Portal. A plugin can override them in its own `compatibility { }`.
+     */
+    public val compatibility: Compatibility = project.objects.newInstance()
+
+    @HubdleDslMarker
+    public fun compatibility(action: Action<Compatibility>) {
+        action.execute(compatibility)
+    }
+
+    @HubdleDslMarker
+    public open class Compatibility @Inject constructor(objects: ObjectFactory) {
+
+        /** Whether the plugins are compatible with the configuration cache, unknown by default. */
+        public val configurationCache: Property<Boolean> = objects.property()
+
+        @HubdleDslMarker
+        public fun configurationCache(value: Boolean = true) {
+            configurationCache.set(value)
+        }
+
+        /** Whether the plugins are compatible with Isolated Projects, unknown by default. */
+        public val isolatedProjects: Property<Boolean> = objects.property()
+
+        @HubdleDslMarker
+        public fun isolatedProjects(value: Boolean = true) {
+            isolatedProjects.set(value)
+        }
     }
 
     public val compilerPluginDevKit: HubdleGradlePluginDevKitExtension
@@ -73,6 +108,10 @@ public open class HubdleGradlePluginExtension @Inject constructor(project: Proje
 
     override fun Project.defaultConfiguration() {
         applicablePlugin(scope = Scope.CurrentProject, pluginId = PluginId.JavaGradlePlugin)
+        applicablePlugin(
+            scope = Scope.CurrentProject,
+            pluginId = PluginId.GradlePluginCompatibility,
+        )
         applicablePlugin(scope = Scope.CurrentProject, pluginId = PluginId.MavenPublish)
         applicablePlugin(scope = Scope.CurrentProject, pluginId = PluginId.AutonomousappsTestkit)
 
@@ -126,7 +165,23 @@ public open class HubdleGradlePluginExtension @Inject constructor(project: Proje
             }
         )
 
+        lazyConfigurable { configureCompatibility() }
+
         configurableGradlePortalPublishing()
+    }
+
+    /** A plugin's own `compatibility { features { } }` overrides the project's. */
+    private fun Project.configureCompatibility() {
+        configure<GradlePluginDevelopmentExtension> {
+            plugins.configureEach { declaration ->
+                declaration.compatibility { declarationCompatibility ->
+                    declarationCompatibility.features { features ->
+                        features.configurationCache.convention(compatibility.configurationCache)
+                        features.isolatedProjects.convention(compatibility.isolatedProjects)
+                    }
+                }
+            }
+        }
     }
 
     private fun Project.configureFunctionalTest() {

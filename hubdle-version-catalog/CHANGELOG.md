@@ -26,6 +26,10 @@
 
 ### Updated
 
+- `org.jetbrains.kotlin.compiler.plugin.devkit.gradle-plugin:org.jetbrains.kotlin.compiler.plugin.devkit.gradle-plugin.gradle.plugin -> 0.2.1`
+- `org.jetbrains.kotlin.compiler.plugin.devkit.compiler-plugin:org.jetbrains.kotlin.compiler.plugin.devkit.compiler-plugin.gradle.plugin -> 0.2.1`
+- `org.jetbrains.kotlin.compiler.plugin.devkit.compiler-library:org.jetbrains.kotlin.compiler.plugin.devkit.compiler-library.gradle.plugin -> 0.2.1`
+- `org.jetbrains.kotlin.compiler.plugin.devkit:org.jetbrains.kotlin.compiler.plugin.devkit.gradle.plugin -> 0.2.1`
 - `com.javiersc.hubdle:com.javiersc.hubdle.gradle.plugin -> 0.24.0`
 
 ## [0.16.1] - 2026-12-13

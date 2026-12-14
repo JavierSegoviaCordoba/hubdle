@@ -83,7 +83,11 @@ public open class HubdleConfigPublishingExtension @Inject constructor(project: P
 }
 
 internal val Project.isSignificantSemver: Boolean
-    get() = GradleVersion.significantRegex.matches("$version")
+    get() = isSignificantSemver("$version")
+
+/** If [version] is a semantic version without any extra part, as `1.0.0` or `1.0.0-alpha.1`. */
+internal fun isSignificantSemver(version: String): Boolean =
+    GradleVersion.significantRegex.matches(version)
 
 internal val Project.hubdlePublishing: HubdleConfigPublishingExtension
     get() = getHubdleExtension()

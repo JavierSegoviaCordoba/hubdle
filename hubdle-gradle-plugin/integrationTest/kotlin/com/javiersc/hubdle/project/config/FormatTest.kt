@@ -6,6 +6,8 @@ import hubdle
 import io.kotest.matchers.booleans.shouldBeTrue
 import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.collections.shouldContainExactlyInAnyOrder
+import io.kotest.matchers.shouldBe
+import java.io.File
 import kotlin.test.Test
 import org.gradle.api.Project
 import org.gradle.api.Task
@@ -66,6 +68,10 @@ internal class FormatTest : GradleProjectTest() {
                 "main/kotlin/Format.kt",
                 "main/kotlin/sub/Format.kt",
             )
+
+            // LF line endings on any OS
+            val formatFile: File = projectDir.resolve("main/kotlin/Format.kt")
+            spotlessKotlinTask.lineEndingsPolicy.get().getEndingFor(formatFile).shouldBe("\n")
         }
     }
 

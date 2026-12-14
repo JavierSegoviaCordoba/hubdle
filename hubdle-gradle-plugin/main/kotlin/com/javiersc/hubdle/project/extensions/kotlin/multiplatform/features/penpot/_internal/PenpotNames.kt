@@ -4,13 +4,12 @@ package com.javiersc.hubdle.project.extensions.kotlin.multiplatform.features.pen
 private fun String.words(): List<String> = split(Regex("[^A-Za-z0-9]+")).filter(String::isNotEmpty)
 
 /**
- * Joins words keeping numbers apart (`1-5` is `1_5`, not `15`), and starts with `_` when the first
- * word is a number, since a Kotlin name can't start with a digit (`space.2xl` is `_2xl`).
+ * Joins words keeping numbers apart (`slate-700-5` is `slate700_5`, not `slate7005`). A token name
+ * that starts with a number fails before, so it is renamed in Penpot.
  */
 private fun List<String>.join(first: (String) -> String): String = buildString {
     this@join.forEachIndexed { index, word ->
         val previous: Char? = lastOrNull()
-        if (index == 0 && word.first().isDigit()) append("_")
         if (previous != null && previous.isDigit() && word.first().isDigit()) append("_")
         append(if (index == 0) first(word) else word.capitalized())
     }

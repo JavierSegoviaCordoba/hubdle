@@ -15,7 +15,7 @@ import com.knorvic.design.KnorvicTheme
 @Composable
 fun KnorvicScreen() {
     KnorvicTheme(manrope = FontFamily.SansSerif, spaceGrotesk = FontFamily.Monospace) {
-        Box(Modifier.background(KnorvicTheme.color.surface).padding(KnorvicTheme.space._4)) {
+        Box(Modifier.background(KnorvicTheme.color.surface).padding(KnorvicTheme.space.md)) {
             Text("Knorvic", style = KnorvicTheme.type.body, color = MaterialTheme.colorScheme.error)
         }
     }

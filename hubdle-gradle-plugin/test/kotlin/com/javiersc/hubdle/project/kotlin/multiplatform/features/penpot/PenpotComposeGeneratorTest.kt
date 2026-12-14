@@ -43,8 +43,7 @@ internal class PenpotComposeGeneratorTest {
     fun `names 1`() {
         "on-primary".toCamelName().shouldBe("onPrimary")
         "map.slate-700".toCamelName().shouldBe("mapSlate700")
-        "1-5".toCamelName().shouldBe("_1_5")
-        "2xl".toCamelName().shouldBe("_2xl")
+        "slate-700-5".toCamelName().shouldBe("slate700_5")
         "size.2xl".toCamelName().shouldBe("size2xl")
         "object".toCamelName().shouldBe("`object`")
         "color/light".toPascalName().shouldBe("ColorLight")
@@ -132,12 +131,12 @@ internal class PenpotComposeGeneratorTest {
             shouldContain("    public val onPrimary: Color,")
             shouldContain("    public val mapSlate700: Color,")
             shouldContain("public class KnorvicSpace internal constructor(")
-            shouldContain("    public val _1_5: Dp,")
+            shouldContain("    public val xxs: Dp,")
             shouldContain("private val ColorLightColorPrimary: Color =\n    Color(0xFF1C2B33)")
             shouldContain("private val ColorDarkColorSuccess: Color =\n    Color(0xFF7FC8B4)")
             shouldContain("private val ColorLightColorOnMediaMuted: Color =\n    Color(0x8CFFFFFF)")
             shouldContain("private val ColorLightColorGlass: Color =\n    Color(0x9EFFFFFF)")
-            shouldContain("private val SpacingSpace1_5: Dp =\n    6.dp")
+            shouldContain("private val SpacingSpaceXxs: Dp =\n    6.dp")
             shouldContain("private val RadiusRadiusFull: Dp =\n    999.dp")
             shouldContain(
                 "private fun typographyTypeBody(fonts: KnorvicFontFamilies): TextStyle =\n" +
@@ -404,6 +403,21 @@ internal class PenpotComposeGeneratorTest {
             .message
             .shouldBe(
                 "The Penpot themes `Dark` have no tokens for color.accent, which other themes have"
+            )
+    }
+
+    @Test
+    fun `a token name that starts with a number fails 1`() {
+        val json =
+            """
+            { "spacing": { "space": { "4": { "${'$'}type": "spacing", "${'$'}value": "16" } } } }
+            """
+                .trimIndent()
+        shouldThrow<PenpotGenerationException> { generate(json) }
+            .message
+            .shouldBe(
+                "The Penpot token `space.4` of `spacing` has a name that starts with a number, " +
+                    "`4`: rename it in Penpot, as `space.md` instead of `space.4`"
             )
     }
 

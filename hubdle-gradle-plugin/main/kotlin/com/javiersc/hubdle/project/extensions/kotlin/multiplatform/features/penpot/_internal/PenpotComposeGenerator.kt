@@ -306,6 +306,14 @@ internal class PenpotComposeGenerator(
                         "with a group first, as `color.${token.name}`"
                 )
             }
+            val numbered: String? = path.firstOrNull { it.first().isDigit() }
+            if (numbered != null) {
+                fail(
+                    "The Penpot token `${token.name}` of `${token.set}` has a name that starts " +
+                        "with a number, `$numbered`: rename it in Penpot, as `space.md` " +
+                        "instead of `space.4`"
+                )
+            }
             ThemeToken(
                 token = token,
                 kind = kind,

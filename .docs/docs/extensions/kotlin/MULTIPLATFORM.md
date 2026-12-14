@@ -11,6 +11,7 @@
         - coroutines
         - extendedStdlib
         - kotest
+        - penpot
         - serialization
         - toolchain
     - common
@@ -116,6 +117,71 @@ hubdle {
                 }
             }
         }
+    }
+}
+```
+
+### Compose theme from Penpot
+
+`features { penpot() }` generates a Compose theme from the design tokens of a
+[Penpot](https://penpot.app) file. It requires `compose()`, and adds the Compose runtime,
+foundation and ui libraries the theme uses.
+
+```kotlin
+hubdle {
+    kotlin {
+        multiplatform {
+            features {
+                compose()
+                penpot {
+                    fileId("c6001e88-639f-8114-8008-4a9ffa926d72")
+                    packageName("com.example.design")
+                    name("Example")
+                }
+            }
+
+            jvm()
+        }
+    }
+}
+```
+
+```kotlin
+ExampleTheme { // mode = Light or Dark, from the system by default
+    Box(Modifier.background(ExampleTheme.color.surface).padding(ExampleTheme.space.md)) {
+        Text("Hello", style = ExampleTheme.type.body, color = ExampleTheme.color.onSurface)
+    }
+}
+```
+
+| Task                    | What it does                                                                   |
+|-------------------------|--------------------------------------------------------------------------------|
+| `updatePenpotTokens`    | downloads the tokens to `common/main/penpot/tokens.json`, run by `fixChecks`   |
+| `checkPenpotTokens`     | fails if the tokens in Penpot differ from the committed file, run by `check`   |
+| `generatePenpotTokens`  | writes the theme to `build`, before Kotlin compiles and on the IDE sync        |
+
+- The tokens are committed as DTCG JSON, so the build works without Penpot; only
+  `updatePenpotTokens` and `checkPenpotTokens` need it.
+- Both read a Penpot access token from `PENPOT_ACCESS_TOKEN`, an environment variable or a Gradle
+  property. Without it they are skipped locally, and fail in CI.
+- `checkPenpotTokens` is cached while the ETag of the Penpot file doesn't change.
+- Each Penpot theme group is a parameter of the theme: the groups `Mode` (`Light`, `Dark`) and
+  `Density` (`Normal`, `Compact`) give `ExampleTheme(mode = ExampleMode.Dark, density =
+  ExampleDensity.Compact) { }`.
+- A token name can't start with a number, as `space.4`: the generation fails until it is renamed
+  in Penpot, as `space.md`.
+- Tokens without a Compose type, as `textCase`, are skipped with a warning.
+- The generated tokens are `private` by default; `tokenVisibility(Visibility.Public)` exposes them.
+
+`material3()` also provides `MaterialTheme`, with the tokens matched to Material's slots by name
+(`color.on-primary` is `onPrimary`, `type.display-lg` is `displayLarge`), and adds Material 3.
+The rest are mapped by full token name:
+
+```kotlin
+penpot {
+    fileId("c6001e88-639f-8114-8008-4a9ffa926d72")
+    material3 {
+        color("color.danger", slot = "error")
     }
 }
 ```

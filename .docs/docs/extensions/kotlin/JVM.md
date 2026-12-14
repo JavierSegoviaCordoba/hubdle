@@ -111,10 +111,26 @@ hubdle {
 - The tests get the repository and the version from the `com.autonomousapps.plugin-under-test.repo`
   and `com.autonomousapps.plugin-under-test.version` system properties.
 
-`gradle { plugin { } }` also applies the
+`gradle { plugin { } }` declares which Gradle features the plugins of the project are compatible
+with, which the Gradle Plugin Portal shows. Publishing a plugin without them is deprecated, and
+they are unknown until they are declared:
+
+```kotlin
+hubdle {
+    gradle {
+        plugin {
+            compatibility {
+                configurationCache()
+                isolatedProjects()
+            }
+        }
+    }
+}
+```
+
+A plugin can override them with the
 [Gradle Plugin Compatibility plugin](https://github.com/gradle/gradle-plugin-compatibility-plugin),
-so each plugin can declare which Gradle features it supports. The Gradle Plugin Portal shows them,
-and publishing a plugin without them is deprecated:
+which `gradle { plugin { } }` applies:
 
 ```kotlin
 import org.gradle.plugin.compatibility.compatibility
@@ -122,6 +138,10 @@ import org.gradle.plugin.compatibility.compatibility
 hubdle {
     gradle {
         plugin {
+            compatibility {
+                configurationCache()
+                isolatedProjects()
+            }
             gradlePlugin {
                 plugins {
                     create("example") {
@@ -129,8 +149,7 @@ hubdle {
                         implementationClass = "com.example.ExampleGradlePlugin"
                         compatibility {
                             features {
-                                configurationCache = true
-                                isolatedProjects = true
+                                isolatedProjects = false
                             }
                         }
                     }

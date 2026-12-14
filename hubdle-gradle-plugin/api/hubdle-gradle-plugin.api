@@ -926,9 +926,11 @@ public class com/javiersc/hubdle/project/extensions/gradle/HubdleGradlePluginDev
 
 public class com/javiersc/hubdle/project/extensions/gradle/HubdleGradlePluginExtension : com/javiersc/hubdle/project/extensions/apis/HubdleConfigurableExtension, com/javiersc/hubdle/project/extensions/shared/HubdleGradleDependencies {
 	public fun <init> (Lorg/gradle/api/Project;)V
+	public final fun compatibility (Lorg/gradle/api/Action;)V
 	public final fun compilerPluginDevKit (Lorg/gradle/api/Action;)V
 	public static synthetic fun compilerPluginDevKit$default (Lcom/javiersc/hubdle/project/extensions/gradle/HubdleGradlePluginExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
 	public final fun extendedGradle (Z)V
+	public final fun getCompatibility ()Lcom/javiersc/hubdle/project/extensions/gradle/HubdleGradlePluginExtension$Compatibility;
 	public final fun getCompilerPluginDevKit ()Lcom/javiersc/hubdle/project/extensions/gradle/HubdleGradlePluginDevKitExtension;
 	public final fun getExtendedGradle ()Lorg/gradle/api/provider/Property;
 	public fun gradleApi (Lcom/javiersc/hubdle/project/extensions/apis/HubdleEnableableExtension;)Lorg/gradle/api/artifacts/Dependency;
@@ -941,6 +943,16 @@ public class com/javiersc/hubdle/project/extensions/gradle/HubdleGradlePluginExt
 	public fun isEnabled ()Lorg/gradle/api/provider/Property;
 	public fun localGroovy (Lcom/javiersc/hubdle/project/extensions/apis/HubdleEnableableExtension;)Lorg/gradle/api/artifacts/Dependency;
 	public fun localGroovy (Lorg/gradle/api/Project;)Lorg/gradle/api/artifacts/Dependency;
+}
+
+public class com/javiersc/hubdle/project/extensions/gradle/HubdleGradlePluginExtension$Compatibility {
+	public fun <init> (Lorg/gradle/api/model/ObjectFactory;)V
+	public final fun configurationCache (Z)V
+	public static synthetic fun configurationCache$default (Lcom/javiersc/hubdle/project/extensions/gradle/HubdleGradlePluginExtension$Compatibility;ZILjava/lang/Object;)V
+	public final fun getConfigurationCache ()Lorg/gradle/api/provider/Property;
+	public final fun getIsolatedProjects ()Lorg/gradle/api/provider/Property;
+	public final fun isolatedProjects (Z)V
+	public static synthetic fun isolatedProjects$default (Lcom/javiersc/hubdle/project/extensions/gradle/HubdleGradlePluginExtension$Compatibility;ZILjava/lang/Object;)V
 }
 
 public class com/javiersc/hubdle/project/extensions/gradle/HubdleGradleTestKitExtension : com/javiersc/hubdle/project/extensions/apis/HubdleConfigurableExtension {

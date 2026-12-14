@@ -117,7 +117,6 @@ private fun HubdleState.createKotlinMultiplatformAndroidExtensions() {
         createExtension<HubdleKotlinMultiplatformFeaturesExtension>()
         createExtension<HubdleKotlinMultiplatformMinimumTargetPerOsFeatureExtension>()
         createExtension<HubdleKotlinMultiplatformPenpotFeatureExtension>()
-        createExtension<HubdleKotlinMultiplatformRoborazziFeatureExtension>()
         createExtension<HubdleKotlinMultiplatformAndroidExtension>()
         createExtension<HubdleKotlinMultiplatformAndroidNativeExtension> {
             createExtension<HubdleKotlinMultiplatformAndroidNativeArm32Extension>()
@@ -161,4 +160,8 @@ private fun HubdleState.createKotlinMultiplatformAndroidExtensions() {
             createExtension<HubdleKotlinMultiplatformWAsmWAsiExtension>()
         }
     }
+    // Created after the Kotlin Multiplatform extension and its targets, so Hubdle applies the
+    // Roborazzi plugin after the Kotlin Multiplatform and Android plugins: Roborazzi reads the
+    // Kotlin Multiplatform extension as soon as the Android Kotlin Multiplatform plugin is applied
+    createExtension<HubdleKotlinMultiplatformRoborazziFeatureExtension>()
 }

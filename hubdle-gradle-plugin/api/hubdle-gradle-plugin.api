@@ -1950,6 +1950,42 @@ public final class com/javiersc/hubdle/project/extensions/kotlin/multiplatform/f
 	public static fun values ()[Lcom/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/HubdleKotlinMultiplatformPenpotFeatureExtension$Visibility;
 }
 
+public abstract interface class com/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/HubdleKotlinMultiplatformRoborazziDelegateFeatureExtension : com/javiersc/hubdle/project/extensions/apis/BaseHubdleExtension {
+	public fun getRoborazzi ()Lcom/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/HubdleKotlinMultiplatformRoborazziFeatureExtension;
+	public fun roborazzi (Lorg/gradle/api/Action;)V
+	public static synthetic fun roborazzi$default (Lcom/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/HubdleKotlinMultiplatformRoborazziDelegateFeatureExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
+}
+
+public final class com/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/HubdleKotlinMultiplatformRoborazziDelegateFeatureExtension$DefaultImpls {
+	public static fun getRoborazzi (Lcom/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/HubdleKotlinMultiplatformRoborazziDelegateFeatureExtension;)Lcom/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/HubdleKotlinMultiplatformRoborazziFeatureExtension;
+	public static fun roborazzi (Lcom/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/HubdleKotlinMultiplatformRoborazziDelegateFeatureExtension;Lorg/gradle/api/Action;)V
+	public static synthetic fun roborazzi$default (Lcom/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/HubdleKotlinMultiplatformRoborazziDelegateFeatureExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
+	public static fun withPlugin (Lcom/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/HubdleKotlinMultiplatformRoborazziDelegateFeatureExtension;Lcom/javiersc/hubdle/project/extensions/shared/PluginId;Lorg/gradle/api/Action;)V
+	public static fun withPlugin (Lcom/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/HubdleKotlinMultiplatformRoborazziDelegateFeatureExtension;Ljava/lang/String;Lorg/gradle/api/Action;)V
+	public static fun withPlugins (Lcom/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/HubdleKotlinMultiplatformRoborazziDelegateFeatureExtension;[Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+}
+
+public class com/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/HubdleKotlinMultiplatformRoborazziFeatureExtension : com/javiersc/hubdle/project/extensions/apis/HubdleConfigurableExtension {
+	public fun <init> (Lorg/gradle/api/Project;)V
+	public final fun getTargets ()Lorg/gradle/api/provider/SetProperty;
+	public final fun getVerifyOnCheck ()Lorg/gradle/api/provider/Property;
+	public fun isEnabled ()Lorg/gradle/api/provider/Property;
+	public final fun roborazzi (Lorg/gradle/api/Action;)V
+	public static synthetic fun roborazzi$default (Lcom/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/HubdleKotlinMultiplatformRoborazziFeatureExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
+	public final fun targets ([Lcom/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/RoborazziTarget;)V
+	public final fun verifyOnCheck (Z)V
+	public static synthetic fun verifyOnCheck$default (Lcom/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/HubdleKotlinMultiplatformRoborazziFeatureExtension;ZILjava/lang/Object;)V
+}
+
+public final class com/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/RoborazziTarget : java/lang/Enum {
+	public static final field Android Lcom/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/RoborazziTarget;
+	public static final field Ios Lcom/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/RoborazziTarget;
+	public static final field Jvm Lcom/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/RoborazziTarget;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/RoborazziTarget;
+	public static fun values ()[Lcom/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/RoborazziTarget;
+}
+
 public abstract class com/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/penpot/tasks/CheckPenpotTokensTask : org/gradle/api/DefaultTask, com/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/penpot/tasks/PenpotFileTask {
 	public static final field Companion Lcom/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/penpot/tasks/CheckPenpotTokensTask$Companion;
 	public static final field NAME Ljava/lang/String;
@@ -2001,29 +2037,6 @@ public abstract class com/javiersc/hubdle/project/extensions/kotlin/multiplatfor
 }
 
 public final class com/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/penpot/tasks/UpdatePenpotTokensTask$Companion {
-public abstract interface class com/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/HubdleKotlinMultiplatformRoborazziDelegateFeatureExtension : com/javiersc/hubdle/project/extensions/apis/BaseHubdleExtension {
-	public fun getRoborazzi ()Lcom/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/HubdleKotlinMultiplatformRoborazziFeatureExtension;
-	public fun roborazzi (Lorg/gradle/api/Action;)V
-	public static synthetic fun roborazzi$default (Lcom/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/HubdleKotlinMultiplatformRoborazziDelegateFeatureExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
-}
-
-public final class com/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/HubdleKotlinMultiplatformRoborazziDelegateFeatureExtension$DefaultImpls {
-	public static fun getRoborazzi (Lcom/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/HubdleKotlinMultiplatformRoborazziDelegateFeatureExtension;)Lcom/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/HubdleKotlinMultiplatformRoborazziFeatureExtension;
-	public static fun roborazzi (Lcom/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/HubdleKotlinMultiplatformRoborazziDelegateFeatureExtension;Lorg/gradle/api/Action;)V
-	public static synthetic fun roborazzi$default (Lcom/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/HubdleKotlinMultiplatformRoborazziDelegateFeatureExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
-	public static fun withPlugin (Lcom/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/HubdleKotlinMultiplatformRoborazziDelegateFeatureExtension;Lcom/javiersc/hubdle/project/extensions/shared/PluginId;Lorg/gradle/api/Action;)V
-	public static fun withPlugin (Lcom/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/HubdleKotlinMultiplatformRoborazziDelegateFeatureExtension;Ljava/lang/String;Lorg/gradle/api/Action;)V
-	public static fun withPlugins (Lcom/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/HubdleKotlinMultiplatformRoborazziDelegateFeatureExtension;[Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
-}
-
-public class com/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/HubdleKotlinMultiplatformRoborazziFeatureExtension : com/javiersc/hubdle/project/extensions/apis/HubdleConfigurableExtension {
-	public fun <init> (Lorg/gradle/api/Project;)V
-	public final fun getVerifyOnCheck ()Lorg/gradle/api/provider/Property;
-	public fun isEnabled ()Lorg/gradle/api/provider/Property;
-	public final fun roborazzi (Lorg/gradle/api/Action;)V
-	public static synthetic fun roborazzi$default (Lcom/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/HubdleKotlinMultiplatformRoborazziFeatureExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
-	public final fun verifyOnCheck (Z)V
-	public static synthetic fun verifyOnCheck$default (Lcom/javiersc/hubdle/project/extensions/kotlin/multiplatform/features/HubdleKotlinMultiplatformRoborazziFeatureExtension;ZILjava/lang/Object;)V
 }
 
 public class com/javiersc/hubdle/project/extensions/kotlin/multiplatform/targets/HubdleKotlinMultiplatformAndroidExtension : com/javiersc/hubdle/project/extensions/kotlin/shared/HubdleKotlinMinimalSourceSetConfigurableExtension {

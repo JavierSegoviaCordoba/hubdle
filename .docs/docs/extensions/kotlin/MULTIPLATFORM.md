@@ -196,17 +196,32 @@ penpot {
 ### Screenshot tests with Roborazzi
 
 `features { roborazzi() }` takes screenshot tests of the Compose UI with
-[Roborazzi](https://github.com/takahirom/roborazzi) on the desktop JVM target. It requires
-`compose()` and `jvm()`; without them it does nothing.
+[Roborazzi](https://github.com/takahirom/roborazzi) on every target Roborazzi supports that the
+project has: the desktop JVM (`jvm()`), Android (`android()`) and iOS (`ios { }`, experimental in
+Roborazzi). It requires `compose()` and at least one of those targets; without them it does
+nothing.
 
 - applies the `io.github.takahirom.roborazzi` plugin
-- adds `io.github.takahirom.roborazzi:roborazzi-compose-desktop` and
-  `org.jetbrains.compose.ui:ui-test` to `jvmTest`
-- keeps the reference images in `jvm/test/screenshots`, so they can be committed, and the
-  comparison images in `build/outputs/roborazzi`
-- resolves a relative path given to `captureRoboImage` from `jvm/test/screenshots`
-  (`roborazzi.record.filePathStrategy=relativePathFromRoborazziContextOutputDirectory`), instead of
-  from the project directory
+- adds the test dependencies of each target:
+
+| Target  | Source set        | Dependencies                                                                                                      |
+|---------|-------------------|-------------------------------------------------------------------------------------------------------------------|
+| JVM     | `jvmTest`         | `roborazzi-compose-desktop`, `org.jetbrains.compose.ui:ui-test`                                                   |
+| Android | `androidHostTest` | `roborazzi-compose`, `org.robolectric:robolectric`, `androidx.compose.ui:ui-test-junit4`, `ui-test-manifest`      |
+| iOS     | `iosTest`         | `roborazzi-compose-ios`, `org.jetbrains.compose.ui:ui-test`                                                       |
+
+- enables the Android host tests with Android resources, which Robolectric needs
+  (`withHostTest { isIncludeAndroidResources = true }`)
+- keeps the reference images of each target in its own directory, `screenshots/<target>`, so they
+  can be committed, and the comparison images in `build/outputs/roborazzi/<target>`
+- resolves a relative path given to `captureRoboImage` from the directory of its target
+  (`roborazzi.record.filePathStrategy=relativePathFromRoborazziContextOutputDirectory` on the JVM
+  and Android; on iOS Roborazzi always does it), instead of from the project directory
+
+Roborazzi has a single output directory per project, so the reference images of each target are in
+a subdirectory of `screenshots`, named as the Roborazzi tasks of the target (Roborazzi's
+`separateOutputDirs`). The targets render differently, so each one keeps its own images, and the
+tests of several targets can run in the same build.
 
 ```kotlin
 hubdle {
@@ -217,6 +232,12 @@ hubdle {
                 roborazzi()
             }
 
+            android()
+            apple {
+                ios { //
+                    iosSimulatorArm64()
+                }
+            }
             jvm()
         }
     }
@@ -231,19 +252,63 @@ class HomeScreenshotTest {
     @Test
     fun home() = runDesktopComposeUiTest {
         setContent { Home() }
-        onRoot().captureRoboImage(filePath = "home/light.png") // jvm/test/screenshots/home/light.png
+        onRoot().captureRoboImage(filePath = "home/light.png") // screenshots/jvm/home/light.png
     }
 }
 ```
 
-| Task                  | What it does                                                      |
-|-----------------------|-------------------------------------------------------------------|
-| `recordRoborazziJvm`  | runs `jvmTest` and writes the reference images                    |
-| `compareRoborazziJvm` | runs `jvmTest` and writes the differences to `build`, never fails |
-| `verifyRoborazziJvm`  | runs `jvmTest` and fails if an image differs from its reference   |
+```kotlin
+// android/hostTest/kotlin/com/example/HomeScreenshotTest.kt
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class HomeScreenshotTest {
 
-`check`, and so `build`, depends on `verifyRoborazziJvm`, so it fails when a screenshot differs
-from its reference image. To run the tests without verifying the screenshots in `check`:
+    @Test
+    fun home() {
+        captureRoboImage(filePath = "home/light.png") { Home() } // screenshots/androidHostTest/home/light.png
+    }
+}
+```
+
+| Target  | Reference images                | Tasks                                                                                           |
+|---------|---------------------------------|-------------------------------------------------------------------------------------------------|
+| JVM     | `screenshots/jvm`               | `recordRoborazziJvm`, `compareRoborazziJvm`, `verifyRoborazziJvm`                               |
+| Android | `screenshots/androidHostTest`   | `recordRoborazziAndroidHostTest`, `compareRoborazziAndroidHostTest`, `verifyRoborazziAndroidHostTest` |
+| iOS     | `screenshots/iosSimulatorArm64` | `recordRoborazziIosSimulatorArm64`, `compareRoborazziIosSimulatorArm64`, `verifyRoborazziIosSimulatorArm64` |
+
+`record` runs the tests and writes the reference images, `compare` writes the differences to
+`build` and never fails, and `verify` fails if an image differs from its reference. iOS has a set of
+tasks per target with tests (`iosSimulatorArm64`, `iosX64`).
+
+`targets(...)` restricts the screenshot tests to some targets. Only the desktop JVM:
+
+```kotlin
+hubdle {
+    kotlin {
+        multiplatform {
+            features {
+                compose()
+                roborazzi { //
+                    targets(RoborazziTarget.Jvm)
+                }
+            }
+
+            android()
+            jvm()
+        }
+    }
+}
+```
+
+Several targets are passed at once, as `targets(RoborazziTarget.Jvm, RoborazziTarget.Android)`. The
+Android host tests, the Android dependencies and `verifyRoborazziAndroidHostTest` are not added when
+Android is not selected. `RoborazziTarget` is in the
+`com.javiersc.hubdle.project.extensions.kotlin.multiplatform.features` package.
+
+`check`, and so `build`, depends on the `verifyRoborazzi<Target>` task of every selected target, so
+it fails when a screenshot differs from its reference image. The iOS tests only run on macOS, so on
+other hosts `check` doesn't verify the iOS screenshots. To run the tests without verifying the
+screenshots in `check`:
 
 ```kotlin
 hubdle {
@@ -272,7 +337,7 @@ hubdle {
                 compose()
                 roborazzi {
                     roborazzi { //
-                        outputDir.set(layout.projectDirectory.dir("screenshots"))
+                        outputDir.set(layout.projectDirectory.dir("images"))
                     }
                 }
             }

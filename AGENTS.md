@@ -70,8 +70,10 @@ Choose the cheapest kind of test that can catch the bug, in this order:
    sandbox, with a comment that explains why and links the issue; never drop a feature silently.
    Add it to the list in [#1643](https://github.com/JavierSegoviaCordoba/hubdle/issues/1643).
 
-   `intellij { plugin() }` has no functional test, here or anywhere: it downloads IntelliJ IDEA,
-   over 1 GB, which costs too much CI time. Test it with integration tests only.
+   `intellij { plugin() }` has no tests: a functional test needs IntelliJ IDEA, over 1 GB to
+   download, which costs too much CI time, and an integration test can't apply the IntelliJ
+   Platform plugin, which reads the build settings that `ProjectBuilder` doesn't have ("The
+   settings are not yet available for build ':'").
 
 **Don't test third-party plugins.** Compose, Roborazzi, Detekt, Kover, Spotless, Dokka, the Kotlin
 ABI validation, Molecule, Power-assert and the rest have their own tests in their repositories.

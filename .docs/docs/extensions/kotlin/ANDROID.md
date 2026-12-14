@@ -5,10 +5,10 @@
 - android
     - `isEnabled: Property<Boolean>` // false
     - `enabled(value: Boolean = true)`
-    - `namespace: Property<String?>` // null
+    - `namespace: Property<String>` // the project group and name, as `com.example.app`
     - `minSdk: Property<Int>` // 24
     - `compileSdk: Property<Int>` // 37
-    - `compileSdkMinor: Property<Int?>` // 1 with the default `compileSdk`, else null
+    - `compileSdkMinor: Property<Int>` // 1 with the default `compileSdk`, else no value
     - `targetSdk: Property<Int>` // 37
     - application
         - `isEnabled: Property<Boolean>` // false
@@ -20,7 +20,7 @@
             - kotest
             - serialization
             - toolchain
-        - `applicationId: Property<String?>` // `namespace`
+        - `applicationId: Property<String>` // `namespace`
         - `versionCode: Property<Int>` // 1
         - `versionName: Property<String>` // 0.1.0
         - `configuration(name: String, action: Action<Configuration>)`

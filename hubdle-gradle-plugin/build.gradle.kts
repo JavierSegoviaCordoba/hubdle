@@ -112,6 +112,7 @@ hubdle {
                     api(hubdle.plugins.jetbrains.kotlin.plugin.serialization.artifact)
                     api(hubdle.plugins.jetbrains.kotlinx.kover.artifact)
                     api(hubdle.plugins.sonarqube.artifact)
+                    api(hubdle.plugins.takahirom.roborazzi.artifact)
                     api(hubdle.plugins.vanniktech.maven.publish.artifact)
                     api(hubdle.plugins.vyarus.mkdocs.artifact)
 

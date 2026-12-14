@@ -29,6 +29,7 @@ import com.javiersc.hubdle.project.extensions.kotlin.jvm.features.HubdleKotlinJv
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.HubdleKotlinMultiplatformExtension
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.features.HubdleKotlinMultiplatformFeaturesExtension
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.features.HubdleKotlinMultiplatformMinimumTargetPerOsFeatureExtension
+import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.features.HubdleKotlinMultiplatformRoborazziFeatureExtension
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.HubdleKotlinMultiplatformAndroidExtension
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.HubdleKotlinMultiplatformAndroidNativeExtension
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets.HubdleKotlinMultiplatformAppleExtension
@@ -157,4 +158,8 @@ private fun HubdleState.createKotlinMultiplatformAndroidExtensions() {
             createExtension<HubdleKotlinMultiplatformWAsmWAsiExtension>()
         }
     }
+    // Created after the Kotlin Multiplatform extension and its targets, so Hubdle applies the
+    // Roborazzi plugin after the Kotlin Multiplatform and Android plugins: Roborazzi reads the
+    // Kotlin Multiplatform extension as soon as the Android Kotlin Multiplatform plugin is applied
+    createExtension<HubdleKotlinMultiplatformRoborazziFeatureExtension>()
 }

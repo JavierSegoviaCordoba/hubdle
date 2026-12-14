@@ -4,6 +4,13 @@
 
 ### Added
 
+- `kotlin { multiplatform { features { roborazzi() } } }`, screenshot tests of the Compose UI with
+  Roborazzi on every target it supports that the project has: the desktop JVM, Android (Robolectric
+  in the host tests) and iOS. `roborazzi { targets(RoborazziTarget.Jvm) }` restricts them to some
+  targets. The reference images of each target are in `screenshots/<target>`, as
+  `screenshots/jvm` and `screenshots/androidHostTest`, and `check` depends on the
+  `verifyRoborazzi<Target>` task of every selected target (iOS only on macOS) unless
+  `roborazzi { verifyOnCheck(false) }`. It requires `compose()` and a supported target
 - `gradle { testKit() }` in Kotlin Multiplatform and Kotlin Compiler DevKit projects, so the
   functional tests of a Gradle plugin can resolve a multiplatform runtime or a compiler plugin
   from the functional test repository

@@ -47,6 +47,7 @@ public enum class PluginId(public val id: String) {
     MavenPublish("org.gradle.maven-publish"),
     Sonarqube("org.sonarqube"),
     SqlDelight("app.cash.sqldelight"),
+    TakahiromRoborazzi("io.github.takahirom.roborazzi"),
     VanniktechMavenPublish("com.vanniktech.maven.publish"),
     VyarusMkdocsBuild("ru.vyarus.mkdocs-build");
 

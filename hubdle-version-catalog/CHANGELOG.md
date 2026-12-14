@@ -4,6 +4,14 @@
 
 ### Added
 
+- `androidx.compose.ui:ui-test-junit4 -> 1.13.1`
+- `io.github.takahirom.roborazzi:io.github.takahirom.roborazzi.gradle.plugin -> 1.82.0`
+- `io.github.takahirom.roborazzi:roborazzi-compose -> 1.82.0`
+- `io.github.takahirom.roborazzi:roborazzi-compose-desktop -> 1.82.0`
+- `io.github.takahirom.roborazzi:roborazzi-compose-ios -> 1.82.0`
+- `org.jetbrains.compose.ui:ui-test -> 1.13.0`
+- `org.robolectric:robolectric -> 4.18.1`
+
 ### Changed
 
 ### Deprecated

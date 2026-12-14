@@ -26,8 +26,6 @@ import javax.inject.Inject
 import org.gradle.api.Action
 import org.gradle.api.Project
 import org.gradle.api.provider.Property
-import org.gradle.kotlin.dsl.configure
-import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 
 public open class HubdleKotlinCoroutinesFeatureExtension @Inject constructor(project: Project) :
     HubdleConfigurableExtension(project) {
@@ -39,20 +37,18 @@ public open class HubdleKotlinCoroutinesFeatureExtension @Inject constructor(pro
 
     override fun Project.defaultConfiguration() {
         lazyConfigurable {
-            configure<KotlinProjectExtension> {
-                forKotlinSetsDependencies(MAIN, COMMON_MAIN) {
-                    implementation(library(jetbrains_kotlinx_coroutines_core))
-                }
+            forKotlinSetsDependencies(MAIN, COMMON_MAIN) {
+                implementation(library(jetbrains_kotlinx_coroutines_core))
+            }
 
-                forKotlinSetsDependencies(
-                    TEST,
-                    COMMON_TEST,
-                    FUNCTIONAL_TEST,
-                    INTEGRATION_TEST,
-                    TEST_FIXTURES,
-                ) {
-                    implementation(library(jetbrains_kotlinx_coroutines_test))
-                }
+            forKotlinSetsDependencies(
+                TEST,
+                COMMON_TEST,
+                FUNCTIONAL_TEST,
+                INTEGRATION_TEST,
+                TEST_FIXTURES,
+            ) {
+                implementation(library(jetbrains_kotlinx_coroutines_test))
             }
         }
         lazyConfigurable(isEnabled = isAnyAndroidFullEnabled) {

@@ -35,6 +35,7 @@ import org.gradle.api.initialization.Settings
 import org.gradle.api.model.ObjectFactory
 import org.gradle.api.plugins.BasePlugin
 import org.gradle.api.provider.Provider
+import org.gradle.api.tasks.TaskCollection
 import org.gradle.api.tasks.TaskProvider
 import org.gradle.kotlin.dsl.apply
 import org.gradle.kotlin.dsl.configure
@@ -87,9 +88,14 @@ public open class HubdleSettingsPlugin @Inject constructor(private val objects: 
     private fun Settings.createHubdleVersionCatalog() {
         if (hubdleSettings.catalog.isEnabled.orNull == false) return
 
+        val catalogFile: String? = providers.gradleProperty(HubdleCatalogFileProperty).orNull
         dependencyResolutionManagement.versionCatalogs.register("hubdle") { builder ->
-            val hubdleCatalogVersion: String = hubdleSettings.catalog.version.get()
-            builder.from("com.javiersc.hubdle:hubdle-version-catalog:$hubdleCatalogVersion")
+            if (catalogFile != null) {
+                builder.from(objects.fileCollection().from(catalogFile))
+            } else {
+                val hubdleCatalogVersion: String = hubdleSettings.catalog.version.get()
+                builder.from("com.javiersc.hubdle:hubdle-version-catalog:$hubdleCatalogVersion")
+            }
             val catalog = hubdleSettings.catalog
             for ((alias, version) in catalog.replaceableVersions.get().entries) {
                 builder.version(alias, version)
@@ -130,6 +136,14 @@ private fun Settings.useHubdleOnAllProjects() {
         }
     }
 }
+
+/**
+ * The Gradle property with the path of a `hubdle` version catalog TOML file, used instead of the
+ * published `com.javiersc.hubdle:hubdle-version-catalog` artifact. Hubdle's functional tests set it
+ * to the catalog of the repository, so they test it and don't download the published one, whose
+ * dynamic `latest.release` version is looked up in every repository, Maven Central included.
+ */
+internal const val HubdleCatalogFileProperty: String = "hubdle.catalog.file"
 
 private fun Settings.configureRepositories() {
     val googleMavenCentralMirror: GoogleMavenCentralMirror? = googleMavenCentralMirror()
@@ -326,7 +340,30 @@ private fun Settings.configureCoverage() {
                 if (project.path == project.isolated.rootProject.path) {
                     project.configureCoverageReports()
                 }
+                project.dependKoverArtifactOnAndroidCompilations()
             }
+        }
+    }
+}
+
+/**
+ * TEMPORARY, remove it once Kover fixes https://github.com/Kotlin/kotlinx-kover/issues/826: the
+ * `koverGenerateArtifact` task of the Kover aggregation plugin reads the classes of the Android
+ * compile tasks without depending on them, which Gradle 9 rejects with AGP's built-in Kotlin ("uses
+ * this output of task ':app:compileReleaseKotlin' without declaring an explicit or implicit
+ * dependency").
+ */
+private fun Project.dependKoverArtifactOnAndroidCompilations() {
+    for (android: PluginId in listOf(PluginId.AndroidApplication, PluginId.AndroidLibrary)) {
+        pluginManager.withPlugin(android.id) {
+            val compilations: TaskCollection<Task> = tasks.named { name: String ->
+                name.startsWith("compile") &&
+                    (name.endsWith("Kotlin") || name.endsWith("JavaWithJavac")) &&
+                    "Test" !in name
+            }
+            tasks
+                .named { name: String -> name == KoverAggregation.GenerateArtifactTaskName }
+                .configureEach { task: Task -> task.dependsOn(compilations) }
         }
     }
 }

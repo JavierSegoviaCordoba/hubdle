@@ -3,17 +3,23 @@ package com.javiersc.hubdle.project.extensions._internal
 import java.io.File
 import org.gradle.api.Project
 import org.gradle.api.provider.Provider
-import org.gradle.kotlin.dsl.findByType
-import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 
 internal val Project.allKotlinSrcDirs: Provider<Set<File>>
     get() = provider {
-        extensions
-            .findByType<KotlinProjectExtension>()
-            ?.sourceSets
-            ?.flatMap { kotlinSourceSet -> kotlinSourceSet.kotlin.sourceDirectories }
-            .orEmpty()
-            .toSet()
+        sourceSetsDirs(
+            kotlin = { kotlinSourceSet -> kotlinSourceSet.kotlin.sourceDirectories },
+            android = { androidSourceSet ->
+                listOf(androidSourceSet.kotlin, androidSourceSet.java)
+            },
+        )
+    }
+
+internal val Project.allResourcesSrcDirs: Provider<Set<File>>
+    get() = provider {
+        sourceSetsDirs(
+            kotlin = { kotlinSourceSet -> kotlinSourceSet.resources.sourceDirectories },
+            android = { androidSourceSet -> listOf(androidSourceSet.resources) },
+        )
     }
 
 internal val Project.allKotlinSrcDirsWithoutBuild: Provider<Set<File>>

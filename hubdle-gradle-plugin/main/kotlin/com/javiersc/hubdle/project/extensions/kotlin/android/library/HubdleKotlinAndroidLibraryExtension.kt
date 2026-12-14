@@ -10,10 +10,10 @@ import com.javiersc.hubdle.project.extensions.apis.HubdleEnableableExtension
 import com.javiersc.hubdle.project.extensions.apis.enableAndExecute
 import com.javiersc.hubdle.project.extensions.config.publishing.maven.configurableMavenPublishing
 import com.javiersc.hubdle.project.extensions.kotlin._internal.configurableSrcDirs
+import com.javiersc.hubdle.project.extensions.kotlin.android.HubdleKotlinAndroidMinimalSourceSetConfigurableExtension
 import com.javiersc.hubdle.project.extensions.kotlin.android._internal.configureAndroidLibraryJavaVersion
 import com.javiersc.hubdle.project.extensions.kotlin.android.hubdleAndroid
 import com.javiersc.hubdle.project.extensions.kotlin.android.library.features.HubdleKotlinAndroidLibraryFeaturesExtension
-import com.javiersc.hubdle.project.extensions.kotlin.shared.HubdleKotlinMinimalSourceSetConfigurableExtension
 import com.javiersc.hubdle.project.extensions.shared.PluginId
 import com.javiersc.hubdle.project.extensions.shared.android.HubdleAndroidDelegateSharedApis
 import com.vanniktech.maven.publish.AndroidSingleVariantLibrary
@@ -25,7 +25,8 @@ import org.gradle.kotlin.dsl.configure
 
 @HubdleDslMarker
 public open class HubdleKotlinAndroidLibraryExtension @Inject constructor(project: Project) :
-    HubdleKotlinMinimalSourceSetConfigurableExtension(project), HubdleAndroidDelegateSharedApis {
+    HubdleKotlinAndroidMinimalSourceSetConfigurableExtension(project),
+    HubdleAndroidDelegateSharedApis {
 
     override val project: Project
         get() = super.project
@@ -59,11 +60,12 @@ public open class HubdleKotlinAndroidLibraryExtension @Inject constructor(projec
     public fun android(action: Action<LibraryExtension>): Unit = fallbackAction(action)
 
     override fun Project.defaultConfiguration() {
-        applicablePlugins()
+        applicablePlugin(scope = Scope.CurrentProject, pluginId = PluginId.AndroidLibrary)
 
         lazyConfigurable {
             configure<LibraryExtension> {
                 compileSdk = hubdleAndroid.compileSdk.get()
+                compileSdkMinor = hubdleAndroid.compileSdkMinor.orNull
                 defaultConfig.minSdk = hubdleAndroid.minSdk.get()
                 namespace = hubdleAndroid.namespace.orNull
             }
@@ -81,12 +83,6 @@ public open class HubdleKotlinAndroidLibraryExtension @Inject constructor(projec
                 )
             )
         }
-    }
-
-    private fun applicablePlugins() {
-        applicablePlugin(scope = Scope.CurrentProject, pluginId = PluginId.AndroidLibrary)
-
-        applicablePlugin(scope = Scope.CurrentProject, pluginId = PluginId.JetbrainsKotlinAndroid)
     }
 }
 

@@ -87,7 +87,7 @@ public interface HubdleKotlinExtendedStdlibDelegateFeatureExtension : BaseHubdle
 private fun Project.calculateJavierScKotlinTestJvmDependency():
     Provider<MinimalExternalModuleDependency> = provider {
     val options: TestFrameworkOptions? = tasks.withType<Test>().firstOrNull()?.options
-    library(javierScKotlinTestJvmAlias(options)).get()
+    library(javierScKotlinTestJvmAlias(options)).orNull
 }
 
 /** The alias of the `com.javiersc.kotlin:kotlin-test-*` artifact for the test framework. */

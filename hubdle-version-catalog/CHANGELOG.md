@@ -4,6 +4,7 @@
 
 ### Added
 
+- `org.jetbrains.compose.runtime:runtime`
 - `androidx.compose.ui:ui-test-junit4 -> 1.13.1`
 - `io.github.takahirom.roborazzi:io.github.takahirom.roborazzi.gradle.plugin -> 1.82.0`
 - `io.github.takahirom.roborazzi:roborazzi-compose -> 1.82.0`

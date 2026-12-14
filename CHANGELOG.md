@@ -30,6 +30,9 @@
 
 ### Changed
 
+- `compose()` in Kotlin Multiplatform puts the Compose resources of each source set in
+  `<source set>/resources/compose`, as `common/main/resources/compose/font`, instead of
+  `src/<source set>/composeResources`, and they are not packaged as plain resources too
 - The Android application and library projects use the Android Gradle plugin built-in Kotlin, so
   Hubdle applies `com.android.library` or `com.android.application` without
   `org.jetbrains.kotlin.android`, the Kotlin options go to the `kotlin` extension of the Android
@@ -48,6 +51,12 @@
 
 ### Fixed
 
+- The `Res` class and the accessors that Compose resources generates didn't compile in Kotlin
+  Multiplatform projects (`Unresolved reference 'Res'`), as the Hubdle source directories replaced
+  the ones Compose adds
+- The Android previews of a Kotlin Multiplatform project with `compose()` failed with
+  `ClassNotFoundException: androidx.compose.ui.tooling.ComposeViewAdapter`; `compose()` adds
+  `ui-tooling` to the Android runtime classpath, which is not a dependency of the library
 - The Android application and library projects failed with the Android Gradle plugin 9 and Kotlin
   2.5: `org.jetbrains.kotlin.android` is not allowed with the built-in Kotlin, the Android source
   sets reject providers, and reading the Kotlin source sets of an Android project is an error

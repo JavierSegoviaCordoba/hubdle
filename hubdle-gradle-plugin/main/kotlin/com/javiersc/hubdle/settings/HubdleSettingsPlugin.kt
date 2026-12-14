@@ -88,9 +88,14 @@ public open class HubdleSettingsPlugin @Inject constructor(private val objects: 
     private fun Settings.createHubdleVersionCatalog() {
         if (hubdleSettings.catalog.isEnabled.orNull == false) return
 
+        val catalogFile: String? = providers.gradleProperty(HubdleCatalogFileProperty).orNull
         dependencyResolutionManagement.versionCatalogs.register("hubdle") { builder ->
-            val hubdleCatalogVersion: String = hubdleSettings.catalog.version.get()
-            builder.from("com.javiersc.hubdle:hubdle-version-catalog:$hubdleCatalogVersion")
+            if (catalogFile != null) {
+                builder.from(objects.fileCollection().from(catalogFile))
+            } else {
+                val hubdleCatalogVersion: String = hubdleSettings.catalog.version.get()
+                builder.from("com.javiersc.hubdle:hubdle-version-catalog:$hubdleCatalogVersion")
+            }
             val catalog = hubdleSettings.catalog
             for ((alias, version) in catalog.replaceableVersions.get().entries) {
                 builder.version(alias, version)
@@ -131,6 +136,14 @@ private fun Settings.useHubdleOnAllProjects() {
         }
     }
 }
+
+/**
+ * The Gradle property with the path of a `hubdle` version catalog TOML file, used instead of the
+ * published `com.javiersc.hubdle:hubdle-version-catalog` artifact. Hubdle's functional tests set it
+ * to the catalog of the repository, so they test it and don't download the published one, whose
+ * dynamic `latest.release` version is looked up in every repository, Maven Central included.
+ */
+internal const val HubdleCatalogFileProperty: String = "hubdle.catalog.file"
 
 private fun Settings.configureRepositories() {
     val googleMavenCentralMirror: GoogleMavenCentralMirror? = googleMavenCentralMirror()

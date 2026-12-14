@@ -14,6 +14,8 @@
   `binaryCompatibilityValidator()`, so they are not checked
 - `compileSdkMinor` in `kotlin { android { } }` and in the Kotlin Multiplatform `android { }`
   target
+- The `hubdle.catalog.file` Gradle property, the path of a `hubdle` version catalog TOML file that
+  the settings plugin uses instead of downloading `com.javiersc.hubdle:hubdle-version-catalog`
 
 ### Changed
 

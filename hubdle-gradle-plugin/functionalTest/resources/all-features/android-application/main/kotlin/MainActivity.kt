@@ -1,9 +1,11 @@
-package com.javiersc.sandbox.app
+@file:Suppress("PackageDirectoryMismatch")
+
+package com.kotlin.jvm.android.application
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import com.javiersc.sandbox.library.Greeting
+import com.kotlin.jvm.android.library.Greeting
 
 class MainActivity : ComponentActivity() {
 

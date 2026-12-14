@@ -38,6 +38,10 @@
 - The Android application and library projects failed with the Android Gradle plugin 9 and Kotlin
   2.5: `org.jetbrains.kotlin.android` is not allowed with the built-in Kotlin, the Android source
   sets reject providers, and reading the Kotlin source sets of an Android project is an error
+- `hubdleSettings { coverage() }` failed in the Android application and library projects, as
+  Kover's `koverGenerateArtifact` reads the compiled classes without depending on the compile tasks
+  ([Kotlin/kotlinx-kover#826](https://github.com/Kotlin/kotlinx-kover/issues/826)); Hubdle adds the
+  dependency until Kover fixes it
 - The Android application `targetSdk` was not set
 - `android { library { features { } } }` required `android { application() }`
 - The project data generated in the Android projects is added to their Kotlin sources

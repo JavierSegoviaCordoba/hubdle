@@ -1,4 +1,6 @@
-package com.javiersc.sandbox.library
+@file:Suppress("PackageDirectoryMismatch")
+
+package com.kotlin.jvm.android.library
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

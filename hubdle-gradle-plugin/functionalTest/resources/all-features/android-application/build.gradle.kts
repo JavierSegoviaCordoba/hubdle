@@ -1,15 +1,6 @@
 @file:Suppress("PackageDirectoryMismatch")
 
 hubdle {
-    config {
-        format { //
-            isEnabled.set(false)
-        }
-        versioning { //
-            isEnabled.set(false)
-        }
-    }
-
     kotlin {
         android {
             application {
@@ -19,7 +10,7 @@ hubdle {
 
                 main {
                     dependencies { //
-                        implementation(project(":library"))
+                        implementation(project(":android-library"))
                     }
                 }
             }

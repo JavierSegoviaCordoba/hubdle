@@ -35,6 +35,7 @@ import org.gradle.api.initialization.Settings
 import org.gradle.api.model.ObjectFactory
 import org.gradle.api.plugins.BasePlugin
 import org.gradle.api.provider.Provider
+import org.gradle.api.tasks.TaskCollection
 import org.gradle.api.tasks.TaskProvider
 import org.gradle.kotlin.dsl.apply
 import org.gradle.kotlin.dsl.configure
@@ -326,7 +327,30 @@ private fun Settings.configureCoverage() {
                 if (project.path == project.isolated.rootProject.path) {
                     project.configureCoverageReports()
                 }
+                project.dependKoverArtifactOnAndroidCompilations()
             }
+        }
+    }
+}
+
+/**
+ * TEMPORARY, remove it once Kover fixes https://github.com/Kotlin/kotlinx-kover/issues/826: the
+ * `koverGenerateArtifact` task of the Kover aggregation plugin reads the classes of the Android
+ * compile tasks without depending on them, which Gradle 9 rejects with AGP's built-in Kotlin ("uses
+ * this output of task ':app:compileReleaseKotlin' without declaring an explicit or implicit
+ * dependency").
+ */
+private fun Project.dependKoverArtifactOnAndroidCompilations() {
+    for (android: PluginId in listOf(PluginId.AndroidApplication, PluginId.AndroidLibrary)) {
+        pluginManager.withPlugin(android.id) {
+            val compilations: TaskCollection<Task> = tasks.named { name: String ->
+                name.startsWith("compile") &&
+                    (name.endsWith("Kotlin") || name.endsWith("JavaWithJavac")) &&
+                    "Test" !in name
+            }
+            tasks
+                .named { name: String -> name == KoverAggregation.GenerateArtifactTaskName }
+                .configureEach { task: Task -> task.dependsOn(compilations) }
         }
     }
 }

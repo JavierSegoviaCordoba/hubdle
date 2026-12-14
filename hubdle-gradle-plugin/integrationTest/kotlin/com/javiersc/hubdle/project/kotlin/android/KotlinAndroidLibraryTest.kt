@@ -150,7 +150,7 @@ internal class KotlinAndroidLibraryTest : GradleProjectTest() {
             the<LibraryExtension>().buildFeatures.compose.shouldBe(true)
             the<PowerAssertGradleExtension>().includedSourceSets.get().shouldBeEmpty()
 
-            // The Hubdle catalog dependencies are covered by `KotlinAndroidTest`, as a
+            // The Hubdle catalog dependencies are covered by `AllFeaturesTest`, as a
             // `ProjectBuilder` project has no version catalogs.
             dependencies("implementation").shouldContain("com.example:main")
             dependencies("testImplementation").shouldContain("com.example:test")

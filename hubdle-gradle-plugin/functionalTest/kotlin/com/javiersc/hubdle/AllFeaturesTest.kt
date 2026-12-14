@@ -7,20 +7,15 @@ import io.kotest.matchers.string.shouldNotContain
 import kotlin.test.Test
 
 /**
- * Builds a sandbox with every Hubdle feature enabled, in the root project and in its subprojects,
- * with the configuration cache and Isolated Projects, so it checks that Hubdle's own code supports
- * both. Every new feature must be enabled in the sandbox, `all-features`. Kotlin Multiplatform is
- * left out: it downloads and builds Kotlin/Native, which took most of the CI time, so integration
- * tests cover it.
+ * The same projects and features as the unified `all-features` sandbox, split in one build per
+ * project, to compare the CI time of both approaches.
  */
 internal class AllFeaturesTest : GradleTestKitTest() {
 
     @Test
-    fun `all features build with the configuration cache and Isolated Projects`() {
-        gradleTestKitTest(SANDBOX_PATH, name = "sandbox-project") {
-            withArguments("build", "--no-scan")
-            build().output.shouldContain("Isolated Projects is an incubating feature")
-            build().output.shouldContain("Reusing configuration cache")
+    fun `root and library build with the configuration cache and Isolated Projects`() {
+        gradleTestKitTest("$SANDBOX_PATH/root-library", name = "sandbox-project") {
+            buildTwice()
 
             projectDir.resolve("build/reports/kover/html").shouldBeADirectory()
             val content: String = projectDir.resolve("build/reports/kover/report.xml").readText()
@@ -31,6 +26,29 @@ internal class AllFeaturesTest : GradleTestKitTest() {
         }
     }
 
+    @Test
+    fun `gradle plugin builds with the configuration cache and Isolated Projects`() {
+        gradleTestKitTest("$SANDBOX_PATH/gradle-plugin", name = "sandbox-project") { buildTwice() }
+    }
+
+    @Test
+    fun `version catalog builds with the configuration cache and Isolated Projects`() {
+        gradleTestKitTest("$SANDBOX_PATH/version-catalog", name = "sandbox-project") {
+            buildTwice()
+        }
+    }
+
+    @Test
+    fun `java builds with the configuration cache and Isolated Projects`() {
+        gradleTestKitTest("$SANDBOX_PATH/java", name = "sandbox-project") { buildTwice() }
+    }
+
+    private fun org.gradle.testkit.runner.GradleRunner.buildTwice() {
+        withArguments("build", "--no-scan")
+        build().output.shouldContain("Isolated Projects is an incubating feature")
+        build().output.shouldContain("Reusing configuration cache")
+    }
+
     private val libraryClass: String =
         """name="com/kotlin/jvm/sandbox/project/library/BKt" sourcefilename="b.kt""""
 
@@ -38,4 +56,4 @@ internal class AllFeaturesTest : GradleTestKitTest() {
         """name="com/kotlin/jvm/sandbox/project/AKt" sourcefilename="a.kt""""
 }
 
-private const val SANDBOX_PATH: String = "all-features"
+private const val SANDBOX_PATH: String = "all-features-split"

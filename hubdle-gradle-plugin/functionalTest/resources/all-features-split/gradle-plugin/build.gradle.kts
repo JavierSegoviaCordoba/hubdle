@@ -25,13 +25,7 @@ hubdle {
         }
     }
 
-    kotlin {
-        jvm {
-            main {
-                dependencies { //
-                    implementation(projects.library)
-                }
-            }
-        }
+    kotlin { //
+        jvm()
     }
 }

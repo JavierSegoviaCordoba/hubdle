@@ -109,7 +109,7 @@ public open class HubdleConfigLanguageSettingsExtension @Inject constructor(proj
     @HubdleDslMarker
     public fun optIn(annotationName: String) {
         lazyConfigurable {
-            project.kotlinSourceSetsOrNull?.all { set ->
+            project.kotlinSourceSetsOrNull?.configureEach { set ->
                 set.languageSettings.optIn(annotationName)
             }
             project.withKotlinAndroid { compilerOptions.optIn.add(annotationName) }
@@ -138,7 +138,7 @@ public open class HubdleConfigLanguageSettingsExtension @Inject constructor(proj
                         "Use `optIn(...)` or `kotlin { compilerOptions { ... } }` instead."
                 )
             }
-            project.kotlinSourceSetsOrNull?.all { set -> set.languageSettings(action) }
+            project.kotlinSourceSetsOrNull?.configureEach { set -> set.languageSettings(action) }
         }
     }
 

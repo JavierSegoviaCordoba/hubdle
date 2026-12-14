@@ -38,12 +38,36 @@ Choose the cheapest kind of test that can catch the bug, in this order:
    slower: each one starts a Gradle build of a sandbox project. Valid reasons:
    - a feature of the Hubdle **settings** plugin (`hubdleSettings { }`), which `ProjectBuilder`
      can't apply;
-   - configuration cache or Isolated Projects compatibility of Hubdle's own code;
+   - configuration cache or Isolated Projects compatibility of Hubdle's own code, which only
+     `AllFeaturesTest` checks (see below);
    - a task implemented by Hubdle whose behaviour is only visible when it runs (for example a task
      that downloads and generates code).
 
    At most **one** functional test per feature, covering the main path; cover variants and options
    with integration or unit tests.
+
+   **One functional test has every feature enabled**: `AllFeaturesTest` builds the `all-features`
+   sandbox (`functionalTest/resources/all-features`), a multi-project build that applies the
+   settings plugin and enables every Hubdle feature, in the root project and in its subprojects,
+   with the configuration cache and Isolated Projects. **Every new feature must be enabled in it**,
+   in the root project or in a subproject:
+
+   ```kotlin
+   // all-features/library/build.gradle.kts
+   hubdle {
+       kotlin {
+           jvm {
+               features {
+                   coroutines()
+                   newFeature() // the new feature
+               }
+           }
+       }
+   }
+   ```
+
+   If a third-party plugin doesn't support Isolated Projects, disable only that part in the
+   sandbox, with a comment that explains why and links the issue; never drop a feature silently.
 
 **Don't test third-party plugins.** Compose, Roborazzi, Detekt, Kover, Spotless, Dokka, the Kotlin
 ABI validation, Molecule, Power-assert and the rest have their own tests in their repositories.

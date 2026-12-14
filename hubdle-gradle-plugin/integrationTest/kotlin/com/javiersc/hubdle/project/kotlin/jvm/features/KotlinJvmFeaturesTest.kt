@@ -13,9 +13,15 @@ import io.kotest.matchers.booleans.shouldBeTrue
 import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.shouldBe
 import kotlin.test.Test
+import org.gradle.api.JavaVersion
 import org.gradle.api.Project
+import org.gradle.api.plugins.JavaPluginExtension
 import org.gradle.api.tasks.testing.Test as TestTask
 import org.gradle.api.tasks.testing.TestFrameworkOptions
+import org.gradle.jvm.toolchain.JavaLanguageVersion
+import org.gradle.jvm.toolchain.JavaToolchainSpec
+import org.gradle.jvm.toolchain.JvmImplementation
+import org.gradle.jvm.toolchain.JvmVendorSpec
 import org.gradle.kotlin.dsl.the
 import org.gradle.kotlin.dsl.withType
 import org.jetbrains.kotlin.powerassert.gradle.PowerAssertGradleExtension
@@ -98,6 +104,37 @@ internal class KotlinJvmFeaturesTest : GradleProjectTest() {
         kotlinJvmFeaturesTest {
             val options: TestFrameworkOptions = tasks.withType<TestTask>().first().options
             javierScKotlinTestJvmAlias(options).shouldBe(javiersc_kotlin_test_junit5)
+        }
+    }
+
+    @Test
+    fun `jvm toolchain 1`() {
+        kotlinJvmFeaturesTest(
+            features = { features ->
+                features.jvmToolchain { toolchain -> toolchain.javaVersion(JavaVersion.VERSION_17) }
+            }
+        ) {
+            val toolchain: JavaToolchainSpec = the<JavaPluginExtension>().toolchain
+            toolchain.languageVersion.get().shouldBe(JavaLanguageVersion.of(17))
+            toolchain.vendor.isPresent.shouldBeTrue()
+            toolchain.implementation.get().shouldBe(JvmImplementation.VENDOR_SPECIFIC)
+        }
+    }
+
+    @Test
+    fun `jvm toolchain with vendor and implementation 1`() {
+        kotlinJvmFeaturesTest(
+            features = { features ->
+                features.jvmToolchain { toolchain ->
+                    toolchain.javaVersion(JavaVersion.VERSION_17)
+                    toolchain.vendor(JvmVendorSpec.AZUL)
+                    toolchain.implementation(JvmImplementation.J9)
+                }
+            }
+        ) {
+            val toolchain: JavaToolchainSpec = the<JavaPluginExtension>().toolchain
+            toolchain.vendor.get().shouldBe(JvmVendorSpec.AZUL)
+            toolchain.implementation.get().shouldBe(JvmImplementation.J9)
         }
     }
 

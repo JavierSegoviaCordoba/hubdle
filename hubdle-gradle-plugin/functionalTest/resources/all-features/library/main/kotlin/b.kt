@@ -2,4 +2,4 @@
 
 package com.kotlin.jvm.sandbox.project.library
 
-fun b() = "B"
+public fun b(): String = "B"

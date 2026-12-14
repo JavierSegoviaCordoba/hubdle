@@ -1,4 +1,4 @@
-package com.javiersc.hubdle.project.config
+package com.javiersc.hubdle
 
 import com.javiersc.gradle.testkit.test.extensions.GradleTestKitTest
 import io.kotest.matchers.file.shouldBeADirectory
@@ -6,11 +6,16 @@ import io.kotest.matchers.string.shouldContain
 import io.kotest.matchers.string.shouldNotContain
 import kotlin.test.Test
 
-internal class CoverageTest : GradleTestKitTest() {
+/**
+ * Builds a sandbox with every Hubdle feature enabled, in the root project and in its subprojects,
+ * with the configuration cache and Isolated Projects, so it checks that Hubdle's own code supports
+ * both. Every new feature must be enabled in the sandbox, `all-features`.
+ */
+internal class AllFeaturesTest : GradleTestKitTest() {
 
     @Test
-    fun `coverage 1`() {
-        gradleTestKitTest("config/coverage/1", name = "sandbox-project") {
+    fun `all features build with the configuration cache and Isolated Projects`() {
+        gradleTestKitTest(SANDBOX_PATH, name = "sandbox-project") {
             withArguments("build", "--no-scan")
             build().output.shouldContain("Isolated Projects is an incubating feature")
             build().output.shouldContain("Reusing configuration cache")
@@ -30,3 +35,5 @@ internal class CoverageTest : GradleTestKitTest() {
     private val rootClass: String =
         """name="com/kotlin/jvm/sandbox/project/AKt" sourcefilename="a.kt""""
 }
+
+private const val SANDBOX_PATH: String = "all-features"

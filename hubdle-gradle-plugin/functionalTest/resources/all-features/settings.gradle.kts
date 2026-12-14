@@ -19,9 +19,8 @@
 //  `DevKitCompilerPlugin.kt`), which accesses the plugins of the root project from each project.
 //  `KotlinCompilerLibraryTest` and `KotlinCompilerPluginTest` cover them without Isolated Projects.
 //
-// TODO: add `intellij { plugin() }` once it can be built in a reasonable time: it downloads an
-//  IntelliJ IDEA distribution, over 1 GB, and `check` runs the IntelliJ Plugin Verifier, which
-//  downloads the IDEs to verify against.
+// `intellij { plugin() }` is not tested in any functional test: it downloads an IntelliJ IDEA
+//  distribution, over 1 GB, which costs too much CI time.
 
 plugins { //
     id("com.javiersc.hubdle")

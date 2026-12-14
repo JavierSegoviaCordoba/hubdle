@@ -20,8 +20,8 @@
   every plugin of the project is compatible with the configuration cache and Isolated Projects, as
   the Gradle Plugin Portal shows. It applies the Gradle Plugin Compatibility plugin, so a plugin can
   override them in `gradlePlugin { }` with `compatibility { features { } }`
-- The Hubdle plugins declare that they are compatible with the configuration cache and Isolated
-  Projects
+- The Hubdle plugins declare that they are compatible with the configuration cache, and not with
+  Isolated Projects, as some plugins they apply aren't (#1643)
 
 ### Changed
 

@@ -58,7 +58,8 @@ hubdle {
                         compatibility {
                             features {
                                 configurationCache = true
-                                isolatedProjects = true
+                                // Sonar and the Kotlin Compiler Plugin DevKit aren't compatible, see #1643
+                                isolatedProjects = false
                             }
                         }
                     }
@@ -71,7 +72,8 @@ hubdle {
                         compatibility {
                             features {
                                 configurationCache = true
-                                isolatedProjects = true
+                                // Sonar and the Kotlin Compiler Plugin DevKit aren't compatible, see #1643
+                                isolatedProjects = false
                             }
                         }
                     }
@@ -84,7 +86,8 @@ hubdle {
                         compatibility {
                             features {
                                 configurationCache = true
-                                isolatedProjects = true
+                                // Sonar and the Kotlin Compiler Plugin DevKit aren't compatible, see #1643
+                                isolatedProjects = false
                             }
                         }
                     }

@@ -64,8 +64,11 @@ public open class HubdleJvmToolchainFeatureExtension @Inject constructor(project
             configure<KotlinProjectExtension> {
                 jvmToolchain { chain ->
                     chain.languageVersion.set(javaLanguageVersion)
-                    chain.vendor.set(vendor)
-                    chain.implementation.set(implementation)
+                    // Unset, they keep the Gradle conventions, any vendor and implementation
+                    val vendor: JvmVendorSpec? = vendor.orNull
+                    if (vendor != null) chain.vendor.set(vendor)
+                    val implementation: JvmImplementation? = implementation.orNull
+                    if (implementation != null) chain.implementation.set(implementation)
                 }
             }
         }

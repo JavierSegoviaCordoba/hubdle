@@ -14,7 +14,6 @@ import com.javiersc.hubdle.project.extensions._internal.library
 import com.javiersc.hubdle.project.extensions.config.HubdleConfigExtension.ProjectConfig
 import com.javiersc.hubdle.project.extensions.kotlin.compiler.devkit._internal.DevKitProperty
 import com.javiersc.hubdle.project.extensions.shared.PluginId
-import com.javiersc.hubdle.project.extensions.shared.PluginId.JetbrainsDokka
 import com.javiersc.hubdle.project.extensions.shared._internal.KoverAggregation
 import com.javiersc.hubdle.project.tasks._internal.lifecycle.TestsTask
 import com.javiersc.hubdle.settings.extensions.extractedBuildProjects
@@ -40,15 +39,11 @@ import org.gradle.api.tasks.TaskProvider
 import org.gradle.kotlin.dsl.apply
 import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.create
-import org.gradle.kotlin.dsl.dependencies
 import org.gradle.kotlin.dsl.findByType
 import org.gradle.kotlin.dsl.maven
-import org.gradle.kotlin.dsl.project
 import org.gradle.kotlin.dsl.register
 import org.gradle.kotlin.dsl.the
 import org.gradle.language.base.plugins.LifecycleBasePlugin.ASSEMBLE_TASK_NAME
-import org.jetbrains.dokka.gradle.DokkaExtension
-import org.jetbrains.dokka.gradle.engine.parameters.DokkaSourceSetSpec
 
 public open class HubdleSettingsPlugin @Inject constructor(private val objects: ObjectFactory) :
     Plugin<Settings> {
@@ -112,17 +107,7 @@ public open class HubdleSettingsPlugin @Inject constructor(private val objects: 
                 .filter { descriptor: ProjectDescriptor -> descriptor.buildFile.exists() }
                 .map(ProjectDescriptor::getPath)
         gradle.lifecycle.beforeProject { project: Project ->
-            project.pluginManager.apply(JetbrainsDokka.id)
-            project.configure<DokkaExtension> {
-                dokkaSourceSets.configureEach { set: DokkaSourceSetSpec ->
-                    set.suppress.set(true)
-                }
-            }
-            if (project.path == project.isolated.rootProject.path) {
-                project.dependencies {
-                    for (path: String in projectPaths) "dokka"(project(path))
-                }
-            }
+            project.configureDokkaAggregation(projectPaths)
         }
     }
 

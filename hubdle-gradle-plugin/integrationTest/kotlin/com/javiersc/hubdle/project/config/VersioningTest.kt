@@ -1,10 +1,14 @@
 package com.javiersc.hubdle.project.config
 
 import com.javiersc.gradle.project.test.extensions.GradleProjectTest
+import com.javiersc.semver.project.gradle.plugin.CalverExtension
+import com.javiersc.semver.project.gradle.plugin.SemverExtension
 import hubdle
 import io.kotest.matchers.booleans.shouldBeFalse
 import io.kotest.matchers.booleans.shouldBeTrue
+import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.collections.shouldNotBeEmpty
+import io.kotest.matchers.collections.shouldNotContain
 import io.kotest.matchers.shouldBe
 import kotlin.test.Test
 import org.gradle.kotlin.dsl.the
@@ -31,7 +35,10 @@ internal class VersioningTest : GradleProjectTest() {
 
             pluginManager.hasPlugin("com.javiersc.semver").shouldBeTrue()
             pluginManager.hasPlugin("com.javiersc.calver").shouldBeFalse()
+            the<SemverExtension>().tagPrefix.get().shouldBe("v")
             the<ChangelogPluginExtension>().versionPrefix.get().shouldBe("v")
+            tasks.names.shouldContain("createSemverTag")
+            tasks.names.shouldNotContain("createCalverTag")
         }
     }
 
@@ -52,7 +59,10 @@ internal class VersioningTest : GradleProjectTest() {
 
             pluginManager.hasPlugin("com.javiersc.calver").shouldBeTrue()
             pluginManager.hasPlugin("com.javiersc.semver").shouldBeFalse()
+            the<CalverExtension>().tagPrefix.get().shouldBe("a")
             the<ChangelogPluginExtension>().versionPrefix.get().shouldBe("a")
+            tasks.names.shouldContain("createCalverTag")
+            tasks.names.shouldNotContain("createSemverTag")
 
             // Without `-Pcalver.tagPrefix=a` this is not the project to release
             val changelogTasks = tasks.withType<BaseChangelogTask>().toList()

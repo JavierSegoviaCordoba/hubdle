@@ -56,7 +56,7 @@ public open class HubdleKotlinKopyFeatureExtension @Inject constructor(project: 
 
         withPlugin(PluginId.JavierscKotlinKopyGradlePlugin) {
             configure<KopyExtension> {
-                functions.set(this@HubdleKotlinKopyFeatureExtension.functions)
+                copyFunctions.set(this@HubdleKotlinKopyFeatureExtension.functions)
                 visibility.set(this@HubdleKotlinKopyFeatureExtension.visibility)
             }
         }

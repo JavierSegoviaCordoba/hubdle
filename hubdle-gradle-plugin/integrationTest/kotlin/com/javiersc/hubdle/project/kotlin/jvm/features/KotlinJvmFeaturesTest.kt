@@ -4,6 +4,7 @@ import com.javiersc.gradle.project.test.extensions.GradleProjectTest
 import com.javiersc.hubdle.project.extensions.dependencies._internal.aliases.javiersc_kotlin_test_junit5
 import com.javiersc.hubdle.project.extensions.kotlin.features.shared.javierScKotlinTestJvmAlias
 import com.javiersc.hubdle.project.extensions.kotlin.jvm.features.HubdleKotlinJvmFeaturesExtension
+import com.javiersc.kotlin.kopy.args.KopyCopyFunctions
 import com.javiersc.kotlin.kopy.args.KopyVisibility
 import com.javiersc.kotlin.kopy.gradle.plugin.KopyExtension
 import hubdle
@@ -68,7 +69,27 @@ internal class KotlinJvmFeaturesTest : GradleProjectTest() {
             pluginManager.hasPlugin("com.javiersc.kotlin.kopy").shouldBeTrue()
             pluginManager.hasPlugin("org.jetbrains.kotlin.plugin.atomicfu").shouldBeTrue()
 
-            the<KopyExtension>().visibility.get().shouldBe(KopyVisibility.Auto)
+            val kopy: KopyExtension = the<KopyExtension>()
+            kopy.copyFunctions
+                .get()
+                .shouldBe(listOf(KopyCopyFunctions.Copy, KopyCopyFunctions.Invoke))
+            kopy.visibility.get().shouldBe(KopyVisibility.Auto)
+        }
+    }
+
+    @Test
+    fun `kopy with functions and visibility 1`() {
+        kotlinJvmFeaturesTest(
+            features = { features ->
+                features.kopy { kopy ->
+                    kopy.functions(KopyCopyFunctions.Copy)
+                    kopy.visibility(KopyVisibility.Public)
+                }
+            }
+        ) {
+            val kopy: KopyExtension = the<KopyExtension>()
+            kopy.copyFunctions.get().shouldBe(listOf(KopyCopyFunctions.Copy))
+            kopy.visibility.get().shouldBe(KopyVisibility.Public)
         }
     }
 

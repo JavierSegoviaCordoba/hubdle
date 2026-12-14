@@ -21,6 +21,7 @@
 
 - `hubdleSettings { buildScan { enabled(false) } }` did nothing, and the Build Scan was published
   in CI anyway
+- `kopy { functions(...) }` did nothing: Kopy's `copyFunctions` was never set
 - The publications to the functional test repository are not disabled in the projects without the
   tag prefix, nor fail with versions that are not semantic, as `1.0.0.1+abc`
 

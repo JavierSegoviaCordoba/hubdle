@@ -18,6 +18,7 @@ import org.gradle.kotlin.dsl.findByType
 import org.gradle.kotlin.dsl.getByType
 import org.gradle.plugin.devel.GradlePluginDevelopmentExtension
 import org.gradle.plugins.signing.SigningExtension
+import org.jetbrains.compose.ComposeExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
@@ -42,7 +43,7 @@ internal inline fun Project.withAndroidComponents(
     }
 }
 
-internal inline fun Project.withCompose(crossinline block: Unit.() -> Unit) =
+internal inline fun Project.withCompose(crossinline block: ComposeExtension.() -> Unit) =
     pluginManager.withPlugin(PluginId.JetbrainsCompose.id) { block(extensions.getByType()) }
 
 internal inline fun Project.withDetekt(crossinline block: DetektExtension.() -> Unit) =

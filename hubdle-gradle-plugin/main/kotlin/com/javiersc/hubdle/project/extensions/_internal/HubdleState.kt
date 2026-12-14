@@ -6,6 +6,7 @@ import com.javiersc.gradle.project.extensions.withPlugins
 import com.javiersc.hubdle.project.extensions._internal.ApplicablePlugin.Scope
 import com.javiersc.hubdle.project.extensions._internal.Configurable.After
 import com.javiersc.hubdle.project.extensions._internal.Configurable.Before
+import com.javiersc.hubdle.project.extensions._internal.Configurable.Initial
 import com.javiersc.hubdle.project.extensions._internal.Configurable.Lazy
 import com.javiersc.hubdle.project.extensions.apis.BaseHubdleExtension
 import com.javiersc.hubdle.project.extensions.apis.HubdleConfigurableExtension
@@ -58,6 +59,14 @@ internal open class HubdleState(private val project: Project) {
     val configurables: List<Configurable>
         get() = _configurables.toList()
 
+    fun initialConfigurable(
+        name: String,
+        isEnabled: Property<Boolean>,
+        config: Initial.() -> Unit,
+    ) {
+        _configurables.add(Initial(name, isEnabled, config))
+    }
+
     fun beforeConfigurable(name: String, isEnabled: Property<Boolean>, config: Before.() -> Unit) {
         _configurables.add(Before(name, isEnabled, config))
     }
@@ -71,6 +80,9 @@ internal open class HubdleState(private val project: Project) {
     }
 
     fun configure() {
+        val initialConfigurables = configurables.filterIsInstance<Initial>()
+        for (configurable in initialConfigurables) configurable.configure()
+
         for (applicablePlugin in applicablePlugins) {
             applicablePlugin.run { project.applyPlugin() }
         }
@@ -139,6 +151,21 @@ internal sealed interface Configurable {
     val isEnabled: Property<Boolean>
 
     fun configure()
+
+    /**
+     * Runs before Hubdle applies its plugins, to react to them as soon as they are applied, before
+     * the configuration other plugins do when they are applied after them.
+     */
+    data class Initial(
+        override val name: String,
+        override val isEnabled: Property<Boolean>,
+        private val config: Initial.() -> Unit,
+    ) : Configurable {
+
+        override fun configure() {
+            if (isEnabled.get()) config()
+        }
+    }
 
     data class Before(
         override val name: String,

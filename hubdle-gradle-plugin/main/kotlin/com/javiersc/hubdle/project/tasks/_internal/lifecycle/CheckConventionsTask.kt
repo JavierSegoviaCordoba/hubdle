@@ -1,6 +1,8 @@
 package com.javiersc.hubdle.project.tasks._internal.lifecycle
 
+import com.android.build.api.dsl.AndroidSourceSet
 import com.javiersc.gradle.properties.extensions.getBooleanProperty
+import com.javiersc.hubdle.project.extensions._internal.sourceSetsDirs
 import com.javiersc.hubdle.project.extensions.config.binary.compatibility.validator.hubdleBinaryCompatibilityValidator
 import com.javiersc.hubdle.project.tasks.HubdleTask
 import java.io.File
@@ -28,7 +30,6 @@ import org.gradle.kotlin.dsl.setProperty
 import org.gradle.language.base.plugins.LifecycleBasePlugin.CHECK_TASK_NAME
 import org.gradle.language.base.plugins.LifecycleBasePlugin.VERIFICATION_GROUP
 import org.gradle.work.DisableCachingByDefault
-import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet
 
 /**
@@ -134,11 +135,11 @@ private fun Project.sourceDirectories(): Provider<Set<String>> = provider {
             ->
             set.allSource.srcDirs
         }
-    val kotlinSourceDirs: List<File> =
-        extensions.findByType<KotlinProjectExtension>()?.sourceSets.orEmpty().flatMap {
-            set: KotlinSourceSet ->
-            set.kotlin.srcDirs + set.resources.srcDirs
-        }
+    val kotlinSourceDirs: Set<File> =
+        sourceSetsDirs(
+            kotlin = { set: KotlinSourceSet -> set.kotlin.srcDirs + set.resources.srcDirs },
+            android = { set: AndroidSourceSet -> listOf(set.java, set.kotlin, set.resources) },
+        )
     (javaSourceDirs + kotlinSourceDirs).map(File::getPath).toSet()
 }
 

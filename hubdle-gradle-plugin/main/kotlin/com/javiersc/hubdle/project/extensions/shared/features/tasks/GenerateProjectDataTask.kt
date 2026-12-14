@@ -3,6 +3,7 @@ package com.javiersc.hubdle.project.extensions.shared.features.tasks
 import com.javiersc.hubdle.project.extensions._internal.isKotlinMultiplatform
 import com.javiersc.hubdle.project.extensions._internal.kotlinSourceSetMainOrCommonMainOrNull
 import com.javiersc.hubdle.project.extensions._internal.prepareKotlinIdeaImport
+import com.javiersc.hubdle.project.extensions._internal.withAndroidComponents
 import com.javiersc.hubdle.project.tasks._internal.lifecycle.GenerateTask
 import com.javiersc.kotlin.stdlib.TransformString
 import com.javiersc.kotlin.stdlib.isNotNullNorBlank
@@ -163,6 +164,14 @@ public open class GenerateProjectDataTask @Inject constructor(objects: ObjectFac
 
             project.kotlinSourceSetMainOrCommonMainOrNull?.configureEach { sourceSet ->
                 sourceSet.kotlin.srcDirs(generateProjectDataTask)
+            }
+            project.withAndroidComponents {
+                onVariants { variant ->
+                    variant.sources.kotlin?.addGeneratedSourceDirectory(
+                        generateProjectDataTask,
+                        GenerateProjectDataTask::outputDir,
+                    )
+                }
             }
 
             return generateProjectDataTask

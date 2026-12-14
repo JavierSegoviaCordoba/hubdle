@@ -33,14 +33,15 @@ internal fun HubdleConfigurableExtension.configurableDependencies() {
             INTEGRATION_TEST,
         ) {
             if (hubdleTesting.isFullEnabled.get()) {
-                val testModuleFramework: Provider<MinimalExternalModuleDependency> = provider {
-                    when (hubdleTesting.options.get()) {
-                        Options.JUnit -> library(jetbrains_kotlin_test_junit)
-                        Options.JUnitPlatform -> library(jetbrains_kotlin_test_junit5)
-                        Options.TestNG -> library(jetbrains_kotlin_test_testng)
-                        else -> library(jetbrains_kotlin_test_junit)
-                    }.get()
-                }
+                val testModuleFramework: Provider<MinimalExternalModuleDependency> =
+                    hubdleTesting.options.flatMap { options ->
+                        when (options) {
+                            Options.JUnit -> library(jetbrains_kotlin_test_junit)
+                            Options.JUnitPlatform -> library(jetbrains_kotlin_test_junit5)
+                            Options.TestNG -> library(jetbrains_kotlin_test_testng)
+                            else -> library(jetbrains_kotlin_test_junit)
+                        }
+                    }
                 implementation(testModuleFramework)
             }
         }

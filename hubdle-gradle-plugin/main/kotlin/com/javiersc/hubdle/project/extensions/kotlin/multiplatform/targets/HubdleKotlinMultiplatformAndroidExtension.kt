@@ -5,6 +5,9 @@ import com.javiersc.hubdle.project.extensions.HubdleDslMarker
 import com.javiersc.hubdle.project.extensions._internal.ApplicablePlugin.Scope
 import com.javiersc.hubdle.project.extensions._internal.getHubdleExtension
 import com.javiersc.hubdle.project.extensions.apis.HubdleEnableableExtension
+import com.javiersc.hubdle.project.extensions.kotlin.android.DEFAULT_COMPILE_SDK
+import com.javiersc.hubdle.project.extensions.kotlin.android.DEFAULT_COMPILE_SDK_MINOR
+import com.javiersc.hubdle.project.extensions.kotlin.android.HubdleKotlinAndroidExtension
 import com.javiersc.hubdle.project.extensions.kotlin.android.hubdleAndroid
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.hubdleKotlinMultiplatform
 import com.javiersc.hubdle.project.extensions.kotlin.shared.HubdleKotlinMinimalSourceSetConfigurableExtension
@@ -37,6 +40,13 @@ public open class HubdleKotlinMultiplatformAndroidExtension @Inject constructor(
 
     public val compileSdk: Property<Int> = property { hubdleAndroid.compileSdk.get() }
 
+    /** The minor version of the compile SDK, as [HubdleKotlinAndroidExtension.compileSdkMinor]. */
+    public val compileSdkMinor: Property<Int> = convention {
+        compileSdk.map { sdk ->
+            if (sdk == DEFAULT_COMPILE_SDK) DEFAULT_COMPILE_SDK_MINOR else null
+        }
+    }
+
     public val targetSdk: Property<Int> = property { hubdleAndroid.targetSdk.get() }
 
     @HubdleDslMarker
@@ -58,7 +68,9 @@ public open class HubdleKotlinMultiplatformAndroidExtension @Inject constructor(
             configure<KotlinMultiplatformExtension> {
                 extensions.configure<KotlinMultiplatformAndroidLibraryTarget> {
                     val hubdleAndroid = this@HubdleKotlinMultiplatformAndroidExtension
-                    this.compileSdk = hubdleAndroid.compileSdk.get()
+                    val sdk: Int = hubdleAndroid.compileSdk.get()
+                    val sdkMinor: Int? = hubdleAndroid.compileSdkMinor.orNull
+                    compileSdk { version = release(sdk) { minorApiLevel = sdkMinor } }
                     this.minSdk = hubdleAndroid.minSdk.get()
                     this.namespace = hubdleAndroid.namespace.orNull
                 }

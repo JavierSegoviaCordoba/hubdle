@@ -5,8 +5,6 @@ import com.javiersc.kotlin.stdlib.capitalize
 import org.gradle.api.Action
 import org.gradle.api.NamedDomainObjectProvider
 import org.gradle.api.Project
-import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
-import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet
 
 public abstract class HubdleMinimalSourceSetConfigurableExtension<T : Any>(project: Project) :
     HubdleConfigurableExtension(project) {
@@ -16,14 +14,14 @@ public abstract class HubdleMinimalSourceSetConfigurableExtension<T : Any>(proje
 
     internal open val targetName: String? = null
 
-    public abstract val main: NamedDomainObjectProvider<T>
+    public abstract val main: NamedDomainObjectProvider<out T>
 
     @HubdleDslMarker
     public fun main(action: Action<T>) {
         lazyConfigurable { main.configure(action) }
     }
 
-    public abstract val test: NamedDomainObjectProvider<T>
+    public abstract val test: NamedDomainObjectProvider<out T>
 
     @HubdleDslMarker
     public fun test(action: Action<T>) {
@@ -31,11 +29,11 @@ public abstract class HubdleMinimalSourceSetConfigurableExtension<T : Any>(proje
     }
 
     @HubdleDslMarker
-    public fun sourceSet(name: String, action: Action<KotlinSourceSet>) {
-        lazyConfigurable {
-            configure<KotlinProjectExtension> { sourceSets.named(name, action::execute) }
-        }
+    public fun sourceSet(name: String, action: Action<T>) {
+        lazyConfigurable { namedSourceSet(name).configure(action) }
     }
+
+    internal abstract fun namedSourceSet(name: String): NamedDomainObjectProvider<out T>
 
     internal fun calculateName(name: String): String =
         if (targetName != null) "${targetName}${name.capitalize()}" else name

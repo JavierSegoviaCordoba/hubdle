@@ -35,8 +35,9 @@ internal fun Project.libraryModule(alias: String): Provider<String> = provider {
 internal val Project.hubdleCatalog: VersionCatalog?
     get() {
         val versionCatalogExtension: VersionCatalogsExtension? = extensions.findByType()
-        if (versionCatalogExtension == null) {
+        val hubdleCatalog: VersionCatalog? = versionCatalogExtension?.find("hubdle")?.getOrNull()
+        if (hubdleCatalog == null) {
             logger.infoColored { "Hubdle Settings plugin must be applied" }
         }
-        return versionCatalogExtension?.named("hubdle")
+        return hubdleCatalog
     }

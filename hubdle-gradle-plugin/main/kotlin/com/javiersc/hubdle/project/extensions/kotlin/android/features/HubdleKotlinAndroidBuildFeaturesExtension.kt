@@ -36,8 +36,12 @@ public open class HubdleKotlinAndroidBuildFeaturesExtension @Inject constructor(
     public val resValues: Property<Boolean> = property {
         getBooleanProperty(BuildFeatures.resValues).orElse(trueIfApp()).get()
     }
+    /**
+     * The shaders compilation, `false` by default as in the Android Gradle plugin, as it needs the
+     * `glslc` compiler of the Android NDK.
+     */
     public val shaders: Property<Boolean> = property {
-        getBooleanProperty(BuildFeatures.shaders).orElse(trueIfApp()).get()
+        getBooleanProperty(BuildFeatures.shaders).orElse(false).get()
     }
     public val viewBinding: Property<Boolean> = property {
         getBooleanProperty(BuildFeatures.viewBinding).orElse(false).get()

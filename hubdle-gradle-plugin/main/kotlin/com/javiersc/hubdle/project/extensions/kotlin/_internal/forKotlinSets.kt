@@ -1,15 +1,23 @@
 package com.javiersc.hubdle.project.extensions.kotlin._internal
 
+import com.javiersc.hubdle.project.extensions._internal.androidSourceSetsOrNull
+import com.javiersc.hubdle.project.extensions._internal.kotlinSourceSetsOrNull
+import com.javiersc.hubdle.project.extensions.shared.HubdleSourceSetDependencies
 import org.gradle.api.Project
-import org.gradle.kotlin.dsl.configure
-import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
-import org.jetbrains.kotlin.gradle.plugin.KotlinDependencyHandler
 
+/**
+ * Adds dependencies to the source sets with the given [names]: the Kotlin source sets, or the
+ * Android ones in the Android application and library projects, which compile Kotlin with the
+ * Android Gradle plugin built-in Kotlin.
+ */
 internal fun Project.forKotlinSetsDependencies(
     vararg names: String,
-    action: KotlinDependencyHandler.() -> Unit,
+    action: HubdleSourceSetDependencies.() -> Unit,
 ) {
-    configure<KotlinProjectExtension> {
-        sourceSets.configureEach { set -> if (set.name in names) set.dependencies(action) }
+    kotlinSourceSetsOrNull?.configureEach { set ->
+        if (set.name in names) action(HubdleSourceSetDependencies(dependencies, set))
+    }
+    androidSourceSetsOrNull?.configureEach { set ->
+        if (set.name in names) action(HubdleSourceSetDependencies(dependencies, set))
     }
 }

@@ -7,6 +7,8 @@ import com.diffplug.spotless.LineEnding
 import com.diffplug.spotless.kotlin.KtfmtStep.TrailingCommaManagementStrategy.ONLY_ADD
 import com.javiersc.hubdle.project.extensions.HubdleDslMarker
 import com.javiersc.hubdle.project.extensions._internal.ApplicablePlugin.Scope
+import com.javiersc.hubdle.project.extensions._internal.allKotlinSrcDirs
+import com.javiersc.hubdle.project.extensions._internal.allResourcesSrcDirs
 import com.javiersc.hubdle.project.extensions._internal.fallbackAction
 import com.javiersc.hubdle.project.extensions._internal.getHubdleExtension
 import com.javiersc.hubdle.project.extensions._internal.libraryVersion
@@ -26,9 +28,7 @@ import org.gradle.api.provider.Property
 import org.gradle.api.provider.SetProperty
 import org.gradle.api.tasks.TaskProvider
 import org.gradle.kotlin.dsl.configure
-import org.gradle.kotlin.dsl.findByType
 import org.gradle.language.base.plugins.LifecycleBasePlugin.CHECK_TASK_NAME
-import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 
 @HubdleDslMarker
 public open class HubdleConfigFormatExtension @Inject constructor(project: Project) :
@@ -136,29 +136,23 @@ public open class HubdleConfigFormatExtension @Inject constructor(project: Proje
 
     private val includedKotlinSourceSetDirsKotlinFiles: SetProperty<String>
         get() = setProperty {
-            extensions
-                .findByType<KotlinProjectExtension>()
-                ?.sourceSets
-                ?.asSequence()
-                ?.flatMap { it.kotlin.sourceDirectories }
-                ?.map { it.relativeTo(projectDir) }
-                ?.filterNot { it.path.startsWith(layout.buildDirectory.asFile.get().name) }
-                ?.flatMap { listOf("${it.unixPath}/**/*.kt", "${it.unixPath}/*.kt") }
-                ?.toSet()
-                .orEmpty()
+            allKotlinSrcDirs
+                .get()
+                .asSequence()
+                .map { it.relativeTo(projectDir) }
+                .filterNot { it.path.startsWith(layout.buildDirectory.asFile.get().name) }
+                .flatMap { listOf("${it.unixPath}/**/*.kt", "${it.unixPath}/*.kt") }
+                .toSet()
         }
 
     private val excludedResourceSourceSetDirsKotlinFiles: SetProperty<String>
         get() = setProperty {
-            extensions
-                .findByType<KotlinProjectExtension>()
-                ?.sourceSets
-                ?.asSequence()
-                ?.flatMap { it.resources.sourceDirectories }
-                ?.map { it.relativeTo(projectDir) }
-                ?.flatMap { listOf("${it.unixPath}/**/*.kt", "${it.unixPath}/*.kt") }
-                ?.toSet()
-                .orEmpty()
+            allResourcesSrcDirs
+                .get()
+                .asSequence()
+                .map { it.relativeTo(projectDir) }
+                .flatMap { listOf("${it.unixPath}/**/*.kt", "${it.unixPath}/*.kt") }
+                .toSet()
         }
 
     private val File.unixPath: String

@@ -1,20 +1,22 @@
 package com.javiersc.hubdle.project.extensions.config.language.settings
 
 import com.javiersc.hubdle.project.extensions.HubdleDslMarker
+import com.javiersc.hubdle.project.extensions._internal.kotlinSourceSetsOrNull
 import com.javiersc.hubdle.project.extensions._internal.withKotlin
+import com.javiersc.hubdle.project.extensions._internal.withKotlinAndroid
 import com.javiersc.hubdle.project.extensions.apis.HubdleEnableableExtension
 import com.javiersc.hubdle.project.extensions.config.hubdleConfig
 import com.javiersc.hubdle.project.extensions.kotlin.hubdleKotlinAny
 import com.javiersc.hubdle.project.extensions.kotlin.hubdleKotlinCompilerDevKitAny
 import javax.inject.Inject
 import org.gradle.api.Action
+import org.gradle.api.GradleException
 import org.gradle.api.Project
 import org.gradle.api.provider.Property
 import org.gradle.kotlin.dsl.findByType
 import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
-import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 import org.jetbrains.kotlin.gradle.internal.config.LanguageFeature
 import org.jetbrains.kotlin.gradle.plugin.LanguageSettingsBuilder
 
@@ -107,9 +109,10 @@ public open class HubdleConfigLanguageSettingsExtension @Inject constructor(proj
     @HubdleDslMarker
     public fun optIn(annotationName: String) {
         lazyConfigurable {
-            configure<KotlinProjectExtension> {
-                sourceSets.all { set -> set.languageSettings.optIn(annotationName) }
+            project.kotlinSourceSetsOrNull?.all { set ->
+                set.languageSettings.optIn(annotationName)
             }
+            project.withKotlinAndroid { compilerOptions.optIn.add(annotationName) }
         }
     }
 
@@ -118,12 +121,24 @@ public open class HubdleConfigLanguageSettingsExtension @Inject constructor(proj
         for (annotationName in annotationNames) optIn(annotationName)
     }
 
+    /**
+     * Configures the language settings of every Kotlin source set.
+     *
+     * The Android application and library projects haven't got Kotlin source sets, as the Android
+     * Gradle plugin built-in Kotlin doesn't allow them, so they fail: use [optIn] or the Kotlin
+     * compiler options, `kotlin { compilerOptions { ... } }`, instead.
+     */
     @HubdleDslMarker
     public fun languageSettings(action: Action<LanguageSettingsBuilder> = Action {}) {
         lazyConfigurable {
-            configure<KotlinProjectExtension> {
-                sourceSets.all { set -> set.languageSettings(action) }
+            project.withKotlinAndroid {
+                throw GradleException(
+                    "`languageSettings { }` configures the Kotlin source sets, which Android " +
+                        "projects haven't got with the Android Gradle plugin built-in Kotlin. " +
+                        "Use `optIn(...)` or `kotlin { compilerOptions { ... } }` instead."
+                )
             }
+            project.kotlinSourceSetsOrNull?.all { set -> set.languageSettings(action) }
         }
     }
 

@@ -22,4 +22,7 @@ public abstract class HubdleKotlinMinimalSourceSetConfigurableExtension(project:
             the<KotlinProjectExtension>().sourceSets.maybeCreate(calculateName(TEST))
             return the<KotlinProjectExtension>().sourceSets.named(calculateName(TEST))
         }
+
+    override fun namedSourceSet(name: String): NamedDomainObjectProvider<KotlinSourceSet> =
+        the<KotlinProjectExtension>().sourceSets.named(name)
 }

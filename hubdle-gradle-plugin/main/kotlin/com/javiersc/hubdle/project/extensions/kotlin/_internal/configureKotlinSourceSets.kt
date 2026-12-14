@@ -12,10 +12,10 @@ import com.javiersc.hubdle.project.extensions._internal.INTEGRATION_TEST
 import com.javiersc.hubdle.project.extensions._internal.INTEGRATION_TEST_IMPLEMENTATION
 import com.javiersc.hubdle.project.extensions._internal.MAIN
 import com.javiersc.hubdle.project.extensions._internal.TEST_FIXTURES
-import com.javiersc.hubdle.project.extensions.android._internal.findAndroidCommonExtension
+import com.javiersc.hubdle.project.extensions._internal.androidSourceSetsOrNull
+import com.javiersc.hubdle.project.extensions._internal.kotlinSourceSetsOrNull
 import com.javiersc.hubdle.project.extensions.apis.HubdleConfigurableExtension
 import com.javiersc.hubdle.project.extensions.apis.HubdleSourceSetConfigurableExtension as HubdleSrcSetConfExt
-import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.hubdleKotlinMultiplatform
 import com.javiersc.hubdle.project.extensions.shared.PluginId
 import com.javiersc.hubdle.project.tasks._internal.lifecycle.TestsTask
 import com.javiersc.kotlin.stdlib.decapitalize
@@ -156,28 +156,13 @@ internal fun HubdleSrcSetConfExt<KotlinSourceSet>.configurableKotlinFunctionalTe
 internal fun HubdleConfigurableExtension.configurableSrcDirs(
     targets: SetProperty<String> = setProperty { emptySet() }
 ) = beforeConfigurable {
-    fun AndroidSourceDirectorySet.setSrc(name: Provider<String>, dirName: String) {
-        setSrcDirs(emptySet<File>())
-        srcDirs(project.normalAndGeneratedDirs(name.map { "$it/$dirName" }))
-    }
     fun SourceDirectorySet.setSrc(name: Provider<String>, dirName: String) {
         setSrcDirs(emptySet<File>())
         srcDirs(project.normalAndGeneratedDirs(name.map { "$it/$dirName" }))
     }
 
-    project.findAndroidCommonExtension()?.sourceSets?.configureEach { set: AndroidSourceSet ->
-        val name: Provider<String> = project.calculateKmpSourceSetDirectory(set.name, targets)
-        val manifestPath: Provider<String> = name.map { name -> "$name/AndroidManifest.xml" }
-        if (!hubdleKotlinMultiplatform.isFullEnabled.get()) {
-            set.assets.setSrc(name, "assets")
-            set.java.setSrc(name, "java")
-            set.kotlin.setSrc(name, "kotlin")
-            set.res.setSrc(name, "res")
-            set.resources.setSrc(name, "resources")
-            set.manifest.srcFile(manifestPath)
-        } else {
-            set.manifest.srcFile(manifestPath)
-        }
+    project.androidSourceSetsOrNull?.configureEach { set: AndroidSourceSet ->
+        project.configureAndroidSourceSetDirs(set)
     }
 
     project.extensions.findByType<JavaPluginExtension>()?.sourceSets?.configureEach { set ->
@@ -187,10 +172,32 @@ internal fun HubdleConfigurableExtension.configurableSrcDirs(
         set.resources.setSrc(name, "resources")
     }
 
-    project.extensions.findByType<KotlinProjectExtension>()?.sourceSets?.configureEach { set ->
+    project.kotlinSourceSetsOrNull?.configureEach { set ->
         val name: Provider<String> = project.calculateKmpSourceSetDirectory(set.name, targets)
         set.kotlin.setSrc(name, "kotlin")
         set.resources.setSrc(name, "resources")
+    }
+}
+
+/**
+ * The Android source set directories are in a directory with the name of the source set, as
+ * `main/kotlin` or `main/AndroidManifest.xml`, plus the generated ones, as
+ * `build/generated/main/kotlin`.
+ *
+ * The Android Gradle plugin doesn't allow providers in its source sets, so they are paths.
+ */
+private fun Project.configureAndroidSourceSetDirs(set: AndroidSourceSet) {
+    val generatedDir: File = layout.buildDirectory.asFile.get().resolve("generated/${set.name}")
+    set.setRoot(set.name)
+    for ((directorySet: AndroidSourceDirectorySet, dirName: String) in
+        listOf(
+            set.assets to "assets",
+            set.java to "java",
+            set.kotlin to "kotlin",
+            set.res to "res",
+            set.resources to "resources",
+        )) {
+        directorySet.directories.add(generatedDir.resolve(dirName).path)
     }
 }
 

@@ -2,6 +2,7 @@ package com.javiersc.hubdle.project.extensions.kotlin.android
 
 import com.javiersc.gradle.properties.extensions.getBooleanProperty
 import com.javiersc.hubdle.project.extensions.HubdleDslMarker
+import com.javiersc.hubdle.project.extensions._internal.allKotlinSrcDirs
 import com.javiersc.hubdle.project.extensions._internal.getHubdleExtension
 import com.javiersc.hubdle.project.extensions.apis.HubdleConfigurableExtension
 import com.javiersc.hubdle.project.extensions.apis.HubdleEnableableExtension
@@ -19,8 +20,6 @@ import org.gradle.api.Action
 import org.gradle.api.Project
 import org.gradle.api.provider.Property
 import org.gradle.api.provider.Provider
-import org.gradle.kotlin.dsl.findByType
-import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 
 // TODO: transform into `HubdleConfigurableExtension`
 @HubdleDslMarker
@@ -34,11 +33,22 @@ public open class HubdleKotlinAndroidExtension @Inject constructor(project: Proj
 
     public val namespace: Property<String> = convention { project.calculateAndroidNamespace() }
 
-    public val minSdk: Property<Int> = property { 23 }
+    public val minSdk: Property<Int> = property { 24 }
 
-    public val compileSdk: Property<Int> = property { 35 }
+    public val compileSdk: Property<Int> = property { DEFAULT_COMPILE_SDK }
 
-    public val targetSdk: Property<Int> = property { 35 }
+    /**
+     * The minor version of the compile SDK. It is `1` with the default [compileSdk], so Android
+     * 37.1, as the AndroidX libraries of the Hubdle catalog, as Compose, need it, and none with any
+     * other [compileSdk].
+     */
+    public val compileSdkMinor: Property<Int> = convention {
+        compileSdk.map { sdk ->
+            if (sdk == DEFAULT_COMPILE_SDK) DEFAULT_COMPILE_SDK_MINOR else null
+        }
+    }
+
+    public val targetSdk: Property<Int> = property { DEFAULT_COMPILE_SDK }
 
     public val features: HubdleKotlinAndroidFeaturesExtension
         get() = getHubdleExtension()
@@ -91,14 +101,9 @@ public open class HubdleKotlinAndroidExtension @Inject constructor(project: Proj
     }
 
     private fun Project.calculateAndroidNamespaceWithKotlinFile(): Provider<String> = provider {
-        extensions
-            .findByType<KotlinProjectExtension>()
-            ?.sourceSets
-            ?.asMap
-            ?.values
-            ?.asSequence()
-            ?.flatMap { it.kotlin.sourceDirectories }
-            ?.firstOrNull { it.path.endsWith("main${File.separator}kotlin") }
+        allKotlinSrcDirs
+            .get()
+            .firstOrNull { it.path.endsWith("main${File.separator}kotlin") }
             ?.walkTopDown()
             ?.onEnter { parentFile ->
                 parentFile.listFiles().orEmpty().firstOrNull { it.extension == "kt" } == null
@@ -123,6 +128,10 @@ public open class HubdleKotlinAndroidExtension @Inject constructor(project: Proj
             .remove(" ")
             .dropLastWhile { !it.isLetter() }
 }
+
+internal const val DEFAULT_COMPILE_SDK: Int = 37
+
+internal const val DEFAULT_COMPILE_SDK_MINOR: Int = 1
 
 internal val HubdleEnableableExtension.hubdleAndroid: HubdleKotlinAndroidExtension
     get() = getHubdleExtension()

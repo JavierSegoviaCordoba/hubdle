@@ -86,6 +86,7 @@ hubdle {
                     api(hubdle.android.tools.build.gradle)
                     api(hubdle.jetbrains.kotlin.gradle.plugin)
                     api(hubdle.jetbrains.kotlin.serialization)
+                    implementation(hubdle.jetbrains.kotlinx.serialization.json)
 
                     api(hubdle.plugins.adarshr.test.logger.artifact)
                     api(hubdle.plugins.autonomousapps.testkit.artifact)

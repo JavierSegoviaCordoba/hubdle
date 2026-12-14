@@ -46,6 +46,7 @@ public interface HubdleKotlinMultiplatformDelegateFeaturesExtension :
     HubdleKotlinKotestDelegateFeatureExtension,
     HubdleKotlinMoleculeDelegateFeatureExtension,
     HubdleKotlinMultiplatformMinimumTargetPerOsDelegateFeatureExtension,
+    HubdleKotlinMultiplatformPenpotDelegateFeatureExtension,
     HubdleKotlinPowerDelegateAssertFeatureExtension,
     HubdleKotlinSerializationDelegateFeatureExtension,
     HubdleKotlinSqlDelightDelegateFeatureExtension

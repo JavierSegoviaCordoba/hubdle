@@ -38,12 +38,44 @@ Choose the cheapest kind of test that can catch the bug, in this order:
    slower: each one starts a Gradle build of a sandbox project. Valid reasons:
    - a feature of the Hubdle **settings** plugin (`hubdleSettings { }`), which `ProjectBuilder`
      can't apply;
-   - configuration cache or Isolated Projects compatibility of Hubdle's own code;
+   - configuration cache or Isolated Projects compatibility of Hubdle's own code, which only
+     `AllFeaturesTest` checks (see below);
    - a task implemented by Hubdle whose behaviour is only visible when it runs (for example a task
      that downloads and generates code).
 
    At most **one** functional test per feature, covering the main path; cover variants and options
    with integration or unit tests.
+
+   **One functional test has every feature enabled**: `AllFeaturesTest` runs `build` twice on the
+   `all-features` sandbox (`functionalTest/resources/all-features`), a multi-project build that
+   applies the settings plugin and enables every Hubdle feature, in the root project and in its
+   subprojects, with the configuration cache and Isolated Projects. Kotlin Multiplatform is left
+   out, and only integration tests cover it: it downloads and builds Kotlin/Native (around 4 GB in
+   `~/.konan`), which took most of the CI time. **Every new feature must be
+   enabled in it**, in the root project or in a subproject:
+
+   ```kotlin
+   // all-features/library/build.gradle.kts
+   hubdle {
+       kotlin {
+           jvm {
+               features {
+                   coroutines()
+                   newFeature() // the new feature
+               }
+           }
+       }
+   }
+   ```
+
+   If a third-party plugin doesn't support Isolated Projects, disable only that part in the
+   sandbox, with a comment that explains why and links the issue; never drop a feature silently.
+   Add it to the list in [#1643](https://github.com/JavierSegoviaCordoba/hubdle/issues/1643).
+
+   `intellij { plugin() }` has no tests: a functional test needs IntelliJ IDEA, over 1 GB to
+   download, which costs too much CI time, and an integration test can't apply the IntelliJ
+   Platform plugin, which reads the build settings that `ProjectBuilder` doesn't have ("The
+   settings are not yet available for build ':'").
 
 **Don't test third-party plugins.** Compose, Roborazzi, Detekt, Kover, Spotless, Dokka, the Kotlin
 ABI validation, Molecule, Power-assert and the rest have their own tests in their repositories.

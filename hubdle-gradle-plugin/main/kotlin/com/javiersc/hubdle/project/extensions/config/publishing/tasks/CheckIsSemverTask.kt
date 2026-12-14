@@ -25,13 +25,12 @@ public abstract class CheckIsSemverTask : DefaultTask() {
 
     @TaskAction
     public fun run() {
-        val isPublishException: Boolean = publishNonSemver.get() || hasPublishToMavenLocalTest.get()
-        check(versionIsSignificant.get() || isPublishException) {
-            """
-            |Only semantic versions can be published (current: ${version.get()})
-            |Use `"-Ppublishing.nonSemver=true"` to force the publication """
-                .trimMargin()
-        }
+        checkIsSemver(
+            version = version.get(),
+            versionIsSignificant = versionIsSignificant.get(),
+            publishNonSemver = publishNonSemver.get(),
+            hasPublishToMavenLocalTest = hasPublishToMavenLocalTest.get(),
+        )
     }
 
     public companion object {
@@ -53,5 +52,24 @@ public abstract class CheckIsSemverTask : DefaultTask() {
                 task.version.set(project.provider { "${project.version}" })
             }
         }
+    }
+}
+
+/**
+ * Throws if [version] is not significant (see `isSignificantSemver`), unless the publication of
+ * other versions is forced with `publishing.nonSemver` or it is a `publishToMavenLocalTest` one.
+ */
+internal fun checkIsSemver(
+    version: String,
+    versionIsSignificant: Boolean,
+    publishNonSemver: Boolean,
+    hasPublishToMavenLocalTest: Boolean,
+) {
+    val isPublishException: Boolean = publishNonSemver || hasPublishToMavenLocalTest
+    check(versionIsSignificant || isPublishException) {
+        """
+        |Only semantic versions can be published (current: $version)
+        |Use `"-Ppublishing.nonSemver=true"` to force the publication """
+            .trimMargin()
     }
 }

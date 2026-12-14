@@ -87,15 +87,17 @@ public interface HubdleKotlinExtendedStdlibDelegateFeatureExtension : BaseHubdle
 private fun Project.calculateJavierScKotlinTestJvmDependency():
     Provider<MinimalExternalModuleDependency> = provider {
     val options: TestFrameworkOptions? = tasks.withType<Test>().firstOrNull()?.options
-    val dependency: Provider<MinimalExternalModuleDependency> =
-        when (options) {
-            is JUnitOptions -> library(javiersc_kotlin_test_junit)
-            is JUnitPlatformOptions -> library(javiersc_kotlin_test_junit5)
-            is TestNGOptions -> library(javiersc_kotlin_test_testng)
-            else -> library(javiersc_kotlin_test_junit)
-        }
-    dependency.get()
+    library(javierScKotlinTestJvmAlias(options)).get()
 }
+
+/** The alias of the `com.javiersc.kotlin:kotlin-test-*` artifact for the test framework. */
+internal fun javierScKotlinTestJvmAlias(options: TestFrameworkOptions?): String =
+    when (options) {
+        is JUnitOptions -> javiersc_kotlin_test_junit
+        is JUnitPlatformOptions -> javiersc_kotlin_test_junit5
+        is TestNGOptions -> javiersc_kotlin_test_testng
+        else -> javiersc_kotlin_test_junit
+    }
 
 internal val HubdleEnableableExtension.hubdleExtendedStdlibFeature:
     HubdleKotlinCoroutinesFeatureExtension

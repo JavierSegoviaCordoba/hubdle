@@ -61,30 +61,13 @@ constructor(objects: ObjectFactory, layout: ProjectLayout) : DefaultTask(), Hubd
 
     @TaskAction
     public fun checkConventions() {
-        val projectDir: File = projectDirectory.get().asFile
-        val sourceDirs: List<File> = sourceDirectories.get().map(::File)
-        val unusedSourceDirs: List<String> =
-            projectDir
-                .sourceDirectoryCandidates()
-                .filter { dir: File ->
-                    sourceDirs.none { sourceDir: File -> dir.startsWith(sourceDir) }
-                }
-                .map { dir: File -> dir.relativeTo(projectDir).invariantSeparatorsPath }
-                .sorted()
-
-        val uncheckedAbiDumps: List<String> =
-            if (binaryCompatibilityValidatorEnabled.get()) emptyList()
-            else
-                projectDir.abiDumps().map { dump: File ->
-                    dump.relativeTo(projectDir).invariantSeparatorsPath
-                }
-
-        val messages: List<String> =
-            listOfNotNull(
-                unusedSourceDirs.ifEmpty { null }?.let(::unusedSourceDirectoriesMessage),
-                uncheckedAbiDumps.ifEmpty { null }?.let(::uncheckedAbiDumpsMessage),
+        val violations: String? =
+            conventionViolations(
+                projectDir = projectDirectory.get().asFile,
+                sourceDirs = sourceDirectories.get().map(::File),
+                binaryCompatibilityValidatorEnabled = binaryCompatibilityValidatorEnabled.get(),
             )
-        if (messages.isNotEmpty()) throw GradleException(messages.joinToString("\n\n"))
+        if (violations != null) throw GradleException(violations)
     }
 
     public companion object {
@@ -109,6 +92,40 @@ constructor(objects: ObjectFactory, layout: ProjectLayout) : DefaultTask(), Hubd
                 .configureEach { task: Task -> task.dependsOn(checkConventions) }
         }
     }
+}
+
+/**
+ * The message with the Hubdle conventions that [projectDir] breaks, or `null` if there are none:
+ * - the source directories that are not in [sourceDirs], the directories of its source sets;
+ * - the ABI dumps, if the binary compatibility validator is not enabled.
+ */
+internal fun conventionViolations(
+    projectDir: File,
+    sourceDirs: List<File>,
+    binaryCompatibilityValidatorEnabled: Boolean,
+): String? {
+    val unusedSourceDirs: List<String> =
+        projectDir
+            .sourceDirectoryCandidates()
+            .filter { dir: File ->
+                sourceDirs.none { sourceDir: File -> dir.startsWith(sourceDir) }
+            }
+            .map { dir: File -> dir.relativeTo(projectDir).invariantSeparatorsPath }
+            .sorted()
+
+    val uncheckedAbiDumps: List<String> =
+        if (binaryCompatibilityValidatorEnabled) emptyList()
+        else
+            projectDir.abiDumps().map { dump: File ->
+                dump.relativeTo(projectDir).invariantSeparatorsPath
+            }
+
+    val messages: List<String> =
+        listOfNotNull(
+            unusedSourceDirs.ifEmpty { null }?.let(::unusedSourceDirectoriesMessage),
+            uncheckedAbiDumps.ifEmpty { null }?.let(::uncheckedAbiDumpsMessage),
+        )
+    return messages.ifEmpty { null }?.joinToString("\n\n")
 }
 
 private fun Project.sourceDirectories(): Provider<Set<String>> = provider {

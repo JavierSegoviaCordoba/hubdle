@@ -139,15 +139,43 @@ private val Material3ColorSlots: List<String> =
         "surfaceContainerLow",
         "surfaceContainerLowest",
         "surfaceDim",
+        "primaryFixed",
+        "primaryFixedDim",
+        "onPrimaryFixed",
+        "onPrimaryFixedVariant",
+        "secondaryFixed",
+        "secondaryFixedDim",
+        "onSecondaryFixed",
+        "onSecondaryFixedVariant",
+        "tertiaryFixed",
+        "tertiaryFixedDim",
+        "onTertiaryFixed",
+        "onTertiaryFixedVariant",
     )
 
 private val Material3TypographySlots: List<String> =
-    listOf("display", "headline", "title", "body", "label").flatMap { style ->
-        listOf("Large", "Medium", "Small").map { size -> "$style$size" }
-    }
+    listOf("display", "headline", "title", "body", "label")
+        .flatMap { style -> listOf("Large", "Medium", "Small").map { size -> "$style$size" } }
+        .let { slots -> slots + slots.map { "${it}Emphasized" } }
 
 private val Material3ShapeSlots: List<String> =
-    listOf("extraSmall", "small", "medium", "large", "extraLarge")
+    listOf(
+        "extraSmall",
+        "small",
+        "medium",
+        "large",
+        "largeIncreased",
+        "extraLarge",
+        "extraLargeIncreased",
+        "extraExtraLarge",
+    )
+
+/**
+ * The Penpot group whose tokens fill the Material 3 slots by their exact names, as
+ * `material.color.surface-container-low`, `material.type.display-large` or
+ * `material.shape.extra-small`, before the tokens whose names only look like a slot.
+ */
+private const val Material3Group: String = "material"
 
 /** A token as a theme sees it: the token Penpot resolves for that theme, and where it goes. */
 private data class ThemeToken(
@@ -1017,15 +1045,15 @@ internal class PenpotComposeGenerator(
         imports += Imports.MaterialTheme
         val reference: List<ThemeToken> = themeTokens.getValue(combinations.first())
         val colors: Map<String, Slot> =
-            slots("color", Material3ColorSlots, material3.colors, reference) {
+            slots("color", "color", Material3ColorSlots, material3.colors, reference) {
                 it.kind == Kind.Color
             }
         val typography: Map<String, Slot> =
-            slots("typography", Material3TypographySlots, material3.typography, reference) {
+            slots("typography", "type", Material3TypographySlots, material3.typography, reference) {
                 it.kind == Kind.TextStyle
             }
         val shapes: Map<String, Slot> =
-            slots("shape", Material3ShapeSlots, material3.shapes, reference) {
+            slots("shape", "shape", Material3ShapeSlots, material3.shapes, reference) {
                 it.kind == Kind.Dp && it.token.type == "borderRadius"
             }
         fun Slot.read(): String = "${group.toCamelName().removeSurrounding("`")}.$property"
@@ -1093,9 +1121,13 @@ internal class PenpotComposeGenerator(
         appendLine("        MaterialTheme(${arguments.joinToString()}) { content() }")
     }
 
-    /** Material slot → the token that fills it: the exceptions first, then by name. */
+    /**
+     * Material slot → the token that fills it: the exceptions first, then the `material` tokens
+     * named as the slot (`material.<prefix>.<slot>`), then the other tokens by name.
+     */
     private fun slots(
         category: String,
+        prefix: String,
         slots: List<String>,
         exceptions: Map<String, String>,
         reference: List<ThemeToken>,
@@ -1120,8 +1152,20 @@ internal class PenpotComposeGenerator(
         slots
             .filterNot { it in result }
             .forEach { slot ->
+                val exact: ThemeToken? = candidates.firstOrNull {
+                    it.token.name !in excepted &&
+                        it.group == Material3Group &&
+                        it.property.removeSurrounding("`") ==
+                            "$prefix${slot.replaceFirstChar(Char::uppercaseChar)}"
+                }
+                if (exact != null) result[slot] = Slot(exact.group, exact.property)
+            }
+        slots
+            .filterNot { it in result }
+            .forEach { slot ->
                 val matches: List<ThemeToken> = candidates.filter {
                     it.token.name !in excepted &&
+                        it.group != Material3Group &&
                         it.property.removeSurrounding("`").expandSizes() == slot
                 }
                 when {

@@ -206,6 +206,70 @@ internal class PenpotComposeGeneratorTest {
         code.warnings.any { it.contains("onBackground") }.shouldBe(true)
     }
 
+    @Test
+    fun `material 3 tokens named as the slots win over the tokens that look like them 1`() {
+        val json =
+            """
+            {
+              "color": {
+                "color": { "surface": { "${'$'}type": "color", "${'$'}value": "#FFFFFF" } },
+                "material": {
+                  "color": {
+                    "surface": { "${'$'}type": "color", "${'$'}value": "#F2F6F8" },
+                    "primary-fixed": { "${'$'}type": "color", "${'$'}value": "#E9EEF2" }
+                  }
+                }
+              },
+              "typography": {
+                "type": {
+                  "display-lg": {
+                    "${'$'}type": "typography",
+                    "${'$'}value": { "fontFamily": ["Manrope"], "fontSize": "36" }
+                  }
+                },
+                "material": {
+                  "type": {
+                    "display-large": {
+                      "${'$'}type": "typography",
+                      "${'$'}value": { "fontFamily": ["Manrope"], "fontSize": "52" }
+                    },
+                    "label-large-emphasized": {
+                      "${'$'}type": "typography",
+                      "${'$'}value": { "fontFamily": ["Manrope"], "fontSize": "14" }
+                    }
+                  }
+                }
+              },
+              "radius": {
+                "radius": { "sm": { "${'$'}type": "borderRadius", "${'$'}value": "6" } },
+                "material": {
+                  "shape": {
+                    "small": { "${'$'}type": "borderRadius", "${'$'}value": "10" },
+                    "extra-extra-large": { "${'$'}type": "borderRadius", "${'$'}value": "32" }
+                  }
+                }
+              }
+            }
+            """
+                .trimIndent()
+        val code: PenpotGeneratedCode = generate(json, material3 = PenpotMaterial3Config())
+        with(code.content) {
+            shouldContain("                surface = material.colorSurface,")
+            shouldContain("                primaryFixed = material.colorPrimaryFixed,")
+            shouldContain("                displayLarge = material.typeDisplayLarge,")
+            shouldContain(
+                "                labelLargeEmphasized = material.typeLabelLargeEmphasized,"
+            )
+            shouldContain("                small = RoundedCornerShape(material.shapeSmall),")
+            shouldContain(
+                "                extraExtraLarge = RoundedCornerShape(material.shapeExtraExtraLarge),"
+            )
+            shouldNotContain("surface = color.surface")
+            shouldNotContain("displayLarge = type.displayLg")
+            shouldNotContain("small = RoundedCornerShape(radius.sm)")
+        }
+    }
+
     /**
      * Mode (Light, Dark) × Density (Normal, Compact), and a `core` set that every theme enables.
      */

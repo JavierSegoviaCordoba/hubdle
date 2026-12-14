@@ -175,6 +175,12 @@ ExampleTheme { // mode = Light or Dark, from the system by default
 
 `material3()` also provides `MaterialTheme`, with the tokens matched to Material's slots by name
 (`color.on-primary` is `onPrimary`, `type.display-lg` is `displayLarge`), and adds Material 3.
+Tokens in a `material` group named exactly as a slot win over the ones that only look like it,
+so Material can have its own values: `material.color.surface-container-low`,
+`material.type.display-large` and `material.shape.extra-small` fill `surfaceContainerLow`,
+`displayLarge` and `extraSmall`. Every slot of Material 3 can be filled, the fixed colors, the
+emphasized text styles and the increased shapes included.
+
 The rest are mapped by full token name:
 
 ```kotlin

@@ -9,12 +9,6 @@
 //
 // `roborazzi()` is a Kotlin Multiplatform feature, so it isn't here either.
 //
-// TODO: add `kotlin { android { application() } }` and `kotlin { android { library() } }` once
-//  Hubdle supports AGP's built-in Kotlin. They fail even without Isolated Projects: Hubdle applies
-//  the Kotlin Android plugin, which AGP 9 rejects unless `android.builtInKotlin=false`, and uses the
-//  Kotlin source sets of Android projects, an error in Kotlin 2.5
-//  (https://kotl.in/gradle/agp-built-in-kotlin, https://youtrack.jetbrains.com/issue/KT-74451).
-//
 // TODO: add `kotlin { compilerLibrary() }`, `kotlin { compilerPlugin() }` and
 //  `gradle { plugin { compilerPluginDevKit() } }` once the Kotlin Compiler Plugin DevKit supports
 //  Isolated Projects. DevKit 0.2.0 applies the Kotlin Wasm `D8Plugin` (`applyNeededPlugins` in

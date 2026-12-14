@@ -1040,6 +1040,7 @@ public class com/javiersc/hubdle/project/extensions/kotlin/android/HubdleKotlinA
 	public static synthetic fun features$default (Lcom/javiersc/hubdle/project/extensions/kotlin/android/HubdleKotlinAndroidExtension;Lorg/gradle/api/Action;ILjava/lang/Object;)V
 	public final fun getApplication ()Lcom/javiersc/hubdle/project/extensions/kotlin/android/application/HubdleKotlinAndroidApplicationExtension;
 	public final fun getCompileSdk ()Lorg/gradle/api/provider/Property;
+	public final fun getCompileSdkMinor ()Lorg/gradle/api/provider/Property;
 	public final fun getFeatures ()Lcom/javiersc/hubdle/project/extensions/kotlin/android/features/HubdleKotlinAndroidFeaturesExtension;
 	public final fun getLibrary ()Lcom/javiersc/hubdle/project/extensions/kotlin/android/library/HubdleKotlinAndroidLibraryExtension;
 	public final fun getMinSdk ()Lorg/gradle/api/provider/Property;
@@ -1057,7 +1058,14 @@ public final class com/javiersc/hubdle/project/extensions/kotlin/android/HubdleK
 	public static final field namespaceUseProject Ljava/lang/String;
 }
 
-public class com/javiersc/hubdle/project/extensions/kotlin/android/application/HubdleKotlinAndroidApplicationExtension : com/javiersc/hubdle/project/extensions/kotlin/shared/HubdleKotlinMinimalSourceSetConfigurableExtension, com/javiersc/hubdle/project/extensions/shared/android/HubdleAndroidDelegateSharedApis {
+public abstract class com/javiersc/hubdle/project/extensions/kotlin/android/HubdleKotlinAndroidMinimalSourceSetConfigurableExtension : com/javiersc/hubdle/project/extensions/apis/HubdleMinimalSourceSetConfigurableExtension {
+	public fun <init> (Lorg/gradle/api/Project;)V
+	public final fun dependencies (Lcom/android/build/api/dsl/AndroidSourceSet;Lorg/gradle/api/Action;)V
+	public fun getMain ()Lorg/gradle/api/NamedDomainObjectProvider;
+	public fun getTest ()Lorg/gradle/api/NamedDomainObjectProvider;
+}
+
+public class com/javiersc/hubdle/project/extensions/kotlin/android/application/HubdleKotlinAndroidApplicationExtension : com/javiersc/hubdle/project/extensions/kotlin/android/HubdleKotlinAndroidMinimalSourceSetConfigurableExtension, com/javiersc/hubdle/project/extensions/shared/android/HubdleAndroidDelegateSharedApis {
 	public fun <init> (Lorg/gradle/api/Project;)V
 	public final fun android (Lorg/gradle/api/Action;)V
 	public fun buildFeatures (Lcom/javiersc/hubdle/project/extensions/apis/HubdleEnableableExtension;Lorg/gradle/api/Action;)V
@@ -1170,7 +1178,7 @@ public class com/javiersc/hubdle/project/extensions/kotlin/android/features/Hubd
 	public fun isEnabled ()Lorg/gradle/api/provider/Property;
 }
 
-public class com/javiersc/hubdle/project/extensions/kotlin/android/library/HubdleKotlinAndroidLibraryExtension : com/javiersc/hubdle/project/extensions/kotlin/shared/HubdleKotlinMinimalSourceSetConfigurableExtension, com/javiersc/hubdle/project/extensions/shared/android/HubdleAndroidDelegateSharedApis {
+public class com/javiersc/hubdle/project/extensions/kotlin/android/library/HubdleKotlinAndroidLibraryExtension : com/javiersc/hubdle/project/extensions/kotlin/android/HubdleKotlinAndroidMinimalSourceSetConfigurableExtension, com/javiersc/hubdle/project/extensions/shared/android/HubdleAndroidDelegateSharedApis {
 	public fun <init> (Lorg/gradle/api/Project;)V
 	public final fun android (Lorg/gradle/api/Action;)V
 	public fun buildFeatures (Lcom/javiersc/hubdle/project/extensions/apis/HubdleEnableableExtension;Lorg/gradle/api/Action;)V
@@ -1871,6 +1879,7 @@ public class com/javiersc/hubdle/project/extensions/kotlin/multiplatform/targets
 	public fun <init> (Lorg/gradle/api/Project;)V
 	public final fun android (Lorg/gradle/api/Action;)V
 	public final fun getCompileSdk ()Lorg/gradle/api/provider/Property;
+	public final fun getCompileSdkMinor ()Lorg/gradle/api/provider/Property;
 	public final fun getMinSdk ()Lorg/gradle/api/provider/Property;
 	public final fun getNamespace ()Lorg/gradle/api/provider/Property;
 	public fun getProject ()Lorg/gradle/api/Project;
@@ -2259,6 +2268,13 @@ public final class com/javiersc/hubdle/project/extensions/shared/HubdleGradleDep
 	public static fun gradleTestKit (Lcom/javiersc/hubdle/project/extensions/shared/HubdleGradleDependencies;Lorg/gradle/api/Project;)Lorg/gradle/api/artifacts/Dependency;
 	public static fun localGroovy (Lcom/javiersc/hubdle/project/extensions/shared/HubdleGradleDependencies;Lcom/javiersc/hubdle/project/extensions/apis/HubdleEnableableExtension;)Lorg/gradle/api/artifacts/Dependency;
 	public static fun localGroovy (Lcom/javiersc/hubdle/project/extensions/shared/HubdleGradleDependencies;Lorg/gradle/api/Project;)Lorg/gradle/api/artifacts/Dependency;
+}
+
+public final class com/javiersc/hubdle/project/extensions/shared/HubdleSourceSetDependencies {
+	public final fun api (Ljava/lang/Object;)Lorg/gradle/api/artifacts/Dependency;
+	public final fun compileOnly (Ljava/lang/Object;)Lorg/gradle/api/artifacts/Dependency;
+	public final fun implementation (Ljava/lang/Object;)Lorg/gradle/api/artifacts/Dependency;
+	public final fun runtimeOnly (Ljava/lang/Object;)Lorg/gradle/api/artifacts/Dependency;
 }
 
 public final class com/javiersc/hubdle/project/extensions/shared/PluginId : java/lang/Enum {

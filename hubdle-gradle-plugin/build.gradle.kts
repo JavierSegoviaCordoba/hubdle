@@ -158,4 +158,12 @@ tasks {
     the<KotlinProjectExtension>().sourceSets.named("main").configure {
         kotlin.srcDirs(hubdleCodegen)
     }
+
+    // The sandboxes of the functional tests use the `hubdle` catalog of this repository, through
+    // the `hubdle.catalog.file` Gradle property, instead of downloading the published one
+    named<Test>("functionalTest").configure {
+        val hubdleCatalog: File = rootDir.resolve("gradle/hubdle.libs.versions.toml")
+        inputs.file(hubdleCatalog).withPathSensitivity(PathSensitivity.RELATIVE)
+        environment("ORG_GRADLE_PROJECT_hubdle.catalog.file", hubdleCatalog.absolutePath)
+    }
 }

@@ -31,6 +31,9 @@ public abstract class HubdleKotlinSourceSetConfigurableExtension(project: Projec
             return the<KotlinProjectExtension>().sourceSets.named(calculateName(TEST))
         }
 
+    override fun namedSourceSet(name: String): NamedDomainObjectProvider<KotlinSourceSet> =
+        the<KotlinProjectExtension>().sourceSets.named(name)
+
     override val functionalTest: NamedDomainObjectProvider<KotlinSourceSet>
         get() {
             the<KotlinProjectExtension>().sourceSets.maybeCreate(calculateName(FUNCTIONAL_TEST))

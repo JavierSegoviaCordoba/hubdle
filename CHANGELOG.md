@@ -12,12 +12,42 @@
   Plugin Portal
 - `checkConventions` fails if a project has ABI dumps, as `api/library.api`, without
   `binaryCompatibilityValidator()`, so they are not checked
+- `compileSdkMinor` in `kotlin { android { } }` and in the Kotlin Multiplatform `android { }`
+  target
+- The `hubdle.catalog.file` Gradle property, the path of a `hubdle` version catalog TOML file that
+  the settings plugin uses instead of downloading `com.javiersc.hubdle:hubdle-version-catalog`
 
 ### Changed
+
+- The Android application and library projects use the Android Gradle plugin built-in Kotlin, so
+  Hubdle applies `com.android.library` or `com.android.application` without
+  `org.jetbrains.kotlin.android`, the Kotlin options go to the `kotlin` extension of the Android
+  Gradle plugin, and the Hubdle layout, `main/kotlin`, `test/kotlin`..., is set in the Android
+  source sets
+- `main`, `test` and `sourceSet` of `android { library { } }` and `android { application { } }`
+  configure an `AndroidSourceSet`, and its dependencies are added with `dependencies { }`
+- The default Android `compileSdk` and `targetSdk` are 37, with the new `compileSdkMinor` 1
+  (Android 37.1, required by the AndroidX libraries of the Hubdle catalog), and `minSdk` is 24
+- The Android `shaders` build feature is disabled by default, as in the Android Gradle plugin, as
+  it needs the NDK `glslc` and every application failed without it
+- `config { languageSettings { languageSettings { } } }` fails in the Android application and
+  library projects, as they have no Kotlin source sets; the opt-ins go to the compiler options
 
 ### Deprecated
 
 ### Fixed
+
+- The Android application and library projects failed with the Android Gradle plugin 9 and Kotlin
+  2.5: `org.jetbrains.kotlin.android` is not allowed with the built-in Kotlin, the Android source
+  sets reject providers, and reading the Kotlin source sets of an Android project is an error
+- `hubdleSettings { coverage() }` failed in the Android application and library projects, as
+  Kover's `koverGenerateArtifact` reads the compiled classes without depending on the compile tasks
+  ([Kotlin/kotlinx-kover#826](https://github.com/Kotlin/kotlinx-kover/issues/826)); Hubdle adds the
+  dependency until Kover fixes it
+- The Android application `targetSdk` was not set
+- `android { library { features { } } }` required `android { application() }`
+- The project data generated in the Android projects is added to their Kotlin sources
+- The Kotlin test dependencies don't fail when the Hubdle catalog is missing
 
 - `hubdleSettings { buildScan { enabled(false) } }` did nothing, and the Build Scan was published
   in CI anyway

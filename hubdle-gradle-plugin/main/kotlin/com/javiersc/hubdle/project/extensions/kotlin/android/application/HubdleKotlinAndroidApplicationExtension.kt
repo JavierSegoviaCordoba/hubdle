@@ -9,10 +9,10 @@ import com.javiersc.hubdle.project.extensions._internal.getHubdleExtension
 import com.javiersc.hubdle.project.extensions.apis.HubdleEnableableExtension
 import com.javiersc.hubdle.project.extensions.apis.enableAndExecute
 import com.javiersc.hubdle.project.extensions.kotlin._internal.configurableSrcDirs
+import com.javiersc.hubdle.project.extensions.kotlin.android.HubdleKotlinAndroidMinimalSourceSetConfigurableExtension
 import com.javiersc.hubdle.project.extensions.kotlin.android._internal.configureAndroidApplicationJavaVersion
 import com.javiersc.hubdle.project.extensions.kotlin.android.application.features.HubdleKotlinAndroidApplicationFeaturesExtension
 import com.javiersc.hubdle.project.extensions.kotlin.android.hubdleAndroid
-import com.javiersc.hubdle.project.extensions.kotlin.shared.HubdleKotlinMinimalSourceSetConfigurableExtension
 import com.javiersc.hubdle.project.extensions.shared.PluginId
 import com.javiersc.hubdle.project.extensions.shared.android.HubdleAndroidDelegateSharedApis
 import javax.inject.Inject
@@ -23,7 +23,8 @@ import org.gradle.kotlin.dsl.configure
 
 @HubdleDslMarker
 public open class HubdleKotlinAndroidApplicationExtension @Inject constructor(project: Project) :
-    HubdleKotlinMinimalSourceSetConfigurableExtension(project), HubdleAndroidDelegateSharedApis {
+    HubdleKotlinAndroidMinimalSourceSetConfigurableExtension(project),
+    HubdleAndroidDelegateSharedApis {
 
     override val project: Project
         get() = super.project
@@ -54,15 +55,15 @@ public open class HubdleKotlinAndroidApplicationExtension @Inject constructor(pr
         val application = hubdleAndroidApplication
         applicablePlugin(scope = Scope.CurrentProject, pluginId = PluginId.AndroidApplication)
 
-        applicablePlugin(scope = Scope.CurrentProject, pluginId = PluginId.JetbrainsKotlinAndroid)
-
         lazyConfigurable {
             configure<ApplicationExtension> {
                 defaultConfig.applicationId = application.applicationId.get()
                 defaultConfig.versionCode = application.versionCode.get()
                 defaultConfig.versionName = application.versionName.get()
                 compileSdk = hubdleAndroid.compileSdk.get()
+                compileSdkMinor = hubdleAndroid.compileSdkMinor.orNull
                 defaultConfig.minSdk = hubdleAndroid.minSdk.get()
+                defaultConfig.targetSdk = hubdleAndroid.targetSdk.get()
                 namespace = hubdleAndroid.namespace.orNull
             }
             configureAndroidApplicationJavaVersion()

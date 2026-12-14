@@ -3,6 +3,7 @@ package com.javiersc.hubdle.project.extensions.kotlin.features.shared
 import com.javiersc.hubdle.project.extensions.HubdleDslMarker
 import com.javiersc.hubdle.project.extensions._internal.ApplicablePlugin.Scope
 import com.javiersc.hubdle.project.extensions._internal.getHubdleExtension
+import com.javiersc.hubdle.project.extensions._internal.kotlinSourceSetsOrNull
 import com.javiersc.hubdle.project.extensions.apis.BaseHubdleExtension
 import com.javiersc.hubdle.project.extensions.apis.HubdleConfigurableExtension
 import com.javiersc.hubdle.project.extensions.apis.HubdleEnableableExtension
@@ -15,8 +16,6 @@ import org.gradle.api.Action
 import org.gradle.api.Project
 import org.gradle.api.provider.ListProperty
 import org.gradle.api.provider.Property
-import org.gradle.kotlin.dsl.findByType
-import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet
 import org.jetbrains.kotlin.powerassert.gradle.PowerAssertGradleExtension
 
@@ -64,12 +63,13 @@ public open class HubdleKotlinPowerAssertFeatureExtension @Inject constructor(pr
         )
     }
 
+    /**
+     * The Kotlin test source sets, transformed by Power-assert. The Android application and library
+     * projects haven't got Kotlin source sets, so Power-assert transforms their test compilations.
+     */
     public val includedSourceSets: ListProperty<KotlinSourceSet> = listProperty {
-        project.extensions
-            .findByType<KotlinProjectExtension>()
-            ?.sourceSets
+        project.kotlinSourceSetsOrNull
             ?.filter { kotlinSourceSet -> kotlinSourceSet.isKotlinTest }
-            ?.toList()
             .orEmpty()
     }
 

@@ -1,7 +1,10 @@
 package com.javiersc.hubdle.project.extensions.shared._internal
 
-/** Names and paths of the root project reports of the Kover settings plugin. */
+/** Names and paths of the tasks and reports of the Kover settings plugin. */
 internal object KoverAggregation {
+
+    /** In every project, it collects the classes and the coverage of the project. */
+    const val GenerateArtifactTaskName: String = "koverGenerateArtifact"
 
     const val HtmlReportTaskName: String = "koverHtmlReport"
 

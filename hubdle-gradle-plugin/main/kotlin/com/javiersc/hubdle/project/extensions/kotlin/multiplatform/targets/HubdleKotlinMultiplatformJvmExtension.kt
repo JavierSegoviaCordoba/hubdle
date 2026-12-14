@@ -1,6 +1,7 @@
 package com.javiersc.hubdle.project.extensions.kotlin.multiplatform.targets
 
 import com.javiersc.hubdle.project.extensions.HubdleDslMarker
+import com.javiersc.hubdle.project.extensions._internal.getHubdleExtension
 import com.javiersc.hubdle.project.extensions.apis.HubdleEnableableExtension
 import com.javiersc.hubdle.project.extensions.kotlin.multiplatform.hubdleKotlinMultiplatform
 import com.javiersc.hubdle.project.extensions.kotlin.shared.HubdleKotlinMinimalSourceSetConfigurableExtension
@@ -28,3 +29,7 @@ public open class HubdleKotlinMultiplatformJvmExtension @Inject constructor(proj
         lazyConfigurable { configure<KotlinMultiplatformExtension> { jvm() } }
     }
 }
+
+internal val HubdleEnableableExtension.hubdleKotlinMultiplatformJvm:
+    HubdleKotlinMultiplatformJvmExtension
+    get() = getHubdleExtension()

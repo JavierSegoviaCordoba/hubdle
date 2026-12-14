@@ -46,12 +46,12 @@ Choose the cheapest kind of test that can catch the bug, in this order:
    At most **one** functional test per feature, covering the main path; cover variants and options
    with integration or unit tests.
 
-   **One functional test has every feature enabled**: `AllFeaturesTest` runs `build --dry-run`
-   twice on the `all-features` sandbox (`functionalTest/resources/all-features`), a multi-project
-   build that applies the settings plugin and enables every Hubdle feature, in the root project and
-   in its subprojects, with the configuration cache and Isolated Projects. `--dry-run` configures
-   every project and stores the configuration cache without downloading toolchains or compiling, so
-   the test stays fast; don't make it run real tasks for every project. **Every new feature must be
+   **One functional test has every feature enabled**: `AllFeaturesTest` runs `build` twice on the
+   `all-features` sandbox (`functionalTest/resources/all-features`), a multi-project build that
+   applies the settings plugin and enables every Hubdle feature, in the root project and in its
+   subprojects, with the configuration cache and Isolated Projects. Kotlin Multiplatform is left
+   out, and only integration tests cover it: it downloads and builds Kotlin/Native (around 4 GB in
+   `~/.konan`), which took most of the CI time. **Every new feature must be
    enabled in it**, in the root project or in a subproject:
 
    ```kotlin

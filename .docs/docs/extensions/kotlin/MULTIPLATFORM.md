@@ -122,6 +122,36 @@ hubdle {
 }
 ```
 
+### Compose resources and previews
+
+With `features { compose() }`, the Compose resources of each source set are in
+`<source set>/resources/compose`, as `common/main/resources/compose/font/manrope_regular.ttf`,
+and the code uses them through the generated `Res` class, as `Res.font.manrope_regular`. Compose
+packages them, so they are not packaged as plain resources too.
+
+```kotlin
+hubdle {
+    kotlin {
+        multiplatform {
+            features {
+                compose()
+            }
+
+            common {
+                main {
+                    dependencies {
+                        implementation(libs.jetbrains.compose.components.resources)
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+With an Android target, `compose()` adds `ui-tooling` to the Android runtime classpath, as the
+Android previews of a `@Preview` render with it. It is not a dependency of the library.
+
 ### Compose theme from Penpot
 
 `features { penpot() }` generates a Compose theme from the design tokens of a

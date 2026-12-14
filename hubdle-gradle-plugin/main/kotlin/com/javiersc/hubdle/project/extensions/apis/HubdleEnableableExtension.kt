@@ -6,6 +6,7 @@ import com.javiersc.gradle.properties.extensions.setProperty
 import com.javiersc.hubdle.project.extensions._internal.ApplicablePlugin
 import com.javiersc.hubdle.project.extensions._internal.Configurable.After
 import com.javiersc.hubdle.project.extensions._internal.Configurable.Before
+import com.javiersc.hubdle.project.extensions._internal.Configurable.Initial
 import com.javiersc.hubdle.project.extensions._internal.Configurable.Lazy
 import com.javiersc.hubdle.project.extensions._internal.HubdleState
 import com.javiersc.hubdle.project.extensions._internal.hubdleState
@@ -71,6 +72,14 @@ public abstract class HubdleEnableableExtension(override val project: Project) :
 
     internal fun applicablePlugin(scope: ApplicablePlugin.Scope, pluginId: PluginId) {
         applicablePlugin(isFullEnabled, scope, pluginId)
+    }
+
+    internal fun initialConfigurable(isEnabled: Property<Boolean>, config: Initial.() -> Unit) {
+        hubdleState.initialConfigurable(extensionName, isEnabled, config)
+    }
+
+    internal fun initialConfigurable(config: Initial.() -> Unit) {
+        initialConfigurable(isFullEnabled, config)
     }
 
     internal fun beforeConfigurable(isEnabled: Property<Boolean>, config: Before.() -> Unit) {

@@ -14,9 +14,12 @@ import com.javiersc.hubdle.project.extensions._internal.MAIN
 import com.javiersc.hubdle.project.extensions._internal.TEST_FIXTURES
 import com.javiersc.hubdle.project.extensions._internal.androidSourceSetsOrNull
 import com.javiersc.hubdle.project.extensions._internal.kotlinSourceSetsOrNull
+import com.javiersc.hubdle.project.extensions._internal.withCompose
+import com.javiersc.hubdle.project.extensions._internal.withKotlinMultiplatform
 import com.javiersc.hubdle.project.extensions.apis.HubdleConfigurableExtension
 import com.javiersc.hubdle.project.extensions.apis.HubdleSourceSetConfigurableExtension as HubdleSrcSetConfExt
 import com.javiersc.hubdle.project.extensions.shared.PluginId
+import com.javiersc.hubdle.project.extensions.shared.PluginId.JetbrainsKotlinMultiplatform
 import com.javiersc.hubdle.project.tasks._internal.lifecycle.TestsTask
 import com.javiersc.kotlin.stdlib.decapitalize
 import java.io.File
@@ -34,8 +37,10 @@ import org.gradle.api.tasks.TaskProvider
 import org.gradle.api.tasks.testing.Test
 import org.gradle.kotlin.dsl.dependencies
 import org.gradle.kotlin.dsl.findByType
+import org.gradle.kotlin.dsl.getByType
 import org.gradle.kotlin.dsl.register
 import org.gradle.language.base.plugins.LifecycleBasePlugin.CHECK_TASK_NAME
+import org.jetbrains.compose.resources.ResourcesExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinSingleTargetExtension
@@ -155,27 +160,62 @@ internal fun HubdleSrcSetConfExt<KotlinSourceSet>.configurableKotlinFunctionalTe
 
 internal fun HubdleConfigurableExtension.configurableSrcDirs(
     targets: SetProperty<String> = setProperty { emptySet() }
-) = beforeConfigurable {
+) {
     fun SourceDirectorySet.setSrc(name: Provider<String>, dirName: String) {
         setSrcDirs(emptySet<File>())
         srcDirs(project.normalAndGeneratedDirs(name.map { "$it/$dirName" }))
     }
 
-    project.androidSourceSetsOrNull?.configureEach { set: AndroidSourceSet ->
-        project.configureAndroidSourceSetDirs(set)
+    beforeConfigurable {
+        project.androidSourceSetsOrNull?.configureEach { set: AndroidSourceSet ->
+            project.configureAndroidSourceSetDirs(set)
+        }
+
+        project.extensions.findByType<JavaPluginExtension>()?.sourceSets?.configureEach { set ->
+            val name: Provider<String> = project.calculateKmpSourceSetDirectory(set.name, targets)
+            set.java.setSrc(name, "java")
+            set.kotlin?.setSrc(name, "kotlin")
+            set.resources.setSrc(name, "resources")
+        }
+
+        if (!project.pluginManager.hasPlugin(JetbrainsKotlinMultiplatform.id)) {
+            project.kotlinSourceSetsOrNull?.configureEach { set ->
+                val name: Provider<String> =
+                    project.calculateKmpSourceSetDirectory(set.name, targets)
+                set.kotlin.setSrc(name, "kotlin")
+                set.resources.setSrc(name, "resources")
+            }
+        }
     }
 
-    project.extensions.findByType<JavaPluginExtension>()?.sourceSets?.configureEach { set ->
-        val name: Provider<String> = project.calculateKmpSourceSetDirectory(set.name, targets)
-        set.java.setSrc(name, "java")
-        set.kotlin?.setSrc(name, "kotlin")
-        set.resources.setSrc(name, "resources")
-    }
+    // The multiplatform directories replace the default ones as soon as the source sets are
+    // created, so the directories other plugins add to them, as the code Compose resources
+    // generates, are kept
+    initialConfigurable {
+        project.withKotlinMultiplatform {
+            sourceSets.configureEach { set ->
+                val name: Provider<String> =
+                    project.calculateKmpSourceSetDirectory(set.name, targets)
+                set.kotlin.setSrc(name, "kotlin")
+                set.resources.setSrc(name, "resources")
 
-    project.kotlinSourceSetsOrNull?.configureEach { set ->
-        val name: Provider<String> = project.calculateKmpSourceSetDirectory(set.name, targets)
-        set.kotlin.setSrc(name, "kotlin")
-        set.resources.setSrc(name, "resources")
+                // Compose resources are in `resources/compose`, as
+                // `common/main/resources/compose`, and Compose packages them, so they are not
+                // also packaged as plain resources
+                project.withCompose {
+                    extensions
+                        .getByType<ResourcesExtension>()
+                        .customDirectory(
+                            sourceSetName = set.name,
+                            directoryProvider =
+                                name.map { dir ->
+                                    project.layout.projectDirectory.dir("$dir/resources/compose")
+                                },
+                        )
+                    set.resources.exclude("compose/**")
+                }
+            }
+        }
     }
 }
 

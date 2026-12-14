@@ -1,12 +1,14 @@
 package com.javiersc.hubdle.project.gradle
 
 import com.javiersc.gradle.project.test.extensions.GradleProjectTest
+import com.javiersc.hubdle.project.extensions.gradle.HubdleGradlePluginExtension
 import hubdle
 import io.kotest.matchers.booleans.shouldBeTrue
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldContainAll
 import io.kotest.matchers.collections.shouldContainExactlyInAnyOrder
 import io.kotest.matchers.collections.shouldContainOnly
+import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.shouldBe
 import kotlin.test.Test
 import org.gradle.api.NamedDomainObjectCollection
@@ -15,6 +17,8 @@ import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.publish.maven.MavenPublication
 import org.gradle.kotlin.dsl.the
 import org.gradle.kotlin.dsl.withType
+import org.gradle.plugin.compatibility.CompatibleFeatures
+import org.gradle.plugin.compatibility.compatibility
 import org.gradle.plugin.devel.GradlePluginDevelopmentExtension
 import org.gradle.plugin.devel.PluginDeclaration
 import org.gradle.plugin.devel.tasks.ValidatePlugins
@@ -40,6 +44,83 @@ internal class GradleTest : GradleProjectTest() {
 
             remotePublishingNames.shouldBeEmpty()
         }
+    }
+
+    @Test
+    fun `gradle plugin compatibility 1`() {
+        gradlePluginCompatibilityTest(
+            compatibility = { compatibility ->
+                compatibility.configurationCache()
+                compatibility.isolatedProjects()
+            }
+        ) {
+            pluginManager.hasPlugin("org.gradle.plugin-compatibility").shouldBeTrue()
+            features("first").configurationCache.orNull.shouldBe(true)
+            features("first").isolatedProjects.orNull.shouldBe(true)
+            features("second").configurationCache.orNull.shouldBe(true)
+            features("second").isolatedProjects.orNull.shouldBe(false)
+        }
+    }
+
+    @Test
+    fun `gradle plugin compatibility unknown by default 1`() {
+        gradlePluginCompatibilityTest {
+            features("first").configurationCache.orNull.shouldBeNull()
+            features("first").isolatedProjects.orNull.shouldBeNull()
+            features("second").isolatedProjects.orNull.shouldBe(false)
+        }
+    }
+
+    /**
+     * `first` keeps the project compatibility, `second` declares it is not Isolated Projects ready.
+     */
+    private fun gradlePluginCompatibilityTest(
+        compatibility: (HubdleGradlePluginExtension.Compatibility) -> Unit = {},
+        test: Project.() -> Unit,
+    ) {
+        gradleProjectTest(name = "sandbox") {
+            pluginManager.apply("com.javiersc.hubdle")
+            hubdle { hubdle ->
+                hubdle.config { config ->
+                    config.format { format -> format.isEnabled.set(false) }
+                    config.versioning { versioning -> versioning.isEnabled.set(false) }
+                }
+                hubdle.gradle { gradle ->
+                    gradle.plugin { plugin ->
+                        plugin.compatibility(compatibility)
+                        plugin.gradlePlugin { gradlePlugin ->
+                            gradlePlugin.plugins.create("first") { declaration ->
+                                declaration.id = "com.example.first"
+                                declaration.implementationClass = "com.example.FirstPlugin"
+                            }
+                            gradlePlugin.plugins.create("second") { declaration ->
+                                declaration.id = "com.example.second"
+                                declaration.implementationClass = "com.example.SecondPlugin"
+                                declaration.compatibility { declarationCompatibility ->
+                                    declarationCompatibility.features { features ->
+                                        features.isolatedProjects.set(false)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                hubdle.kotlin { kotlin -> kotlin.jvm() }
+            }
+
+            project.evaluate()
+
+            test()
+        }
+    }
+
+    private fun Project.features(plugin: String): CompatibleFeatures {
+        var features: CompatibleFeatures? = null
+        the<GradlePluginDevelopmentExtension>().plugins.getByName(plugin).compatibility {
+            compatibility ->
+            compatibility.features { compatibleFeatures -> features = compatibleFeatures }
+        }
+        return checkNotNull(features)
     }
 
     @Test

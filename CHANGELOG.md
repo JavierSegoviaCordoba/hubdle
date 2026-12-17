@@ -68,7 +68,6 @@
 - `android { library { features { } } }` required `android { application() }`
 - The project data generated in the Android projects is added to their Kotlin sources
 - The Kotlin test dependencies don't fail when the Hubdle catalog is missing
-
 - `hubdleSettings { buildScan { enabled(false) } }` did nothing, and the Build Scan was published
   in CI anyway
 - `kopy { functions(...) }` did nothing: Kopy's `copyFunctions` was never set

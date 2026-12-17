@@ -23,6 +23,8 @@
 
 ### Updated
 
+- `io.arrow-kt:arrow-core -> 2.4.0`
+- `androidx.core:core-ktx -> 1.20.0`
 - `org.jetbrains.kotlin.compiler.plugin.devkit.gradle-plugin:org.jetbrains.kotlin.compiler.plugin.devkit.gradle-plugin.gradle.plugin -> 0.2.1`
 - `org.jetbrains.kotlin.compiler.plugin.devkit.compiler-plugin:org.jetbrains.kotlin.compiler.plugin.devkit.compiler-plugin.gradle.plugin -> 0.2.1`
 - `org.jetbrains.kotlin.compiler.plugin.devkit.compiler-library:org.jetbrains.kotlin.compiler.plugin.devkit.compiler-library.gradle.plugin -> 0.2.1`

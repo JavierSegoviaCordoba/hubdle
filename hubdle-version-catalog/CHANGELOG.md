@@ -23,6 +23,19 @@
 
 ### Updated
 
+- `io.ktor:ktor-serialization-kotlinx-json -> 3.6.3`
+- `io.ktor:ktor-client-winhttp -> 3.6.3`
+- `io.ktor:ktor-client-okhttp -> 3.6.3`
+- `io.ktor:ktor-client-mock -> 3.6.3`
+- `io.ktor:ktor-client-js -> 3.6.3`
+- `io.ktor:ktor-client-java -> 3.6.3`
+- `io.ktor:ktor-client-darwin -> 3.6.3`
+- `io.ktor:ktor-client-curl -> 3.6.3`
+- `io.ktor:ktor-client-core -> 3.6.3`
+- `io.ktor:ktor-client-content-negotiation -> 3.6.3`
+- `io.ktor:ktor-client-cio -> 3.6.3`
+- `io.ktor:ktor-client-apache5 -> 3.6.3`
+- `io.ktor:ktor-client-android -> 3.6.3`
 - `io.arrow-kt:arrow-core -> 2.4.0`
 - `androidx.core:core-ktx -> 1.20.0`
 - `org.jetbrains.kotlin.compiler.plugin.devkit.gradle-plugin:org.jetbrains.kotlin.compiler.plugin.devkit.gradle-plugin.gradle.plugin -> 0.2.1`

@@ -4,6 +4,20 @@
 
 ### Added
 
+### Changed
+
+### Deprecated
+
+### Fixed
+
+### Removed
+
+### Updated
+
+## [0.16.2] - 2026-12-18
+
+### Added
+
 - `org.jetbrains.compose.runtime:runtime`
 - `androidx.compose.ui:ui-test-junit4 -> 1.13.1`
 - `io.github.takahirom.roborazzi:io.github.takahirom.roborazzi.gradle.plugin -> 1.82.0`
@@ -12,14 +26,6 @@
 - `io.github.takahirom.roborazzi:roborazzi-compose-ios -> 1.82.0`
 - `org.jetbrains.compose.ui:ui-test -> 1.13.0`
 - `org.robolectric:robolectric -> 4.18.1`
-
-### Changed
-
-### Deprecated
-
-### Fixed
-
-### Removed
 
 ### Updated
 
@@ -3084,7 +3090,9 @@
 - `com.jakewharton.retrofit:retrofit2-kotlinx-serialization-converter -> 1.0.0`
 - `io.kotest.extensions:kotest-assertions-konform -> 1.0.2`
 
-[Unreleased]: https://github.com/JavierSegoviaCordoba/hubdle/compare/c0.16.1...HEAD
+[Unreleased]: https://github.com/JavierSegoviaCordoba/hubdle/compare/c0.16.2...HEAD
+
+[0.16.2]: https://github.com/JavierSegoviaCordoba/hubdle/compare/c0.16.1...c0.16.2
 
 [0.16.1]: https://github.com/JavierSegoviaCordoba/hubdle/compare/c0.16.0...c0.16.1
 

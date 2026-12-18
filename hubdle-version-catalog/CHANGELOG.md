@@ -14,6 +14,13 @@
 
 ### Updated
 
+- `io.kotest:kotest-runner-junit5 -> 6.3.0`
+- `io.kotest:kotest-runner-junit4 -> 6.3.0`
+- `io.kotest:kotest-property -> 6.3.0`
+- `io.kotest:kotest-assertions-json -> 6.3.0`
+- `io.kotest:kotest-assertions-core -> 6.3.0`
+- `org.jetbrains.kotlinx:kotlinx-datetime -> 0.9.0-0.6.x-compat`
+- `com.javiersc.hubdle:com.javiersc.hubdle.gradle.plugin -> 0.25.1`
 - `org.jetbrains.kotlinx:multik-openblas -> 0.4.0`
 - `org.jetbrains.kotlinx:multik-kotlin -> 0.4.0`
 - `org.jetbrains.kotlinx:multik-default -> 0.4.0`

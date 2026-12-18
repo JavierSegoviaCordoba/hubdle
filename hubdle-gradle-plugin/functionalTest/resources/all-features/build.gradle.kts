@@ -3,8 +3,9 @@
 hubdle {
     config {
         analysis {
-            // Sonar Gradle 7.6.0 doesn't support Isolated Projects, it accesses the subprojects
-            // from the root project: https://github.com/SonarSource/sonar-scanner-gradle/pull/559
+            // TODO: enable Sonar once its Gradle plugin supports Isolated Projects (SCANGRADLE-437,
+            //  https://github.com/SonarSource/sonar-scanner-gradle/pull/559). Sonar Gradle 7.6.0
+            //  accesses the subprojects from the root project.
             sonar { //
                 isEnabled.set(false)
             }

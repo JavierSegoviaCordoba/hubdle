@@ -4,12 +4,22 @@
 
 ### Added
 
-- `gradle { library() }` for Gradle libraries that aren't plugins, with the JVM arguments
-  `ProjectBuilder` needs in their tests
-
 ### Changed
 
 ### Deprecated
+
+### Fixed
+
+### Removed
+
+### Updated
+
+## [0.25.1] - 2026-12-18
+
+### Added
+
+- `gradle { library() }` for Gradle libraries that aren't plugins, with the JVM arguments
+  `ProjectBuilder` needs in their tests
 
 ### Fixed
 
@@ -18,10 +28,6 @@
 - `documentation { api() }` documents test source sets, test fixtures and generated tests with
   Dokka, which fails when two of them share generated sources, as the Kotlin Compiler Plugin DevKit
   tests do
-
-### Removed
-
-### Updated
 
 ## [0.25.0] - 2026-12-18
 
@@ -728,7 +734,9 @@
 
 - `allTests` task
 
-[Unreleased]: https://github.com/JavierSegoviaCordoba/hubdle/compare/p0.25.0...HEAD
+[Unreleased]: https://github.com/JavierSegoviaCordoba/hubdle/compare/p0.25.1...HEAD
+
+[0.25.1]: https://github.com/JavierSegoviaCordoba/hubdle/compare/p0.25.0...p0.25.1
 
 [0.25.0]: https://github.com/JavierSegoviaCordoba/hubdle/compare/p0.24.0...p0.25.0
 

@@ -14,6 +14,11 @@
 
 ### Updated
 
+- `org.jetbrains.kotlinx:multik-openblas -> 0.4.0`
+- `org.jetbrains.kotlinx:multik-kotlin -> 0.4.0`
+- `org.jetbrains.kotlinx:multik-default -> 0.4.0`
+- `org.jetbrains.kotlinx:multik-core -> 0.4.0`
+
 ## [0.16.2] - 2026-12-18
 
 ### Added

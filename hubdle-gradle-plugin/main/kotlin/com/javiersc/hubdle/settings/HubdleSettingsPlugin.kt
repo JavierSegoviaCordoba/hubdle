@@ -31,6 +31,7 @@ import org.gradle.api.Task
 import org.gradle.api.artifacts.MinimalExternalModuleDependency
 import org.gradle.api.artifacts.ModuleIdentifier
 import org.gradle.api.artifacts.dsl.RepositoryHandler
+import org.gradle.api.artifacts.repositories.MavenArtifactRepository
 import org.gradle.api.initialization.ProjectDescriptor
 import org.gradle.api.initialization.Settings
 import org.gradle.api.model.ObjectFactory
@@ -162,14 +163,40 @@ private fun Settings.configureRepositories() {
                 }
             }
             if (googleMavenCentralMirror != null) {
-                repository.googleMavenCentral(googleMavenCentralMirror)
+                repository.googleMavenCentral(googleMavenCentralMirror) {
+                    excludeKotlinBuildsNotInMavenCentral()
+                }
             }
-            repository.mavenCentral()
+            repository.mavenCentral { mavenCentral ->
+                mavenCentral.excludeKotlinBuildsNotInMavenCentral()
+            }
             repository.gradlePluginPortal()
         }
     }
     addRepositoriesBasedOnProperties()
 }
+
+/**
+ * Maven Central and its Google mirror don't look up the Kotlin builds that are only in the
+ * JetBrains repositories, as the compilers bundled in IntelliJ IDEA (`2.5.0-ij263-56`) and the dev
+ * ones (`2.5.0-dev-1234`) that the Kotlin Compiler Plugin DevKit resolves. Gradle goes on to the
+ * next repository when one hasn't got a module, but an error, as a `429 Too Many Requests` from
+ * Maven Central, stops the resolution before it reaches the JetBrains repositories.
+ */
+private fun MavenArtifactRepository.excludeKotlinBuildsNotInMavenCentral() {
+    mavenContent { content ->
+        content.excludeVersionByRegex(
+            KotlinGroupRegex,
+            ".*",
+            KotlinBuildsNotInMavenCentralVersionRegex,
+        )
+    }
+}
+
+private const val KotlinGroupRegex: String = "org\\.jetbrains\\.kotlin.*"
+
+/** The versions of the Kotlin builds that are only in the JetBrains repositories. */
+internal const val KotlinBuildsNotInMavenCentralVersionRegex: String = ".*-(ij\\d+-\\d+|dev-\\d+)"
 
 /**
  * Applies the Kotlin Compiler Plugin DevKit settings plugin

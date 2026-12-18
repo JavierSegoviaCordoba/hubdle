@@ -54,6 +54,10 @@
 
 ### Fixed
 
+- Maven Central and its Google mirror looked up the Kotlin builds that are only in the JetBrains
+  repositories, as the IntelliJ IDEA compilers of the Kotlin Compiler Plugin DevKit
+  (`2.5.0-ij263-56`) and the dev ones (`2.5.0-dev-1234`), so a Maven Central error, as
+  `429 Too Many Requests`, failed the resolution before it reached the JetBrains repositories
 - The `Res` class and the accessors that Compose resources generates didn't compile in Kotlin
   Multiplatform projects (`Unresolved reference 'Res'`), as the Hubdle source directories replaced
   the ones Compose adds

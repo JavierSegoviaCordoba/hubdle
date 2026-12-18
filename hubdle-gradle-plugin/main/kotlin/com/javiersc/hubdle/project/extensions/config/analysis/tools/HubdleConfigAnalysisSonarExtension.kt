@@ -193,12 +193,22 @@ public open class HubdleConfigAnalysisSonarExtension @Inject constructor(project
                 "integrationTest/kotlin/**",
                 "**/integrationTest/kotlin/**",
             )
+        ),
+        GenerateTests(
+            listOf(
+                "generateTests/kotlin/**",
+                "**/generateTests/kotlin/**",
+            )
         );
 
         companion object {
-            val allSource: List<String> = Main.pattern + TestFixtures.pattern
+            val allSource: List<String> = Main.pattern
             val allTests: List<String> =
-                Test.pattern + FunctionalTest.pattern + IntegrationTest.pattern
+                Test.pattern +
+                    TestFixtures.pattern +
+                    FunctionalTest.pattern +
+                    IntegrationTest.pattern +
+                    GenerateTests.pattern
         }
     }
 }

@@ -159,3 +159,40 @@ hubdle {
     }
 }
 ```
+
+## Gradle libraries
+
+`gradle { library() }` is for a library that Gradle plugins use, which isn't a plugin itself, so it
+doesn't apply `java-gradle-plugin` and isn't published to the Gradle Plugin Portal:
+
+```kotlin
+hubdle {
+    kotlin {
+        jvm()
+    }
+
+    gradle {
+        library()
+    }
+}
+```
+
+- It adds `gradleApi()`, and `gradleTestKit()` to the test source sets, as `java-gradle-plugin`
+  does for a plugin. With `extendedGradle` (`true` by default), it also adds `gradleKotlinDsl()`
+  and the [Gradle Extensions](https://github.com/JavierSegoviaCordoba/gradle-extensions), as
+  `gradle { plugin { } }` does.
+- Its test tasks (`test`, `integrationTest`, `functionalTest`...) get the JVM arguments that
+  `java-gradle-plugin` gives the tests of a plugin, which `ProjectBuilder` needs on Java 9 and
+  later. Without them it fails with `module java.base does not open java.lang to unnamed module`.
+- A project can't be a plugin and a library: with `gradle { plugin { } }`, `library()` does
+  nothing, as the plugin already gets all of this.
+
+```kotlin
+hubdle {
+    gradle {
+        library {
+            extendedGradle(false)
+        }
+    }
+}
+```

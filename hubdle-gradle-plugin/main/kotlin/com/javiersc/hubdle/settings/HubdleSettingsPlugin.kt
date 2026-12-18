@@ -403,6 +403,13 @@ private fun Project.dependKoverArtifactOnAndroidCompilations() {
 
 /**
  * Configures Kover in the projects with the DevKit `compiler-library` or `compiler-plugin` plugins.
+ *
+ * TODO: exclude the DevKit `generateTests` compilations (`generateTests`, `generateTestsCli`...)
+ *   from the Kover reports once the Kover settings plugin can exclude a compilation:
+ *   https://github.com/Kotlin/kotlinx-kover/issues/846. They are test code, as Sonar treats them,
+ *   but Kover only skips the compilations named `test`, `testFixtures` (since the release after
+ *   0.9.11, https://github.com/Kotlin/kotlinx-kover/pull/841) or `*Test`, and its settings DSL has
+ *   no way to exclude other ones.
  */
 internal fun Project.configureKoverInDevKitProjects() {
     val devKitPlugins: List<PluginId> =

@@ -7,6 +7,7 @@ import dev.detekt.gradle.extensions.DetektExtension
 import hubdle
 import io.kotest.matchers.booleans.shouldBeTrue
 import io.kotest.matchers.collections.shouldContainExactly
+import io.kotest.matchers.collections.shouldContainExactlyInAnyOrder
 import io.kotest.matchers.collections.shouldNotBeEmpty
 import io.kotest.matchers.maps.shouldNotContainKey
 import io.kotest.matchers.shouldBe
@@ -14,6 +15,7 @@ import io.kotest.matchers.string.shouldContain
 import io.kotest.matchers.string.shouldEndWith
 import java.io.File
 import kotlin.test.Test
+import org.gradle.api.Project
 import org.gradle.kotlin.dsl.named
 import org.gradle.kotlin.dsl.the
 import org.gradle.kotlin.dsl.withType
@@ -77,6 +79,78 @@ internal class AnalysisTest : GradleProjectTest() {
         sonarProperties(withKoverReport = false).shouldNotContainKey(SonarCoverageKey)
     }
 
+    @Test
+    fun `sonar analyses the test fixtures as tests`() {
+        gradleProjectTest(name = "sandbox-project") {
+            createDirs("main/kotlin", "testFixtures/kotlin", "test/kotlin")
+            pluginManager.apply("com.javiersc.hubdle")
+            hubdle { hubdle ->
+                hubdle.config { config ->
+                    config.analysis { analysis -> analysis.detekt.isEnabled.set(false) }
+                    config.format { format -> format.isEnabled.set(false) }
+                    config.versioning { versioning -> versioning.isEnabled.set(false) }
+                }
+                hubdle.kotlin { kotlin -> kotlin.jvm { jvm -> jvm.testFixtures() } }
+            }
+
+            project.evaluate()
+
+            val properties: Map<String, String> = sonarProperties()
+            sonarDirs(properties, "sonar.sources").shouldContainExactly("main/kotlin")
+            sonarDirs(properties, "sonar.tests")
+                .shouldContainExactlyInAnyOrder("testFixtures/kotlin", "test/kotlin")
+        }
+    }
+
+    @Test
+    fun `sonar analyses the DevKit test fixtures and test generators as tests`() {
+        gradleProjectTest(sandboxPath = DevKitSandboxPath, name = "sandbox-project") {
+            createDirs(
+                "common/main/kotlin",
+                "common/testFixtures/kotlin",
+                "common/generateTests/kotlin",
+                "common/test/kotlin",
+            )
+            pluginManager.apply("com.javiersc.hubdle")
+            hubdle { hubdle ->
+                hubdle.config { config ->
+                    config.analysis { analysis -> analysis.detekt.isEnabled.set(false) }
+                    config.format { format -> format.isEnabled.set(false) }
+                    config.versioning { versioning -> versioning.isEnabled.set(false) }
+                }
+                hubdle.kotlin { kotlin ->
+                    kotlin.compilerLibrary { compilerLibrary -> compilerLibrary.generateTests() }
+                }
+            }
+
+            project.evaluate()
+
+            val properties: Map<String, String> = sonarProperties()
+            sonarDirs(properties, "sonar.sources").shouldContainExactly("common/main/kotlin")
+            sonarDirs(properties, "sonar.tests")
+                .shouldContainExactlyInAnyOrder(
+                    "common/testFixtures/kotlin",
+                    "common/generateTests/kotlin",
+                    "common/test/kotlin",
+                )
+        }
+    }
+
+    private fun Project.createDirs(vararg dirs: String) {
+        for (dir: String in dirs) projectDir.resolve(dir).mkdirs()
+    }
+
+    private fun Project.sonarProperties(): Map<String, String> {
+        pluginManager.hasPlugin("org.sonarqube").shouldBeTrue()
+        return tasks.named<SonarTask>("sonar").get().properties.get()
+    }
+
+    /** The directories of a Sonar property, relative to the project directory. */
+    private fun Project.sonarDirs(properties: Map<String, String>, key: String): List<String> =
+        properties.getValue(key).split(',').filter(String::isNotBlank).map { dir ->
+            File(dir.trim()).relativeTo(projectDir).invariantSeparatorsPath
+        }
+
     /**
      * The Kover settings plugin registers `koverXmlReport` in the root project when the coverage is
      * enabled, and a settings plugin can't be applied here, so a task with its name stands in.
@@ -97,13 +171,13 @@ internal class AnalysisTest : GradleProjectTest() {
 
             project.evaluate()
 
-            pluginManager.hasPlugin("org.sonarqube").shouldBeTrue()
-            properties = tasks.named<SonarTask>("sonar").get().properties.get()
+            properties = sonarProperties()
         }
         return properties
     }
 
     private companion object {
         const val SonarCoverageKey: String = "sonar.coverage.jacoco.aggregateXmlReportPaths"
+        const val DevKitSandboxPath: String = "kotlin/compiler/devkit/k250"
     }
 }

@@ -920,7 +920,7 @@ public class com/javiersc/hubdle/project/extensions/gradle/HubdleGradlePluginDev
 	public fun isEnabled ()Lorg/gradle/api/provider/Property;
 	public fun pluginId (Ljava/lang/String;)V
 	public fun testAgainst ([Ljava/lang/String;)V
-	public fun useLatestBootstrap (Z)V
+	public fun useLatestBootstrap (I)V
 	public fun useLatestDev (Z)V
 }
 
@@ -1316,7 +1316,7 @@ public abstract class com/javiersc/hubdle/project/extensions/kotlin/compiler/dev
 	public final fun kotlin (Lorg/gradle/api/Action;)V
 	public fun pluginId (Ljava/lang/String;)V
 	public fun testAgainst ([Ljava/lang/String;)V
-	public fun useLatestBootstrap (Z)V
+	public fun useLatestBootstrap (I)V
 	public fun useLatestDev (Z)V
 	public final fun versionHierarchy (Lorg/gradle/api/Action;)V
 }
@@ -1341,8 +1341,8 @@ public abstract interface class com/javiersc/hubdle/project/extensions/kotlin/co
 	public abstract fun getUseLatestDev ()Lorg/gradle/api/provider/Property;
 	public fun pluginId (Ljava/lang/String;)V
 	public fun testAgainst ([Ljava/lang/String;)V
-	public fun useLatestBootstrap (Z)V
-	public static synthetic fun useLatestBootstrap$default (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitOptions;ZILjava/lang/Object;)V
+	public fun useLatestBootstrap (I)V
+	public static synthetic fun useLatestBootstrap$default (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitOptions;IILjava/lang/Object;)V
 	public fun useLatestDev (Z)V
 	public static synthetic fun useLatestDev$default (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitOptions;ZILjava/lang/Object;)V
 }
@@ -1356,8 +1356,8 @@ public final class com/javiersc/hubdle/project/extensions/kotlin/compiler/devkit
 	public static fun generatedClassesPackage (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitOptions;Ljava/lang/String;)V
 	public static fun pluginId (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitOptions;Ljava/lang/String;)V
 	public static fun testAgainst (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitOptions;[Ljava/lang/String;)V
-	public static fun useLatestBootstrap (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitOptions;Z)V
-	public static synthetic fun useLatestBootstrap$default (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitOptions;ZILjava/lang/Object;)V
+	public static fun useLatestBootstrap (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitOptions;I)V
+	public static synthetic fun useLatestBootstrap$default (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitOptions;IILjava/lang/Object;)V
 	public static fun useLatestDev (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitOptions;Z)V
 	public static synthetic fun useLatestDev$default (Lcom/javiersc/hubdle/project/extensions/kotlin/compiler/devkit/HubdleKotlinCompilerDevKitOptions;ZILjava/lang/Object;)V
 }

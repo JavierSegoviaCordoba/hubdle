@@ -66,7 +66,7 @@ public open class HubdleGradlePluginDevKitExtension @Inject constructor(project:
 
     override val useLatestDev: Property<Boolean> = property { false }
 
-    override val useLatestBootstrap: Property<Boolean> = property { false }
+    override val useLatestBootstrap: Property<Int> = property { 0 }
 
     override val defaultTestVersion: Property<String> = propertyOptional()
 

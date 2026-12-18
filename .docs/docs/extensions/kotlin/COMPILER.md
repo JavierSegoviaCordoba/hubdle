@@ -14,7 +14,7 @@ and the ones bundled in IntelliJ IDEA, and publishes one jar with the classes of
     - `cliVersions(min: String, max: String? = null, betaAndRc: BetaAndRc = LATEST)`
     - `testAgainst(vararg versions: String)`
     - `useLatestDev(value: Boolean = true)` // false
-    - `useLatestBootstrap(value: Boolean = true)` // false
+    - `useLatestBootstrap(count: Int = 1)` // 0
     - `defaultTestVersion(value: String)` // the Kotlin Gradle Plugin version
     - `companionLibrary(value: String)`
     - `companionLibrary(project: ProjectDependency)`
@@ -43,7 +43,7 @@ and the ones bundled in IntelliJ IDEA, and publishes one jar with the classes of
             - `cliVersions(min: String, max: String? = null, betaAndRc: BetaAndRc = LATEST)`
             - `testAgainst(vararg versions: String)`
             - `useLatestDev(value: Boolean = true)` // false
-            - `useLatestBootstrap(value: Boolean = true)` // false
+            - `useLatestBootstrap(count: Int = 1)` // 0
             - `defaultTestVersion(value: String)` // the Kotlin Gradle Plugin version
             - `companionLibrary(value: String)`
             - `companionLibrary(project: ProjectDependency)`
@@ -79,7 +79,8 @@ Each version is a Kotlin compiler that the project is compiled and tested agains
   newest version) or `ALL`.
 - `testAgainst("2.4.21")` adds single versions, for example a dev one.
 - `useLatestDev()` and `useLatestBootstrap()` add the latest Kotlin dev or bootstrap version, to
-  find breaking changes early.
+  find breaking changes early. `useLatestBootstrap(count = 3)` adds the 3 latest bootstrap builds of
+  the newest base version.
 - `defaultTestVersion("2.4.21")` is the version of the `defaultTest` task.
 - `companionLibrary(":annotations")` is a library that the test data can use, and that the Gradle
   plugin adds to the users' projects.

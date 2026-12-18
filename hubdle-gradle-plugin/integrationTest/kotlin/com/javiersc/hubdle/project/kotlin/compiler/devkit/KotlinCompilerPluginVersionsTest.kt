@@ -2,6 +2,7 @@ package com.javiersc.hubdle.project.kotlin.compiler.devkit
 
 import com.javiersc.gradle.project.test.extensions.GradleProjectTest
 import hubdle
+import io.kotest.assertions.throwables.shouldThrowAny
 import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.shouldBe
@@ -100,6 +101,35 @@ internal class KotlinCompilerPluginVersionsTest : GradleProjectTest() {
         }
     }
 
+    @Test
+    fun `DevKit compiler plugin with a negative count of latest bootstrap versions`() {
+        gradleProjectTest(sandboxPath = OPTIONS_SANDBOX_PATH, name = "sandbox-project") {
+            pluginManager.apply("com.javiersc.hubdle")
+
+            val error: Throwable = shouldThrowAny {
+                hubdle { hubdle ->
+                    hubdle.config { config ->
+                        config.versioning { versioning -> versioning.isEnabled.set(false) }
+                    }
+                    hubdle.kotlin { kotlin ->
+                        kotlin.compilerPlugin { compilerPlugin ->
+                            compilerPlugin.useLatestBootstrap(count = -1)
+                            compilerPlugin.generateTests(false)
+                            compilerPlugin.componentRegistrar(
+                                "com.kotlin.devkit.DevKitPluginRegistrar"
+                            )
+                            compilerPlugin.commandLineProcessor("com.kotlin.devkit.DevKitPluginCLP")
+                        }
+                    }
+                }
+                project.evaluate()
+            }
+            error.causes
+                .map(Throwable::message)
+                .shouldContain("`useLatestBootstrap` needs a count of 0 or more, but it is -1")
+        }
+    }
+
     private val Project.devKitTargets: List<String>
         get() =
             the<KotlinMultiplatformExtension>()
@@ -125,3 +155,6 @@ private val DEVKIT_TARGET_REGEX: Regex = Regex("""^k\d\w*$""")
 private const val RANGE_SANDBOX_PATH: String = "kotlin/compiler/devkit/k240-k250"
 
 private const val OPTIONS_SANDBOX_PATH: String = "kotlin/compiler/devkit/k2421"
+
+private val Throwable.causes: List<Throwable>
+    get() = generateSequence(this, Throwable::cause).toList()

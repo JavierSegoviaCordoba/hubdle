@@ -55,12 +55,15 @@ public interface HubdleKotlinCompilerDevKitOptions<T : DevKitPropertiesDsl<*>> {
         useLatestDev.set(value)
     }
 
-    /** Tests against the latest Kotlin bootstrap version, to react early to breaking changes. */
-    public val useLatestBootstrap: Property<Boolean>
+    /**
+     * The number of latest Kotlin bootstrap versions to test against, all builds of the newest base
+     * version, to react early to breaking changes. `0`, the default, tests against none.
+     */
+    public val useLatestBootstrap: Property<Int>
 
     @HubdleDslMarker
-    public fun useLatestBootstrap(value: Boolean = true) {
-        useLatestBootstrap.set(value)
+    public fun useLatestBootstrap(count: Int = 1) {
+        useLatestBootstrap.set(count)
     }
 
     /**

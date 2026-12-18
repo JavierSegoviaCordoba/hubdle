@@ -2,6 +2,7 @@ package com.javiersc.hubdle.project.extensions.shared._internal
 
 import com.javiersc.hubdle.project.extensions._internal.HubdleState
 import com.javiersc.hubdle.project.extensions.gradle.HubdleGradleExtension
+import com.javiersc.hubdle.project.extensions.gradle.HubdleGradleLibraryExtension
 import com.javiersc.hubdle.project.extensions.gradle.HubdleGradlePluginDevKitExtension
 import com.javiersc.hubdle.project.extensions.gradle.HubdleGradlePluginExtension
 import com.javiersc.hubdle.project.extensions.gradle.HubdleGradleTestKitExtension
@@ -17,6 +18,7 @@ internal fun HubdleState.createHubdleSharedExtensions() {
         createExtension<HubdleGradlePluginExtension> {
             createExtension<HubdleGradlePluginDevKitExtension>()
         }
+        createExtension<HubdleGradleLibraryExtension>()
         createExtension<HubdleGradleTestKitExtension>()
         createExtension<HubdleGradleVersionCatalogExtension>()
     }

@@ -4,6 +4,9 @@
 
 ### Added
 
+- `gradle { library() }` for Gradle libraries that aren't plugins, with the JVM arguments
+  `ProjectBuilder` needs in their tests
+
 ### Changed
 
 ### Deprecated

@@ -30,6 +30,18 @@ public open class HubdleGradleExtension @Inject constructor(project: Project) :
         plugin.enableAndExecute(action)
     }
 
+    public val library: HubdleGradleLibraryExtension
+        get() = getHubdleExtension()
+
+    /**
+     * A Gradle library, code that Gradle plugins use which isn't a plugin itself. It can't be
+     * enabled with [plugin], which already does all of it.
+     */
+    @HubdleDslMarker
+    public fun library(action: Action<HubdleGradleLibraryExtension> = Action {}) {
+        library.enableAndExecute(action)
+    }
+
     public val testKit: HubdleGradleTestKitExtension
         get() = getHubdleExtension()
 

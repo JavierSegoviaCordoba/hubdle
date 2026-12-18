@@ -353,11 +353,11 @@ private fun Settings.configureCoverage() {
 }
 
 /**
- * TEMPORARY, remove it once Kover fixes https://github.com/Kotlin/kotlinx-kover/issues/826: the
- * `koverGenerateArtifact` task of the Kover aggregation plugin reads the classes of the Android
- * compile tasks without depending on them, which Gradle 9 rejects with AGP's built-in Kotlin ("uses
- * this output of task ':app:compileReleaseKotlin' without declaring an explicit or implicit
- * dependency").
+ * TODO: remove it once Kover fixes https://github.com/Kotlin/kotlinx-kover/issues/826: the
+ *   `koverGenerateArtifact` task of the Kover aggregation plugin reads the classes of the Android
+ *   compile tasks without depending on them, which Gradle 9 rejects with AGP's built-in Kotlin
+ *   ("uses this output of task ':app:compileReleaseKotlin' without declaring an explicit or
+ *   implicit dependency").
  */
 private fun Project.dependKoverArtifactOnAndroidCompilations() {
     for (android: PluginId in listOf(PluginId.AndroidApplication, PluginId.AndroidLibrary)) {
@@ -410,15 +410,15 @@ internal val KotlinCompilerClasses: List<String> =
     listOf("org.jetbrains.kotlin.*", "com.intellij.*")
 
 /**
- * TEMPORARY, remove it once Kover fixes https://github.com/Kotlin/kotlinx-kover/issues/826: the
- * `koverGenerateArtifact` task of the Kover aggregation plugin reads the classes of the DevKit
- * `entryPoint` compilations (`compileEntryPointJava`, `compileEntryPointKotlinK<version>`) without
- * depending on them. Kover orders itself after the compile tasks it sees in `configureEach`, but
- * the DevKit registers those ones too late, so Gradle rejects the build ("uses this output of task
- * ':compileEntryPointJava' without declaring an explicit or implicit dependency"). The task
- * collections are resolved when the task graph is built, so they include them. It is `mustRunAfter`
- * and not `dependsOn`, as Kover does, so `koverGenerateArtifact` doesn't compile every Kotlin
- * version of the DevKit.
+ * TODO: remove it once Kover fixes https://github.com/Kotlin/kotlinx-kover/issues/826: the
+ *   `koverGenerateArtifact` task of the Kover aggregation plugin reads the classes of the DevKit
+ *   `entryPoint` compilations (`compileEntryPointJava`, `compileEntryPointKotlinK<version>`)
+ *   without depending on them. Kover orders itself after the compile tasks it sees in
+ *   `configureEach`, but the DevKit registers those ones too late, so Gradle rejects the build
+ *   ("uses this output of task ':compileEntryPointJava' without declaring an explicit or implicit
+ *   dependency"). The task collections are resolved when the task graph is built, so they include
+ *   them. It is `mustRunAfter` and not `dependsOn`, as Kover does, so `koverGenerateArtifact`
+ *   doesn't compile every Kotlin version of the DevKit.
  */
 private fun Project.orderKoverArtifactAfterDevKitCompilations() {
     val javaCompilations: TaskCollection<JavaCompile> = tasks.withType()

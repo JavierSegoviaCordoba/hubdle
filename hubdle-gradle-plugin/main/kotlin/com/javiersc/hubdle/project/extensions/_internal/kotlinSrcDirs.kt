@@ -65,15 +65,25 @@ internal val Project.kotlinTestsSrcDirs: Provider<Set<File>>
             .toSet()
     }
 
+/**
+ * Whether a directory of a source set path, as `common/testFixtures/kotlin`, is test code: the
+ * tests (`test`, `jvmTest`, `integrationTest`...) and the code that only the tests use, the test
+ * fixtures (`testFixtures`) and the test generators of the Kotlin Compiler Plugin DevKit
+ * (`generateTests`, `generateTestsCli`...). Each directory is either a source or a test one, as
+ * Sonar fails if a file is in both (`File can't be indexed twice`).
+ */
 private val String.isTestDir: Boolean
     get() =
         when {
             this == "test" -> true
-            this.contains("testFixtures", ignoreCase = true) -> false
+            this.contains("testFixtures", ignoreCase = true) -> true
             this.startsWith("test") -> true
             this.endsWith("Test") -> true
+            this.startsWith(DevKitGenerateTestsDir) -> true
             else -> false
         }
+
+private const val DevKitGenerateTestsDir: String = "generateTests"
 
 internal val Project.kotlinGeneratedTestSrcDirs: Provider<Set<File>>
     get() = kotlinTestsSrcDirs.map { dirs ->

@@ -24,6 +24,12 @@ The test compilations, `test` and the ones ending with `Test`, like
 `integrationTest` and `functionalTest`, are not included in the reports. Use the Kover settings
 extension to exclude other classes.
 
+Kover 0.9.11 still includes the test fixtures (`testFixtures`), which the next Kover release
+excludes ([kotlinx-kover#841](https://github.com/Kotlin/kotlinx-kover/pull/841)), and the
+`generateTests` compilations of the Kotlin Compiler Plugin DevKit, which Kover can't exclude yet
+([kotlinx-kover#846](https://github.com/Kotlin/kotlinx-kover/issues/846)). Sonar analyses both as
+tests.
+
 ```kotlin
 hubdleSettings {
     coverage()

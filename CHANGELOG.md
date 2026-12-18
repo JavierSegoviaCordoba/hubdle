@@ -10,6 +10,9 @@
 
 ### Fixed
 
+- Sonar analyses the test fixtures (`testFixtures`) and the test generators of the Kotlin Compiler
+  Plugin DevKit (`generateTests`) as tests instead of as sources, so they are not code to cover
+
 ### Removed
 
 ### Updated

@@ -23,6 +23,7 @@ import googleMavenCentral
 import java.io.File
 import java.time.ZoneId
 import javax.inject.Inject
+import kotlinx.kover.gradle.aggregation.settings.dsl.KoverProjectExtension
 import kotlinx.kover.gradle.aggregation.settings.dsl.KoverSettingsExtension
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -35,8 +36,10 @@ import org.gradle.api.initialization.Settings
 import org.gradle.api.model.ObjectFactory
 import org.gradle.api.plugins.BasePlugin
 import org.gradle.api.provider.Provider
+import org.gradle.api.provider.SetProperty
 import org.gradle.api.tasks.TaskCollection
 import org.gradle.api.tasks.TaskProvider
+import org.gradle.api.tasks.compile.JavaCompile
 import org.gradle.kotlin.dsl.apply
 import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.create
@@ -44,7 +47,9 @@ import org.gradle.kotlin.dsl.findByType
 import org.gradle.kotlin.dsl.maven
 import org.gradle.kotlin.dsl.register
 import org.gradle.kotlin.dsl.the
+import org.gradle.kotlin.dsl.withType
 import org.gradle.language.base.plugins.LifecycleBasePlugin.ASSEMBLE_TASK_NAME
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask
 
 public open class HubdleSettingsPlugin @Inject constructor(private val objects: ObjectFactory) :
     Plugin<Settings> {
@@ -341,6 +346,7 @@ private fun Settings.configureCoverage() {
                     project.configureCoverageReports()
                 }
                 project.dependKoverArtifactOnAndroidCompilations()
+                project.configureKoverInDevKitProjects()
             }
         }
     }
@@ -366,6 +372,60 @@ private fun Project.dependKoverArtifactOnAndroidCompilations() {
                 .configureEach { task: Task -> task.dependsOn(compilations) }
         }
     }
+}
+
+/**
+ * Configures Kover in the projects with the DevKit `compiler-library` or `compiler-plugin` plugins.
+ */
+internal fun Project.configureKoverInDevKitProjects() {
+    val devKitPlugins: List<PluginId> =
+        listOf(
+            PluginId.JetbrainsKotlinCompilerPluginDevKitCompilerLibrary,
+            PluginId.JetbrainsKotlinCompilerPluginDevKitCompilerPlugin,
+        )
+    for (devKit: PluginId in devKitPlugins) {
+        pluginManager.withPlugin(devKit.id) {
+            excludeKotlinCompilerFromKover()
+            orderKoverArtifactAfterDevKitCompilations()
+        }
+    }
+}
+
+/**
+ * The DevKit test tasks run the Kotlin compiler and IntelliJ in the test JVM, and the Kover agent
+ * instruments every class it loads, so it would instrument them too. Besides being slow, it breaks
+ * the compiler: the Kover agent adds a synthetic field to the instrumented classes, and since
+ * Kotlin 2.5.0 the compiler casts every field of `KtNodeTypes` to `IElementType` (`[Z cannot be
+ * cast to IElementType`). The classes excluded in the Kover settings are the convention of the
+ * project ones, and `addAll` would drop them, so they are kept by adding the current classes too.
+ */
+private fun Project.excludeKotlinCompilerFromKover() {
+    val kover: KoverProjectExtension = extensions.findByType() ?: return
+    val excludedClasses: SetProperty<String> = kover.instrumentation.excludedClasses
+    excludedClasses.set(excludedClasses.get() + KotlinCompilerClasses)
+}
+
+/** The classes of the Kotlin compiler and IntelliJ, which the DevKit tests load. */
+internal val KotlinCompilerClasses: List<String> =
+    listOf("org.jetbrains.kotlin.*", "com.intellij.*")
+
+/**
+ * TEMPORARY, remove it once Kover fixes https://github.com/Kotlin/kotlinx-kover/issues/826: the
+ * `koverGenerateArtifact` task of the Kover aggregation plugin reads the classes of the DevKit
+ * `entryPoint` compilations (`compileEntryPointJava`, `compileEntryPointKotlinK<version>`) without
+ * depending on them. Kover orders itself after the compile tasks it sees in `configureEach`, but
+ * the DevKit registers those ones too late, so Gradle rejects the build ("uses this output of task
+ * ':compileEntryPointJava' without declaring an explicit or implicit dependency"). The task
+ * collections are resolved when the task graph is built, so they include them. It is `mustRunAfter`
+ * and not `dependsOn`, as Kover does, so `koverGenerateArtifact` doesn't compile every Kotlin
+ * version of the DevKit.
+ */
+private fun Project.orderKoverArtifactAfterDevKitCompilations() {
+    val javaCompilations: TaskCollection<JavaCompile> = tasks.withType()
+    val kotlinCompilations: TaskCollection<KotlinCompilationTask<*>> = tasks.withType()
+    tasks
+        .named { name: String -> name == KoverAggregation.GenerateArtifactTaskName }
+        .configureEach { task: Task -> task.mustRunAfter(javaCompilations, kotlinCompilations) }
 }
 
 private fun Project.configureCoverageReports() {

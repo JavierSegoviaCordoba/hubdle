@@ -28,7 +28,10 @@ public open class HubdleConfigDocumentationApiExtension @Inject constructor(proj
             withPlugin(pluginId = PluginId.JetbrainsDokka) {
                 configure<DokkaExtension> {
                     dokkaSourceSets.configureEach { set ->
-                        set.suppress.set(false)
+                        // The Dokka aggregation suppresses every source set; `unset` leaves the
+                        // decision to Dokka again, which documents only the published ones, so
+                        // test source sets, test fixtures and generated tests stay out.
+                        set.suppress.unset()
                         val includes: List<String> = buildList {
                             if (projectDir.resolve("MODULE.md").exists()) add("MODULE.md")
                             if (projectDir.resolve("README.md").exists()) add("README.md")

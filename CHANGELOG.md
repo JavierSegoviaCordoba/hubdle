@@ -15,6 +15,9 @@
 
 - Sonar analyses the test fixtures (`testFixtures`) and the test generators of the Kotlin Compiler
   Plugin DevKit (`generateTests`) as tests instead of as sources, so they are not code to cover
+- `documentation { api() }` documents test source sets, test fixtures and generated tests with
+  Dokka, which fails when two of them share generated sources, as the Kotlin Compiler Plugin DevKit
+  tests do
 
 ### Removed
 

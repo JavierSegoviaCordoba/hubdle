@@ -5,9 +5,11 @@ import com.javiersc.hubdle.project.extensions.HubdleExtension
 import com.javiersc.hubdle.settings.configureDokkaAggregation
 import hubdle
 import io.kotest.matchers.booleans.shouldBeTrue
+import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.collections.shouldContainExactlyInAnyOrder
 import io.kotest.matchers.collections.shouldContainOnly
 import io.kotest.matchers.collections.shouldNotBeEmpty
+import io.kotest.matchers.maps.shouldNotBeEmpty
 import java.io.File
 import kotlin.test.Test
 import org.gradle.api.Project
@@ -50,9 +52,15 @@ internal class ApiTest : GradleProjectTest() {
                     .map(ProjectDependency::getPath)
             aggregatedPaths.shouldContainExactlyInAnyOrder(":library", ":sample")
 
-            // Only the projects with `api()` are documented
-            library.dokkaSuppressions.shouldContainOnly(false)
-            sample.dokkaSuppressions.shouldContainOnly(true)
+            // Only the published source sets of the projects with `api()` are documented
+            val librarySuppressions: Map<String, Boolean> = library.dokkaSuppressions
+            librarySuppressions
+                .filterKeys { name -> name == "main" }
+                .values
+                .shouldContainOnly(false)
+            librarySuppressions.filterKeys { name -> name != "main" }.values.shouldContainOnly(true)
+            librarySuppressions.keys.shouldContain("test")
+            sample.dokkaSuppressions.values.shouldContainOnly(true)
         }
     }
 
@@ -79,10 +87,12 @@ internal class ApiTest : GradleProjectTest() {
         evaluate()
     }
 
-    private val Project.dokkaSuppressions: List<Boolean>
+    private val Project.dokkaSuppressions: Map<String, Boolean>
         get() {
-            val suppressions: List<Boolean> =
-                the<DokkaExtension>().dokkaSourceSets.map { set -> set.suppress.get() }
+            val suppressions: Map<String, Boolean> =
+                the<DokkaExtension>().dokkaSourceSets.associate { set ->
+                    set.name to set.suppress.get()
+                }
             suppressions.shouldNotBeEmpty()
             return suppressions
         }

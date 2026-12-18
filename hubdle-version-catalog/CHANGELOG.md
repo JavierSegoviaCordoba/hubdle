@@ -23,6 +23,10 @@
 
 ### Updated
 
+- `org.jetbrains.kotlin.compiler.plugin.devkit.gradle-plugin:org.jetbrains.kotlin.compiler.plugin.devkit.gradle-plugin.gradle.plugin -> 0.2.3`
+- `org.jetbrains.kotlin.compiler.plugin.devkit.compiler-plugin:org.jetbrains.kotlin.compiler.plugin.devkit.compiler-plugin.gradle.plugin -> 0.2.3`
+- `org.jetbrains.kotlin.compiler.plugin.devkit.compiler-library:org.jetbrains.kotlin.compiler.plugin.devkit.compiler-library.gradle.plugin -> 0.2.3`
+- `org.jetbrains.kotlin.compiler.plugin.devkit:org.jetbrains.kotlin.compiler.plugin.devkit.gradle.plugin -> 0.2.3`
 - `io.ktor:ktor-serialization-kotlinx-json -> 3.6.3`
 - `io.ktor:ktor-client-winhttp -> 3.6.3`
 - `io.ktor:ktor-client-okhttp -> 3.6.3`
@@ -38,10 +42,6 @@
 - `io.ktor:ktor-client-android -> 3.6.3`
 - `io.arrow-kt:arrow-core -> 2.4.0`
 - `androidx.core:core-ktx -> 1.20.0`
-- `org.jetbrains.kotlin.compiler.plugin.devkit.gradle-plugin:org.jetbrains.kotlin.compiler.plugin.devkit.gradle-plugin.gradle.plugin -> 0.2.1`
-- `org.jetbrains.kotlin.compiler.plugin.devkit.compiler-plugin:org.jetbrains.kotlin.compiler.plugin.devkit.compiler-plugin.gradle.plugin -> 0.2.1`
-- `org.jetbrains.kotlin.compiler.plugin.devkit.compiler-library:org.jetbrains.kotlin.compiler.plugin.devkit.compiler-library.gradle.plugin -> 0.2.1`
-- `org.jetbrains.kotlin.compiler.plugin.devkit:org.jetbrains.kotlin.compiler.plugin.devkit.gradle.plugin -> 0.2.1`
 - `com.javiersc.hubdle:com.javiersc.hubdle.gradle.plugin -> 0.24.0`
 
 ## [0.16.1] - 2026-12-13

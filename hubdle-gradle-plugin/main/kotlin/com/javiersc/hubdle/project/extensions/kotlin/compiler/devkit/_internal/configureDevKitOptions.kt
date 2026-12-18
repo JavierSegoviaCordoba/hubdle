@@ -29,7 +29,11 @@ internal fun DevKitPropertiesDsl<*>.configureOptions(
     }
     for (version in options.testAgainst.get()) testAgainst(version)
     if (options.useLatestDev.get()) useLatestDev()
-    if (options.useLatestBootstrap.get()) useLatestBootstrap()
+    val latestBootstrapCount: Int = options.useLatestBootstrap.get()
+    check(latestBootstrapCount >= 0) {
+        "`useLatestBootstrap` needs a count of 0 or more, but it is $latestBootstrapCount"
+    }
+    if (latestBootstrapCount > 0) useLatestBootstrap(latestBootstrapCount)
     options.defaultTestVersion.orNull?.let(::defaultTestVersion)
     for (library in options.companionLibraries.get()) {
         if (library.startsWith(":")) companionLibrary(project.project(library))

@@ -30,6 +30,9 @@
 
 ### Changed
 
+- `useLatestBootstrap` in the Kotlin Compiler DevKit options is a count instead of a `Boolean`:
+  `useLatestBootstrap(count = 3)` tests against the 3 latest Kotlin bootstrap builds of the newest
+  base version, `useLatestBootstrap()` against the latest one, and `0`, the default, against none
 - `compose()` in Kotlin Multiplatform puts the Compose resources of each source set in
   `<source set>/resources/compose`, as `common/main/resources/compose/font`, instead of
   `src/<source set>/composeResources`, and they are not packaged as plain resources too

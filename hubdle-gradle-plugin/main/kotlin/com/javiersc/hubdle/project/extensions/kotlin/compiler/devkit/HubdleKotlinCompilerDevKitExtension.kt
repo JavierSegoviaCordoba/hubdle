@@ -56,7 +56,7 @@ public abstract class HubdleKotlinCompilerDevKitExtension(project: Project) :
 
     override val useLatestDev: Property<Boolean> = property { false }
 
-    override val useLatestBootstrap: Property<Boolean> = property { false }
+    override val useLatestBootstrap: Property<Int> = property { 0 }
 
     override val defaultTestVersion: Property<String> = propertyOptional()
 

@@ -4,6 +4,20 @@
 
 ### Added
 
+### Changed
+
+### Deprecated
+
+### Fixed
+
+### Removed
+
+### Updated
+
+## [0.25.0] - 2026-12-18
+
+### Added
+
 - `kotlin { multiplatform { features { roborazzi() } } }`, screenshot tests of the Compose UI with
   Roborazzi on every target it supports that the project has: the desktop JVM, Android (Robolectric
   in the host tests) and iOS. `roborazzi { targets(RoborazziTarget.Jvm) }` restricts them to some
@@ -50,8 +64,6 @@
 - `config { languageSettings { languageSettings { } } }` fails in the Android application and
   library projects, as they have no Kotlin source sets; the opt-ins go to the compiler options
 
-### Deprecated
-
 ### Fixed
 
 - Maven Central and its Google mirror looked up the Kotlin builds that are only in the JetBrains
@@ -93,8 +105,6 @@
 ### Removed
 
 - Hubdle Declarative build and publication, until its migration finishes
-
-### Updated
 
 ## [0.24.0] - 2026-12-13
 
@@ -709,7 +719,9 @@
 
 - `allTests` task
 
-[Unreleased]: https://github.com/JavierSegoviaCordoba/hubdle/compare/p0.24.0...HEAD
+[Unreleased]: https://github.com/JavierSegoviaCordoba/hubdle/compare/p0.25.0...HEAD
+
+[0.25.0]: https://github.com/JavierSegoviaCordoba/hubdle/compare/p0.24.0...p0.25.0
 
 [0.24.0]: https://github.com/JavierSegoviaCordoba/hubdle/compare/p0.23.0...p0.24.0
 

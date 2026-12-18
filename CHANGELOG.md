@@ -54,6 +54,10 @@
 
 ### Fixed
 
+- Maven Central and its Google mirror looked up the Kotlin builds that are only in the JetBrains
+  repositories, as the IntelliJ IDEA compilers of the Kotlin Compiler Plugin DevKit
+  (`2.5.0-ij263-56`) and the dev ones (`2.5.0-dev-1234`), so a Maven Central error, as
+  `429 Too Many Requests`, failed the resolution before it reached the JetBrains repositories
 - The `Res` class and the accessors that Compose resources generates didn't compile in Kotlin
   Multiplatform projects (`Unresolved reference 'Res'`), as the Hubdle source directories replaced
   the ones Compose adds
@@ -67,6 +71,13 @@
   Kover's `koverGenerateArtifact` reads the compiled classes without depending on the compile tasks
   ([Kotlin/kotlinx-kover#826](https://github.com/Kotlin/kotlinx-kover/issues/826)); Hubdle adds the
   dependency until Kover fixes it
+- `hubdleSettings { coverage() }` failed in the Kotlin Compiler DevKit `compilerLibrary()` and
+  `compilerPlugin()` projects: the Kover agent instrumented the Kotlin compiler and IntelliJ in the
+  tests, which since Kotlin 2.5.0 fail with `ClassCastException: [Z cannot be cast to
+  IElementType`, so `org.jetbrains.kotlin.*` and `com.intellij.*` are not instrumented; and
+  `koverGenerateArtifact` read the classes of the DevKit `entryPoint` compilations without being
+  ordered after them ([Kotlin/kotlinx-kover#826](https://github.com/Kotlin/kotlinx-kover/issues/826)),
+  so Hubdle orders it until Kover fixes it
 - The Android application `targetSdk` was not set
 - `android { library { features { } } }` required `android { application() }`
 - The project data generated in the Android projects is added to their Kotlin sources

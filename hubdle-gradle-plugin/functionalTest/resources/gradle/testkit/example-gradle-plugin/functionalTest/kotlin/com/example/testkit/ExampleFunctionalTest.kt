@@ -64,6 +64,7 @@ class ExampleFunctionalTest {
                 |pluginManagement {
                 |    repositories {
                 |        maven(url = "$repository")
+                |        maven(url = "https://maven-central.storage-download.googleapis.com/maven2")
                 |        mavenCentral()
                 |    }
                 |}
@@ -71,6 +72,7 @@ class ExampleFunctionalTest {
                 |dependencyResolutionManagement {
                 |    repositories {
                 |        maven(url = "$repository")
+                |        maven(url = "https://maven-central.storage-download.googleapis.com/maven2")
                 |        mavenCentral()
                 |    }
                 |}

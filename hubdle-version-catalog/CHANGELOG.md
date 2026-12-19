@@ -14,6 +14,8 @@
 
 ### Updated
 
+- `androidx.activity:activity-ktx -> 1.13.1`
+- `androidx.activity:activity-compose -> 1.13.1`
 - `io.kotest:kotest-runner-junit5 -> 6.3.0`
 - `io.kotest:kotest-runner-junit4 -> 6.3.0`
 - `io.kotest:kotest-property -> 6.3.0`

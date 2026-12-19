@@ -14,6 +14,8 @@
 
 ### Updated
 
+- `com.javiersc.kotlin:kotlin-compiler-gradle-extensions -> 0.18.0+2.5.0`
+- `com.javiersc.kotlin:kotlin-compiler-extensions -> 0.18.0+2.5.0`
 - `androidx.activity:activity-ktx -> 1.13.1`
 - `androidx.activity:activity-compose -> 1.13.1`
 - `io.kotest:kotest-runner-junit5 -> 6.3.0`

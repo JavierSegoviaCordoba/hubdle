@@ -14,6 +14,7 @@
 
 ### Updated
 
+- `com.codingfeline.buildkonfig:com.codingfeline.buildkonfig.gradle.plugin -> 0.25.0`
 - `com.javiersc.kotlin:kotlin-compiler-gradle-extensions -> 0.18.0+2.5.0`
 - `com.javiersc.kotlin:kotlin-compiler-extensions -> 0.18.0+2.5.0`
 - `androidx.activity:activity-ktx -> 1.13.1`

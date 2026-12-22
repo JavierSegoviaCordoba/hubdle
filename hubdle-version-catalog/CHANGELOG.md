@@ -14,6 +14,8 @@
 
 ### Updated
 
+- `com.javiersc.gradle:gradle-test-extensions -> 1.0.0-alpha.37`
+- `com.javiersc.gradle:gradle-extensions -> 1.0.0-alpha.37`
 - `com.codingfeline.buildkonfig:com.codingfeline.buildkonfig.gradle.plugin -> 0.25.0`
 - `com.javiersc.kotlin:kotlin-compiler-gradle-extensions -> 0.18.0+2.5.0`
 - `com.javiersc.kotlin:kotlin-compiler-extensions -> 0.18.0+2.5.0`

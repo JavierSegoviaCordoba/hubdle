@@ -4,6 +4,10 @@
 
 ### Added
 
+- `config { testing { parallelClasses() } }`, enabled by default, runs several JUnit Jupiter test
+  classes at the same time in each process of a test task, except in `functionalTest` and
+  `integrationTest`. It does nothing with JUnit 4
+
 ### Changed
 
 ### Deprecated

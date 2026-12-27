@@ -3,6 +3,8 @@ package com.javiersc.hubdle.project.extensions.config.testing
 import com.gradle.develocity.agent.gradle.test.TestRetryConfiguration
 import com.javiersc.hubdle.project.extensions.HubdleDslMarker
 import com.javiersc.hubdle.project.extensions._internal.ApplicablePlugin.Scope
+import com.javiersc.hubdle.project.extensions._internal.FUNCTIONAL_TEST
+import com.javiersc.hubdle.project.extensions._internal.INTEGRATION_TEST
 import com.javiersc.hubdle.project.extensions._internal.getHubdleExtension
 import com.javiersc.hubdle.project.extensions.apis.HubdleConfigurableExtension
 import com.javiersc.hubdle.project.extensions.apis.HubdleEnableableExtension
@@ -44,6 +46,18 @@ public abstract class HubdleConfigTestingExtension @Inject constructor(project: 
     @HubdleDslMarker
     public fun maxParallelForks(forks: Int) {
         maxParallelForks.set(forks)
+    }
+
+    /**
+     * Runs several test classes at the same time in each process, if the tests use JUnit Jupiter.
+     * The tests of a class still run one by one. The functional and integration tests are left out,
+     * as each one can start its own Gradle build.
+     */
+    public val parallelClasses: Property<Boolean> = property { true }
+
+    @HubdleDslMarker
+    public fun parallelClasses(enabled: Boolean = true) {
+        parallelClasses.set(enabled)
     }
 
     @HubdleDslMarker
@@ -91,6 +105,13 @@ public abstract class HubdleConfigTestingExtension @Inject constructor(project: 
                     task.jvmArgumentProviders.add(TestKitDirArgumentProvider(testKitDir))
                 }
 
+                val isJupiter: Boolean = options.get() == Options.JUnitPlatform
+                val startsBuilds: Boolean = task.name in setOf(FUNCTIONAL_TEST, INTEGRATION_TEST)
+                if (parallelClasses.get() && isJupiter && !startsBuilds) {
+                    val threads: Int = threadsPerFork(maxParallelForks.get())
+                    task.jvmArgumentProviders.add(ParallelClassesArgumentProvider(threads))
+                }
+
                 when (options.get()) {
                     Options.JUnit -> task.useJUnit()
                     Options.JUnitPlatform -> task.useJUnitPlatform()
@@ -125,6 +146,23 @@ private val defaultMaxParallelForks: Int
         val forksByMemory: Int = ((memoryGib - RESERVED_MEMORY_GIB) / MEMORY_PER_FORK_GIB).toInt()
         return minOf(forksByProcessors, forksByMemory, MAX_DEFAULT_FORKS).coerceAtLeast(1)
     }
+
+private fun threadsPerFork(forks: Int): Int =
+    (Runtime.getRuntime().availableProcessors() / forks.coerceAtLeast(1)).coerceAtLeast(1)
+
+/** The [threads] are internal, so the build cache is shared by computers with other processors. */
+private class ParallelClassesArgumentProvider(@get:Internal val threads: Int) :
+    CommandLineArgumentProvider {
+
+    override fun asArguments(): Iterable<String> =
+        listOf(
+            "-Djunit.jupiter.execution.parallel.enabled=true",
+            "-Djunit.jupiter.execution.parallel.mode.default=same_thread",
+            "-Djunit.jupiter.execution.parallel.mode.classes.default=concurrent",
+            "-Djunit.jupiter.execution.parallel.config.strategy=fixed",
+            "-Djunit.jupiter.execution.parallel.config.fixed.parallelism=$threads",
+        )
+}
 
 private class TestKitDirArgumentProvider(@get:Internal val testKitDir: File) :
     CommandLineArgumentProvider {

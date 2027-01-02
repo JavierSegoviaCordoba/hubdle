@@ -14,6 +14,14 @@
 
 ### Updated
 
+- `io.github.takahirom.roborazzi:io.github.takahirom.roborazzi.gradle.plugin -> 1.85.0`
+- `io.github.takahirom.roborazzi:roborazzi-compose-ios -> 1.85.0`
+- `io.github.takahirom.roborazzi:roborazzi-compose-desktop -> 1.85.0`
+- `io.github.takahirom.roborazzi:roborazzi-compose -> 1.85.0`
+- `com.squareup.okio:okio -> 3.19.0`
+- `org.jetbrains.kotlinx:kotlinx-datetime -> 0.9.1-0.6.x-compat`
+- `com.javiersc.gradle:gradle-test-extensions -> 1.0.0-alpha.38`
+- `com.javiersc.gradle:gradle-extensions -> 1.0.0-alpha.38`
 - `com.codingfeline.buildkonfig:com.codingfeline.buildkonfig.gradle.plugin -> 0.25.0`
 - `com.javiersc.kotlin:kotlin-compiler-gradle-extensions -> 0.18.0+2.5.0`
 - `com.javiersc.kotlin:kotlin-compiler-extensions -> 0.18.0+2.5.0`
@@ -24,7 +32,6 @@
 - `io.kotest:kotest-property -> 6.3.0`
 - `io.kotest:kotest-assertions-json -> 6.3.0`
 - `io.kotest:kotest-assertions-core -> 6.3.0`
-- `org.jetbrains.kotlinx:kotlinx-datetime -> 0.9.0-0.6.x-compat`
 - `com.javiersc.hubdle:com.javiersc.hubdle.gradle.plugin -> 0.25.1`
 - `org.jetbrains.kotlinx:multik-openblas -> 0.4.0`
 - `org.jetbrains.kotlinx:multik-kotlin -> 0.4.0`
